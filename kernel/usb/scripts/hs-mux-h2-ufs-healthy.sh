@@ -43,8 +43,9 @@ prepare() {
     cmp "$OUT/input.txt" <(head -1 "$OUT/pins.txt")
     "$cc" -static -O2 -Wall -Wextra -Werror -o "$OUT/sampler" "$forensic/shutdown-sample.c"
     "$cc" -static -O2 -Wall -Wextra -Werror -o "$OUT/drain" "$here/hs-mux-h2-shutdown-trace.c"
+    check observers
     device/scripts/qemu-full-chain-smoke.sh "$IMAGE" "$BUNDLE/readback/ramdisk" | tee "$OUT/qemu.txt"
-    grep -Fxq '== FULL-CHAIN PASS (4/4)' "$OUT/qemu.txt"
+    check qemu
     echo 'PREPARED OFFLINE ONLY; no hardware admission or control result'
 }
 
@@ -64,12 +65,16 @@ oob() { run "$peer" "$@"; }
 put() { timeout -k 2 20 scp -q "${opts[@]}" "$1" "$2:$3"; }
 idcmd='head -1 /proc/sys/kernel/random/boot_id'
 iface() { ip -4 route get "$1" | awk '{for(i=1;i<NF;i++) if($i=="dev") print $(i+1)}'; }
+ncm_link() {
+    net=$(iface "${TAB#*@}") || return 1
+    [[ -n $net && $(basename "$(readlink -e "/sys/class/net/$net/device/driver")") = cdc_ncm ]] || return 1
+    port=$(readlink -e "/sys/class/net/$net/device/..") || return 1
+    [[ $(head -1 "$port/speed") = 480 && $(head -1 "/sys/class/net/$net/carrier") = 1 ]] || return 1
+    [[ ! -f $OUT/port.txt || ${port##*/} = "$(head -1 "$OUT/port.txt")" ]]
+}
 link() {
     local ip4 route nic
-    net=$(iface "${TAB#*@}")
-    [[ $(basename "$(readlink -f "/sys/class/net/$net/device/driver")") = cdc_ncm ]]
-    port=$(readlink -f "/sys/class/net/$net/device/..")
-    [[ $(head -1 "$port/speed") = 480 && $(head -1 "/sys/class/net/$net/carrier") = 1 ]]
+    ncm_link
     ip4=$(usb 'ip -4 -o addr show dev wlan0 scope global' | awk 'NR==1 {split($4,a,"/");print a[1]}')
     [[ $ip4 =~ ^[0-9]+(\.[0-9]+){3}$ ]]
     nic=$(iface "$ip4"); [[ -n $nic && $nic != "$net" ]]
@@ -81,8 +86,11 @@ link() {
         printf '%s\n' "${port##*/}" >"$OUT/port.txt"
         initial_nic=$nic
     fi
-    [[ $nic = "$initial_nic" && "${port##*/}" = "$(head -1 "$OUT/port.txt")" ]]
+    [[ $nic = "$initial_nic" ]]
     event "OOB host=$nic target=$route boot=$1 NCM=cdc_ncm port=${port##*/}"
+}
+auth_failure() {
+    grep -qiE 'permission denied|host key verification failed|host identification has changed' "$1"
 }
 wait_new() {
     local previous=$1 start=$2 tick left id limit
@@ -95,16 +103,19 @@ wait_new() {
         if ((limit > 6000)); then limit=6000; fi
         printf -v limit '%d.%03ds' "$((limit/1000))" "$((limit%1000))"
         if id=$(timeout -k 1 "$limit" ssh -n "${opts[@]}" "$TAB" "$idcmd" 2>"$OUT/wait.err"); then
-            tick=$(clock)
             valid_uuid "$id" || return 1
             if [[ $id != "$previous" ]]; then
+                # A reachable IP alone is not proof of an NCM return. Include
+                # the host route, USB port, driver and carrier in the deadline.
+                [[ -s $OUT/port.txt ]] && ncm_link || return 1
+                tick=$(clock)
                 ((start < tick && tick - start <= 190000000000)) || break
                 now=$id
                 returned=$tick
                 event "NCM SSH boot=$now after $(((tick-start)/1000000000)) s"
                 return 0
             fi
-        elif grep -qiE 'permission denied|host key verification failed|host identification has changed' "$OUT/wait.err"; then
+        elif auth_failure "$OUT/wait.err"; then
             return 2
         fi
         tick=$(clock)
@@ -133,7 +144,13 @@ gate() {
     put "$probe" "$TAB" "$remote/probe.sh"
     put "$here/hs-mux-snapshot.sh" "$TAB" "$remote/snapshot.sh"
     usb sh "$remote/probe.sh" "$label" "$id" "$SER" "$CHALLENGE" "$manifest" | tee "$OUT/$label.txt"
+    if [[ $label = pre || $label = ram ]]; then
+        put "$here/hs-mux-h2-c1-userspace.sh" "$TAB" "$remote/userspace.sh"
+        usb sh "$remote/userspace.sh" "$id" >"$OUT/$label-userspace.txt"
+        usb "rm '$remote/userspace.sh'"
+    fi
     usb "set -eu; rm '$remote/probe.sh' '$remote/snapshot.sh'; rmdir '$remote'"
+    check gate "$label" "$id" "$CHALLENGE"
 }
 unstage() {
     : "${stage:?missing storage stage}"
@@ -185,14 +202,19 @@ round() (
     tail -6 "$dir/device/run.txt"
     [[ $rc = 0 ]] || exit 1
     [[ ! -e $dir/device/armed ]] || exit 1
+    local reply
     for ((n=0;n<15;n++)); do
-        if [[ $(iface "${TAB#*@}" 2>/dev/null || :) = "$net" && $(usb "$idcmd" 2>/dev/null || :) = "$ram" ]]; then
-            [[ $(readlink -f "/sys/class/net/$net/device/..") = "$port" && $(head -1 "$port/speed") = 480 && $(head -1 "/sys/class/net/$net/carrier") = 1 ]]
+        if [[ $(iface "${TAB#*@}" 2>/dev/null || :) != "$net" ]]; then sleep 1; continue; fi
+        if reply=$(usb "$idcmd" 2>"$dir/reconnect.err"); then
+            [[ $reply = "$ram" ]]
+            ncm_link
             echo "$(date -Ins) NCM SSH same boot=$ram"
             stop; trap - EXIT
             oob "set -eu; rm -r '$remote'; [ ! -e '$remote' ]"
             python3 "$here/hs-mux-h2-lab-check.py" "$dir"
             exit 0
+        elif auth_failure "$dir/reconnect.err"; then
+            exit 2
         fi
         sleep 1
     done
@@ -201,6 +223,7 @@ round() (
 
 arm_observers() {
     local kind
+    check observers
     for kind in sampler drain; do put "$OUT/$kind" "$peer" "$ramdir/$kind"; done
     put "$forensic/shutdown-sample.sh" "$peer" "$ramdir/sampler.sh"
     put "$trace" "$peer" "$ramdir/drain.sh"
@@ -257,7 +280,7 @@ request_once() {
     printf 'ssh=%s go=%s\n' "$rc" "$go_rc" >"$OUT/request-status.txt"
     if ((go_rc == 0)); then cat "$OUT/go.txt" >>"$OUT/window.txt"; fi
     event "normal reboot SSH rc=$rc"
-    if grep -qiE 'permission denied|host key verification failed|host identification has changed' "$OUT/request.err"; then
+    if auth_failure "$OUT/request.err"; then
         exit 2
     fi
     phase=await-production
@@ -364,7 +387,7 @@ boot_control() {
         exit 1
     fi
     usb 'head -1 /proc/cmdline' >"$OUT/ram-cmdline.txt"
-    check prior "$old" "$ram" "$CHALLENGE" "${port##*/}"
+    check prior "$old" "$ram" "$CHALLENGE" "${port##*/}" "$SER"
 }
 healthy_probes() {
     phase=healthy-rounds
@@ -412,13 +435,14 @@ control() {
     wait_wlan
     link "$old"
     gate pre "$old"
-    check baseline "$old" "$CHALLENGE" "${port##*/}" "$initial_nic"
+    check baseline "$old" "$CHALLENGE" "${port##*/}" "$initial_nic" "$SER"
     backup_part
     check backup "$old" "$CHALLENGE" "$SER"
     unstage
     event "BACKUP $old $CHALLENGE ${plan_sha:?}"
     boot_control
     healthy_probes
+    check observers
     transaction
     final_state
     phase=evidence

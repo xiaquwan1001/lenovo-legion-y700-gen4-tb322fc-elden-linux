@@ -1,0 +1,82 @@
+# A4.C independent offline review 2027-01-01 (base 6a85964761)
+# No device access. Synthetic IDs and files only. ACCEPT = parser returned,
+# not a successful round. Missing originals tested one at a time at C1 baseline;
+# snapshot and journal conflicts tested at private assembly + A4.7 review.
+# Mutated sample bodies had matching byte counts, hashes and window receipts.
+case                                         base     revised
+unmodified private C0                        ACCEPT   ACCEPT
+unmodified next baseline                     ACCEPT   ACCEPT
+C1 without C0/restore.txt                    ACCEPT   reject
+C1 without C0/final.txt                      ACCEPT   reject
+C1 without C0/qemu.txt                       ACCEPT   reject
+C1 without C0/request-status.txt             ACCEPT   reject
+C1 without C0/sector                         ACCEPT   reject
+C1 without C0/rollback.txt                   ACCEPT   reject
+C1 without C0/part.backup.img                ACCEPT   reject
+C1 without C0/gpt0-backup.bin                ACCEPT   reject
+C1 without C0/arm.receipt                    ACCEPT   reject
+C1 without C0/input.txt                      ACCEPT   reject
+pre: conflicting slot suffix                 ACCEPT   reject
+RAM: wrong slot suffix                       ACCEPT   reject
+final: GPIO29 high                           ACCEPT   reject
+restored: battery=2                          ACCEPT   reject
+RAM history: kernel-fault                    ACCEPT   reject
+RAM history: stop-timeout                    ACCEPT   reject
+RAM history: usb-role-failed                 ACCEPT   reject
+only one plymouthd row, PID 1                ACCEPT   reject
+placeholder stacks ?,-                       ACCEPT   reject
+PID 1 unknown comm                           ACCEPT   reject
+
+# Last --prepare C0 then C1 (temporary directories removed)
+C0
+OFFLINE ONLY: bundle 7/7, Image + IKCONFIG 8/8, 1513 modules + 3 indices, 11 depmod files, 1346 edges, witness 1
+v2 C1 sha256=3d9261e47ef82ff2449e152bb1e9c3f845237ce325d8e94d82d261cd21e04ed4; only 32 cmdline bytes differ; NO DEVICE AUTHORIZATION
+[qemu] 用时 15 s（上限 150s）
+== FULL-CHAIN PASS (4/4)
+PREPARED OFFLINE ONLY; no hardware admission or control result
+7.4.0-rc7-h2-c1-ufs2+ 00c7b1bcaef7af4d74f935b4a01a01a787e132290b476b8a1da38cef90b3bdf2 0d62a2a8761a03c460975f0c9856c467be5e9b45734670e451359f43a6d8a547 f58982765aaa5447548f281edd8a32b8d6293bb8fad9239fb22767b541318865
+C1
+OFFLINE ONLY: bundle 7/7, Image + IKCONFIG 8/8, 1513 modules + 3 indices, 11 depmod files, 1346 edges, witness 1
+v2 C1 sha256=3d9261e47ef82ff2449e152bb1e9c3f845237ce325d8e94d82d261cd21e04ed4; only 32 cmdline bytes differ; NO DEVICE AUTHORIZATION
+[qemu] 用时 15 s（上限 150s）
+== FULL-CHAIN PASS (4/4)
+PREPARED OFFLINE ONLY; no hardware admission or control result
+7.4.0-rc7-h2-c1-ufs2+ 3d9261e47ef82ff2449e152bb1e9c3f845237ce325d8e94d82d261cd21e04ed4 0d62a2a8761a03c460975f0c9856c467be5e9b45734670e451359f43a6d8a547 f58982765aaa5447548f281edd8a32b8d6293bb8fad9239fb22767b541318865
+0357203c22b2ce4cb4509a311cacade0ca65bd327ef713fb21997734da4efac9  sampler
+411aac5774d4ea61ae03fa7139506741427b2026709b9c0974aab155afa2a1a6  drain
+601d41b241da7128e7106888b761f556da3f768eebd52e3c3aaa4c46739a6904  storage.sh
+
+# Selected final regression output; no skips on this host.
+# The 29 transactions are subtests of the runner, not additional control boots.
+hs-mux-h2-ufs-healthy-runner-test
+Ran 13 tests in 25.310s
+OK
+isolated UFS2 transactions: 29
+h2_ufs_healthy_test
+Ran 9 tests in 1.282s
+OK
+hs-mux-h2-c1-test
+Ran 11 tests in 0.300s
+OK
+hs-mux-h2-a4-preflight-test
+Ran 8 tests in 0.035s
+OK
+h2_ufs_bundle_test
+Ran 10 tests in 0.031s
+OK
+h2-ufs-late-verify-test
+Ran 8 tests in 0.211s
+OK
+hs-mux-h2-a3-replay-test
+Ran 12 tests in 0.276s
+OK
+hs-mux-h2-a3-boot-test
+Ran 4 tests in 0.002s
+OK
+test-h2-ufs-recovery
+Ran 7 tests in 4.045s
+OK
+PASS 40 isolated cases
+TEXT ONLY: UFS manifest 7; module list 1516; sources 11; guest ARM/GO 3, strict LINE 2, ARM unchanged 1; device controls 0
+NO DEVICE AUTHORIZATION
+fresh_RAM=5 late_absent=5/5 excluded=QEMU,UFS-normal cause=UNPROVEN

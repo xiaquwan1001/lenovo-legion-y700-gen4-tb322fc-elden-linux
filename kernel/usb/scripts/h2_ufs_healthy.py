@@ -87,14 +87,41 @@ def shutdown_trace(d, row):
          'late H2 command or reversed reboot marker')
 
 
+def snapshot(d, stage):
+    lines = (d / (stage + '.txt')).read_text().splitlines()
+    slots = [s for s in lines if s.startswith('androidboot.slot_suffix=')]
+    batteries = [s for s in lines if s.startswith('battery=')]
+    gpio = [s.lstrip() for s in lines if s.lstrip().startswith('gpio29 ')]
+    need(slots == ['androidboot.slot_suffix=_b'] and len(batteries) == 1 and
+         re.fullmatch(r'battery=(?:[4-9][0-9]|100)', batteries[0]) and gpio and
+         all(re.match(r'gpio29 +: out low ', s) for s in gpio), 'slot, battery or GPIO29')
+    return lines
+
+
+def healthy_observers(d):
+    # The history producer reports these even when final.target, shutdown
+    # and a fresh boot are all present. Neither boot may carry a fault.
+    history = (d / 'sample-history.txt').read_text()
+    need(not re.search(r' (?:kernel-fault|stop-timeout|usb-role-failed|plymouth-failure)$', history, re.M),
+         'fault in shutdown history')
+    # Match shutdown-sample.c: PID 1 and a Plymouth task are disjoint.
+    # A3.waits checks the post-final interval, not task identity or symbols.
+    for row in A3['A1_CHECK']['rows'](d / 'samples.txt'):
+        pid, parent, name = row[2:5]
+        if pid == '1':
+            need(parent == '0' and name in ('systemd', 'systemd-shutdow') and row[9] == '-', 'PID 1 sample')
+        else:
+            need(re.fullmatch('[1-9][0-9]*', pid) and name in ('plymouthd', 'plymouth'), 'Plymouth sample')
+        need(re.fullmatch(r'[-?]|[a-zA-Z_][\w.$]*(?:,[a-zA-Z_][\w.$]*)*', row[10]), 'symbolic stack')
+
+
 def production(d, stage, boot):
     need(C1['gate'](d, stage) == boot, 'production identity')
-    gate = (d / (stage + '.txt')).read_text().splitlines()
+    gate = snapshot(d, stage)
     for prefix in ('uts=', 'Active slot:', 'pstore=', 'udc=', 'g1=', 'port0 ', 'port1 '):
         need(sum(s.startswith(prefix) for s in gate) == 1, 'conflicting production gate')
     need('port0 partner=1 data=host [device] power=source [sink]' in gate and
-         any(s.startswith('port1 partner=0 ') for s in gate) and
-         'androidboot.slot_suffix=_b' in gate, 'production wiring')
+         any(s.startswith('port1 partner=0 ') for s in gate), 'production wiring')
 
 
 def review(d, label, files):
@@ -112,7 +139,9 @@ def _review(d, label, files, *, released):
     pre, ram, prod, token = ids
     need({p.name for p in d.iterdir() if p.is_dir()} == {*C1['ROUNDS'], 'restore'}, 'non-control directory')
     production(d, 'pre', pre)
+    snapshot(d, 'ram')
     production(d, 'restored', prod)
+    healthy_observers(d)
     screen = (d / 'restore/screen-teardown-h2.txt').read_text().splitlines()
     need(screen.count('# screen-teardown') == 1, 'screen sections')
     split = screen.index('# screen-teardown')
@@ -171,7 +200,7 @@ def main():
         pair(args.root)
     except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError, StopIteration) as exc:
         sys.exit('VETO: inconsistent or incomplete UFS2 exports (' + type(exc).__name__ + ')')
-    sys.exit('VETO: exports consistent only; no device runner, same-device recovery rehearsal or authorization')
+    sys.exit('VETO: exports consistent only; no hardware admission or same-device recovery rehearsal')
 
 
 if __name__ == '__main__':

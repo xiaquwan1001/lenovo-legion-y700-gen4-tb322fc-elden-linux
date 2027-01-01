@@ -48,6 +48,8 @@ def synthetic(d, label, source, n):
         path = d / (log + '.txt')
         data = re.sub(r'^([789])\.', r'10\1.', path.read_text(), flags=re.M)
         data = data.replace('end_us=11100000', 'end_us=111100000')
+        # Mirror the actual sampler's PID/parent pairs, not A4.1's placeholders.
+        data = data.replace(' 1 1 systemd ', ' 1 0 systemd ').replace(' 2 2 plymouthd ', ' 2 1 plymouthd ')
         data = re.sub(r'\b1100\d{4}\b', lambda m: '1' + m[0], data)
         path.write_text(data)
         digest = h.sha(path.read_bytes())
@@ -167,6 +169,48 @@ class Healthy(unittest.TestCase):
             with self.subTest(name=name, change=new), self.assertRaises(ValueError):
                 h.pair(self.root)
             path.write_text(text)
+
+    def test_faults_and_gate_conflicts(self):
+        for name, old, new in [
+                ('pre', 'androidboot.slot_suffix=_b', 'androidboot.slot_suffix=_b\nandroidboot.slot_suffix=_a'),
+                ('ram', 'androidboot.slot_suffix=_b', 'androidboot.slot_suffix=_a'),
+                ('pre', 'out low', 'out high'), ('restored', 'battery=', 'battery=0\nbattery=')]:
+            path = self.c1 / (name + '.txt')
+            original = path.read_text()
+            self.assertIn(old, original)
+            path.write_text(original.replace(old, new))
+            with self.subTest(stage=name, old=old), self.assertRaisesRegex(ValueError, 'slot, battery or GPIO29'):
+                h.pair(self.root)
+            path.write_text(original)
+        path = self.c1 / 'sample-history.txt'
+        good = path.read_text()
+        for fault in ('kernel-fault', 'stop-timeout', 'usb-role-failed', 'plymouth-failure'):
+            for boot, anchor in [('ram', '111.000000 final-target'), ('prod', 'reader_rc=0 lines=300')]:
+                self.assertIn(anchor, good)
+                stamp = '110.300000' if boot == 'ram' else '12.000000'
+                path.write_text(good.replace(anchor, f'{stamp} {fault}\n' + anchor))
+                with self.subTest(boot=boot, fault=fault), self.assertRaises(ValueError):
+                    h.pair(self.root)
+                path.write_text(good)
+
+    def test_pid_and_symbol_provenance(self):
+        h.healthy_observers(CONTROLS[1])  # archived real sampler shape, not a new control
+        path = self.c1 / 'samples.txt'
+        header, pid1, daemon = path.read_text().splitlines()
+        for rows in [[daemon.replace(' 2 1 ', ' 1 0 ')], [pid1.replace('systemd', 'unknown'), daemon],
+                     [pid1.replace(' 1 0 ', ' 1 1 '), daemon], [pid1, daemon.replace(' 2 1 ', ' 0 1 ')],
+                     [pid1, daemon.replace('poll,syscall', '?,-')]]:
+            path.write_text('\n'.join([header, *rows]) + '\n')
+            # Keep the independent SHA and byte-count receipts consistent.
+            receipt = self.c1 / 'sample-readback.txt'
+            before = receipt.read_text()
+            after = re.sub(r'bytes=\d+', 'bytes=' + str(path.stat().st_size), before)
+            after = re.sub(r'sha256=\w+', 'sha256=' + h.sha(path.read_bytes()), after)
+            receipt.write_text(after)
+            window = self.c1 / 'window.txt'
+            window.write_text(window.read_text().replace(before, after))
+            with self.subTest(rows=rows), self.assertRaisesRegex(ValueError, 'sample|symbolic stack'):
+                h.pair(self.root)
 
     def test_independent_trace(self):
         path = self.c1 / 'trace.txt'

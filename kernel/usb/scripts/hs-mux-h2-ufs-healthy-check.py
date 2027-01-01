@@ -19,6 +19,29 @@ HERE, V2, UTS = h.HERE, h.V2, h.UTS
 PROD = h.C1['PROD']
 SIZE = 125829120
 NS = 1_000_000_000
+# Both --prepare runs and an independent rebuild; not learned from the round.
+OBSERVERS = {'sampler': '0357203c22b2ce4cb4509a311cacade0ca65bd327ef713fb21997734da4efac9',
+             'drain': '411aac5774d4ea61ae03fa7139506741427b2026709b9c0974aab155afa2a1a6'}
+# Sorted A1 device-userspace.txt body: 4 package versions, 12 hashes, 4 unit properties.
+USERSPACE = '90372de51d1aab3924fac2c5b097b4f339ccb7db5f2e598ce347d307f8681d62'
+
+
+def observers(d):
+    for name, expected in OBSERVERS.items():
+        pinned(d / name, expected)
+    for name, expected in h.A4['PINS'].items():
+        if name.startswith('forensic/scripts/') or name.endswith(('h2-ufs-late-verify.py',
+                'h2_ufs_late_frame.py', 'hs-mux-h2-shutdown-trace.c')):
+            pinned(h.ROOT / name, expected)
+    pinned(HERE / 'hs-mux-h2-c1-userspace.sh', 'ba2319798d3e221ec871a773d70083c667c79aea121d8b214dab81d6641d0554')
+    pinned(HERE / 'hs-mux-h2-ufs-healthy-trace.sh', 'f90d2a5c44585c7466e0442b6d4f8a870aebb67ea7c77a61a83f27ee6d24bfaf')
+
+
+def qemu(d):
+    lines = (d / 'qemu.txt').read_text().splitlines()
+    verdicts = [s for s in lines if s.startswith(('PASS:', 'FAIL:', '== FULL-CHAIN'))]
+    need(len(verdicts) == 5 and all(verdicts[i - 1].startswith(f'PASS: J{i} ') for i in range(1, 5)) and
+         verdicts[-1] == lines[-1] == '== FULL-CHAIN PASS (4/4)', 'QEMU')
 
 
 def storage():
@@ -69,18 +92,57 @@ def probe(d, name, ram, port):
     raise ValueError('unknown probe')
 
 
-def baseline(d, pre, token, port, nic):
+def gate(d, stage, boot, token):
+    if stage == 'ram':
+        h.C1['healthy_ram'](d, boot, UTS)
+        h.snapshot(d, stage)
+    else:
+        need(stage in ('pre', 'post', 'restored', 'clean', 'final'), 'unknown gate')
+        h.production(d, stage, boot)
+    lines = (d / (stage + '.txt')).read_text().splitlines()
+    absent = stage in ('pre', 'final')
+    screens = [s for s in lines if s.startswith('screen=')]
+    need(screens == (['screen=Off/4'] if absent else []), 'screen gate')
+    modules = [s for s in lines if s.startswith('modules=')]
+    if absent:
+        need(modules == [f'modules=absent challenge={token}'], 'module absence')
+    elif stage != 'restored':
+        state = 'removed' if stage == 'clean' else 'verified'
+        manifest = h.inputs()[0]['h2.sha256']
+        need(modules == [f'modules={state} challenge={token} manifest={manifest}'], 'module ownership')
+    else:
+        # Restoring attributable data must not depend on removing the test modules.
+        need(not modules, 'premature module cleanup')
+    if stage in ('pre', 'ram'):
+        header, *body = (d / (stage + '-userspace.txt')).read_text().splitlines()
+        uts = UTS if stage == 'ram' else PROD
+        need(header == f'boot={boot} uts={uts}' and len(body) == 20 and
+             sha(('\n'.join(sorted(body)) + '\n').encode()) == USERSPACE, 'userspace or unit drift')
+
+
+def previous(d, serial, files):
+    # Public A4.7 exports intentionally omit private backup and gate inputs.
+    # Rebuild the released C0 from the originals before C1 can rely on it.
+    old = d.parent / 'C0'
+    row = assemble(old, serial)
+    need(h.A4['load'](old / 'control.json') == row, 'changed C0 private receipts')
+    return h.review(old, 'C0', files)
+
+
+def baseline(d, pre, token, port, nic, serial):
     files, excluded, _ = inputs(d)
     need(identity(pre) != identity(token) and not {pre, token}.intersection(excluded), 'preflight IDs')
-    h.production(d, 'pre', pre)
+    gate(d, 'pre', pre, token)
+    qemu(d)
+    observers(d)
     if d.name == 'C1':
-        old = h.review(d.parent / 'C0', 'C0', files)
+        old = previous(d, serial, files)
         need(old[0][2] == pre and token not in old[0] and set(old[0]).isdisjoint(excluded), 'C0 chain')
         need(old[1][-3:] == (nic, port, digest(HERE / 'hs-mux-h2-ufs-healthy-device.sh')) and
              old[1][2:4] == (digest(d / 'sampler'), digest(d / 'drain')), 'C0 probes or link')
 
 
-def prior(d, pre, ram, token, port):
+def prior(d, pre, ram, token, port, serial):
     files, excluded, _ = inputs(d)
     ids = {identity(x) for x in (pre, ram, token)}
     need(len(ids) == 3 and ids.isdisjoint(excluded), 'historical or repeated ID')
@@ -90,9 +152,11 @@ def prior(d, pre, ram, token, port):
     need(cmd.startswith(prefix) and 'androidboot.slot_suffix=' not in tail and
          re.fullmatch(r'(?: +(?:androidboot|msm_drm|hqsysfs|ufsffu)\.[\w.]+=[^\s]+)+\n', tail),
          'effective RAM cmdline')
+    need(re.fullmatch('[a-zA-Z0-9]{8}', serial) and
+         [x for x in tail.split() if x.startswith('androidboot.serialno=')] == ['androidboot.serialno=' + serial],
+         'RAM serial identity')
     if d.name == 'C1':
-        old = d.parent / 'C0'
-        a = h.review(old, 'C0', files)
+        a = previous(d, serial, files)
         need(pre == a[0][2] and ids.intersection(a[0]) == {pre}, 'C0 chain')
         need((tail, port, digest(d / 'sampler'), digest(d / 'drain')) == a[1][:4], 'C0 inputs')
 
@@ -158,13 +222,16 @@ def assemble(d, serial):
     ram = h.A3['one'](r'^boot_id=(\S+)$', (d / 'ram.txt').read_text(), 'ram')
     token = identity((d / 'challenge.txt').read_text().strip())
     need(prod not in excluded, 'historical production boot')
-    h.production(d, 'final', prod)
+    for stage, boot_id in [('pre', pre), ('post', pre), ('ram', ram), ('restored', prod),
+                           ('clean', prod), ('final', prod)]:
+        gate(d, stage, boot_id, token)
+    observers(d)
     port = (d / 'port.txt').read_text().strip()
-    prior(d, pre, ram, token, port)
+    prior(d, pre, ram, token, port, serial)
     probe(d, 'high1', ram, port)
     need((d / 'timing.txt').read_text() == timing(d, ram, token, prod), 'independent host times')
     need((d / 'input.txt').read_text() == f'{UTS} {boot} {V2["image"]} {V2["manifest"]}\n', 'bundle')
-    need((d / 'qemu.txt').read_text().splitlines().count('== FULL-CHAIN PASS (4/4)') == 1, 'QEMU')
+    qemu(d)
     saved = backup(d, pre, token, serial)
     full = saved['full']
     arm, line = ((d / (k + '.bin')).read_bytes() for k in ('arm', 'line'))
@@ -222,6 +289,12 @@ def main(args):
         print(UTS, boot, V2['image'], V2['manifest'])
         for key in ('h2.sha256', 'h2_blk_late.ko', V2['tar'], 'readback/ramdisk'):
             print(files[key])
+    elif mode == 'qemu':
+        qemu(d)
+    elif mode == 'observers':
+        observers(d)
+    elif mode == 'gate':
+        gate(d, *rest)
     elif mode == 'probe':
         print(*probe(d, *rest), sep='\n')
     elif mode == 'baseline':

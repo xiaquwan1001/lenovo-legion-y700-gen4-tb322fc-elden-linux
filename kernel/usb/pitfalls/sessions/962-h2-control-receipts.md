@@ -9,3 +9,7 @@
 接手的未入库草稿中，high 只睡眠，不能证明发生过非故障通知；GO 在重启请求前单独取得，混用两台机器的墙钟，无法证明同一次请求在 190 s 内返回。`H2-GO` 也不是[记录器](../../scripts/hs-mux-h2-shutdown-trace.c)识别的标记。定时器与普通重启各建自己的目录，两个 `mkdir` 都可能成功。这是静态审查发现，不是真机复现。
 
 [离线编排测试](../../scripts/hs-mux-h2-ufs-healthy-runner-test.py)核对 `test-high`、同 UUID 共用一次重启权、请求内 GO 和 `H2-reboot`；[宿主](../../scripts/hs-mux-h2-ufs-healthy.sh)从请求到首行再到新生产 UUID 只用本机单调时钟。即使已见 GO，重启命令失败也不得补发或计作成功。[A4.C 结果与限制](../../reports/dwc3-v19-h2-c1-a4-c-device-20270101.md)。
+
+## 私有原件不能由导出表替代（2027-01-01）
+
+[独立复核](../../reports/dwc3-v19-h2-c1-a4-c-device-20270101.md)抽走 C0 的分区全备等 10 项原件，C1 仍能通过旧预检；完整里程碑也能掩盖 journal 故障，一条 PID 1 的 plymouthd 伪记录会同时满足两类栈。通用回放只承诺检查导出，不能拿它替代 [C1 重新组装 C0 私有回执](../../scripts/hs-mux-h2-ufs-healthy-check.py)。[采样回归](../../scripts/h2_ufs_healthy_test.py)在重算摘要后再检查进程身份、符号和故障行。清理模块也须核路径、类型和挂载情况，不能以文件计数代替归属；[临时根回归](../../scripts/hs-mux-h2-ufs-healthy-runner-test.py)覆盖增删、错属主和嵌套挂载记录。

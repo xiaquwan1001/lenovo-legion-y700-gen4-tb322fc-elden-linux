@@ -8,11 +8,14 @@ import os
 from pathlib import Path
 import re
 import runpy
+import shutil
 import subprocess
+import tarfile
 import tempfile
 import unittest
 from unittest.mock import patch
 
+import h2_ufs_bundle as bundle
 import h2_ufs_healthy_test as vectors
 
 HERE = Path(__file__).resolve().parent
@@ -34,7 +37,7 @@ def section(a, b):
 def private(text, tmp):
     if not re.fullmatch(r'/[\w./-]+', str(tmp)):
         raise ValueError('unsafe test directory')
-    return re.sub(r'(?<![\w/])/(?:tmp|dev|sys|proc|run|var)/', lambda m: str(tmp) + m[0], text)
+    return re.sub(r'(?<![\w/])/(?:tmp|dev|sys|proc|run|var|lib/modules)/', lambda m: str(tmp) + m[0], text)
 
 
 def isolated(tmp, script, case, *args):
@@ -94,6 +97,7 @@ def transaction(tmp, case):
               section('UTS=', 'BOOT=') + section('check() {', 'prepare() {') +
               section('exec > >(tee "$OUT/raw.txt")', 'mapfile -t pins') +
               r.storage() + section('unstage() {', 'watch_port() {') +
+              section('auth_failure() {', 'wait_new() {') +
               section('request_once() {', 'boot_control() {') + A['TRANSPORT'].split('run() {')[0] + STUB)
     if script.count('[ -b ') != 2 or re.search(r'\b(?:ssh |scp |fastboot |deploy-modules|device-ctl)', script):
         raise ValueError('unmocked control path')
@@ -175,6 +179,106 @@ class Device(unittest.TestCase):
         self.assertNotEqual(self.invoke('reboot').returncode, 0)
         self.assertEqual((self.tmp / 'events').read_text(), '')
         self.assertFalse(list((self.tmp / 'run').iterdir()))
+
+    def module_fixture(self):
+        tmp = self.tmp
+        self.module.rmdir()
+        for name in ('sort', 'find', 'xargs', 'wc'):
+            (tmp / 'bin' / name).symlink_to(shutil.which(name))
+        put(tmp / 'uts', r.PROD)
+        put(tmp / 'lib/modules' / r.PROD / 'modules.dep', 'prod')
+        (tmp / 'sys/kernel/debug/usb/a600000.usb/h2_hold').unlink()
+        shutil.rmtree(tmp / 'sys/kernel/tracing/instances/h2_shutdown')
+        # Produce actual gate lines from snapshot.sh in a fake root.
+        put(tmp / 'snapshot.sh', private((HERE / 'hs-mux-snapshot.sh').read_text(), tmp))
+        for name, value in {'proc/kallsyms': '', 'proc/modules': '', 'proc/uptime': '31 42',
+                            'sys/class/typec/port0/data_role': 'host [device]',
+                            'sys/class/typec/port0/power_role': 'source [sink]'}.items():
+            put(tmp / name, value)
+        tree = tmp / 'lib/modules' / r.UTS
+        self.assertIn('tree=' + str(tmp / 'lib/modules') + '/$target', (tmp / 'probe.sh').read_text())
+        return tree
+
+    def module_gate(self, mode, manifest):
+        return subprocess.run(['sh', 'probe.sh', mode, A['RAM'], 'TESTONLY', A['TOKEN'], manifest],
+                              cwd=self.tmp, env=self.env, timeout=10, text=True, capture_output=True)
+
+    def test_module_inventory_and_cleanup(self):
+        tree = self.module_fixture()
+        files, _ = r.h.inputs()
+        listing = r.h.ART / 'h2-c1-a44-ufs2-20270101/h2.sha256'
+        names = bundle.checksums(bundle.pinned(listing, files['h2.sha256']))
+        # Same names as the reviewed tree; no kernel package is required.
+        for name in names.keys() | bundle.GENERATED:
+            put(tree / name, 'stub')
+        put(tree / 'h2.sha256', ''.join(f'{r.sha(b"stub")}  {n}\n' for n in names))
+        put(tree / '.h2-owner', A['TOKEN'] + '\n')
+        manifest = r.digest(tree / 'h2.sha256')
+        p = self.module_gate('post', manifest)
+        self.assertEqual(p.returncode, 0, p.stderr + p.stdout)
+        put(self.tmp / 'post.txt', p.stdout)
+        with patch.object(r.h, 'inputs', return_value=({'h2.sha256': manifest}, set())):
+            r.gate(self.tmp, 'post', A['RAM'], A['TOKEN'])
+        for kind in ['file', 'directory', 'symlink', 'mount', 'owner', 'hash', 'missing']:
+            extra = tree / 'kernel/foreign'
+            if kind == 'file':
+                put(extra, 'foreign')
+            elif kind == 'directory':
+                extra.mkdir()
+            elif kind == 'symlink':
+                extra.symlink_to(tree / 'modules.dep')
+            elif kind == 'mount':
+                put(self.tmp / 'proc/self/mountinfo', f'1 0 8:1 / {tree}/kernel rw\n')
+            elif kind == 'owner':
+                put(tree / '.h2-owner', A['OLD'])
+            elif kind == 'hash':
+                put(tree / 'modules.order', 'bad')
+            else:
+                (tree / 'modules.softdep').unlink()
+            p = self.module_gate('clean', manifest)
+            with self.subTest(kind=kind):
+                self.assertNotEqual(p.returncode, 0, p.stdout)
+                self.assertNotIn('modules=removed', p.stdout)
+                self.assertEqual(sum(1 for _ in tree.rglob('*.ko')), 1513)
+                self.assertTrue((tree / 'h2.sha256').exists())
+            if kind in ('file', 'symlink'):
+                extra.unlink()
+            if kind == 'directory':
+                extra.rmdir()
+            put(self.tmp / 'proc/self/mountinfo', '')
+            put(tree / '.h2-owner', A['TOKEN'] + '\n')
+            put(tree / 'modules.order', 'stub')
+            put(tree / 'modules.softdep', 'stub')
+        p = self.module_gate('clean', manifest)
+        self.assertEqual(p.returncode, 0, p.stderr + p.stdout)
+        put(self.tmp / 'clean.txt', p.stdout)
+        with patch.object(r.h, 'inputs', return_value=({'h2.sha256': manifest}, set())):
+            r.gate(self.tmp, 'clean', A['RAM'], A['TOKEN'])
+        self.assertFalse(tree.exists())
+        self.assertEqual((tree.parent / r.PROD / 'modules.dep').read_text(), 'prod')
+
+    def test_local_bundle_in_disposable_tree(self):
+        d = r.h.ROOT / 'device/out' / r.V2['bundle_dir'] / 'bundle'
+        if not d.is_dir() or not shutil.which('depmod'):
+            self.skipTest('optional local UFS2 bundle or depmod absent')
+        tree = self.module_fixture()
+        tree.mkdir()
+        self.assertTrue(tree.resolve().is_relative_to(self.tmp))
+        files, _ = r.h.inputs()
+        tar = r.V2['tar']
+        data = bundle.pinned(d / tar, files[tar])
+        with tarfile.open(fileobj=io.BytesIO(data)) as archive:
+            archive.extractall(tree, filter='data')
+        put(tree / 'h2.sha256', bundle.pinned(d / 'h2.sha256', files['h2.sha256']))
+        put(tree / '.h2-owner', A['TOKEN'] + '\n')
+        subprocess.run(['depmod', '-b', self.tmp, '-a', r.UTS], check=True, timeout=20)
+        self.assertEqual(sum(p.is_file() for p in tree.rglob('*')), 1529)
+        for stage in ('post', 'clean'):
+            p = self.module_gate(stage, files['h2.sha256'])
+            self.assertEqual(p.returncode, 0, p.stderr + p.stdout)
+            put(self.tmp / (stage + '.txt'), p.stdout)
+            r.gate(self.tmp, stage, A['RAM'], A['TOKEN'])
+            self.assertEqual(tree.exists(), stage == 'post')
 
     def test_timer_wins_before_arm(self):
         self.module.rmdir()
@@ -265,9 +369,12 @@ class Runner(unittest.TestCase):
         A['fixtures'](tmp, 'normal', 1 << 20)
         script = ("set -euo pipefail\nOUT=$D; TAB=target; idcmd=id; opts=()\n" +
                   section('event() {', 'clock() {') + section('uuid_re=', 'export TAB=') +
-                  section('wait_new() {', 'wait_wlan() {') + r'''
+                  section('ncm_link() {', '\nlink() {') + '\n' + section('auth_failure() {', 'wait_wlan() {') + r'''
+iface() { echo fixture; }
 clock() {
-    if [[ ! -s $D/events ]]; then echo 50000001; else echo "$CASE"; fi
+    if [[ ! -s $D/events ]]; then echo 50000001
+    elif [[ $CASE =~ ^[0-9]+$ ]]; then echo "$CASE"
+    else echo 60000001; fi
 }
 timeout() {
     echo P >>"$D/events"
@@ -276,8 +383,21 @@ timeout() {
 }
 wait_new "$RAM" 1
 ''')
-        for case, expected in [('190000000002', 1), ('permission', 2), ('190000000001', 0)]:
+        nic = tmp / 'sys/class/net/fixture'
+        device = tmp / 'sys/devices/1-7/1-7:1.0'
+        put(nic / 'carrier', '1')
+        device.mkdir(parents=True)
+        (nic / 'device').symlink_to(device)
+        for case, expected in [('190000000002', 1), ('permission', 2), ('port', 1), ('driver', 1),
+                               ('speed', 1), ('carrier', 1), ('190000000001', 0)]:
             put(tmp / 'events', '')
+            put(tmp / 'port.txt', '1-8' if case == 'port' else '1-7')
+            put(nic / 'carrier', '0' if case == 'carrier' else '1')
+            put(device.parent / 'speed', '5000' if case == 'speed' else '480')
+            driver = tmp / ('other' if case == 'driver' else 'cdc_ncm')
+            driver.mkdir(exist_ok=True)
+            (device / 'driver').unlink(missing_ok=True)
+            (device / 'driver').symlink_to(driver)
             p = isolated(tmp, script, case)
             self.assertEqual(p.returncode, expected, p.stdout)
             self.assertEqual((tmp / 'events').read_text(), 'P\n')
@@ -308,8 +428,21 @@ def private_control(tmp, label, n):
     put(d / 'port.txt', row['host_port'] + '\n')
     put(d / 'input.txt', f"{r.UTS} {row['boot']} {row['image']} {row['manifest']}\n")
     put(d / 'challenge.txt', token + '\n')
-    put(d / 'final.txt', (d / 'restored.txt').read_text().replace('PASS restored', 'PASS final'))
-    put(d / 'qemu.txt', '== FULL-CHAIN PASS (4/4)\n')
+    # Use only the archived version, digest and unit lines, never IDs or routes.
+    snapshot = (vectors.CONTROLS[1].parent / 'device-userspace.txt').read_text()
+    body = snapshot.split('\nboot=')[1].split('\n', 1)[1].split('history=')[0]
+    for stage, boot, uts in [('pre', pre, r.PROD), ('ram', ram, r.UTS)]:
+        put(d / (stage + '-userspace.txt'), f'boot={boot} uts={uts}\n' + body)
+    cmd = d / 'ram-cmdline.txt'
+    put(cmd, cmd.read_text().rstrip() + ' androidboot.serialno=TESTONLY\n')
+    manifest = r.h.inputs()[0]['h2.sha256']
+    for stage, source, state in [('post', 'pre', 'verified'), ('clean', 'restored', 'removed'),
+                                 ('final', 'restored', 'absent'), ('pre', 'pre', 'absent'), ('ram', 'ram', 'verified')]:
+        gate = (d / (source + '.txt')).read_text().split('PASS ' + source)[0]
+        gate += f'modules={state} challenge={token}'
+        gate += '\nscreen=Off/4' if state == 'absent' else ' manifest=' + manifest
+        put(d / (stage + '.txt'), gate + f'\nPASS {stage}\n')
+    put(d / 'qemu.txt', ''.join(f'PASS: J{i} fixture\n' for i in range(1, 5)) + '== FULL-CHAIN PASS (4/4)\n')
     for name in ('sampler', 'drain'):
         put(d / name, name)
     for k, value in zip(('request', 'go', 'return'), (1000000000, 1030000000, 191000000000)):
@@ -347,16 +480,51 @@ def private_control(tmp, label, n):
 
 
 class Export(unittest.TestCase):
+    def setUp(self):
+        # Stand-ins exist only inside the synthetic test, never in the CLI.
+        self.enterContext(patch.dict(r.OBSERVERS, {k: r.sha(k.encode()) for k in r.OBSERVERS}))
+
+    def test_private_gates(self):
+        tmp = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        d = private_control(tmp, 'C0', 1)
+        r.assemble(d, 'TESTONLY')
+        for stage, src, dst in [('qemu', 'PASS: J3', 'FAIL: J3'), ('qemu', 'PASS: J1', 'PASS: J4'),
+                                ('pre', 'screen=Off/4', 'screen=On/0'), ('final', 'out low', 'out high'),
+                                ('post', 'challenge=', 'challenge=X'), ('ram', 'manifest=', 'manifest=1'),
+                                ('pre-userspace', 'arm64', 'other'), ('ram-userspace', 'DropInPaths=', 'DropInPaths=x'),
+                                ('ram-userspace', '  sbin/plymouthd', '  bin/other'),
+                                ('clean', 'modules=removed', 'modules=verified'), ('restored', 'battery=60', 'battery=2')]:
+            p = d / (stage + '.txt')
+            saved = p.read_text()
+            self.assertIn(src, saved)
+            put(p, saved.replace(src, dst))
+            with self.subTest(stage=stage, src=src), self.assertRaises(ValueError):
+                r.assemble(d, 'TESTONLY')
+            put(p, saved)
+        put(d / 'sampler', 'other')
+        with self.assertRaisesRegex(ValueError, 'digest mismatch'):
+            r.observers(d)
+
     def test_release_is_outside_lease_and_pair_is_strict(self):
         tmp = Path(self.enterContext(tempfile.TemporaryDirectory()))
         for label, n in [('C0', 1), ('C1', 3)]:
             d = private_control(tmp, label, n)
             pre = r.h.C1['gate'](d, 'pre')
             token = (d / 'challenge.txt').read_text().strip()
-            r.baseline(d, pre, token, '1-7', 'fixture')
+            r.baseline(d, pre, token, '1-7', 'fixture', 'TESTONLY')
             if label == 'C1':
                 with self.assertRaisesRegex(ValueError, 'C0 probes or link'):
-                    r.baseline(d, pre, token, '1-9', 'fixture')
+                    r.baseline(d, pre, token, '1-9', 'fixture', 'TESTONLY')
+                with self.assertRaisesRegex(ValueError, 'RAM serial identity'):
+                    r.baseline(d, pre, token, '1-7', 'fixture', 'OTHERDEV')
+                for name in ('restore.txt', 'final.txt', 'qemu.txt', 'request-status.txt', 'sector',
+                             'rollback.txt', 'part.backup.img', 'gpt0-backup.bin', 'arm.receipt', 'input.txt',
+                             'post.txt', 'clean.txt', 'pre-userspace.txt', 'ram-userspace.txt'):
+                    path = tmp / 'C0' / name
+                    path.rename(tmp / 'withheld')
+                    with self.subTest(missing=name), self.assertRaises((OSError, ValueError)):
+                        r.baseline(d, pre, token, '1-7', 'fixture', 'TESTONLY')
+                    (tmp / 'withheld').rename(path)
             r.close_round(d, 'TESTONLY')
             with self.assertRaisesRegex(ValueError, 'transcript'):
                 r.h.review(d, label, r.h.inputs()[0])

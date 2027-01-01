@@ -58,6 +58,39 @@ no_probes() {
     probes=$(head -1 "$tr/kprobe_events") || return 1
     [ -z "$instances$probes" ]
 }
+# The pinned checksum list covers kernel/*.ko and three indices, not
+# depmod's generated files. Reject foreign entries before cleanup, and
+# remove only the inventoried names (not a recursive rm of the tree).
+module_tree() (
+    work=$PWD
+    cd "$tree"
+    [ -f h2.sha256 ] && [ ! -L h2.sha256 ] || exit 7
+    [ "$(sha256sum h2.sha256 | cut -d' ' -f1)" = "$manifest" ]
+    [ "$(wc -l <h2.sha256)" -eq 1516 ]
+    [ -s modules.dep ] && [ -s modules.dep.bin ] || exit 7
+    root=$(readlink -e .)
+    awk -v root="$root" '$5 == root || index($5, root "/") == 1 {exit 1}' /proc/self/mountinfo
+    awk 'NF != 2 {exit 1}
+        $2 ~ /^kernel\/[[:alnum:]_+.\/-]+\.ko$/ {n++; print $2; next}
+        $2 ~ /^modules\.(order|builtin|builtin\.modinfo)$/ {print $2; next}
+        {exit 1} END {if (n != 1513) exit 1}' h2.sha256 >"$work/files"
+    printf '%s\n' .h2-owner h2.sha256 modules.alias modules.alias.bin modules.builtin.alias.bin \
+        modules.builtin.bin modules.dep modules.dep.bin modules.devname modules.softdep \
+        modules.symbols modules.symbols.bin modules.weakdep >>"$work/files"
+    awk '/\/\.\.?\// {exit 1}
+         {print "f " $0; while (sub(/\/[^/]+$/, "")) dirs[$0]=1}
+         END {for (dir in dirs) print "d " dir}' "$work/files" >"$work/expected"
+    find . -xdev -mindepth 1 -printf '%y %P\n' >"$work/actual"
+    sort -o "$work/expected" "$work/expected"
+    sort -o "$work/actual" "$work/actual"
+    cmp "$work/expected" "$work/actual"
+    sha256sum -c --quiet h2.sha256
+    if [ "$mode" = clean ]; then
+        xargs -r -d '\n' rm -- <"$work/files"
+        sort -r "$work/expected" | awk '$1=="d" {print $2}' | xargs -r -d '\n' rmdir --
+    fi
+    rm "$work/files" "$work/actual" "$work/expected"
+)
 # The two rescue timers are restricted to probes BEFORE the block witness.
 # They share the exact same atomic claim as the sole normal WLAN request.
 case $mode in
@@ -141,6 +174,7 @@ case $mode in
                 [ "$(read1 /sys/class/drm/card0-DSI-1/dpms)" = Off ]
                 [ "$(read1 /sys/class/backlight/aw99706-backlight/bl_power)" = 4 ]
                 echo 'screen=Off/4'
+                echo "modules=absent challenge=$token"
                 if [ "$mode" = pre ]; then
                     [ "$(df -Pk /lib/modules | awk 'NR==2{print $4}')" -ge 1048576 ]
                     jobs=$(systemctl list-jobs --no-legend --no-pager)
@@ -148,16 +182,15 @@ case $mode in
                 fi ;;
             post|ram|clean)
                 [ -d "$tree" ] && [ ! -L "$tree" ] || exit 6
-                [ "$(read1 "$tree/.h2-owner")" = "$token" ]
-                ( cd "$tree"
-                  [ "$(sha256sum h2.sha256 | cut -d' ' -f1)" = "$manifest" ]
-                  [ -s modules.dep ] && [ -s modules.dep.bin ] || exit 7
-                  [ "$(find kernel -type f -name '*.ko' | wc -l)" -eq 1513 ]
-                  [ "$(wc -l <h2.sha256)" -eq 1516 ]
-                  sha256sum -c --quiet h2.sha256 )
+                [ -f "$tree/.h2-owner" ] && [ ! -L "$tree/.h2-owner" ] || exit 6
+                [ "$(cat "$tree/.h2-owner")" = "$token" ]
+                module_tree
                 if [ "$mode" = clean ]; then
-                    rm -rf "$tree"
-                    [ ! -e "$tree" ]
+                    rmdir "$tree"
+                    [ ! -e "$tree" ] && [ ! -L "$tree" ] || exit 6
+                    echo "modules=removed challenge=$token manifest=$manifest"
+                else
+                    echo "modules=verified challenge=$token manifest=$manifest"
                 fi ;;
         esac
         if [ "$mode" = ram ]; then

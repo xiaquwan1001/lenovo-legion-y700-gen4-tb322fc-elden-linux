@@ -114,8 +114,7 @@ def probe_receipts(path, gen, ram, uts, port):
     return first, last, scripts[0], [host[0], *([log[-4]] if gen else []), host[i+7]]
 
 
-def healthy_baseline(root, pre, ram, prod, uts, *, final_link=False):
-    """Shared evidence checks. Callers pin UTS/IDs; no device commands or retry path."""
+def healthy_ram(root, ram, uts):
     gate_log = (root / 'ram.txt').read_text().splitlines()
     required = {'uts=' + uts, 'boot_id=' + ram, 'Active slot: _b', 'pstore=0',
                 'port0 partner=1 data=host [device] power=source [sink]',
@@ -132,6 +131,11 @@ def healthy_baseline(root, pre, ram, prod, uts, *, final_link=False):
             any(re.fullmatch(r' *debug_locks: +1', s) for s in gate_log) and
             any(re.fullmatch(r'devfreq_state=masked(?:-runtime)? devfreq_proc=0', s) for s in gate_log),
             'healthy single-port RAM gate')
+
+
+def healthy_baseline(root, pre, ram, prod, uts, *, final_link=False):
+    """Shared evidence checks. Callers pin UTS/IDs; no device commands or retry path."""
+    healthy_ram(root, ram, uts)
     window = (root / 'window.txt').read_text().splitlines()
     routes = [s for s in window if s.startswith('OOB ')]
     route = re.fullmatch(r'OOB host=(\S+) target=wlan0 boot=(\S+) NCM=cdc_ncm port=(\d+-\d+(?:\.\d+)*)',
