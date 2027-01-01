@@ -8,7 +8,7 @@
 - `run` 未启动（无首启向导，`com.zui.setupwizard/.SetupWizardActivity` 处于 `disabledComponents`，adb shell 无权 enable/default-state）。
 - `slot-switch.sh b --reboot` rc=1（切槽+回 Linux 成功，仅 `boot_b 未确认 BOOT_SUCCESSFUL` 复读失败）；Linux `_b` 在线、active `_b`、屏幕 `drm_dpms=Off`。
 - 夹具修复后 `fixture-selftest.sh` 68/0 PASS；该离线数字不代表向导上机通过。
-- 证据目录：`Android/reports/artifacts/android-zuxos-firstboot-fixture-20261231T124147Z/`（含 collect/pre/post/screens/logs；末次 pre/post 因他任务持锁 rc=6 覆盖了 summary）。
+- 证据目录：[第二轮原件](artifacts/android-zuxos-firstboot-fixture-20261231T124147Z/)（含 collect/pre/post/screens/logs；末次 pre/post 因他任务持锁 rc=6 覆盖了 summary）。
 
 ## 实测读数
 
@@ -32,4 +32,4 @@
 ## 后续核查
 
 - 此轮末次 pre/post 与其他任务争用设备锁，不能用该轮 summary 判定启动失败。
-- 旧脚本切前读为 `unbootable=? retry=?`，回 b 后报 `boot_b 未确认 BOOT_SUCCESSFUL`。Linux SSH 已通；槽后缀不含成功位，见[切槽读回复核](../../device/pitfalls/sessions/956-slot-switch-readback.md)。
+- 旧脚本切前读为 `unbootable=? retry=?`，回 b 后报 `boot_b 未确认 BOOT_SUCCESSFUL`。Linux SSH 已通；槽后缀不含成功位，见[切槽读回复核](../../../device/pitfalls/sessions/956-slot-switch-readback.md)。

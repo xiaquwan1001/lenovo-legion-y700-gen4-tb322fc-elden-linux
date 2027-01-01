@@ -2,7 +2,7 @@
 
 ## 现象（2026-12-31）
 
-[回 b 槽记录](../../../Android/reports/android-zuxos-firstboot-fixture-device-20261231-a2-blocked.md)：切前显示 `unbootable=? retry=?`，切后 Linux SSH 已通，`qbootctl -m b` 输出 `already marked successful` 和 `Marked boot successful`，随后只有 `_b`，旧脚本却报未确认成功、rc=1。这不是 Android 或 Linux 启动失败。
+[回 b 槽记录](../../../Android/archive/reports/android-zuxos-firstboot-fixture-device-20261231-a2-blocked.md)：切前显示 `unbootable=? retry=?`，切后 Linux SSH 已通，`qbootctl -m b` 输出 `already marked successful` 和 `Marked boot successful`，随后只有 `_b`，旧脚本却报未确认成功、rc=1。这不是 Android 或 Linux 启动失败。
 
 ## 判据
 

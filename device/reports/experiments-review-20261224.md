@@ -22,11 +22,11 @@
 
 ## 旧卡去重与其他进展
 
-派发前后任务板 **242 → 249**，交付数 **185 → 192**。收单时在途和可直接领取各 0；35 张草稿（P1/P2/P3 = 3/16/16）、1 张受阻、1 张等前置、2 条历史失败、18 条取消。草稿数不是待派数。本轮只更新以下 7 张 `t-20261226-` 草稿的标题和验收，不改依赖或历史结果。
+首批归档前快照：任务板 **242 → 249**，交付数 **185 → 192**。收单时在途和可直接领取各 0；35 张草稿（P1/P2/P3 = 3/16/16）、1 张受阻、1 张等前置、2 条历史失败、18 条取消。草稿数不是待派数。本轮只更新以下 7 张 `t-20261226-` 草稿的标题和验收，不改依赖或历史结果。
 
 - **2 张不重派**：`3b39a0` [Mu p71 已真机复现 initrd 覆盖 4 MiB ramoops](../../uefi/reports/pstore-mu-uefi-initrd-overlap-repro-20261231.md)，不为此改 GPT；`7b3f9a` [iio #442 已报](../../sensors-userspace/reports/outbound-20261227.md)，[!421 集成回归](../../sensors-userspace/reports/iio-421-integration-20261230.md)与[连续三对驱动重入](../../sensors-userspace/reports/iio-442-reentrancy-20261229.md)分开计。
 - **1 张转交、4 张缩小范围**：`383f8b` 转 N5，`311adf` 只留 T1 两种现场冷启。`824bd9` [Phosh !2018 夹具](../../phosh/shell/phosh-2018/reports/phosh-2018-fixture-f5-f6-device-20261227.md)覆盖 inhibit，仍缺实体旋转与手指；`742db7` [Stevia !350 T4](../../phosh/stevia/stevia-350/reports/stevia-350-t4-a2-keydrag-20261228.md) 79/79 是注入，另核在役件、真手指与长按；`c48902` [ATL !383](../../atl/reports/atl-dialog-click-closure-gap-20261229.md)先区分按钮 `onClick` 与随后的 dismiss。旧失败的 !350 与 [PMS !418 后继复测 6/6](../../phosh/pms/pms-418/reports/pms-418-rework-device-20261226.md)均不按旧单重跑。
-- [耳机夹具](../../kernel/audio/reports/audio-headset-fixture-20261231.md)机检 9/9，耳机环回、假麦注入还缺实物。[主线基线](../../kernel/mainline-next/baseline/reports/repin-decision-20270101.md) 26 项为 1 撤、2 替换、23 原样，不据此切日用。[内核回信](../../kernel/upstream/reports/mail-reply-gate-decision-20270101.md#实际投递)两封请求暂缓合入和一封 AW99706 本人回复均有回读，不重发。[Android 开机向导](../../Android/reports/zuxos-boot-scope-decision-20261231.md)不派。
+- [耳机夹具](../../kernel/audio/reports/audio-headset-fixture-20261231.md)机检 9/9，耳机环回、假麦注入还缺实物。[主线基线](../../kernel/mainline-next/baseline/reports/repin-decision-20270101.md) 26 项为 1 撤、2 替换、23 原样，不据此切日用。[内核回信](../../kernel/upstream/reports/mail-reply-gate-decision-20270101.md#实际投递)两封请求暂缓合入和一封 AW99706 本人回复均有回读，不重发。
 
 ---
 

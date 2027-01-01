@@ -7,7 +7,7 @@
 - `pre` rc=0；`collect` rc=0（2 次只读采样）；`run` rc=6（`lock_busy`，设备被并发任务占用/切回 b）；`post` rc=1（`restore=diff`）。
 - **未达 L0 PASS**：设备已处于完成开机向导后的状态，不存在首启向导屏；场景锚点无法按首启流程回填。
 - 设备已收尾：Linux `_b` 在线、active `_b`、`boot_b` sha `d7265948…e46b41` 未变、屏幕已熄（`drm_dpms=Off`/`bl_power=4`）。
-- 证据目录：`Android/reports/artifacts/android-zuxos-firstboot-fixture-20261231T111400Z/`
+- 证据目录：[首轮原件](artifacts/android-zuxos-firstboot-fixture-20261231T111400Z/)
 
 ## 实测读数
 

@@ -6,7 +6,7 @@
 
 > **用户裁决（2026-12-26 收尾）**：本批人工设备批次**暂不做（冻结待命）**；runbook 与 taskboard draft 留档，待用户后续开窗口再执行。
 >
-> **2026-12-27 转机检**：下列 6 个批次转为机检/夹具任务（保留原编号，原批次 5 按 12-31 裁决删除）：批次 1 → `t-20261226-ef6b1a`（done，F0-F8 PASS）；批次 2 → `t-20261226-ae6c46`；批次 3 → `t-20261226-02d706`（并覆盖重复单 `t-20261226-a044f1`）；批次 4 → `t-20261226-890034`（并覆盖 `t-20261226-a5dace`）；批次 6 → `t-20261226-5bdc8c`；批次 7 → `t-20261226-d259ed`。原 `[human]` 实测任务 `t-20261226-73a9f6` 已 done（附 HIL 未上机说明），其余 8 项已 cancelled；L4 人工观感/HIL 仅作抽检标签，不计入机检 PASS 判据。
+> **2026-12-27 转机检**：下列 6 个批次转为机检/夹具任务（保留原编号）：批次 1 → `t-20261226-ef6b1a`（done，F0-F8 PASS）；批次 2 → `t-20261226-ae6c46`；批次 3 → `t-20261226-02d706`（并覆盖重复单 `t-20261226-a044f1`）；批次 4 → `t-20261226-890034`（并覆盖 `t-20261226-a5dace`）；批次 6 → `t-20261226-5bdc8c`；批次 7 → `t-20261226-d259ed`。原 `[human]` 实测任务 `t-20261226-73a9f6` 已 done（附 HIL 未上机说明），其余 8 项已 cancelled；L4 人工观感/HIL 仅作抽检标签，不计入机检 PASS 判据。
 
 ## 0. 来源与范围
 
@@ -382,12 +382,6 @@ REPACK_BASE=$PWD/device/out/uefi-20261104R21-hostdiag-r1.img \
 
 ---
 
-## 5. 原编号撤销，不派发
-
-Android 初始化故障与启动后的向导操作是两件事。向导从未单独立项，不属于 Linux 验收，见[范围裁决](../../Android/reports/zuxos-boot-scope-decision-20261231.md)。
-
----
-
 ## 6. [p2] phoc !838 多输出 / 外接屏热插拔人工复核（条件批次）
 
 - task：`t-20261226-2a91df`；slug：`phoc-838-multioutput`。
@@ -561,5 +555,5 @@ device/scripts/device-ctl ssh 'uname -r; sha256sum /lib/firmware/qcom/sm8750/Len
 ## 9. 本次任务零越界声明
 
 - 新增：仅本报告 `device/reports/human-device-batches-20261226.md`。
-- taskboard：当时新建 7 个 `draft` 任务（原第 5 项已撤销，总表保留其余 6 项）；另误建 1 个未 draft 同题任务已立即 `cancel`（`t-20261226-7764d7`，未执行）。
+- taskboard：本表对应 6 个批次；另误建 1 个未 draft 同题任务已立即 `cancel`（`t-20261226-7764d7`，未执行）。
 - **未碰设备**（无 ssh/device-ctl/fastboot/adb/EDL）、**未改任何既有报告或脚本**、**未 git add/commit/push**、**未外发**。

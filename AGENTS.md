@@ -19,7 +19,7 @@
 ## 核心原则（每条只写判据口径，细节在指针处）
 
 - **chroot 构建免密入口**：phosh/phoc 只走 `sudo -n /usr/local/sbin/elden-chroot-build <源树> --name <名> [--test <名>…] -- <meson 参数…>`；封装 `phosh/scripts/build-phosh-fork-tests.sh`。
-- **主线是 Linux**：卡 ZUXOS 动画查系统初始化/重启循环；[开机向导不是验收项](Android/reports/zuxos-boot-scope-decision-20261231.md)，不派单、不为此重置设备。
+- **主线是 Linux**：卡 ZUXOS 动画查系统初始化/重启循环；[开机向导仅作派单漂移反例](Android/archive/reports/zuxos-boot-scope-decision-20261231.md)，不得建卡、派单或为此重置设备。
 - **夜间无人值守**：已验证稳定的常规操作（含 fastboot 查询、槽闸内 RAM 启动、可回退的标准切槽）不逐轮等确认；跳过直接写 GPT、改引导或可能挂死需现场救援的操作。租约、QEMU、备份和读回要求不变，见[准入边界](device/reports/unattended-device-decision-20261231.md)。
 - **设备写入口优先**：能用 fastboot 的不进 EDL；先查 `device/scripts/` 既有入口（`slot-switch.sh`/`linux-gpt-apply.sh`/`gpt-slot-*.py`）。
 - **`fastboot boot` 必须走槽闸**：统一入口 `device-ctl fb-boot <img>` / `device/scripts/fb-boot.sh`。两系统共存下 active=a 时 `fastboot boot` 卡 Lenovo logo 可能因为dtbo合并；先 `slot-switch.sh b`。因果链见 #194/#600。

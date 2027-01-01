@@ -3,7 +3,7 @@
 > 性质：**host-only 方案稿**。本轮未碰设备（无 ssh/adb/fastboot/device-ctl）、未改既有脚本、未 git commit/push。
 > 状态口径：**已具备 / 需补件 / 需 HIL / 仅人工残余**。凡是“未上机”的结论都不冒充已验证。
 > 目标：把[人工批次](human-device-batches-20261226.md)中可量测的功能和逻辑纳入统一的机检平台，物理层和主观项留作 HIL 或人工抽检。
-> 现纳入 6 个 Linux 相关批次，原编号 5 不在范围内，见[范围裁决](../../Android/reports/zuxos-boot-scope-decision-20261231.md)。
+> 现纳入 6 个 Linux 相关批次，保留原编号。
 
 ## 0. 结论（数字先行）
 

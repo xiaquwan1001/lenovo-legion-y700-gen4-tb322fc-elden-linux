@@ -341,7 +341,7 @@ stdout 输出 `KEY=VALUE` 读数，原始证据写入 `$OUT/effects|negative|res
 
 ### 5.5 Android 夹具（ADB + UIAutomator）
 
-- **范围**：保留通用 Android 观测接口说明，不立向导场景，不为此切槽或重置设备，见[范围裁决](../../Android/reports/zuxos-boot-scope-decision-20261231.md)。
+- **范围**：仅说明通用 Android 观测接口，不据此立项、切槽或重置设备。
 - **接口**：`adb shell input tap/text/keyevent` 投输入、
   `uiautomator dump` 取控件树定位与断言、`screencap` 留证、`logcat`/`dumpsys`/`getprop` 断言。
 - **输入/输出**：`probe`（`adb get-state`、`sys.boot_completed`、确认归属串号）；`act tap x y|text|keyevent|swipe`；
