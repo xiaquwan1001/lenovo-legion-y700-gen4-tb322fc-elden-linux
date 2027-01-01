@@ -1,0 +1,180 @@
+--- a/H09/mock.py.txt
++++ b/H09/mock.py.txt
+@@ -18,2 +18,3 @@
+
++SUITE = Path('/in/suite').read_text().strip()
+ ROOT = Path('/work')
+@@ -64,3 +65,4 @@
+     name, argv = sys.argv[1], sys.argv[2:]
+-    case = F['CASE']
++    label = F['CASE']
++    case = label.removeprefix('D02-')
+     st = Path('state.json')
+@@ -76,4 +78,4 @@
+     serial = 'Other-fixture' if case == 'wrong-device' else SER
+-    record = dict(case=case, tool=name, argv=argv, mode=mode, boot=num)
+-    if name == 'probe':
++    record = dict(case=label, tool=name, argv=argv, mode=mode, boot=num)
++    if name in ('probe', 'hooks'):
+         record['env'] = {key:F[key] for key in ('PHASE','ROUND','E','W','IMG','UTS','TAB','BOOT_ID')}
+@@ -198,3 +200,13 @@
+         reply(json.dumps(dict(checks=checks, rc=0, ok=True, summary=dict(fail=0))))
+-    if name == 'probe':
++    if name in ('probe', 'hooks'):
++        if F['TASK']=='D02':
++            assert (name=='hooks') == (argv[0] in ('stage','health','unstage'))
++            assert F['ROUND']=='1' and F['BOOT_ID']==bid(num)
++            assert F['PHASE']==('candidate' if candidate else 'baseline') and F['UTS']==kernel
++            if not candidate and argv==['run'] and case=='baseline-error': reply(code=24)
++            if not candidate and argv==['restore'] and case=='baseline-cleanup': reply(code=25)
++            if not candidate and argv==['restore'] and case=='hook-drift':
++                (Path(F['O'])/'D02/hooks.sh').write_text('exit 99')
++            if argv==['unstage'] and case=='both': reply(code=76)
++            if candidate and argv==['run'] and case=='both': reply(code=37)
+         assert argv in (['run'],['restore'],['stage'],['unstage'],['health'],['wake'])
+@@ -207,3 +219,3 @@
+         elif argv[0] in ('stage','unstage','health'):
+-            assert F['TASK']=='D01' and candidate == (argv[0]=='health')
++            assert F['TASK'] in ('D01','D02') and candidate == (argv[0]=='health')
+             if case == 'stage-fail' and argv==['stage']: reply(code=75)
+@@ -238,3 +250,10 @@
+             reply('screen_teardown=FAIL',4)
+-        new(Path(argv[1]) / 'restore/screen-teardown.txt', 'hostname=to-remove\ndrm_dpms='+('On' if case=='blank-lie' else 'Off')+'\n')
++        if F['TASK']=='D02':
++            lines = {'blank-split':'drm_dpms=On\nbl_power=4', 'blank-missing':'drm_dpms=Off',
++                     'blank-stale':'drm_dpms=Off\nbl_power=0'}.get(case,'drm_dpms=Off\nbl_power=4')
++            early = {'blank-split':'drm_dpms=Off\nbl_power=0', 'ok':'drm_dpms=On\nbl_power=4'}
++            lines += '\n# screen-teardown\n'+early.get(case,'drm_dpms=Off\nbl_power=4')
++        else:
++            lines = 'drm_dpms='+('On' if case=='blank-lie' else 'Off')
++        new(Path(argv[1]) / 'restore/screen-teardown.txt', 'hostname=to-remove\n'+lines+'\n')
+         reply('screen_teardown=PASS')
+@@ -247,3 +266,3 @@
+     os.chdir(root)
+-    home = new(root / 'home/.config/host-budget/devices.json', json.dumps({SER:dict(aliases=[TARGET],lock=
++    home = new(root / 'home/.config/host-budget/devices.json', json.dumps({SER:dict(aliases=[TARGET,TAB],lock=
+                '/tmp/elden-device-root_mock_invalid.lock')})).parents[2]
+@@ -311,4 +330,2 @@
+         ids.write_text(body.replace('d'*40,'b'*40))
+-    # Synthetic immutable vector in private tmpfs only. Never open a real ledger.
+-    (A / 'accepted.tsv').symlink_to(new(root / 'vector.tsv',tsv(records),0o400))
+     review = dict(RUN=RUN,TASK=card,TARGET=TARGET,TAB=TAB,PROBE_SHA256=sha(W/'probe.sh'),WINDOW_SHA256=sha(window),
+@@ -320,3 +337,25 @@
+         review['UI_SHA256'] = sha(ui)
+-    if case!='no-review':
++    if card=='D02' and SUITE!='legacy':
++        launch = new(root/'kernel/build/scripts/launch-daily-d02.py',Path('/in/launch.py').read_text())
++        hooks = new(W/'hooks.sh', '#!/bin/bash\nexec /usr/bin/python3 -IB /in/mock.py hooks "$@"\n')
++        def sums(paths):
++            return ''.join(f'{sha(p)}  {p.relative_to(root)}\n' for p in paths)
++        manifest = new(A/'H09/inputs.sha256', sums([window,launch]))
++        report = A/'H09/result.md'
++        old = 'fc3b9a03da2733ee34d1d6e0e35cc20d4d614696258cd866eb3f71f76b7b55a4'
++        report.write_text('# H09 1/1 SYNTHETIC\n'+(old if case=='D02-old-anchor' else sha(window))+'\n'+sha(manifest))
++        records['H09'] = sha(report)
++        if case=='D02-no-d01': records.pop('D01')
++        payload = [new(W/f,'fixture '+f) for f in ('on-device.sh','service','boot-stage.sh','elden-dpu-trace.service')]
++        pinned = new(W/'inputs.sha256', sums([hooks,W/'probe.sh',*payload]))
++        review.update(HOOKS_SHA256=sha(hooks), INPUTS_SHA256=sha(pinned), PROBE_TIMEOUT='900')
++        if case=='D02-short': review['PROBE_TIMEOUT']='200'
++        if case=='D02-expired': review['UNTIL']='1'
++        if case=='D02-missing-hook': review.pop('HOOKS_SHA256')
++        if case=='D02-stale-input': payload[0].write_text('changed')
++        if case=='D02-replay': (E/'round-1').mkdir()
++        if case=='D02-wrong-tab': review['TAB']=env['TAB']='root@elsewhere.invalid'
++    # Synthetic immutable vector in private tmpfs only. Never open a real ledger.
++    (A / 'accepted.tsv').symlink_to(new(root / 'vector.tsv',tsv(records),0o400))
++    if case not in ('no-review','D02-no-review'):
+         new(W / 'review.tsv', tsv(review))
+@@ -348,2 +387,18 @@
+
++PRE = 'old-anchor no-d01 no-review missing-hook expired short stale-input replay wrong-tab'.split()
++D02 = [(s,65,0,0) for s in PRE] + [
++    ('ok',0,1,1), ('baseline-error',24,0,0), ('baseline-cleanup',25,0,0),
++    ('hook-drift',65,0,0), ('stage-fail',75,0,0), ('health-fail',77,1,1),
++    ('unstage-fail',76,1,1), ('probe-error',37,1,1), ('cleanup-error',23,1,1),
++    ('both',37,1,1), ('double-fault',37,1,1), ('lost-mode',39,1,0), ('probe-signal',143,1,1),
++    ('blank-split',65,1,1), ('blank-stale',65,1,1), ('blank-missing',65,1,1),
++    ('missing-module',65,0,0), ('core-skip',65,1,1), ('wrong-uts',65,1,0),
++    ('active-a',65,0,0), ('ssh-timeout',124,1,0), ('bl-slot',1,0,0),
++]
++if SUITE=='legacy':
++    D02 = [('ok',0,1,1), ('blank-split',0,1,1), ('blank-stale',0,1,1), ('blank-missing',0,1,1)]
++if SUITE!='full': CASES=[]
++CASES += [('D02-'+k,'D02',rc,ram,boot) for k,rc,ram,boot in D02]
++
++
+ def run_case(row):
+@@ -356,2 +411,10 @@
+     argv = wrapper+['bash',str(window),card]
++    key = name.removeprefix('D02-')
++    outer = card=='D02' and SUITE!='legacy'
++    before = outer and key in PRE
++    if outer:
++        argv=['python3','-IB','kernel/build/scripts/launch-daily-d02.py','--rehearse','D02']
++        if key=='ok':
++            check=sp.run(argv[:-2]+['--check','D02'],capture_output=True,env=env,timeout=20)
++            assert check.returncode==0 and not (Path(env['W'])/'stdout').exists()
+     cmd = sp.run(argv,capture_output=True,text=True,timeout=55,env=env)
+@@ -369,3 +432,3 @@
+     counts = [soft,boots,ordinary,deploy,sample,blank]
+-    actions = [r['argv'][0] for r in records if r['tool']=='probe']
++    actions = [r['argv'][0] for r in records if r['tool'] in ('probe','hooks')]
+     probes = [r['env']['PHASE']+r['env']['ROUND']+':'+r['argv'][0] for r in records if r['tool']=='probe' and r['argv'][0] in ('run','restore')]
+@@ -377,8 +440,8 @@
+     must(boots==ram and ordinary==reboot,'boot-count')
+-    must(last==('recovery' if expect and wrapper else '-'),'critical-state')
++    must(last==('recovery' if expect and wrapper and not before else '-'),'critical-state')
+     must(not calls or calls[0]==('device-ctl',['who']),'first-who')
+     must(not Path('bad').exists(),'no-source')
+-    if name in [c[0] for c in CASES[:12]]:
++    if before or (card!='D02' and name in [c[0] for c in CASES[:12]]):
+         must(not calls,'before-device')
+-    if not ram and name!='bl-slot':
++    if not ram and key!='bl-slot':
+         must(soft==0,'pre-gate')
+@@ -400,2 +463,32 @@
+     events=''.join(p.read_text() for p in sorted(e.glob('round-*/events.tsv')))
++    if card=='D02':
++        must(not deploy and not any(a==['--ui','--json'] for _,a in calls),'D02-no-deploy-ui')
++        if outer:
++            must((Path(env['W'])/'lease-after.json').is_file() != before, 'lease-boundary')
++            must((Path(env['W'])/'stdout').is_file() != before, 'lease-entry')
++        if SUITE=='legacy':
++            must(actions==['run','restore']*2, 'legacy-no-fixture')
++        elif not before:
++            base = ['run','restore']
++            staged = base+['stage']
++            healthy = staged+['health']
++            normal = healthy+['run','restore']
++            order = {'active-a':[], 'stage-fail':staged+['unstage'], 'bl-slot':staged,
++                     'wrong-uts':staged, 'ssh-timeout':staged, 'lost-mode':healthy+['run'],
++                     'health-fail':healthy+['unstage'], 'core-skip':healthy+['restore','unstage'],
++                     'double-fault':normal}.get(key, normal+['unstage'] if ram else base)
++            must(actions==order,'D02-hooks')
++            if key in ('ok','probe-signal','both','probe-error','cleanup-error'):
++                must(blank==1 and sample==2 and soft==1, 'D02-lifecycle')
++                must(sum(a==['--quick','--json'] for _,a in calls)==1, 'D02-quick')
++            if key in ('lost-mode','wrong-uts','ssh-timeout','bl-slot','double-fault'):
++                must(not blank and 'unstage' not in actions and last=='recovery','uncertain-stop')
++            if key in ('both','double-fault'):
++                must('exit\t37\trestore\t'+('76' if key=='both' else '65') in events, 'both-errors')
++            if key=='ok':
++                must([r['boot'] for r in records if r['tool']=='hooks']==[1,2,3], 'boot-order')
++                steps = [a[0] if t=='hooks' else t for t,a in calls if t in ('hooks','probe','device-regression.sh','fixture-screen-teardown.sh')]
++                must(steps==['probe','probe','stage','health','device-regression.sh','probe','probe','unstage','fixture-screen-teardown.sh'],'quick-order')
++                must('exit\t0\trestore\t0\tlast-mode\tproduction' in events, 'return')
++        print(name,cmd.returncode,'ram',boots,'reboot',ordinary,'lease',last,','.join(actions),flush=True)
+     if name.startswith('reuse-') or name=='unsafe-dir': must(deploy==0,'no-overwrite')
+@@ -418,3 +511,4 @@
+     if errors:
+-        print(name,errors,cmd.returncode,cmd.stderr,events[-700:],flush=True)
++        errfile = Path(env['W'])/'stderr'
++        print(name,errors,cmd.returncode,cmd.stderr,events[-700:],errfile.read_text() if errfile.exists() else '',flush=True)
+     return [name,card,expect,cmd.returncode,len(calls),*counts,','.join(probes) or '-',last,len(forbidden),','.join(errors) or 'PASS']
+--- a/H09/run-mock.sh
++++ b/H09/run-mock.sh
+@@ -30,2 +30,3 @@
+       --ro-bind "$here/window.sh" /in/window.sh --ro-bind "$here/mock.py.txt" /in/mock.py
++      --ro-bind "$here/launch-daily-d02.py" /in/launch.py --ro-bind "$here/suite" /in/suite
+       --bind "$out" /out)

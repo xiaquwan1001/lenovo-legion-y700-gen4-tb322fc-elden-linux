@@ -1,0 +1,21 @@
+--- a/H09/mock.py.txt
++++ b/H09/mock.py.txt
+@@ -199,3 +199,6 @@
+     if name == 'probe':
+-        assert argv in (['run'],['restore'],['stage'],['unstage'],['health'])
++        assert argv in (['run'],['restore'],['stage'],['unstage'],['health'],['wake'])
++        if argv == ['wake']:
++            assert F['TASK']=='D00' and not candidate
++            if case=='wake-fail': reply(code=3)
+         if argv[0] in ('stage','unstage','health'):
+@@ -326,3 +329,3 @@
+     ('ui-blocked','D01',65,0,0), ('active-a','D01',65,0,0), ('wrong-device','D01',65,0,0), ('pre-sha','D01',65,0,0), ('low-power','D00',65,0,0),
+-    ('D00-ok','D00',0,0,1), ('D01-ok','D01',0,3,3), ('D09-ok','D09',0,1,1), ('D07-ok','D07',0,1,1),
++    ('wake-fail','D00',3,0,1), ('D00-ok','D00',0,0,1), ('D01-ok','D01',0,3,3), ('D09-ok','D09',0,1,1), ('D07-ok','D07',0,1,1),
+     ('missing-module','D01',65,0,0), ('wrong-vermagic','D01',65,0,0), ('module-corrupt','D01',65,0,0),
+@@ -394,2 +397,5 @@
+     if name.startswith('reuse-') or name=='unsafe-dir': must(deploy==0,'no-overwrite')
++    if name == 'D00-ok': must(actions==['wake','run','restore'],'wake-order')
++    if name == 'wake-fail': must(actions==['wake','restore'] and blank==1 and not any(a==['--quick','--json'] for _,a in calls),'wake-stop')
++    if card != 'D00': must('wake' not in actions,'wake-baseline-only')
+     if name in ('D01-ok','reuse-ok'): must(actions==['stage','health','run','restore','unstage']*3,'D01-hooks')

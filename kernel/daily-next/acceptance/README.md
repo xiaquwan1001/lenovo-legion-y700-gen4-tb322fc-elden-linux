@@ -6,6 +6,7 @@
 
 - [D00 生产基线与恢复预演](../../build/drafts/vk214-daily-acceptance.md#d00-生产基线与恢复预演)
 - [D01 预部署、三轮独立 RAM 启动与恢复](../../build/drafts/vk214-daily-acceptance.md#d01-预部署三轮独立-ram-启动与恢复)
+- [D02 内屏、GPU、触控和桌面](../../build/drafts/vk214-daily-acceptance.md#d02-gpu内屏触控和桌面) · [H09 候选窗口隔离演练](../../build/reports/daily-d02-window-20270101.md)（不改 D00/D01 签收，无实机启动模式）
 - [D05 充放电、温控、双口 USB 与 DP](../../build/drafts/vk214-daily-acceptance.md#d05-充放电温控双口-usb-与-dp)
 - [D09 性能收益 A/B（非阻断）](../../build/drafts/vk214-daily-acceptance.md#d09-性能收益-ab非阻断)
 - [R00 独立复核和放行建议](../../build/drafts/vk214-daily-acceptance.md#r00-独立复核和放行建议)

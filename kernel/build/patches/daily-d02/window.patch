@@ -1,0 +1,64 @@
+--- a/H09/window.sh
++++ b/H09/window.sh
+@@ -279,3 +279,10 @@
+         keys.add('UI_SHA256')
++    if CARD == 'D02':
++        keys.update(('HOOKS_SHA256', 'INPUTS_SHA256'))
+     approval = tsv((W / 'review.tsv').read_text(), keys)
++    if CARD == 'D02':
++        check(approval['HOOKS_SHA256'] == sha(W / 'hooks.sh') and
++              approval['INPUTS_SHA256'] == sha(W / 'inputs.sha256'), 'D02 fixture not reviewed')
++        # Serial EGL + Vulkan (2 x 60s) and DPMS (20 x (5 + 3)s), before overhead.
++        check(280 < int(approval['PROBE_TIMEOUT']) < BUDGET * .85, 'D02 probe budget')
+     if CARD == 'D01':
+@@ -494,3 +501,3 @@
+         if seconds == 180:
+-            if CARD == 'D01':
++            if CARD in ('D01', 'D02'):
+                 self.probe('health')
+@@ -521,3 +528,10 @@
+     def probe(self, action):
+-        check(PROBE.resolve() == PROBE and sha(PROBE) == REVIEWED['PROBE_SHA256'], 'probe changed')
++        hook = CARD == 'D02' and action in ('stage', 'health', 'unstage')
++        script = W / 'hooks.sh' if hook else PROBE
++        key = 'HOOKS_SHA256' if hook else 'PROBE_SHA256'
++        check(script.resolve() == script and sha(script) == REVIEWED[key], 'probe changed')
++        if CARD == 'D02':
++            check(sha(W / 'inputs.sha256') == REVIEWED['INPUTS_SHA256'], 'D02 manifest drift')
++            if action == 'stage':
++                check(sha(PROBE) == REVIEWED['PROBE_SHA256'], 'probe changed before staging')
+         ws, es = self.w / self.phase, self.e / self.phase
+@@ -527,3 +541,4 @@
+                    UTS=self.uts if self.phase == 'baseline' else ID['UTS'], BOOT_ID=self.curr)
+-        self.run(self.phase+'-'+action, 'bash', str(PROBE), action, limit=int(REVIEWED['PROBE_TIMEOUT']) if action=='run' else 120, env=env)
++        self.run(self.phase+'-'+action, 'bash', str(script), action,
++                 limit=int(REVIEWED['PROBE_TIMEOUT']) if action=='run' else 120, env=env)
+
+@@ -569,3 +584,6 @@
+         check(BUDGET * .85 - (time.monotonic()-START) > 480, 'insufficient time for another boot')
+-        if CARD == 'D01':
++        if CARD == 'D02':
++            check(time.time() + BUDGET - (time.monotonic()-START) < int(REVIEWED['UNTIL']),
++                  'D02 approval expires during work')
++        if CARD in ('D01', 'D02'):
+             self.staged = True
+@@ -604,2 +622,8 @@
+               'no off readback')
++        if CARD == 'D02':
++            # compose_readback() writes the later SSH snapshot FIRST. Never
++            # combine it with the earlier blank command's appended sample.
++            snapshot = rb[:rb.index('# screen-teardown')] if '# screen-teardown' in rb else rb
++            check([x for x in snapshot if x.startswith(('drm_dpms=', 'bl_power='))] ==
++                  ['drm_dpms=Off', 'bl_power=4'], 'incomplete D02 off readback')
+
+--- a/D02/hooks.sh
++++ b/D02/hooks.sh
+@@ -3,6 +3,6 @@
+ umask 077
+-[[ $DEVICE_LOCK_HELD == 1 && $DEV_LEASE_SERIAL == "$SER" && $TASK == D01 && $ROUND =~ ^[123]$ ]]
++[[ $DEVICE_LOCK_HELD == 1 && $DEV_LEASE_SERIAL == "$SER" && $TASK == D02 && $ROUND == 1 ]]
+ [[ $DEV_LEASE_MODE == critical || ( $DEV_LEASE_MODE == recover && $1 == unstage ) ]]
+ case $PHASE:$1 in baseline:stage|baseline:unstage|candidate:health) ;; *) exit 64;; esac
+-D=$O/D01
++D=$O/D02
+ ctl=device/scripts/device-ctl
