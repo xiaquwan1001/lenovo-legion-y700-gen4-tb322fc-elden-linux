@@ -1,0 +1,17 @@
+632ec14216a7d5c3d515a02a56ed9f1ea1882acc91ab291753574f03f9102239 b5.cpio.gz
+B5 guest_boot_id=c647592e-b915-4f87-b8ff-72c9247a99de
+B5 GetUnit systemd-udevd.service rc=-2 org.freedesktop.systemd1.NoSuchUnit: Unit systemd-udevd.service not loaded.
+B5 API-only complete public=absent
+qemu_rc= 0
+125da45a1973527c1e3ff472fe8c78fffd9a7b716d55577305deb242aa11d57d b6.cpio.gz
+B5 guest_boot_id=44d27359-5a94-43b2-a2cd-797ac2b6a376
+B5 GetUnit b5-control.service rc=-2 org.freedesktop.systemd1.NoSuchUnit: Unit b5-control.service not loaded.
+B6 evidence=same-invocation-bracket event_us=12137302 pre_end_us=12019572
+B6 complete public=absent
+qemu_rc= 0
+32da2e9810e1d8a052156596e4b2afeab443804342f27dcf477abb12908449e1 b6.cpio.gz
+B5 guest_boot_id=3763ac2c-56f9-4f59-a272-18451b4052bc
+B5 GetUnit b5-control.service rc=-2 org.freedesktop.systemd1.NoSuchUnit: Unit b5-control.service not loaded.
+B6 evidence=readback-only event_us=12480479 pre_end_us=0
+B6 complete public=absent
+qemu_rc= 0

@@ -81,13 +81,17 @@ def build(work, late):
     b5.compile_query(work, '-DB6', *flags)
     (work / 'b5-query').rename(stage / 'b5-query')
     A1['put'](stage / 'init', (HERE / 'h2_early_unit.sh').read_text(), 0o755)
+    pack(work, base, stage, 'b6.cpio.gz')
+
+
+def pack(work, base, stage, name):
     files = sorted(p.relative_to(stage) for p in stage.rglob('*'))
     for p in files:
         os.utime(stage / p, (0, 0), follow_symlinks=False)
     overlay = sp.check_output(['cpio', '--quiet', '-o', '--format=newc', '--owner=0:0', '--reproducible'],
                               cwd=stage, input=''.join(f'{p}\n' for p in files).encode())
-    (work / 'b6.cpio.gz').write_bytes(base + gzip.compress(overlay, mtime=0))
-    print(sha(work / 'b6.cpio.gz'), 'b6.cpio.gz')
+    (work / name).write_bytes(base + gzip.compress(overlay, mtime=0))
+    print(sha(work / name), name)
 
 
 def run(work, late):
@@ -99,6 +103,10 @@ def run(work, late):
             print(m[0])
     print(hvc, end='')
     print('qemu_rc=', rc)
+    check(tty, hvc, rc, late)
+
+
+def check(tty, hvc, rc, late):
     before = re.findall(r'B5 pre-switch /run dev:inode=(\d+:\d+)', tty)
     after = re.findall(r'B5 post-switch /run dev:inode=(\d+:\d+)', hvc)
     need(rc == 0 and len(before) == 1 and before == after and

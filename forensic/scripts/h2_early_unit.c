@@ -70,6 +70,9 @@ static void invocation(sd_bus *bus, const char *path, sd_id128_t *id)
 	sd_bus_message_unref(reply);
 }
 
+#ifdef B7
+#include "h2_early_file.h"
+#endif
 #ifdef B6
 #include "h2_early_unit_udevd.h"
 #endif
@@ -82,7 +85,14 @@ int main(void)
 
 	setbuf(stdout, NULL);
 	alarm(10);
+#ifdef B7
+	if (getenv("B7_ACTION"))
+		return b7_control(getenv("B7_ACTION"));
+#endif
 	REQUIRE(geteuid() == 0 && getenv("INVOCATION_ID") && access("/run/b5-query", X_OK) == 0);
+#ifdef B7
+	b7_claim();
+#endif
 	CALL(sd_bus_new(&bus));
 	CALL(sd_bus_set_address(bus, PEER));
 	CALL(sd_bus_set_method_call_timeout(bus, 1000000));

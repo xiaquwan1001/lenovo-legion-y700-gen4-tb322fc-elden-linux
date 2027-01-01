@@ -100,11 +100,19 @@ static void observe_udevd(sd_bus *bus)
 		} else if (!strcmp(state, "activating")) {
 			REQUIRE(!sd_id128_is_null(a) && !event && !crossed && !t);
 			pre_end = end;
+#ifdef B7
+			REQUIRE(!strcmp(sub, "start"));
+			b7.pre = begin;
+#endif
 		} else {
 			REQUIRE(!strcmp(state, "active") && !strcmp(sub, "running") && !sd_id128_is_null(a));
 			REQUIRE(exec && exec <= t && pre_end < t && t < begin);
 			REQUIRE(!crossed || crossed == t);
 			check_process(pid);
+#ifdef B7
+			b7.post[!!event] = begin;
+			b7.end[!!event] = end;
+#endif
 			if (event) {
 				REQUIRE(event == t && main_pid == pid && start == exec);
 				verified = 1;
@@ -127,5 +135,8 @@ static void observe_udevd(sd_bus *bus)
 	lookup(bus, FIXTURE, NULL);
 	printf("B6 evidence=%s event_us=%" PRIu64 " pre_end_us=%" PRIu64 "\n",
 	       pre_end ? "same-invocation-bracket" : "readback-only", event, pre_end);
+#ifdef B7
+	b7_finish(initial, main_pid, start, pre_end, event);
+#endif
 	free(path);
 }

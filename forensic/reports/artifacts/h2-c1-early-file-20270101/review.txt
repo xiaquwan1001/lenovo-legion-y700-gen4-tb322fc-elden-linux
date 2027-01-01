@@ -1,0 +1,135 @@
+B7 expected challenge=339b9fc94cde4018a2a6928f39bc4d88 fs=3df9db7315014087b19c09687158334d plan=339b9fc94cde4018a2a6928f39bc4d883df9db7315014087b19c09687158334d0d62a2a8761a03c460975f0c9856c467be5e9b45734670e451359f43a6d8a547a6ad75ff9b1d16a062e843057909c14559e01f947a39539895d7665767236253
+B7 phase=prepare disk_before=33d18b0cc14b6ea39c7139901a063c7f45c804fea863c176827ef21c9f2a4592
+B7 boot=62a09660-2308-4b9d-a587-e814479a6590 kernel=7.4.0-rc7-h2-c1-ufs2+
+B7 prepare fs=3df9db7315014087b19c09687158334d mode=rw detached
+B7 rc=0 disk_after=52677bc605a30dd209ba1db0779a216b10f859be234aab403cc0f0037f61d4fd
+B7 phase=write disk_before=52677bc605a30dd209ba1db0779a216b10f859be234aab403cc0f0037f61d4fd
+B5 guest_boot_id=c4c6a524-a991-4e44-8833-add3b3b2757a
+B7 claim boot=c4c6a524a9914e448833add3b3b2757a fs=3df9db7315014087b19c09687158334d
+B6 evidence=same-invocation-bracket event_us=10388888 pre_end_us=10360787
+B7 post_us=10893214 written_us=10893625 fdatasync_ok_us=10910831 detached
+B6 complete public=absent
+B7 rc=0 disk_after=9f26c2e7fcfcb066437dba0c584756a30126c87ec1c9352d296209511f190013
+B7 phase=read disk_before=9f26c2e7fcfcb066437dba0c584756a30126c87ec1c9352d296209511f190013
+B7 boot=4e1c1387-c9d0-40c9-b47d-b0ff71090dc6 kernel=7.4.0-rc7-h2-c1-ufs2+
+B7 read fs=3df9db7315014087b19c09687158334d mode=ro detached
+B7 rc=0 disk_after=9f26c2e7fcfcb066437dba0c584756a30126c87ec1c9352d296209511f190013
+B7 verified=same-invocation-bracket file_sha256=045412acc72c1a94623d71e55ee5b7d7492652066d893b4599fef7810e59f2ae
+B7 phase=reuse disk_before=9f26c2e7fcfcb066437dba0c584756a30126c87ec1c9352d296209511f190013
+B5 guest_boot_id=e6cdf459-1d7e-4fc2-9c35-ccb1fcc04fdd
+B7 refuse occupied detached
+B6 incomplete
+B7 rc=0 disk_after=2010c9fb0af99377d877eca977777f35120ba19eb07a7c4d85ec68f2a2476c9e
+B7 phase=read disk_before=2010c9fb0af99377d877eca977777f35120ba19eb07a7c4d85ec68f2a2476c9e
+B7 boot=7c40251f-77c0-437b-af7e-d2653085fdd5 kernel=7.4.0-rc7-h2-c1-ufs2+
+B7 read fs=3df9db7315014087b19c09687158334d mode=ro detached
+B7 rc=0 disk_after=2010c9fb0af99377d877eca977777f35120ba19eb07a7c4d85ec68f2a2476c9e
+B7 verified=same-invocation-bracket file_sha256=045412acc72c1a94623d71e55ee5b7d7492652066d893b4599fef7810e59f2ae
+B7 phase=wrong-fs disk_before=2010c9fb0af99377d877eca977777f35120ba19eb07a7c4d85ec68f2a2476c9e
+B7 boot=19063e45-b1d7-43c4-b11e-2b419290c59c kernel=7.4.0-rc7-h2-c1-ufs2+
+B7 refuse fs expected=ffdf409efc45455ea80ede5d26a637b3
+B7 rc=0 disk_after=2010c9fb0af99377d877eca977777f35120ba19eb07a7c4d85ec68f2a2476c9e
+B7 phase=truncated disk_before=6157313dd00116daaffb1de0165eec1992707ac3046587390e631b38aa260246
+B7 boot=4a202471-f531-47c5-b6ce-ac923be79d6c kernel=7.4.0-rc7-h2-c1-ufs2+
+B7 refuse size=767
+B7 rc=0 disk_after=6157313dd00116daaffb1de0165eec1992707ac3046587390e631b38aa260246
+B7 guests=7 reuse=refused record=unchanged
+B7 expected challenge=98d63fd2afb5455eb905aa7f2c0f4dbf fs=7542fa91997d46ffa1341c309636df7c plan=98d63fd2afb5455eb905aa7f2c0f4dbf7542fa91997d46ffa1341c309636df7c0d62a2a8761a03c460975f0c9856c467be5e9b45734670e451359f43a6d8a547a6ad75ff9b1d16a062e843057909c14559e01f947a39539895d7665767236253
+B7 phase=prepare disk_before=e8872492c55ce1bbddd263ffc30404452b179f336118168b0cbcb6b15c40e271
+B7 boot=31eb451b-c3f4-4b90-abf7-5ff0242e3a8e kernel=7.4.0-rc7-h2-c1-ufs2+
+B7 prepare fs=7542fa91997d46ffa1341c309636df7c mode=rw detached
+B7 rc=0 disk_after=eb5564592c933ffa8ffd3ec77b5f32e01f98571d5c83b7335b9f928b06dfafd6
+B7 phase=late disk_before=eb5564592c933ffa8ffd3ec77b5f32e01f98571d5c83b7335b9f928b06dfafd6
+B5 guest_boot_id=75ea27a5-d1e9-40ab-ac66-9e8a69d6e367
+B7 claim boot=75ea27a5d1e940abac669e8a69d6e367 fs=7542fa91997d46ffa1341c309636df7c
+B6 evidence=readback-only event_us=10588414 pre_end_us=0
+B7 claim-only detached
+B6 complete public=absent
+B7 rc=0 disk_after=06aae086c97ae2ebaabcc5b090e5fb43f12d276965f1f419fe35bff8542f9e45
+B7 phase=read disk_before=06aae086c97ae2ebaabcc5b090e5fb43f12d276965f1f419fe35bff8542f9e45
+B7 boot=0d5ca81f-7561-40e7-a3b6-3d7149e43d09 kernel=7.4.0-rc7-h2-c1-ufs2+
+B7 read fs=7542fa91997d46ffa1341c309636df7c mode=ro detached
+B7 rc=0 disk_after=06aae086c97ae2ebaabcc5b090e5fb43f12d276965f1f419fe35bff8542f9e45
+B7 verified=claim-only file_sha256=0aa7e0e7572afdf3a5617cdc808d31308837982b9604cda86a4efdc8ebba94f9
+B7 phase=reuse disk_before=06aae086c97ae2ebaabcc5b090e5fb43f12d276965f1f419fe35bff8542f9e45
+B5 guest_boot_id=d74d7ff8-dd7c-4150-b612-588a71b61251
+B7 refuse occupied detached
+B6 incomplete
+B7 rc=0 disk_after=516cce3a35b8c14fee03c89858068f9e496665b8cb60b178ac4c158188a0ae7f
+B7 phase=read disk_before=516cce3a35b8c14fee03c89858068f9e496665b8cb60b178ac4c158188a0ae7f
+B7 boot=688078fe-5bae-48e5-8c83-6c49415f5285 kernel=7.4.0-rc7-h2-c1-ufs2+
+B7 read fs=7542fa91997d46ffa1341c309636df7c mode=ro detached
+B7 rc=0 disk_after=516cce3a35b8c14fee03c89858068f9e496665b8cb60b178ac4c158188a0ae7f
+B7 verified=claim-only file_sha256=0aa7e0e7572afdf3a5617cdc808d31308837982b9604cda86a4efdc8ebba94f9
+B7 guests=5 reuse=refused record=unchanged
+B7 expected challenge=ca8afcdb93874b3b97cd318391eb48fc fs=9a78b5c60db5432c9601991fafcd7518 plan=ca8afcdb93874b3b97cd318391eb48fc9a78b5c60db5432c9601991fafcd75180d62a2a8761a03c460975f0c9856c467be5e9b45734670e451359f43a6d8a547a6ad75ff9b1d16a062e843057909c14559e01f947a39539895d7665767236253
+B7 phase=prepare disk_before=1f653545cf062c59183fd0722efa78285402406965f23d9de156a72ef48dc3cd
+B7 boot=07080e11-3085-454a-bea4-e1f9f9983576 kernel=7.4.0-rc7-h2-c1-ufs2+
+B7 prepare fs=9a78b5c60db5432c9601991fafcd7518 mode=rw detached
+B7 rc=0 disk_after=0f08d0fa08596344f78f9e520041e8808639bf1a377413c4822ca6ede4f4e6d0
+B7 super after=prepare state=1 compat=0x103c incompat=0x22c2 ro_compat=0x46b last_orphan=0 errors=0 sha256=dff586d195ab961d6bee70851688712c6a6556b0c0c66334da2fe5f04d33a463
+B7 phase=write disk_before=0f08d0fa08596344f78f9e520041e8808639bf1a377413c4822ca6ede4f4e6d0
+B5 guest_boot_id=ac35b2ba-2716-4945-b7e3-8793e3d5c0c6
+B7 claim boot=ac35b2ba27164945b7e38793e3d5c0c6 fs=9a78b5c60db5432c9601991fafcd7518
+B6 discard event-in-sample
+B6 evidence=same-invocation-bracket event_us=12365919 pre_end_us=12101614
+B7 post_us=12927017 written_us=12927488 fdatasync_ok_us=12949984 detached
+B6 complete public=absent
+B7 rc=0 disk_after=645565ba4b3118af704750cab2ccd380435fe9423361a3df7482fe89fb5bd168
+B7 super after=write state=1 compat=0x103c incompat=0x22c2 ro_compat=0x46b last_orphan=0 errors=0 sha256=acc9c68529d5c15d378c7a43990dc9c7037a33adbceddb318b98160e38c497c2
+B7 phase=read disk_before=645565ba4b3118af704750cab2ccd380435fe9423361a3df7482fe89fb5bd168
+B7 boot=2dc74054-bade-4e56-b3c2-ac3baa174c03 kernel=7.4.0-rc7-h2-c1-ufs2+
+B7 read fs=9a78b5c60db5432c9601991fafcd7518 mode=ro detached
+B7 rc=0 disk_after=645565ba4b3118af704750cab2ccd380435fe9423361a3df7482fe89fb5bd168
+B7 verified=same-invocation-bracket file_sha256=df2b1ad8261c254b74b2b6f847579fae5adaf4789cb6ec6901479cf3407a2adf
+B7 phase=reuse disk_before=645565ba4b3118af704750cab2ccd380435fe9423361a3df7482fe89fb5bd168
+B5 guest_boot_id=a70a2719-edf6-45c9-9103-0f8bb03b568c
+B7 refuse occupied detached
+B6 incomplete
+B7 rc=0 disk_after=506e878324095c691c5fafec35279d9778da04a6be5120f5429fb4d4c0ecb38a
+B7 super after=reuse state=1 compat=0x103c incompat=0x22c2 ro_compat=0x46b last_orphan=0 errors=0 sha256=e58850e923b281724d15e7db2f9e2290c465761dc47a7b15036a04c8ea44c276
+B7 phase=read disk_before=506e878324095c691c5fafec35279d9778da04a6be5120f5429fb4d4c0ecb38a
+B7 boot=1e72d5f2-1d42-4b46-b41b-d7c11c3a7aeb kernel=7.4.0-rc7-h2-c1-ufs2+
+B7 read fs=9a78b5c60db5432c9601991fafcd7518 mode=ro detached
+B7 rc=0 disk_after=506e878324095c691c5fafec35279d9778da04a6be5120f5429fb4d4c0ecb38a
+B7 verified=same-invocation-bracket file_sha256=df2b1ad8261c254b74b2b6f847579fae5adaf4789cb6ec6901479cf3407a2adf
+B7 phase=wrong-fs disk_before=506e878324095c691c5fafec35279d9778da04a6be5120f5429fb4d4c0ecb38a
+B7 boot=937f1176-123a-404a-a37b-e3ec36124c34 kernel=7.4.0-rc7-h2-c1-ufs2+
+B7 refuse fs expected=c17b7a17ed744888b418dbb5ca99adf1
+B7 rc=0 disk_after=506e878324095c691c5fafec35279d9778da04a6be5120f5429fb4d4c0ecb38a
+B7 phase=truncated disk_before=00b79b847b465e26674d23761731ed5e469a8f31ec6e1589e5912ec6d0565189
+B7 boot=9475a0d0-f480-4eb8-a34c-768d9bbad07d kernel=7.4.0-rc7-h2-c1-ufs2+
+B7 refuse size=767
+B7 rc=0 disk_after=00b79b847b465e26674d23761731ed5e469a8f31ec6e1589e5912ec6d0565189
+B7 guests=7 reuse=refused record=unchanged
+B7 expected challenge=398d9a0f898e4eb482274b1298119440 fs=674435172e5548e9ac6c30a673293a53 plan=398d9a0f898e4eb482274b1298119440674435172e5548e9ac6c30a673293a530d62a2a8761a03c460975f0c9856c467be5e9b45734670e451359f43a6d8a547a6ad75ff9b1d16a062e843057909c14559e01f947a39539895d7665767236253
+B7 phase=prepare disk_before=177b0b8210fae2289972e07aa4ef6eb9a84b0c911251bfbffac9793c453c1880
+B7 boot=202bd43a-9634-44da-b7e7-242eb711ee3d kernel=7.4.0-rc7-h2-c1-ufs2+
+B7 prepare fs=674435172e5548e9ac6c30a673293a53 mode=rw detached
+B7 rc=0 disk_after=5b73c92c9818f0b8ff91cf565769eddbdb812c2c3581313835efb032f6834420
+B7 super after=prepare state=1 compat=0x103c incompat=0x22c2 ro_compat=0x46b last_orphan=0 errors=0 sha256=cc5486948303292ff2fe221cb23001d8e32c3439c2bfc9dd00ce6b484be0afb7
+B7 phase=late disk_before=5b73c92c9818f0b8ff91cf565769eddbdb812c2c3581313835efb032f6834420
+B5 guest_boot_id=f88bf82b-a68f-456c-aa7d-0ce2aac01c3f
+B7 claim boot=f88bf82ba68f456caa7d0ce2aac01c3f fs=674435172e5548e9ac6c30a673293a53
+B6 evidence=readback-only event_us=12767940 pre_end_us=0
+B7 claim-only detached
+B6 complete public=absent
+B7 rc=0 disk_after=66b120ab5a0f4575944fcdc1964e6029be2757fb32e4d8b31fe06cd9706f5630
+B7 super after=late state=1 compat=0x103c incompat=0x22c2 ro_compat=0x46b last_orphan=0 errors=0 sha256=3d6d7f0d6ab3520b7789412d36b47c4f380c130a7c28bc898102724a0ca93016
+B7 phase=read disk_before=66b120ab5a0f4575944fcdc1964e6029be2757fb32e4d8b31fe06cd9706f5630
+B7 boot=11ba663c-f222-4562-800f-91905df53b72 kernel=7.4.0-rc7-h2-c1-ufs2+
+B7 read fs=674435172e5548e9ac6c30a673293a53 mode=ro detached
+B7 rc=0 disk_after=66b120ab5a0f4575944fcdc1964e6029be2757fb32e4d8b31fe06cd9706f5630
+B7 verified=claim-only file_sha256=d632ea71fe8f330f49b9ad94bf64182d2d8de71e2fc006b8693aa62d3edc523c
+B7 phase=reuse disk_before=66b120ab5a0f4575944fcdc1964e6029be2757fb32e4d8b31fe06cd9706f5630
+B5 guest_boot_id=d43114c9-c99e-4beb-9925-dedc789f4df8
+B7 refuse occupied detached
+B6 incomplete
+B7 rc=0 disk_after=dd841ef93ede130541324a97cc211adde979b1d8366cca0720a35dd8ecbf61f9
+B7 super after=reuse state=1 compat=0x103c incompat=0x22c2 ro_compat=0x46b last_orphan=0 errors=0 sha256=2a894d3e84784cbe7a158acf4acbb734b8e20dae1764e909a4db792d98300139
+B7 phase=read disk_before=dd841ef93ede130541324a97cc211adde979b1d8366cca0720a35dd8ecbf61f9
+B7 boot=f14a2015-be0d-4127-9182-32d3010df132 kernel=7.4.0-rc7-h2-c1-ufs2+
+B7 read fs=674435172e5548e9ac6c30a673293a53 mode=ro detached
+B7 rc=0 disk_after=dd841ef93ede130541324a97cc211adde979b1d8366cca0720a35dd8ecbf61f9
+B7 verified=claim-only file_sha256=d632ea71fe8f330f49b9ad94bf64182d2d8de71e2fc006b8693aa62d3edc523c
+B7 guests=5 reuse=refused record=unchanged
