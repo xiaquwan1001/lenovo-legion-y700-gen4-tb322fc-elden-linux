@@ -141,6 +141,14 @@ def device(case, argv, state, reply, uts, boot):
     fake = {'dpms-panel': 'two-connected', 'dpms-pll': 'late-pll', 'dpms-rc': 'on-rc',
             'dpms-both': 'on-rc', 'dpms-copy': 'truncated'}.get(case, 'normal')
     result = simulate(tmp, action, args, render['FAKE'].get(case, fake), case)
+    if case.startswith('resume-'):
+        # Execute the actual guard first. Lose its reply, not the request.
+        kind = case.split('-')[1]
+        lose = {'render': 'render', 'touch': 'touch', 'dpms': 'capture'}.get(kind, 'brightness')
+        if action == lose:
+            assert result.returncode == (137 if case == 'resume-dpms-stop' else 0)
+            state.update(mode='unknown', lost=action)
+            reply(code=255)
     receipt = result.stdout.removesuffix('\n')
     if action == 'inventory' and not result.returncode:
         state['light'] = receipt.split()[-2:]
@@ -208,7 +216,11 @@ def simulate(tmp, action, args, fake, case):
             # Inside a valid kernel snapshot (>122), but before render AFTER (172).
             (tmp / 'proc/uptime').write_text('171 0\n')
         probe = version(fixture['STUBS'])
-        for name, stubs in [(FILES[2], probe + ring(test['INNER'])), (FILES[3], outer)]:
+        inner = ring(test['INNER'])
+        if case == 'resume-dpms-stop':
+            # Real SIGKILL in the private probe, after just the first Off.
+            inner = inner.replace('sleep() {', 'sleep() { kill -KILL "$$";')
+        for name, stubs in [(FILES[2], probe + inner), (FILES[3], outer)]:
             (tmp / name).write_text(stubs + fixture['remap']((HERE / name).read_text()))
     # Move mock-only files out before the real rmdir and keep the final
     # sysfs state readable. Do not help the guard clean any payload or logs.
@@ -223,7 +235,7 @@ def simulate(tmp, action, args, fake, case):
                 p.rename(tablet / p.name)
         if case == 'render-readback':
             (tablet / 'dev/dri/renderD129').rename(tablet / 'dev/dri/renderD130')
-        if case == 'dpms-readback':
+        if case in ('dpms-readback', 'resume-dpms-readback'):
             (tablet / backlight).write_text('0\n')
         for name in ('sys', 'proc', 'dev'):
             body = body.replace('./' + name + '/', str(tablet / name) + '/')
@@ -265,7 +277,8 @@ def verify(key, env, calls, events, must):
             must(not args, 'drift-before-upload')
             return
         tmp = Path((path / 'remote').read_text().split()[1])
-        must(tmp.exists() == (key in ('dpms-busy', 'dpms-both', 'dpms-boot', 'dpms-lost', 'dpms-timeout')), 'remote-cleanup')
+        must(tmp.exists() == (key in ('dpms-busy', 'dpms-both', 'dpms-boot', 'dpms-lost', 'dpms-timeout',
+                                      'dpms-readback')), 'remote-cleanup')
         must(sum(' restore ' in a[-1] for a in args) == int(key not in ('dpms-put', 'dpms-lost')), 'restore-once')
         if key in ('dpms-busy', 'dpms-both', 'dpms-boot', 'dpms-readback', 'dpms-timeout'):
             must('D02 cleanup unconfirmed; quarantine' in events, 'quarantine')

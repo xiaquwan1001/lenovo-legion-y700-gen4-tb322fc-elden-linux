@@ -782,3 +782,4 @@
 | 749 | **#969** evtest 动作顺序正确仍可能抢点；键盘开启前须核同一回执及逐事件提示区间 | [969](../../kernel/display/pitfalls/sessions/969-d02-cue.md) |
 | 750 | **#970** 中途换了桌面服务，末次读回正常也不能确认清理；观察进程异常不发关窗回执 | [970](../../kernel/display/pitfalls/sessions/970-d02-seat-owner.md) |
 | 751 | **#971** 关窗逐步未超时，合计仍可超过 5 秒；已有正确回执也不能放行过期请求 | [971](../../kernel/display/pitfalls/sessions/971-d02-seat-clock.md) |
+| 752 | **#972** 第一次灭屏也能读到 Off/4，断联恢复还须核对采集和探针退出码 | [972](../../kernel/display/pitfalls/sessions/972-d02-completion.md) |

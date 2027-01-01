@@ -99,7 +99,7 @@
 -            if CARD == 'D01':
 +            if CARD in ('D01', 'D02'):
                  self.probe('health')
-@@ -521,3 +573,10 @@
+@@ -521,3 +573,12 @@
      def probe(self, action):
 -        check(PROBE.resolve() == PROBE and sha(PROBE) == REVIEWED['PROBE_SHA256'], 'probe changed')
 +        hook = CARD == 'D02' and action in ('stage', 'health', 'unstage')
@@ -108,10 +108,12 @@
 +        check(script.resolve() == script and sha(script) == REVIEWED[key], 'probe changed')
 +        if CARD == 'D02':
 +            check(sha(W / 'inputs.sha256') == REVIEWED['INPUTS_SHA256'], 'D02 manifest drift')
++            if RESUME and action == 'restore':
++                check(self.handoff == self.interrupted_inputs(), 'cleanup inputs changed after identity')
 +            if action == 'stage':
 +                check(sha(PROBE) == REVIEWED['PROBE_SHA256'], 'probe changed before staging')
          ws, es = self.w / self.phase, self.e / self.phase
-@@ -527,3 +586,6 @@
+@@ -527,3 +588,6 @@
                     UTS=self.uts if self.phase == 'baseline' else ID['UTS'], BOOT_ID=self.curr)
 -        self.run(self.phase+'-'+action, 'bash', str(PROBE), action, limit=int(REVIEWED['PROBE_TIMEOUT']) if action=='run' else 120, env=env)
 +        if hook:
@@ -119,7 +121,7 @@
 +        self.run(self.phase+'-'+action, 'bash', str(script), action,
 +                 limit=int(REVIEWED['PROBE_TIMEOUT']) if action=='run' else 120, env=env)
 
-@@ -569,3 +631,8 @@
+@@ -569,3 +633,8 @@
          check(BUDGET * .85 - (time.monotonic()-START) > 480, 'insufficient time for another boot')
 -        if CARD == 'D01':
 +        if CARD == 'D02':
@@ -129,7 +131,7 @@
 +                  'D02 approval expires during work')
 +        if CARD in ('D01', 'D02'):
              self.staged = True
-@@ -604,2 +671,8 @@
+@@ -604,2 +673,8 @@
                'no off readback')
 +        if CARD == 'D02':
 +            # compose_readback() writes the later SSH snapshot FIRST. Never
@@ -138,13 +140,13 @@
 +            check([x for x in snapshot if x.startswith(('drm_dpms=', 'bl_power='))] ==
 +                  ['drm_dpms=Off', 'bl_power=4'], 'incomplete D02 off readback')
 
-@@ -608,2 +681,3 @@
+@@ -608,2 +683,3 @@
          self.recovery = True
 +        self.return_end = time.monotonic() + 900
          if not self.pre:
-@@ -633,4 +707,13 @@
+@@ -633,4 +709,13 @@
                  attempt(self.cleanup)
-+                if CARD == 'D02' and (errors and (self.w / self.phase / 'started').exists()
++                if CARD == 'D02' and (errors and (RESUME or (self.w / self.phase / 'started').exists())
 +                                      or (self.w / 'hook.pending').exists()):
 +                    # A busy lock or unconfirmed cleanup is not a safe restart point.
 +                    log(self.trace, 'D02 cleanup unconfirmed; quarantine')
@@ -156,27 +158,55 @@
 +                if RESUME and errors:
 +                    raise errors[0]
                  if CARD == 'D07' and ok and not errors:
-@@ -658,2 +741,6 @@
+@@ -658,2 +743,6 @@
                  self.staged = False
 +            if CARD == 'D02':
 +                self.identify('final', self.uts, self.curr)
 +                check(failed(self.ssh('final-failed', 'systemctl --failed --plain --no-legend --no-pager')) <=
 +                      set(self.pre['FAILED'].split(',')), 'new failed units after unstage')
              attempt(self.screen)
-@@ -665,2 +752,3 @@
+@@ -665,2 +754,3 @@
              if self.staged:
 +                check(CARD != 'D02' or not (self.w / 'hook.pending').exists(), 'unconfirmed stage')
                  attempt(lambda: self.probe('unstage'))
-@@ -678,2 +766,46 @@
+@@ -678,2 +768,76 @@
 
 +    def interrupted_inputs(self):
-+        # Only a brightness disconnect after rendering can use this drill.
-+        # Missing remote must NOT take the normal never-uploaded cleanup exit.
++        # Only the first lost SSH reply in a contiguous run. Pin the
++        # inputs used to choose cleanup, including absence of later stages.
 +        wd = self.w / 'candidate'
-+        names = ('remote', 'inventory', 'guard-ready', 'started', 'brightness-started', 'brightness.rc')
-+        check(wd.resolve() == wd and all((wd / s).is_file() and (wd / s).resolve() == wd / s for s in names)
-+              and not any((wd / s).exists() for s in ('touch-started','surface.pending','dpms-started','restore.log'))
-+              and (wd / 'brightness.rc').read_text() == '255\n', 'not a brightness handoff')
++        check(wd.resolve() == wd, 'indirect candidate')
++        stages = [('started','render/capture.rc'), ('brightness-started','brightness.rc'),
++                  ('touch-started','touch.rc'), ('dpms-started','capture.rc')]
++        def present(name):
++            return (wd / name).exists() or (wd / name).is_symlink()
++        n = sum(present(flag) for flag, _ in stages)
++        check(n and not any(present(s) for s in ('restore.log','restore.err')) and
++              present('surface.pending') == (n == 3) and present('operator.log') == (n >= 3),
++              'inconsistent display handoff')
++        names = ['remote', 'inventory', 'guard-ready']
++        for i, (flag, rc) in enumerate(stages):
++            check(present(flag) == present(rc) == (i < n), 'noncontiguous display stages')
++            if i < n:
++                names.extend((flag, rc))
++        if n >= 3:
++            names.append('operator.log')
++            names.extend(['surface.pending'] if n == 3 else ['touch.sha256', 'touch.log'])
++        for s in names:
++            path = wd / s
++            check(path.resolve() == path and path.is_file() and path.stat().st_nlink == 1, 'missing cleanup input')
++        for i, (flag, rc) in enumerate(stages[:n]):
++            check((wd / flag).stat().st_size == 0 and (wd / rc).read_bytes() ==
++                  (b'255\n' if i == n - 1 else b'0\n'), 'not a single lost reply')
++        if n >= 3:
++            boot, tmp = (wd / 'remote').read_text().split()
++            prefix = f'OFFLINE_ONLY {tmp} {boot} '
++            ops = [prefix + '- blank-unlocked portrait idle-inhibited']
++            if n == 4:
++                pin = sha(wd / 'touch.log')
++                check((wd / 'touch.sha256').read_text() == pin + '\n', 'changed touch receipt')
++                ops.append(prefix + pin + ' gestures-ended osk-shown echo cleared hidden surface-closed idle-restored')
++            check((wd / 'operator.log').read_text().splitlines() == ops, 'wrong operator handoff')
 +        return {s: sha(wd / s) for s in names}
 +
 +    def resume(self):
@@ -185,13 +215,15 @@
 +        prev = self.e / 'events.tsv'
 +        rows = [s.split('\t')[1:] for s in prev.read_text().splitlines()]
 +        saved = json.loads((self.w / 'interrupted.json').read_text())
-+        check(saved['inputs'] == self.interrupted_inputs(), 'cleanup inputs changed')
++        self.handoff = self.interrupted_inputs()
++        check(saved['inputs'] == self.handoff, 'cleanup inputs changed')
 +        for line in (W / 'inputs.sha256').read_text().splitlines():
 +            digest, name = line.split('  ')
 +            path = ROOT / name
 +            check(path.resolve() == path and path.is_relative_to(ROOT) and sha(path) == digest, 'changed recovery payload')
 +        check(saved['events'] == sha(prev) and saved['review'] == sha(W / 'review.tsv')
 +              and saved['pre'] == sha(self.e / 'pre.tsv') and saved['seal'] == sha(self.w / 'seal')
++              and rows[-6][0] == 'end' and rows[-6][1].endswith('-candidate-run') and rows[-6][2] == '255'
 +              and rows[-1] == ['exit','255','restore','1','last-mode','unknown'] and
 +              rows[-3][0] == 'end' and rows[-3][1].endswith('-guard-who') and rows[-3][2] == '1',
 +              'not an interrupted candidate')
@@ -214,7 +246,7 @@
 +        log(self.trace, 'recovered\toriginal-rc\t255\tlast-mode\t' + self.mode)
 +
      def window(self):
-@@ -698,2 +830,12 @@
+@@ -698,2 +862,12 @@
                  log(self.trace, f'exit\t{primary}\trestore\t{restore}\tlast-mode\t{self.mode}')
 +        if (CARD == 'D02' and primary == 255 and restore == 1 and self.mode == 'unknown'
 +                and self.clean and self.phase == 'candidate' and self.remote and (self.w / 'seal').is_file()):
@@ -227,14 +259,14 @@
 +            except Exception as exc:
 +                print('no automatic handoff:', reason(exc), file=sys.stderr)
          return primary or restore
-@@ -713,2 +855,6 @@
+@@ -713,2 +887,6 @@
      FDS = lease(BUDGET)
 +    if RESUME:
 +        first = json.loads((W / 'round-1/interrupted.json').read_text())['start']
 +        check(0 <= START - first < BUDGET - 900, 'outside original recovery window')
 +        START = first
      REVIEWED = approved()
-@@ -727,2 +873,5 @@
+@@ -727,2 +905,5 @@
          signal.signal(sig, trap)
 +    if RESUME:
 +        Round(1).resume()

@@ -19,7 +19,8 @@ CASES = {'ok': (0, 1, 12, True, True), 'bad-head': (17, 1, 0, False, False),
          'cancel': (255, 1, 12, True, True), 'sticky': (255, 0, 12, True, True),
          'blind': (17, 0, 0, False, False), 'late': (17, 0, 0, False, False),
          'hung': (17, 0, 0, False, False), 'expired': (255, 0, 12, True, True),
-         'preexpired': (17, 0, 0, False, False)}
+         'preexpired': (17, 0, 0, False, False),
+         'resume-touch-ok': (255, 0, 12, False, False), 'resume-touch-close': (255, 0, 12, False, False)}
 BAD_HEADER = {'bad-head', 'blind', 'late', 'hung', 'preexpired'}
 SEND_NS = 3_500_000_000
 REPLY_NS = 4_000_000_000
@@ -28,7 +29,10 @@ REPLY_NS = 4_000_000_000
 def scenario():
     name = os.environ['D02_SEAT_CASE']
     rc, reboot, *_ = CASES[name]
-    return 'ok' if name == 'ok' else 'seat-' + name, rc, 1, reboot
+    # Reuse the two-process recovery runner. The extra return belongs to
+    # recover, not the original H09 window (which must still be 255/1).
+    key = name if name == 'ok' or name.startswith('resume-') else 'seat-' + name
+    return key, rc, 1, reboot
 
 
 def wait(predicate, timeout, proc=None):
@@ -110,6 +114,8 @@ def handoff(case, argv, state, reply):
         # and exited. It cannot reject a stale request on our behalf.
         if not valid or sent >= SEND_NS or time.monotonic_ns() - start >= REPLY_NS:
             reply(code=75)
+        # Never let the generic operator stub supply this failure for us.
+        assert case != 'resume-touch-close', 'missing observer failure'
 
 
 def reader(tmp, case, env):
@@ -216,7 +222,7 @@ def window(t):
                 wait(lambda: 'echo' in actions(folder), 6, mock)
                 t['click'](290, 192)
             assert mock.wait(timeout=50) == 0
-            expect_final = case not in ('sticky', 'blind', 'expired')
+            expect_final = case not in ('sticky', 'blind', 'expired', 'resume-touch-close')
             if expect_final:
                 wait((folder / 'final').exists, 80 if case == 'orphan' else 4)
             if case not in ('ok', 'lost', 'orphan'):
@@ -230,8 +236,8 @@ def window(t):
                     sent, elapsed, valid, before = map(int, result.read_text().split())
                     assert valid == int(expect_final) and 0 <= sent <= elapsed < 5_000_000_000
                     assert (sent >= SEND_NS) == (case in ('expired', 'preexpired'))
-                    assert (elapsed < REPLY_NS) == (bool(CASES[case][1]) or case == 'preexpired')
-                    if case in ('cancel', 'expired'):
+                    assert (elapsed < REPLY_NS) == (bool(CASES[case][1]) or case in ('preexpired', 'resume-touch-ok'))
+                    if case in ('cancel', 'expired', 'resume-touch-ok', 'resume-touch-close'):
                         assert not before, 'UI already stopped before cancellation'
                     if case == 'preexpired':
                         assert before and valid, 'need a correct receipt before late cancellation'
@@ -264,13 +270,14 @@ def window(t):
                 assert 'closed' not in actual and 'empty-hidden' not in actual
             diag = (folder / 'diag').read_text()
             assert not any(x in diag for x in ('Gtk-WARNING', 'CRITICAL'))
-            if case == 'blind':
+            if case in ('blind', 'resume-touch-close'):
                 assert 'unconfirmed: observer reply' in diag, diag
             if case == 'expired':
                 assert 'unconfirmed: close time' in diag, diag
             reason = {**dict.fromkeys(BAD_HEADER, 'evtest properties'), 'expired': 'keyboard cancelled',
                       'early': 'reader failed', 'lost': 'reader failed',
                       'orphan': 'child or deadline', 'ahead': 'outside cue', 'pin': 'wrong consumer pin',
+                      'resume-touch-ok': 'cancelled', 'resume-touch-close': 'cancelled',
                       'cancel': 'keyboard cancelled', 'sticky': 'keyboard cancelled', 'reject': 'cancelled'}
             if case != 'ok':
                 assert 'stop: ' + reason[case] + '\n' in diag, diag

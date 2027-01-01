@@ -156,6 +156,18 @@ receipt() {
 	printf '%s %s %s\n' "$header" "$size" "${sum%% *}" || return 74
 }
 
+# Publish only after observing the producer exit. A directory or an Off/4
+# sample can also come from a probe killed during the very first cycle.
+mark_done() {
+	[ "$2" -lt 124 ] || return 0
+	printf '%s\n' "$2" >"$1.done.part" && mv "$1.done.part" "$1.done" || return 74
+}
+completed() {
+	[ -f "$1" ] && [ ! -L "$1" ] && IFS= read -r status <"$1" || return 65
+	case $status in 0|[1-9]|[1-9][0-9]|1[01][0-9]|12[0-3]) ;; *) return 65 ;; esac
+	[ "$(stat -c %s "$1")" = "$((${#status} + 1))" ] || return 65
+}
+
 case $1 in
 inventory)
 	[ "$#" = 3 ] && [ ! -e dpms ] && [ ! -e render ] || exit 65
@@ -176,8 +188,8 @@ render)
 	if identity "$2" "$3"; then
 		# Distinct from the transport status. No completion marker after
 		# death of the guard or an unconfirmed workload shutdown.
-		if [ ! -e render.active ] && [ "$rc" -lt 124 ]; then
-			printf '%s\n' "$rc" >render.done || post=74
+		if [ ! -e render.active ]; then
+			mark_done render "$rc" || post=74
 		fi
 		header="D02R1 $here $2 $3 $4 $5 $6 $rc"
 		receipt "$2" "$3" || post=$?
@@ -213,8 +225,8 @@ touch)
 	# A lost transport or signal isn't a confirmed stop. No guessed PID kills.
 	post=0
 	read_level On/0 "$original" || post=$?
-	if [ "$post" = 0 ] && [ "$rc" -lt 124 ]; then
-		printf '%s\n' "$rc" >touch.done.part && mv touch.done.part touch.done || post=74
+	if [ "$post" = 0 ]; then
+		mark_done touch "$rc" || post=74
 	fi
 	if [ "$rc" != 0 ]; then
 		# Diagnostic only: a nonzero SSH status can never publish a gesture result.
@@ -239,6 +251,7 @@ capture)
 		[ "$rc" != 0 ] || rc=65
 		exit "$rc"
 	fi
+	mark_done dpms "$rc" || { [ "$rc" != 0 ] || rc=74; exit "$rc"; }
 	printf 'capture=%s\n' "$rc"
 	# Include failed reads and interrupted copies, never rename them into logs.
 	for file in dpms/probe.rc dpms/probe.log dpms/before.* dpms/after.*; do
@@ -250,11 +263,12 @@ capture)
 restore)
 	# May also run after only a partial upload. Do not signal a PID, repeat a
 	# request or remove an active producer. Reject unexplained leftovers.
-	result=0
 	if [ "$#" = 3 ]; then
 		[ ! -e render ] && [ ! -e light.log ] && [ ! -e light.pending ] && [ ! -e dpms ] || exit 65
 	else
-		[ "$#" = 9 ] && [ -f render.done ] && [ ! -e render.active ] && [ ! -L render ] || exit 65
+		[ "$#" = 9 ] && [ ! -e render.active ] && [ ! -L render ] || exit 65
+		completed render.done
+		[ "$9" = render ] || [ "$status" = 0 ] || exit 65
 		bind_light "$@"
 		case $9 in
 			render) [ ! -e light.log ] || exit 65 ;;
@@ -267,9 +281,17 @@ restore)
 				if [ -f light.pending ]; then printf 'last_request=%s\n' "$(cat light.pending)" >&2; fi
 				;;
 			touch|dpms)
-				[ "$(cat light.done)" = 0 ] && [ -f light.restored ] && [ -f touch.log ] && [ -s touch.done ] || exit 65
-				if [ "$9" = dpms ]; then [ "$(cat touch.done)" = 0 ] || exit 65; fi
-				rm -f touch.log touch.done
+				completed light.done
+				[ "$status" = 0 ] && [ -f light.restored ] && [ -f touch.log ] || exit 65
+				completed touch.done
+				if [ "$9" = dpms ]; then
+					[ "$status" = 0 ] && [ -d dpms ] && [ ! -L dpms ] || exit 65
+					completed dpms.done
+					capture_rc=$status
+					completed dpms/probe.rc
+					# The after-snapshot can fail after a successful probe.
+					[ "$status" = 0 ] || [ "$status" = "$capture_rc" ] || exit 65
+				fi
 				;;
 			*) exit 65 ;;
 		esac
@@ -277,14 +299,14 @@ restore)
 		read_level "$dpms/$power" "$original"
 		printf 'restore=%s %s %s %s %s %s %s\n' "$4" "$5" "$dpms" "$power" "$gpu" "$value" "$actual"
 		if [ "$9" = dpms ]; then
-			[ -d dpms ] && [ ! -L dpms ] || exit 65
-			[ "$dpms/$power" = Off/4 ] || result=65
-			rm -f dpms/probe.rc dpms/probe.log
+			[ "$dpms/$power" = Off/4 ] || exit 65
+			rm -f dpms.done dpms/probe.rc dpms/probe.log
 			for suffix in raw part log; do rm -f "dpms/before.$suffix" "dpms/after.$suffix"; done
 			rmdir dpms
 		else
 			[ "$dpms/$power" = On/0 ] && [ ! -e dpms ] || exit 65
 		fi
+		case $9 in touch|dpms) rm -f touch.log touch.done ;; esac
 		if [ -d render ]; then
 			for file in render/*; do
 				[ -e "$file" ] || [ -L "$file" ] || continue
@@ -303,7 +325,7 @@ restore)
 	rmdir "$here"
 	[ ! -e "$here" ] || exit 74
 	echo removed
-	exit "$result"
+	exit 0
 	;;
 *) exit 64 ;;
 esac

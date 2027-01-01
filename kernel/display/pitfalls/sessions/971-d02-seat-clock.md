@@ -1,6 +1,6 @@
 # #971 单步都在 3 秒内，关窗仍可能超过 5 秒
 
-[旧版对照](../../../daily-next/display-input/reports/artifacts/d02-surface-20270102/close.txt#L8-L13)让界面收到 EOF 后等 2.55 秒，观察者在最后一次读回前也等 2.55 秒。各自没有碰到 3 秒上限，合起来却超过 [H09 关面命令](../../../build/scripts/d02-dpms-window.sh#L48)的 5 秒。[来宾](../../scripts/test-d02-seat-guest.py)从发起取消到收回控制器退出码用了 5.257 秒，仍看到 final 和 65。这个计时不是 final 写入时刻，也不说明主机接受了它。
+[旧版对照](../../../daily-next/display-input/reports/artifacts/d02-surface-20270102/close.txt#L8-L13)让界面收到 EOF 后等 2.55 秒，观察者在最后一次读回前也等 2.55 秒。各自没有碰到 3 秒上限，合起来却超过 [H09 关面命令](../../../build/scripts/d02-dpms-window.sh#L56)的 5 秒。[来宾](../../scripts/test-d02-seat-guest.py)从发起取消到收回控制器退出码用了 5.257 秒，仍看到 final 和 65。这个计时不是 final 写入时刻，也不说明主机接受了它。
 
 [另一次取消](../../../daily-next/display-input/reports/artifacts/d02-surface-20270102/close.txt#L152-L161)只用了 0.532 秒，控制器报 keyboard cancelled，界面末事件却是 stop-bus。旧判据接受任意 stop- 前缀，独立读回正常就写 stopped，模拟回程 255/0。不能把总线异常解读成界面看到了断管。现在异常退场须由窗口返回 65 且末事件恰为 stop-eof；来宾 bus-error 专门检查这层区别。
 

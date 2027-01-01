@@ -41,6 +41,14 @@ operator() {
 }
 
 if [[ $1 == restore ]]; then
+    # Only a normal pre-upload failure can have no remote. On handoff,
+    # never turn a missing path or guard into an empty successful restore.
+    if [[ $DEV_LEASE_MODE == recover ]]; then
+        [[ -f $W/remote && -f $W/guard-ready && -f $W/started ]] || exit 65
+        if [[ -f $W/touch-started && ! -f $W/dpms-started ]]; then
+            [[ -f $W/surface.pending ]] || exit 65
+        fi
+    fi
     [[ -f $W/remote ]] || exit 0 # quick or manifest failure before staging
     read -r boot tmp < "$W/remote"
     [[ $boot == "$BOOT_ID" && $tmp =~ ^/tmp/d02-dpms\.[a-zA-Z0-9]{10}$ ]] || exit 65

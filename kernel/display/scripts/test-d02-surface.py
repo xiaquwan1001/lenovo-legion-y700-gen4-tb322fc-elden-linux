@@ -65,7 +65,7 @@ def session():
                 observer = sender
             if sender == observer:
                 print('readback', 'released' if released else 'held' if holder else 'idle', flush=True)
-                if released and os.environ.get('D02_SEAT_CASE') == 'blind':
+                if released and os.environ.get('D02_SEAT_CASE') in ('blind', 'resume-touch-close'):
                     inv.return_dbus_error('io.elden.Test.NoReadback', 'injected observer fault')
                     return
             result = GLib.Variant('(b)', (fault in ('busy', 'sticky') or bool(holder and fault != 'lost'),))

@@ -1,0 +1,150 @@
+# D02 offline only. H09 guard controls and independent private desktop runs. UTC.
+## Initial 3-case control with guard from 9ca69ab189; candidate window, not that commit’s brightness-only handoff.
+## Inner per-case expectations set to old behavior. Outer rc=1 (3 != 28), not a passing recover suite.
+start 2027-01-01T20:28:55.422406+00:00 n= 3
+sandbox: fresh proc, private work/home/board/dev, no bus or hardware clients, unshared network
+window.sha256 6e1d378f90a8a68051f01aeaea43d527c1de2330592aa230fe00a71e2ea05a82
+resume-render-empty recover 0 reboot 1 unstage 1 blank 1 free 1 lost render close 0 guard 1
+D02-resume-render-empty 255 ram 1 reboot 0 lease recovery run,restore,stage,health,run
+resume-touch-bad recover 0 reboot 1 unstage 1 blank 1 free 1 lost touch close 1 guard 1
+D02-resume-touch-bad 255 ram 1 reboot 0 lease recovery run,restore,stage,health,run
+resume-dpms-stop recover 0 reboot 1 unstage 1 blank 1 free 1 lost dpms close 0 guard 1
+D02-resume-dpms-stop 255 ram 1 reboot 0 lease recovery run,restore,stage,health,run
+end 2027-01-01T20:29:18.359849+00:00 failures= 0
+suite=recover cases=3 D02=3 bad=0
+## Updated recovery suite, no desktop; cases in recover.tsv.
+start 2027-01-01T20:30:21.137402+00:00 n= 28
+window.sha256 6e1d378f90a8a68051f01aeaea43d527c1de2330592aa230fe00a71e2ea05a82
+end 2027-01-01T20:33:20.942957+00:00 failures= 0
+suite=recover cases=28 D02=28 bad=0
+## Private Phoc B, independent process per case, each exited 0.
+BASELINE B serial=2 ack=1 commit=1 current=1 timeout=0
+start 2027-01-01T20:31:38.251264+00:00 n= 1
+sandbox: private D-Bus and Wayland, mock device, no hardware clients, unshared network
+window.sha256 6e1d378f90a8a68051f01aeaea43d527c1de2330592aa230fe00a71e2ea05a82
+prompts until rest=94.22s
+D02-ok 0 ram 1 reboot 1 lease - run,restore,stage,health,run,restore,unstage
+end 2027-01-01T20:33:53.434619+00:00 failures= 0
+ok elapsed=135.25s ready cue-TL cue-TR cue-BR cue-BL cue-C cue-TL cue-TR cue-BR cue-BL cue-C cue-DUAL cue-SWIPE rest entry shown echo cleared empty-hidden closed
+observer: readback idle,hold,readback held,readback held,release,readback released
+ok zwlr_layer_surface_v1#47 serial=9 current=1 destroy=1
+seat ok hold=1 release=1 final=1 consumed=1 enabled=1
+
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+suite=seat cases=1 D02=1 bad=0
+
+BASELINE B serial=2 ack=1 commit=1 current=1 timeout=0
+start 2027-01-01T20:31:38.279816+00:00 n= 1
+sandbox: private D-Bus and Wayland, mock device, no hardware clients, unshared network
+window.sha256 6e1d378f90a8a68051f01aeaea43d527c1de2330592aa230fe00a71e2ea05a82
+seat verdict lost exit/restore=[('255', '1')] pending=1
+D02-seat-lost 255 ram 1 reboot 0 lease recovery run,restore,stage,health,run
+end 2027-01-01T20:31:47.020412+00:00 failures= 0
+seat-lost elapsed=8.82s ready cue-TL stop-eof
+observer: readback idle,hold,readback held,release,readback released
+seat lost hold=1 release=1 final=1 consumed=0 enabled=0
+stop: reader failed
+
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+suite=seat cases=1 D02=1 bad=0
+
+BASELINE B serial=2 ack=1 commit=1 current=1 timeout=0
+start 2027-01-01T20:31:38.340698+00:00 n= 1
+sandbox: private D-Bus and Wayland, mock device, no hardware clients, unshared network
+window.sha256 6e1d378f90a8a68051f01aeaea43d527c1de2330592aa230fe00a71e2ea05a82
+prompts until rest=94.22s
+resume-touch-ok recover 0 reboot 1 unstage 1 blank 1 free 1 lost touch close 1 guard 1
+D02-resume-touch-ok 255 ram 1 reboot 0 lease recovery run,restore,stage,health,run
+end 2027-01-01T20:33:47.360220+00:00 failures= 0
+close resume-touch-ok sent=0.000s elapsed=0.075s valid=1 preexisting=0
+resume-touch-ok elapsed=129.08s ready cue-TL cue-TR cue-BR cue-BL cue-C cue-TL cue-TR cue-BR cue-BL cue-C cue-DUAL cue-SWIPE rest stop-eof
+observer: readback idle,hold,readback held,release,readback released
+seat resume-touch-ok hold=1 release=1 final=1 consumed=0 enabled=0
+stop: cancelled
+
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+suite=seat cases=1 D02=1 bad=0
+
+BASELINE B serial=2 ack=1 commit=1 current=1 timeout=0
+start 2027-01-01T20:31:38.344335+00:00 n= 1
+sandbox: private D-Bus and Wayland, mock device, no hardware clients, unshared network
+window.sha256 6e1d378f90a8a68051f01aeaea43d527c1de2330592aa230fe00a71e2ea05a82
+prompts until rest=94.22s
+resume-touch-close recover 75 reboot 0 unstage 0 blank 0 free 0 lost touch close 1 guard 0
+D02-resume-touch-close 255 ram 1 reboot 0 lease recovery run,restore,stage,health,run
+end 2027-01-01T20:33:49.759911+00:00 failures= 0
+close resume-touch-close sent=0.000s elapsed=4.014s valid=0 preexisting=0
+resume-touch-close elapsed=131.49s ready cue-TL cue-TR cue-BR cue-BL cue-C cue-TL cue-TR cue-BR cue-BL cue-C cue-DUAL cue-SWIPE rest stop-eof
+observer: readback idle,hold,readback held,release,readback released
+seat resume-touch-close hold=1 release=1 final=0 consumed=0 enabled=0
+stop: cancelled
+unconfirmed: observer reply
+
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+suite=seat cases=1 D02=1 bad=0
+
+## Repeat with an explicit assertion against stub fallback in resume-touch-close; all four exited 0.
+BASELINE B serial=2 ack=1 commit=1 current=1 timeout=0
+start 2027-01-01T20:39:45.009867+00:00 n= 1
+sandbox: private D-Bus and Wayland, mock device, no hardware clients, unshared network
+window.sha256 6e1d378f90a8a68051f01aeaea43d527c1de2330592aa230fe00a71e2ea05a82
+prompts until rest=94.20s
+D02-ok 0 ram 1 reboot 1 lease - run,restore,stage,health,run,restore,unstage
+end 2027-01-01T20:42:00.275884+00:00 failures= 0
+ok elapsed=135.32s ready cue-TL cue-TR cue-BR cue-BL cue-C cue-TL cue-TR cue-BR cue-BL cue-C cue-DUAL cue-SWIPE rest entry shown echo cleared empty-hidden closed
+observer: readback idle,hold,readback held,readback held,release,readback released
+ok zwlr_layer_surface_v1#47 serial=9 current=1 destroy=1
+seat ok hold=1 release=1 final=1 consumed=1 enabled=1
+
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+suite=seat cases=1 D02=1 bad=0
+
+BASELINE B serial=2 ack=1 commit=1 current=1 timeout=0
+start 2027-01-01T20:39:44.924216+00:00 n= 1
+sandbox: private D-Bus and Wayland, mock device, no hardware clients, unshared network
+window.sha256 6e1d378f90a8a68051f01aeaea43d527c1de2330592aa230fe00a71e2ea05a82
+seat verdict lost exit/restore=[('255', '1')] pending=1
+D02-seat-lost 255 ram 1 reboot 0 lease recovery run,restore,stage,health,run
+end 2027-01-01T20:39:53.484424+00:00 failures= 0
+seat-lost elapsed=8.62s ready cue-TL stop-eof
+observer: readback idle,hold,readback held,release,readback released
+seat lost hold=1 release=1 final=1 consumed=0 enabled=0
+stop: reader failed
+
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+suite=seat cases=1 D02=1 bad=0
+
+BASELINE B serial=2 ack=1 commit=1 current=1 timeout=0
+start 2027-01-01T20:39:45.040134+00:00 n= 1
+sandbox: private D-Bus and Wayland, mock device, no hardware clients, unshared network
+window.sha256 6e1d378f90a8a68051f01aeaea43d527c1de2330592aa230fe00a71e2ea05a82
+prompts until rest=94.20s
+resume-touch-ok recover 0 reboot 1 unstage 1 blank 1 free 1 lost touch close 1 guard 1
+D02-resume-touch-ok 255 ram 1 reboot 0 lease recovery run,restore,stage,health,run
+end 2027-01-01T20:41:54.013114+00:00 failures= 0
+close resume-touch-ok sent=0.000s elapsed=0.176s valid=1 preexisting=0
+resume-touch-ok elapsed=129.03s ready cue-TL cue-TR cue-BR cue-BL cue-C cue-TL cue-TR cue-BR cue-BL cue-C cue-DUAL cue-SWIPE rest stop-eof
+observer: readback idle,hold,readback held,release,readback released
+seat resume-touch-ok hold=1 release=1 final=1 consumed=0 enabled=0
+stop: cancelled
+
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+suite=seat cases=1 D02=1 bad=0
+
+BASELINE B serial=2 ack=1 commit=1 current=1 timeout=0
+start 2027-01-01T20:39:44.924228+00:00 n= 1
+sandbox: private D-Bus and Wayland, mock device, no hardware clients, unshared network
+window.sha256 6e1d378f90a8a68051f01aeaea43d527c1de2330592aa230fe00a71e2ea05a82
+prompts until rest=94.21s
+resume-touch-close recover 75 reboot 0 unstage 0 blank 0 free 0 lost touch close 1 guard 0
+D02-resume-touch-close 255 ram 1 reboot 0 lease recovery run,restore,stage,health,run
+end 2027-01-01T20:41:56.015729+00:00 failures= 0
+close resume-touch-close sent=0.000s elapsed=4.013s valid=0 preexisting=0
+resume-touch-close elapsed=131.17s ready cue-TL cue-TR cue-BR cue-BL cue-C cue-TL cue-TR cue-BR cue-BL cue-C cue-DUAL cue-SWIPE rest stop-eof
+observer: readback idle,hold,readback held,release,readback released
+seat resume-touch-close hold=1 release=1 final=0 consumed=0 enabled=0
+stop: cancelled
+unconfirmed: observer reply
+
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+suite=seat cases=1 D02=1 bad=0

@@ -114,5 +114,5 @@ fi
 awk -F '\t' -v suite="$suite" '
     FNR>1 {n++; if ($NF!="PASS" || $(NF-1)!=0 || seen[$2,$1]++) bad++; if ($2=="D02") d++}
     END {printf "suite=%s cases=%d D02=%d bad=%d\n",suite,n,d,bad;
-         exit bad || d!=(suite=="seat"?1:suite=="legacy"?4:suite=="dpms"?19:suite=="render"?29:suite=="light"?31:suite=="touch"?35:suite=="hooks"?15:suite=="recover"?12:167) || n!=d+(suite=="full"?55:0)}
+         exit bad || d!=(suite=="seat"?1:suite=="legacy"?4:suite=="dpms"?19:suite=="render"?29:suite=="light"?31:suite=="touch"?35:suite=="hooks"?15:suite=="recover"?28:183) || n!=d+(suite=="full"?55:0)}
 ' "$work"/H09/isolated.*/mock.tsv

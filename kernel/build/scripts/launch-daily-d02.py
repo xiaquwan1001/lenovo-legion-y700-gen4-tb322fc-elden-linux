@@ -14,7 +14,7 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[3]
-WINDOW_SHA = 'b7317ca5e7ce18a61010be5946af2ec784639e6b5de2b73edb92354d430d4c3f'
+WINDOW_SHA = '6e1d378f90a8a68051f01aeaea43d527c1de2330592aa230fe00a71e2ea05a82'
 
 
 class Stop(Exception):

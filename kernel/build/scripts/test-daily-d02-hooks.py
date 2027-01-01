@@ -28,6 +28,16 @@ RECOVERY = {'ok': (0, 1, 1, 1), 'holder': (65, 0, 0, 0), 'offline': (1, 0, 0, 0)
             'boot': (65, 0, 0, 0), 'seal': (65, 0, 0, 0), 'lock': (75, 0, 0, 0),
             'grub': (65, 1, 0, 0), 'failed': (65, 1, 1, 0), 'blank': (65, 1, 1, 1),
             'late': (65, 0, 0, 0), 'missing': (65, 0, 0, 0), 'script': (65, 0, 0, 0)}
+# The original 12 drop the brightness response. New keys name the lost step.
+PASS = (0, 1, 1, 1)
+STOP = (65, 0, 0, 0)
+BUSY = (75, 0, 0, 0)
+RECOVERY.update({
+    'render-ok': PASS, 'render-empty': STOP, 'render-active': STOP, 'render-lock': BUSY, 'render-race': STOP,
+    'touch-ok': PASS, 'touch-missing': STOP, 'touch-bad': STOP, 'touch-close': BUSY, 'touch-pending': STOP,
+    'dpms-ok': PASS, 'dpms-stop': STOP, 'dpms-missing': STOP, 'dpms-readback': STOP,
+    'dpms-operator': STOP, 'dpms-lock': BUSY,
+})
 RECOVER = [('resume-' + k, 255, 1, 0) for k in RECOVERY]
 
 
@@ -141,7 +151,7 @@ def operator(case, argv, state, reply, boot):
         data = 'gestures-ended osk-shown echo cleared hidden surface-closed idle-restored'
     else:
         assert op == 'close' and state['surface']
-        if case == 'aux-close':
+        if case in ('aux-close', 'resume-touch-close'):
             reply(code=75)
         state['surface'] = False
         data = 'surface-closed idle-restored'
@@ -267,6 +277,37 @@ def recover(key, env, window, events, must):
     w = Path(env['W'])
     rd = w / 'round-1'
     assert state['mode'] == 'unknown' and 'exit\t255\trestore\t1\tlast-mode\tunknown' in events
+    tmp = Path(state['dpms'])
+    wd = rd / 'candidate'
+    e = Path(env['E']) / 'round-1'
+    stage = state['lost'] if state['lost'] != 'capture' else 'dpms'
+    steps = {'render': ('render/capture.rc', 'render.receipt', 'renderer.txt'),
+             'brightness': ('brightness.rc', 'brightness.log', 'brightness.tsv'),
+             'touch': ('touch.rc', 'touch.log', 'touch.tsv'), 'dpms': ('capture.rc', 'receipt', 'dpms.tsv')}
+    lost_rc, lost_reply, _ = steps[stage]
+    def verdicts():
+        return {name: (e / 'candidate' / name).read_bytes() for _, _, name in steps.values()
+                if (e / 'candidate' / name).exists()}
+    prior = verdicts()
+    must(list(prior) == [row[2] for row in list(steps.values())[:list(steps).index(stage)]], 'no-lost-result')
+    must((rd / 'interrupted.json').is_file(), 'handoff-record')
+    if fault == 'render-empty':
+        (tmp / 'render.done').write_bytes(b'')
+    elif fault == 'render-active':
+        (tmp / 'render.active').touch()
+    elif fault == 'touch-bad':
+        (tmp / 'touch.done').write_bytes(b'0\n143\n')
+    elif fault == 'touch-missing':
+        (tmp / 'touch.done').unlink()
+    elif fault == 'touch-pending':
+        (wd / 'surface.pending').unlink()
+    elif fault == 'dpms-operator':
+        (wd / 'operator.log').write_text('wrong round\n')
+    elif fault == 'dpms-stop':
+        assert (tmp / 'calls').read_text() == 'true\n' and (tmp / 'dpms/probe.rc').read_text() == '137\n'
+        assert 'SCREEN_TEARDOWN=' not in (tmp / 'dpms/probe.log').read_text()
+    elif fault == 'dpms-missing':
+        (tmp / 'dpms.done').unlink()
     if fault != 'offline':
         state.update(mode='candidate', seq=4 if fault == 'boot' else 2)
         path.write_text(json.dumps(state))
@@ -283,7 +324,7 @@ def recover(key, env, window, events, must):
         data = json.loads(record.read_text())
         data['start'] -= 2701
         record.write_text(json.dumps(data))
-    elif fault == 'lock':
+    elif fault.endswith('lock'):
         fd = os.open(state['dpms'], os.O_RDONLY)
         fcntl.flock(fd, fcntl.LOCK_EX)
     calls = Path('/out/argv.jsonl')
@@ -291,7 +332,7 @@ def recover(key, env, window, events, must):
     run = sp.run(['dev-lease', 'run', 'elden:' + env['RUN'] + '-D02-recover', '-s', env['SER'], '--mode', 'recover',
                   '--ttl', '100m', '--', 'bash', str(window), 'D02'], env=dict(env, D02_RECOVER='offline-only'),
                  stdin=sp.DEVNULL, capture_output=True, text=True, timeout=45)
-    if fault == 'lock':
+    if fault.endswith('lock'):
         os.close(fd)
     info = json.loads(sp.check_output(['dev-lease', 'status', '-s', env['SER'], '--json'], env=env))
     rows = [json.loads(line) for line in calls.read_bytes()[offset:].splitlines()]
@@ -300,15 +341,35 @@ def recover(key, env, window, events, must):
         print(key, 'recover', run.returncode, run.stderr, flush=True)
     must(run.returncode == expected, 'recover-rc')
     must(info['free'] == int(not expected) and [r['state'] for r in info['leases']] == ['recovery'] * bool(expected), 'recover-release')
-    must((not argv if fault in ('late', 'holder', 'seal', 'missing', 'script') else argv[:1] == [['who']]), 'recover-first')
-    must(not any(a[0] in ('fb-boot', '--yes', 'run', 'stage', 'health') or
+    before = fault in ('late', 'holder', 'seal', 'missing', 'script', 'touch-pending', 'dpms-operator')
+    must(not argv if before else argv[:1] == [['who']], 'recover-first')
+    must(not any(a[0] in ('fb-boot', '--yes', 'run', 'stage', 'health', 'get', 'keyboard', 'surface') or
                  re.search(r'\b(flash|erase|format|set[-_]active|slot-switch|dd|kexec|edl)\b',' '.join(a))
                  for a in argv), 'never-retry')
-    must(argv.count(['ssh', 'sync && systemctl reboot']) == reboots and argv.count(['unstage']) == unstages, 'recover-order')
-    must(sum(r['tool'] == 'fixture-screen-teardown.sh' for r in rows) == blanks, 'recover-screen')
-    must(argv.count(['restore']) == int(reboots or fault == 'lock'), 'recover-cleanup')
-    must((Path(env['E']) / 'round-1/events.tsv').read_text() == events, 'original-result')
+    reboot = argv.count(['ssh', 'sync && systemctl reboot'])
+    unstage = argv.count(['unstage'])
+    blank = sum(r['tool'] == 'fixture-screen-teardown.sh' for r in rows)
+    must((reboot, unstage, blank) == (reboots, unstages, blanks), 'recover-order')
+    cleanup = not before and fault not in ('offline', 'boot', 'render-race')
+    close = [r['argv'][0] for r in rows if r['tool'] == 'operator']
+    must(argv.count(['restore']) == int(cleanup), 'recover-cleanup')
+    must(close == ['close'] * (cleanup and stage == 'touch'), 'recover-close')
+    guard = [a for a in argv if str(tmp) in ' '.join(a) and a[0] != 'close']
+    must(len(guard) == int(cleanup and fault != 'touch-close') and all(
+        a[0] == 'ssh' and 'guard.sh restore ' in a[1] and a[1].endswith(' ' + stage) for a in guard), 'restore-only')
+    must((e / 'events.tsv').read_text() == events and verdicts() == prior, 'original-result')
+    must((wd / lost_rc).read_bytes() == b'255\n' and not (wd / lost_reply).stat().st_size, 'lost-receipt')
+    if stage == 'touch' and cleanup:
+        must((wd / 'surface.pending').exists() == (fault == 'touch-close'), 'close-required')
+    if reboots:
+        power = 'Off 4' if stage == 'dpms' else 'On 0'
+        must((wd / 'restore.log').read_text() ==
+             f'restore=card1-DSI-1 aw99706-backlight {power} renderD129 913 913\nremoved\n', 'recovered-display')
+        must(not tmp.exists() and argv.index(['restore']) < argv.index(['ssh', 'sync && systemctl reboot']), 'removed-first')
+    else:
+        must(tmp.exists(), 'preserve-uncertain')
     if not expected:
-        must(not any(p.exists() for p in (WINDOW, TRACE, HAPTIC, Path(state['dpms']))), 'recovered-cleanup')
-        must(' On 0 renderD129 913 913\nremoved\n' in (rd / 'candidate/restore.log').read_text(), 'recovered-light')
-    print(key, 'recover', run.returncode, 'reboot', reboots, 'unstage', unstages, 'blank', blanks, 'free', info['free'], flush=True)
+        must(not any(p.exists() for p in (WINDOW, TRACE, HAPTIC)), 'recovered-cleanup')
+        must((e / 'recovery.tsv').read_text().endswith('recovered\toriginal-rc\t255\tlast-mode\tproduction\n'), 'returned')
+    print(key, 'recover', run.returncode, 'reboot', reboot, 'unstage', unstage, 'blank', blank, 'free', info['free'],
+          'lost', stage, 'close', len(close), 'guard', len(guard), flush=True)
