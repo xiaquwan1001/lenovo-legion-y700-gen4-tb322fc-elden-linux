@@ -1,0 +1,18 @@
+boot8 cut_row J_us remaining_rows same_J_next step_rows(full) CLEAN-STOP_s
+df67ec67 1702 8628183 0 0 -,-,-,-,-,- -
+bcf466a1 1704 8518821 2449 1 1732,1734,2643,2712,4147,4153 46
+4a860e6c 1701 8814511 5337 1 1761,1782,2628,2737,7032,7038 83
+private: boot8 backend row:J_us (first matching record; - = not in export)
+4a860e6c ramoops backend=272:8681238 move_old=1706:8934907 udev_start=1758:8958381 udev_ready=1782:9058265 flush_done=1761:8972069 abl_copy=1921:11157623 bootlog=2291:19968104 blk_fail=2268:19914418 archive=- kd_skip=2261:19902058 kd_load=-
+363323d8 pstore_blk backend=1046:9664266 move_old=- udev_start=938:9140267 udev_ready=954:9144514 flush_done=952:9140856 abl_copy=1032:9657577 bootlog=1054:9667865 blk_fail=- archive=1060:9672042 kd_skip=- kd_load=1302:9881627
+df67ec67 ramoops backend=272:8518241 move_old=- udev_start=- udev_ready=- flush_done=- abl_copy=- bootlog=- blk_fail=- archive=- kd_skip=- kd_load=-
+95498e7a pstore_blk backend=1167:10056046 move_old=- udev_start=939:9204598 udev_ready=955:9208363 flush_done=953:9205031 abl_copy=1170:10079834 bootlog=1225:10286382 blk_fail=- archive=1172:10084386 kd_skip=- kd_load=1210:10258060
+7bd24d50 pstore_blk backend=1073:9996886 move_old=- udev_start=939:9214680 udev_ready=955:9219077 flush_done=953:9215103 abl_copy=1084:10011079 bootlog=1064:9976350 blk_fail=- archive=1086:10018772 kd_skip=- kd_load=1431:10290175
+bcf466a1 ramoops backend=272:8370944 move_old=1710:8642484 udev_start=1724:8647118 udev_ready=1734:8673176 flush_done=1732:8647795 abl_copy=1897:10869567 bootlog=2270:18961336 blk_fail=2245:18926489 archive=- kd_skip=2237:18909727 kd_load=-
+634a94c2 pstore_blk backend=1182:10408030 move_old=- udev_start=936:9249715 udev_ready=950:9250263 flush_done=951:9272640 abl_copy=1116:10155409 bootlog=1162:10403501 blk_fail=- archive=1184:10410566 kd_skip=- kd_load=1134:10344444
+B1 digests + full IDs=7/7 locators=167 shared sda17 fs UUID=1 CLEAN-STOP=6/7 journal LINE=0/7
+C0-2 ARM_end 4034 LINE_seq 5314 <0>[  100.038106][    T1] reboot: Restarting system
+wrong_boot rejected: boot/challenge mismatch
+wrong_challenge rejected: boot/challenge mismatch
+short rejected: frame size != 512
+ARM_only rejected: version/kind mismatch
