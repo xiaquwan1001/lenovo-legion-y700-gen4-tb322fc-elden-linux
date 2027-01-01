@@ -1,6 +1,6 @@
 # 内核原线程回信与限频对照 · 2027-01-01 UTC
 
-**普通回信每版只需 1 次明确确认。3 个样本分别走两条离线分支：普通讨论各 20 PASS，须本人报送各由 U15 拒绝。隔离回放不写生产账。随后[实际投递](#实际投递) 2 封，7/7 个列表副本已回读；另 1 封只交本人。** 生产日限不变。最近 6 组系列有 15 对，只把每对放在同一天时，旧规则拦 15 对，候选拦 10 对。不能由此推算实际能多投 5 组。
+**普通回信每版只需 1 次明确确认。3 个样本分别走两条离线分支：普通讨论各 20 PASS，须本人报送各由 U15 拒绝。隔离回放不写生产账。[实际投递](#实际投递) 3/3 封（代发 2 封、本人 1 封），列表副本回读 12/12。** 生产日限不变。最近 6 组系列有 15 对，只把每对放在同一天时，旧规则拦 15 对，候选拦 10 对。不能由此推算实际能多投 5 组。
 
 ## 普通回信一次确认
 
@@ -22,11 +22,14 @@
 
 ## 实际投递
 
-**09:35 UTC 实发 2 封暂缓合入通知，09:37 核实均在原 cover 下归档；第 3 封须本人报送。** 前两封分别针对已有的 [ramoops 预留失败评审](https://lore.kernel.org/all/sashiko-outbox-292225@kernel.org/)和 [HS mux 交接评审](https://lore.kernel.org/all/sashiko-outbox-291133@kernel.org/)，说明原测试的边界，请维护者不要合入我方旧版。没有回复机器人、重发补丁或添加签署。请求暂缓不等于维护者已作决定。
+**09:35 UTC 代发 2 封暂缓合入通知，09:37 在原 cover 下核实 7/7 份列表原文。** 两封分别针对已有的 [ramoops 预留失败评审](https://lore.kernel.org/all/sashiko-outbox-292225@kernel.org/)和 [HS mux 交接评审](https://lore.kernel.org/all/sashiko-outbox-291133@kernel.org/)，说明原测试的边界，请维护者不要合入我方旧版。没有回复机器人、重发补丁或添加签署。请求暂缓不等于维护者已作决定。
 
-- 投前查三箱、近 5 天 Sent Items 20 封、三账和完整线程，未见我方同题回信。按展示版逐字节比对整信及配置，收件集合与原信相同。首次检查有两件 U1 组件名过泛，仅把检查参数精确到文件名或函数名；没有改信。09:34:40 两封严格检查各 20 PASS，依原指纹[登记](../versions/send-approvals.tsv#L44-L45) 07:58 的同版同意后[排期](../versions/send-schedule.tsv#L9-L10)，预演两封，再运行一次正式投递。
+- 这两封投前查三箱、近 5 天 Sent Items 20 封、三账和完整线程，未见我方同题回信。按展示版逐字节比对整信及配置，收件集合与原信相同。首次检查有两件 U1 组件名过泛，仅把检查参数精确到文件名或函数名；没有改信。09:34:40 两封严格检查各 20 PASS，依原指纹[登记](../versions/send-approvals.tsv#L44-L45) 07:58 的同版同意后[排期](../versions/send-schedule.tsv#L9-L10)，预演两封，再运行一次正式投递。
 - [发送日志摘录与正文摘要](artifacts/mail-replies-20270101/delivery.json)和[实发账](../versions/send-log.tsv#L105-L106)各有两个唯一 MID。生产与影子限频均放行；共用地址当日回复计数 0 → 1 → 2。Sent Items 两封的信头、收件人和正文与批准件相符。首次查 lore 有 404，只重查归档。09:37 按各列表 raw 的 List-ID、MID、父信、引用链、折行还原后的主题、To/Cc 和正文复核，正文统一 LF 并只归一化末尾换行。两条完整线程各只增加本次 MID：[pstore 5 → 6](../../general/drafts/pstore-ram-initrd-overlap-v2-20261226/SENT.md)、[USB 7 → 8](../../dwc3/usb/drafts/dwc3-v19-20261229/SENT.md)。投后预演均跳过，无遗留 inflight。
-- AW99706 不属于撤回我方稿件。[B1](../../display/drafts/aw99706-probe-b1-20261231/README.md)在查到对方系列之前就针对驱动丢失读错误准备了修复；[四版主机验证](../../mainline-next/display-input/reports/aw99706-probe-decision-20261231.md)又用桩对照了读失败与 ID 不匹配。拟给他人系列的回信会首次报送这项发现和修法，按[本人报送规则](https://github.com/torvalds/linux/blob/8e6c3adc3a617e5bc13163945af4cbece30ee0f3/Documentation/process/coding-assistants.rst#L75)归入 `reporter-only`。19 PASS、U15 拒绝，不进代发审批、排期或 SMTP；同版同意有效，不需要再次确认。
+
+**10:11 UTC 本人回复 [AW99706 v2 3/6](https://lore.kernel.org/dri-devel/20270101101134.2728054-1-xiaqinghuan@mail.ustc.edu.cn/)，10:14 核实 5/5 份列表原文。** 查到对方系列前，我方已在 [B1](../../display/drafts/aw99706-probe-b1-20261231/README.md) 中尝试保留读错误。[四版主机验证](../../mainline-next/display-input/reports/aw99706-probe-decision-20261231.md)显示，v2 仍把读失败当作 ID 不匹配。回信向作者报告这一旧行为，询问能否保留负 errno 并沿用 v2 的清理出口，按[本人报送规则](https://github.com/torvalds/linux/blob/8e6c3adc3a617e5bc13163945af4cbece30ee0f3/Documentation/process/coding-assistants.rst#L75)归入 `reporter-only`。投前检查 19 PASS，U15 拒绝代发，未进入代发审批或排期。
+
+本人用 `git send-email` 投递后，按真实 MID 和发件副本补记 [1 条 manual-reply](../versions/send-log.tsv#L107)。[归档核对](../../mainline-next/display-input/drafts/reply-aw99706-v2-id-20270101/SENT.md)：全线程 24 → 25，两个 Patchwork 项目收录同一 MID。三封信均进入 LKML，当日该地址回复计数为 3/3。
 
 ## 限频对照
 

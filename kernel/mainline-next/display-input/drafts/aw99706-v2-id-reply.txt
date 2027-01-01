@@ -1,13 +1,18 @@
+To: lukapanio@gmail.com
+Cc: lee@kernel.org, danielt@kernel.org, jingoohan1@gmail.com, pavel@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, deller@gmx.de, griffin@kroah.com, junjie.cao@linux.dev, mitltlatltl@gmail.com, andreas@kemnade.info, dri-devel@lists.freedesktop.org, linux-leds@vger.kernel.org, devicetree@vger.kernel.org, linux-fbdev@vger.kernel.org, linux-kernel@vger.kernel.org
 Subject: Re: [PATCH v2 3/6] backlight: aw99706: Enable the chip before reading its ID
 In-Reply-To: <20261205005118.884885-4-lukapanio@gmail.com>
+References: <20261205005118.884885-1-lukapanio@gmail.com> <20261205005118.884885-4-lukapanio@gmail.com>
 
 > +	ret = aw99706_chip_id_read(aw);
 > +	if (ret != AW99706_ID) {
 
-Could we check for ret < 0 first and jump to err_power_off with
-that error? aw99706_chip_id_read() returns the regmap error as well
-as valid IDs. With a stubbed regmap_read() returning -EIO, probe
-turns it into -ENODEV and reports an unknown chip ID of 0xfffffffb.
+The old code also reports a failed read as an unknown chip ID.
+In a host test with regmap_read() stubbed, probe returned -ENODEV
+both for -EIO and for a successful read of 0x00.
 
-This predates the patch. The new cleanup path lets us keep HWEN
-low on either failure and reserve -ENODEV for an ID mismatch.
+Since you're moving this check and adding err_power_off, could
+you handle ret < 0 first and jump there with ret unchanged?
+That would preserve the I2C error and still deassert HWEN.
+
+Assisted-by: pi coding agent (LLM) for analysis, host testing and drafting

@@ -1,12 +1,12 @@
 # B1-A · AW99706：在首个 ID 读之前使能 HWEN（2026-12-31 UTC）
 
-**1 枚离线对照稿，1 个文件，+22/−7；未上机、未部署。** [英文说明及补丁](0001-backlight-aw99706-assert-hwen-before-reading-chip-id.patch)只改 `drivers/video/backlight/aw99706.c`。顺序问题可从代码确认；HWEN 低时是否真的读不到 ID、是否需要等待、上游是否已有同修均未证实。**不据此投递或撤日用件。**
+**1 枚离线对照稿，1 个文件，+22/−7；未上机、未部署。** [英文说明及补丁](0001-backlight-aw99706-assert-hwen-before-reading-chip-id.patch)只改 `drivers/video/backlight/aw99706.c`。HWEN 低时是否真的读不到 ID、是否需要等待均未证实。[上游 v2 3/6 与本稿的对照](../../../mainline-next/display-input/reports/aw99706-probe-decision-20261231.md)表明对方已有先使能再读 ID 和失败关断。本人仅[回信建议保留读 errno](https://lore.kernel.org/dri-devel/20270101101134.2728054-1-xiaqinghuan@mail.ustc.edu.cn/)，**不投 B1，不撤日用件。**
 
 ## 基线与查重
 
 - 锁定[目标树](https://github.com/torvalds/linux/blob/f69035c81d74357401522b7e4275fa6d7f482a85/drivers/video/backlight/aw99706.c#L359-L432) `f69035c81d74357401522b7e4275fa6d7f482a85`，不取 HEAD。`v7.4`（`87b69755cfd3`）、`8e6c3adc3a61` 与目标的驱动 blob 同为 `43f82c83f91a3a72f50eff3fb011a8055ec25bed`，都先读 ID。只读源库 `kernel/cache/src/elden-75-window` 的 `git show --pretty=raw` 列出目标双亲 `e182ec016094`、`2a76ad66546f`，但两对象均不可读，`git show -s --format=%p` 为空。浅历史不能判定引入提交，不把窗口合并当 `Fixes:`。
 - 日用 `69c52fc0380212b626d5ee5d3fe4b1ee96a75790` 的该文件 blob 为 `0e67394fdabe54f81ad4ebef3515c4f830574c72`。从目标到日用的 `git diff --full-index` 与 [H05 第 36 行起](../../patches/daily-elden-20261230T044140Z/H05/0006-backlight-and-clock-phy-bindings.patch#L36)逐字节一致：改成 `GPIOD_OUT_HIGH` 再等 1–2 ms，仍把读错误报成未知 ID，也没有显式失败关断。新稿针对干净目标，**不叠在 H05 上**。
-- 离线按 `aw99706` 查本地[投稿记录](../../../upstream/versions/send-log.tsv)、[排期](../../../upstream/versions/send-schedule.tsv)、[线程关注表](../../../upstream/versions/lore-watch.tsv)、上游报告及显示草稿，未见同修。旧[板件评审](../../../../device/archive/20261219-reports-old/upstream-hits-review-20261012.md#L83)仅涉及 `enable-gpios` 拼写，非驱动顺序。未联网查 lore、Patchwork 或维护者树；投前须补查芯片名、`HWEN`、`chip ID` 和文件历史，若已有等效修订则跟原线程。
+- 离线按 `aw99706` 查本地[投稿记录](../../../upstream/versions/send-log.tsv)、[排期](../../../upstream/versions/send-schedule.tsv)、[线程关注表](../../../upstream/versions/lore-watch.tsv)、上游报告及显示草稿，未见同修。旧[板件评审](../../../../device/archive/20261219-reports-old/upstream-hits-review-20261012.md#L83)仅涉及 `enable-gpios` 拼写，非驱动顺序。此为离线初查，未覆盖 lore、Patchwork 或维护者树。
 
 ## 为什么这样改
 

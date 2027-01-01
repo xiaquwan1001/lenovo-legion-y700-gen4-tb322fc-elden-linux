@@ -1,0 +1,8 @@
+# AW99706 v2 3/6 · 2027-01-01 原线程评审
+
+**本人投递 1 封，lore 5/5，Patchwork 2 个项目收录同一封信。** [20270101101134.2728054-1-xiaqinghuan@mail.ustc.edu.cn](https://lore.kernel.org/dri-devel/20270101101134.2728054-1-xiaqinghuan@mail.ustc.edu.cn/) 回复 [v2 3/6](https://lore.kernel.org/all/20261205005118.884885-4-lukapanio@gmail.com/)。读失败被当成未知 ID 是旧行为；回信询问能否保留负 errno 并走新增的 `err_power_off`。不是 Reviewed-by，也不表示作者已采纳。
+
+- [实发账](../../../../upstream/versions/send-log.tsv#L107)按邮件 Date 记 10:11:11 UTC，来源 `manual-reply`。邮件服务器 Received 为 10:11:38 UTC。Sent Items 只见一个匹配的 MID，未取得客户端 SMTP 返回码日志。
+- 10:14 UTC 回读列表原文：[dri-devel](https://lore.kernel.org/dri-devel/20270101101134.2728054-1-xiaqinghuan@mail.ustc.edu.cn/raw)、[linux-leds](https://lore.kernel.org/linux-leds/20270101101134.2728054-1-xiaqinghuan@mail.ustc.edu.cn/raw)、[linux-devicetree](https://lore.kernel.org/linux-devicetree/20270101101134.2728054-1-xiaqinghuan@mail.ustc.edu.cn/raw)、[linux-fbdev](https://lore.kernel.org/linux-fbdev/20270101101134.2728054-1-xiaqinghuan@mail.ustc.edu.cn/raw)、[LKML](https://lore.kernel.org/lkml/20270101101134.2728054-1-xiaqinghuan@mail.ustc.edu.cn/raw)。首次有 3 处遇到 Anubis，只重查归档。逐份核对 List-ID；发件副本及五份原文的 MID、发件人、主题、To 1、Cc 17、父信、References（cover 和 3/6）与正文均相符。
+- 10:15 UTC [全线程](https://lore.kernel.org/all/20270101101134.2728054-1-xiaqinghuan@mail.ustc.edu.cn/t.mbox.gz)按 MID 去重 24 → 25，只新增此信。Patchwork [dri-devel 15067642 · 评论 27512740](https://patchwork.kernel.org/comment/27512740/) 和 [linux-fbdev 15056537 · 评论 27512739](https://patchwork.kernel.org/comment/27512739/) 的 MID、正文摘要均一致。
+- [公开定稿](../aw99706-v2-id-reply.txt) SHA-256 `c80ea310d6efe2098cdf39a8674a09682cdd5b5b3028bf6f32fc487ae1ebd36e`。正文解码、CRLF 转 LF、末尾只留一个换行后 SHA-256 `a03dc4df4e22f5c912005c1ff59806b9a1e7a91a0f99ef19c08fd90c336bc497`。
