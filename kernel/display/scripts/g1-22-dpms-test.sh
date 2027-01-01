@@ -15,15 +15,28 @@ OUT=$(uname -r)
 echo "UNAME=$OUT"
 echo "UPTIME_BEFORE=$(cut -d' ' -f1 /proc/uptime)"
 
-# DSI 连接器：优先 DRM 连接器名，退化用 DSI-1
-CONN=""
+# 沿用最后匹配的 DSI，限 connected；固定完整目录，不能跨卡或临时借别的读数。
+DSI='' BL=''
 for d in /sys/class/drm/card*-DSI-*; do
-	[ -e "$d/status" ] || continue
-	b=$(basename "$d"); CONN=${b#card*-}
+	[ "$(cat "$d/status" 2>/dev/null)" = connected ] && DSI=$d
 done
-[ -n "$CONN" ] || CONN=DSI-1
-echo "CONN=$CONN"
-echo "DPMS_BEFORE=$(cat /sys/class/drm/card*-"$CONN"/dpms 2>/dev/null | head -1)"
+for d in /sys/class/backlight/*; do
+	[ -d "$d" ] && { BL=$d; break; }
+done
+connector=${DSI##*/}
+echo "CONN=${connector#card*-}"
+echo "DRM_CONNECTOR=${connector:-na}"
+echo "BACKLIGHT=${BL##*/}"
+
+sample() {
+	DPMS=na BL_POWER=na
+	if [ -n "$DSI" ]; then DPMS=$(cat "$DSI/dpms" 2>/dev/null) || DPMS=na; fi
+	if [ -n "$BL" ]; then BL_POWER=$(cat "$BL/bl_power" 2>/dev/null) || BL_POWER=na; fi
+	DPMS=${DPMS:-na} BL_POWER=${BL_POWER:-na}
+}
+sample
+echo "DPMS_BEFORE=$DPMS"
+echo "BL_POWER_BEFORE=$BL_POWER"
 
 # 会话环境（phoc 的 wayland/session bus）。2026-10-07: 实测 wlr-randr --off 与
 # modetest -w 36:DPMS:3 在本机都是空操作（dpms 仍 On）——真实熄屏路径是
@@ -43,22 +56,32 @@ ss() {
 		--object-path /org/gnome/ScreenSaver --method org.gnome.ScreenSaver.SetActive "$1" \
 		>/dev/null 2>&1
 }
-dpms_now() { cat /sys/class/drm/card*-DSI-*/dpms 2>/dev/null | head -1; }
+# 首个失败保留到收尾之后；请求 rc 与读回分别判断。
+result=0
+fail() { [ "$result" -ne 0 ] || result=$1; }
+off_now() { [ "$DPMS" = Off ] && [ "$BL_POWER" = 4 ]; }
 
 cnt() { dmesg 2>/dev/null | grep -cE "$1"; }
 echo "BASE_VBLANK=$(cnt 'vblank timeout')"
 echo "BASE_PPM=$(cnt 'PPM init failed')"
 echo "BASE_DPU_WAIT=$(cnt 'wait for commit done returned -110')"
 
-# 触发循环：真实合成器提交 on/off
+# 缺基线不做循环；已开始的一对采完两端，失败不再开下一轮。
+[ "$DPMS" != na ] && [ "$BL_POWER" != na ] || fail 1
 i=1
-while [ "$i" -le "$CYCLES" ]; do
-	ss true; rc=$?
-	sleep 5
-	echo "CYCLE_${i}_OFF_RC=$rc OFF_DPMS=$(dpms_now)"
-	ss false
-	sleep 3
-	echo "CYCLE_${i}_ON_RC=$? ON_DPMS=$(dpms_now)"
+while [ "$result" -eq 0 ] && [ "$i" -le "$CYCLES" ]; do
+	ss true; off_rc=$?
+	[ "$off_rc" -eq 0 ] || fail "$off_rc"
+	sleep 5 || fail "$?"
+	sample
+	echo "CYCLE_${i}_OFF_RC=$off_rc OFF_DPMS=$DPMS OFF_BL_POWER=$BL_POWER"
+	off_now || fail 1
+	ss false; on_rc=$?
+	[ "$on_rc" -eq 0 ] || fail "$on_rc"
+	sleep 3 || fail "$?"
+	sample
+	echo "CYCLE_${i}_ON_RC=$on_rc ON_DPMS=$DPMS ON_BL_POWER=$BL_POWER"
+	[ "$DPMS" = On ] && [ "$BL_POWER" = 0 ] || fail 1
 	i=$((i + 1))
 done
 
@@ -66,24 +89,24 @@ echo "AFTER_VBLANK=$(cnt 'vblank timeout')"
 echo "AFTER_PPM=$(cnt 'PPM init failed')"
 echo "AFTER_DPU_WAIT=$(cnt 'wait for commit done returned -110')"
 # 收尾统一屏态终态：DPMS 实验后不得把面板留在亮屏（restore On→Off 基线并读回断言）
-FINAL_OFF_RC=1
 ss true; FINAL_OFF_RC=$?
+[ "$FINAL_OFF_RC" -eq 0 ] || fail "$FINAL_OFF_RC"
+sample
 i=1
-while [ "$i" -le 20 ]; do
-	[ "$(dpms_now)" = Off ] && break
-	sleep 0.25 2>/dev/null || sleep 1
+while ! off_now && [ "$i" -le 20 ]; do
+	sleep 0.25 2>/dev/null || sleep 1 || fail "$?"
+	sample
 	i=$((i + 1))
 done
-FINAL_DPMS=$(dpms_now)
-FINAL_BL_POWER=$(cat /sys/class/backlight/*/bl_power 2>/dev/null | head -1)
-[ -n "$FINAL_BL_POWER" ] || FINAL_BL_POWER=na
 echo "FINAL_OFF_RC=$FINAL_OFF_RC"
-echo "FINAL_DPMS=${FINAL_DPMS:-na}"
-echo "FINAL_BL_POWER=$FINAL_BL_POWER"
-if [ "${FINAL_DPMS:-}" = Off ] || [ "$FINAL_BL_POWER" = 4 ]; then
+echo "FINAL_DPMS=$DPMS"
+echo "FINAL_BL_POWER=$BL_POWER"
+if [ "$FINAL_OFF_RC" -eq 0 ] && off_now; then
 	echo "SCREEN_TEARDOWN=PASS"
 else
 	echo "SCREEN_TEARDOWN=FAIL"
+	fail 1
 fi
 echo "UPTIME_AFTER=$(cut -d' ' -f1 /proc/uptime)"
 echo "DONE"
+exit "$result"

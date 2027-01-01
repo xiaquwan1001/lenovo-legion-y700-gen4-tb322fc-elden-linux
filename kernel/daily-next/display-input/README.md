@@ -1,5 +1,9 @@
 # 日用显示与输入（daily-next/display-input）
 
+## 日用验收
+
+- [D02 准备：DPMS 参考脚本离线复测](reports/dpms-probe-20270101.md)。旧版 4/4 误报，新版 15/15 符合预期；真机灭亮屏 0/20。
+
 ## 已迁报告
 
 - `kernel/display/reports/gpu-old-account-audit-20261227.md` → [reports/gpu-old-account-audit-20261227.md](reports/gpu-old-account-audit-20261227.md)
