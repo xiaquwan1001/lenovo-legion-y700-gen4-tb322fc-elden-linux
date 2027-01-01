@@ -1,0 +1,104 @@
+# UFS2 A4.C, synthetic inputs. Direct backup() calls, base f43acea336 vs test_template_and_original_digest.
+# ACCEPT means no exception, not a successful round. Change one item at a time.
+case                   base    revised
+unmodified             ACCEPT  ACCEPT
+missing-instructions   ACCEPT  reject
+wrong-offset           ACCEPT  reject
+wrong-count            ACCEPT  reject
+wrong-device           ACCEPT  reject
+extra-comment          ACCEPT  reject
+missing-orig           ACCEPT  reject
+wrong-orig             ACCEPT  reject
+symlink-orig           ACCEPT  reject
+
+# Interrupted journal. Pre-review draft (before journal order checks)
+# vs final test_interrupted_journal. STRICT-LINE was only a frame classification.
+case                       draft           revised
+unmodified                 STRICT-LINE     STRICT-LINE
+stale-ram-transition       STRICT-LINE     reject
+bridge-free                STRICT-LINE     reject
+extra-NCM-boot             STRICT-LINE     reject
+foreign-AUTO               STRICT-LINE     reject
+wrong-module-count         STRICT-LINE     reject
+foreign-LINE               STRICT-LINE     reject
+# Rejected too: wrong probe generation, port, WLAN route, GO, LINE ID or RAM boot time.
+# inspect-v2: reject duplicated first/second scan, reversal and v1 input; not authentication.
+# Archive exclusion set: 193 unique IDs (including 54 from three QEMU inspection runs).
+
+# --prepare C0 then C1: selected lines, last SHA in each arm is inspect.sh (inspect-v2).
+prepare C0
+OFFLINE ONLY: bundle 7/7, Image + IKCONFIG 8/8, 1513 modules + 3 indices, 11 depmod files, 1346 edges, witness 1
+v2 C1 sha256=3d9261e47ef82ff2449e152bb1e9c3f845237ce325d8e94d82d261cd21e04ed4; only 32 cmdline bytes differ; NO DEVICE AUTHORIZATION
+[qemu] 用时 15 s（上限 150s）
+PASS: J1 Linux version（内核真跑起来）
+PASS: J2 EFI-stub 交接（非 -kernel 直装）
+PASS: J3 initramfs 执行到 /init
+PASS: J4 ramfb fbcon 有后端（simpledrm）
+== FULL-CHAIN PASS (4/4)
+PREPARED OFFLINE ONLY; no hardware admission or control result
+8710c3682006ae397c3d0e7b834c155243aba121011d44d4bc9ba7f2daba3ec7  -
+prepare C1
+OFFLINE ONLY: bundle 7/7, Image + IKCONFIG 8/8, 1513 modules + 3 indices, 11 depmod files, 1346 edges, witness 1
+v2 C1 sha256=3d9261e47ef82ff2449e152bb1e9c3f845237ce325d8e94d82d261cd21e04ed4; only 32 cmdline bytes differ; NO DEVICE AUTHORIZATION
+[qemu] 用时 15 s（上限 150s）
+PASS: J1 Linux version（内核真跑起来）
+PASS: J2 EFI-stub 交接（非 -kernel 直装）
+PASS: J3 initramfs 执行到 /init
+PASS: J4 ramfb fbcon 有后端（simpledrm）
+== FULL-CHAIN PASS (4/4)
+PREPARED OFFLINE ONLY; no hardware admission or control result
+8710c3682006ae397c3d0e7b834c155243aba121011d44d4bc9ba7f2daba3ec7  -
+# cmp: inspect.sh sampler drain storage.sh all identical; sh -n / bash -n and ShellCheck rc=0.
+
+# Host regressions, includes one group of 31 transactions.
+h2_ufs_inspection_test
+Ran 9 tests in 18.751s
+OK
+hs-mux-h2-ufs-healthy-runner-test
+test_local_bundle_in_disposable_tree (__main__.Device.test_local_bundle_in_disposable_tree) ... ok
+Ran 13 tests in 28.005s
+OK
+isolated UFS2 transactions: 31
+h2_ufs_healthy_test
+Ran 9 tests in 1.388s
+OK
+hs-mux-h2-c1-test
+Ran 11 tests in 0.279s
+OK
+hs-mux-h2-a4-preflight-test
+Ran 8 tests in 0.036s
+OK
+h2_ufs_bundle_test
+Ran 10 tests in 0.031s
+OK
+h2-ufs-late-verify-test
+Ran 8 tests in 0.210s
+OK
+hs-mux-h2-a3-replay-test
+Ran 12 tests in 0.261s
+OK
+hs-mux-h2-a3-boot-test
+Ran 4 tests in 0.002s
+OK
+hs-mux-h2-ufs-late-test
+PASS 40 isolated cases
+test-h2-ufs-pci
+Ran 8 tests in 0.031s
+OK
+test-h2-ufs-recovery
+Ran 7 tests in 4.053s
+OK
+
+# git checkout-index subset, no device/out. Initial subset omitted device/scripts/mkbootimg.py:
+# FileNotFoundError at import of h2_ufs_bundle.py; zero tests ran. Include device/scripts/:
+h2_ufs_inspection_test
+Ran 9 tests in 19.025s
+OK
+hs-mux-h2-ufs-healthy-runner-test
+test_local_bundle_in_disposable_tree (__main__.Device.test_local_bundle_in_disposable_tree) ... skipped 'optional local UFS2 bundle or depmod absent'
+Ran 13 tests in 27.506s
+OK (skipped=1)
+isolated UFS2 transactions: 31
+h2_ufs_healthy_test
+Ran 9 tests in 1.431s
+OK

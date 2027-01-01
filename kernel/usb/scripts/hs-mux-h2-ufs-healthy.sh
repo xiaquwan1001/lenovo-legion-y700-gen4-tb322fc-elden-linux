@@ -33,6 +33,8 @@ prepare() {
     mkdir -m 700 "$OUT"
     check pins >"$OUT/pins.txt"
     check storage >"$OUT/storage.sh"
+    check inspection-script >"$OUT/inspect.sh"
+    sh -n "$OUT/inspect.sh"
     python3 device/scripts/boot-img-cmdline.py "$BOOT" --append plymouth.ignore-serial-consoles \
         -o "$OUT/candidate.img" >"$OUT/cmdline.txt"
     python3 "$here/h2_ufs_bundle.py" "$OUT/candidate.img" --variant v2 --bundle "$BUNDLE" \
@@ -262,7 +264,6 @@ read_observers() {
 # collect and safely undo attributable writes, never turn that into a pass.
 request_once() {
     phase=normal-reboot
-    printf '%s %s %s\n' "$ram" "$CHALLENGE" "$arm_sha" >"$OUT/arm.receipt"
     put "$OUT/arm.receipt" "$peer" "$ramdir/arm.receipt"
     printf 'request=%s boot=%s via=wlan0 challenge=%s\n' "$(date -Ins)" "$ram" "$CHALLENGE" >"$OUT/reboot-request.txt"
     cat "$OUT/reboot-request.txt" >>"$OUT/window.txt"
@@ -304,7 +305,8 @@ arm_witness() {
     check_files
     : "${guard_cmd:?}" "${geometry:?}" "${primary:?}" "${secondary:?}" "${original:?}" "${part:?}"
     event "WITNESS $module_sha"
-    sync "$OUT"/{window.txt,challenge.txt,ram.txt,ram-cmdline.txt} "$OUT"
+    sync "$OUT"/{window.txt,challenge.txt,input.txt,pre.txt,pre-userspace.txt,post.txt,ram.txt,ram-userspace.txt,ram-cmdline.txt} \
+        "$OUT" "$OUT/.."
     phase=arm
     local arm_rc=0 post_arm
     usb "$guard_cmd arm '$geometry' $primary $secondary $original $module_sha $CHALLENGE" || arm_rc=$?
@@ -316,7 +318,11 @@ arm_witness() {
     post_arm=$({ cat "$OUT/arm.bin" && tail -c +513 "$OUT/part.backup.img"; } | sha256sum | cut -d' ' -f1)
     usb "sha256sum <'$part'" >"$OUT/post-arm.txt"
     grep -Fxq "$post_arm  -" "$OUT/post-arm.txt"
+    printf '%s %s %s\n' "$ram" "$CHALLENGE" "$arm_sha" >"$OUT/arm.receipt"
     event "ARM $ram $CHALLENGE $arm_sha"
+    # Even if the first observer fails, a separate process can check the
+    # captured ARM and whole partition. This is NOT a reboot request.
+    sync "$OUT"/{arm.bin,arm.txt,arm.receipt,post-arm.txt,window.txt} "$OUT"
     unstage
 }
 capture_and_restore() {
@@ -329,8 +335,11 @@ capture_and_restore() {
         --challenge "$CHALLENGE" --arm-frame "$OUT/arm.bin" >"$OUT/line.txt" 2>&1 || line_rc=$?
     cat "$OUT/line.txt"
     printf 'reboot_rc=%s verify_rc=%s arm=%s line=%s\n' "$rc" "$line_rc" "$arm_sha" "$line_sha" >"$OUT/result.txt"
-    sync "$OUT"/{line.bin,line.txt,result.txt} "$OUT"
     if ((line_rc == 0)); then event "LINE $ram $CHALLENGE $line_sha"; fi
+    # Write-ahead only: any interruption from here on may hide a completed
+    # write. No retry on a missing acknowledgement, not even after a restart.
+    (set -C; printf '%s %s %s %s %s %s\n' "$prod" "$ram" "$CHALLENGE" "${plan_sha:?}" "$arm_sha" "$line_sha" >"$OUT/restore.intent")
+    sync "$OUT"/{restore.intent,restored.txt,line.bin,line.txt,result.txt,window.txt} "$OUT"
     restore_part
     event "RESTORE $prod $original"
     unstage
@@ -438,6 +447,7 @@ control() {
     check baseline "$old" "$CHALLENGE" "${port##*/}" "$initial_nic" "$SER"
     backup_part
     check backup "$old" "$CHALLENGE" "$SER"
+    sync "$OUT/part.orig.sha256" "$OUT"
     unstage
     event "BACKUP $old $CHALLENGE ${plan_sha:?}"
     boot_control

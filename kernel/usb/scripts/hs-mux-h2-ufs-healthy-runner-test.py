@@ -58,7 +58,18 @@ mkdir "$ramdir"
 module_sha=$(digest "$MODULE")
 arm_observers() { echo S >>"$D/events"; test "$CASE" != observer-start; }
 read_observers() { echo B >>"$D/events"; test "$CASE" != observer-readback; }
-gate() { test "$1" = restored && test "$CASE" != wrong-production; }
+gate() {
+    test "$1" = restored && test "$CASE" != wrong-production || return 1
+    echo restored >"$OUT/restored.txt"
+    if [[ $CASE = previous-intent ]]; then echo previous >"$OUT/restore.intent"; fi
+}
+sync() {
+    if [[ $1 = "$OUT/restore.intent" ]]; then
+        for path; do [[ -e $path ]] || return 95; done
+        [[ ! -e $OUT/restore.txt && -s $OUT/restore.intent ]] || return 96
+        [[ $CASE != intent-sync-error ]] || return 97
+    fi
+}
 oob() {
     [[ $3 = reboot && $4 = "$RAM" && $5 = "$TOKEN" && $6 = "$arm_sha" ]] || return 90
     [[ $(head -1 "$ramdir/arm.receipt") = "$RAM $TOKEN $arm_sha" ]] || return 91
@@ -326,6 +337,7 @@ class Runner(unittest.TestCase):
             (5, 'ASRLDB', ['no-go', 'duplicate-go', 'stale-go', 'request-error']),
             (1, 'ASRL', ['wrong-production', 'wrong-uuid', 'wrong-token', 'bad-crc',
                           'late-backup', 'drift-gpt', 'drift-tail', 'drift-serial']),
+            (1, 'ASRL', ['previous-intent']), (97, 'ASRL', ['intent-sync-error']),
             (8, 'ASRLD', ['dd-error']), (1, 'ASRLD', ['readback']),
             (1, 'ASRLDB', ['observer-readback'])]
         for rc, events, names in cases:
@@ -338,6 +350,16 @@ class Runner(unittest.TestCase):
                     self.assertEqual((proc.returncode, actual), (rc, events), proc.stdout)
                     self.assertEqual((out / 'STOP.txt').exists(), rc != 0)
                     self.assertEqual('transaction complete' in proc.stdout, not rc)
+                    if name == 'previous-intent':
+                        self.assertEqual((out / 'restore.intent').read_text(), 'previous\n')
+                    if name in ('previous-intent', 'intent-sync-error'):
+                        self.assertFalse((out / 'restore.txt').exists())
+                    if 'D' in actual:
+                        self.assertEqual((out / 'restore.intent').read_text().split(),
+                                         [A['PROD'], A['RAM'], A['TOKEN'], r.digest(out / 'rollback.txt'),
+                                          r.digest(out / 'arm.bin'), r.digest(out / 'line.bin')])
+                    if 'S' in actual:
+                        self.assertTrue((out / 'arm.receipt').is_file())
                     if 'B' in actual:
                         self.assertEqual(r.digest(tmp / 'dev/sda15'), r.digest(out / 'part.backup.img'))
                     if 'R' in actual:
@@ -461,17 +483,24 @@ def private_control(tmp, label, n):
         put(d / 'gpt0-backup.bin', f.read())
     (d / 'part.backup.img').hardlink_to(tmp / 'dev/sda15')
     put(d / 'sector', b'original' * 512)
-    put(d / 'guard.sh', r.storage().split("<<'GUARD'\n")[1].split('\nGUARD\n')[0] + '\n')
+    put(d / 'guard.sh', r.guard_source())
     full = r.digest(d / 'part.backup.img')
+    put(d / 'part.orig.sha256', full + '\n')
     put(d / 'post-arm.txt', r.digest(d / 'part.backup.img', r.SIZE, arm) + '  -\n')
     current = r.digest(d / 'part.backup.img', r.SIZE, line)
     put(d / 'restore.txt', f'pre_restore_expected={current}\nreadback={full} expected={full}\n')
     header = [f'# prod={r.PROD} slot=_b boot={pre} serial_sha256={r.sha(b"TESTONLY")} challenge={token}',
-              '# geometry', f'# /dev/sda15 8:15 15 64 {r.SIZE} /dev/sda {disk.stat().st_size} 4096',
-              '# disk_guid= 47474747-4747-4747-4747-474747474747 partuuid= 50505050-5050-5050-5050-505050505050']
+              '# pstoredump: path dev_t number start_LBA bytes disk disk_bytes LBA_bytes',
+              f'# /dev/sda15 8:15 15 64 {r.SIZE} /dev/sda {disk.stat().st_size} 4096',
+              '# disk_guid= 47474747-4747-4747-4747-474747474747 partuuid= 50505050-5050-5050-5050-505050505050',
+              '# Only on verified same production device, GPT and matching tail: restore',
+              '# part.backup.img[0:4096] (sector) to /dev/sda15 offset 0, fsync, verify full SHA.',
+              '# Otherwise STOP, retain this directory, notify operator. Never rewrite GPT.']
     hashes = [f'{r.digest(d / k)}  {k}' for k in ('part.backup.img', 'sector', 'gpt0-primary.bin',
                                                 'gpt0-backup.bin', 'guard.sh')]
     put(d / 'rollback.txt', '\n'.join(header + hashes) + '\n')
+    plan = r.digest(d / 'rollback.txt')
+    put(d / 'restore.intent', f'{prod} {ram} {token} {plan} {r.sha(arm)} {r.sha(line)}\n')
     window = (d / 'window.txt').read_text().splitlines()[:-1]
     text = '\n'.join(window) + '\n'
     put(d / 'window.txt', text.replace(row['backup']['plan'], r.digest(d / 'rollback.txt')).replace(
@@ -543,7 +572,8 @@ class Export(unittest.TestCase):
                 r.close_round(d, 'TESTONLY', release=True)
         r.h.pair(tmp)
         for key in ('input.txt', 'port.txt', 'arm.receipt', 'post-arm.txt', 'request-status.txt',
-                    'go.ns', 'final.txt', 'restore.txt', 'gpt0-backup.bin', 'sector', 'guard.sh'):
+                    'go.ns', 'final.txt', 'restore.txt', 'gpt0-backup.bin', 'sector', 'guard.sh',
+                    'part.orig.sha256', 'restore.intent'):
             p = d / key
             original = p.read_bytes()
             p.write_bytes(b'X' + original[1:])

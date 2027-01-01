@@ -133,14 +133,18 @@ def healthy_ram(root, ram, uts):
             'healthy single-port RAM gate')
 
 
+def control_route(line, pre):
+    route = re.fullmatch(r'OOB host=(\S+) target=wlan0 boot=(\S+) NCM=cdc_ncm port=(\d+-\d+(?:\.\d+)*)', line)
+    require(route and route[2] == pre, 'control production route')
+    return route[1], route[3]
+
+
 def healthy_baseline(root, pre, ram, prod, uts, *, final_link=False):
     """Shared evidence checks. Callers pin UTS/IDs; no device commands or retry path."""
     healthy_ram(root, ram, uts)
     window = (root / 'window.txt').read_text().splitlines()
     routes = [s for s in window if s.startswith('OOB ')]
-    route = re.fullmatch(r'OOB host=(\S+) target=wlan0 boot=(\S+) NCM=cdc_ncm port=(\d+-\d+(?:\.\d+)*)',
-                         routes[0] if routes else '')
-    require(route and route[2] == pre, 'control production route')
+    nic, port = control_route(routes[0] if routes else '', pre)
     sequence = [ram, ram] + ([prod] if final_link else [])
     require(routes[1:] == [routes[0].replace('boot=' + pre, 'boot=' + boot) for boot in sequence],
             'control route or port')
@@ -150,7 +154,7 @@ def healthy_baseline(root, pre, ram, prod, uts, *, final_link=False):
     ordered = [routes[0], boots[0], routes[1]]
     numbers, scripts = [], set()
     for gen, name in enumerate(ROUNDS):
-        first, last, script, records = probe_receipts(root / name, gen, ram, uts, route[3])
+        first, last, script, records = probe_receipts(root / name, gen, ram, uts, port)
         require(not gen or first == numbers[-1], 'devnum discontinuity')
         numbers.append(last)
         scripts.add(script)
@@ -162,7 +166,7 @@ def healthy_baseline(root, pre, ram, prod, uts, *, final_link=False):
     actual = [s for s in window if re.search(r'^OOB |^NCM SSH boot=|^\S+ (?:mode=|SNAP final |NCM SSH same boot=)'
                                              r'|^control NCM |^normal reboot SSH ', s)]
     require(actual == ordered, 'control window order or identity')
-    return (route[1], route[3], scripts.pop()), ordered
+    return (nic, port, scripts.pop()), ordered
 
 
 def wlan_control(root):

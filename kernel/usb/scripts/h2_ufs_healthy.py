@@ -44,9 +44,18 @@ def inputs():
             with path.open() as stream:
                 for row in csv.DictReader(stream, delimiter='\t'):
                     excluded.update(row[k] for k in ('boot', 'challenge', 'writer_boot', 'rescue_boot') if k in row)
+    # Include earlier stand-alone UFS guests and the interrupted hardware
+    # window, not just successful controls or JSON records with a rescue.
+    forensic = A4['FORENSIC']
+    late = forensic / 'h2-c1-ufs-late-20261231'
+    for path in (A3['ART'] / 'dwc3-v19-h2-c1-a4-c-20270101/inspection-qemu.txt',
+                 forensic / 'h2-c1-ufs-acm-20270101/pilot.txt',
+                 forensic / 'h2-c1-ufs-late-20270101/late-qemu.txt',
+                 *late.glob('qemu/*/run.json'), *late.glob('device*/window.txt')):
+        excluded.update(re.findall(r'\b[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\b', path.read_text()))
     # An absent archive must not silently shrink the exclusion set.
     need(sha('\n'.join(sorted(excluded)).encode()) ==
-         '33937c7c20bb62ffde956dea28fae65437827c43ba0d506ec382c0972df7614c', 'historical ID set')
+         '89cec2487882d797453387a0237646afba6b884d7c8164f94e29ead93d029595', 'historical ID set')
     d = ART / 'h2-c1-a44-ufs2-20270101'
     files = checksums(pinned(d / 'bundle.sha256', V2['manifest']))
     pinned(d / 'h2.sha256', files['h2.sha256'])

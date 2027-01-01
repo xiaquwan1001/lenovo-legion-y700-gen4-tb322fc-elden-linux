@@ -7,12 +7,14 @@ import io
 import json
 from pathlib import Path
 import re
+from string import Template
 import subprocess
 import sys
 import time
 import uuid
 
 import h2_ufs_healthy as h
+import h2_ufs_inspection as inspection
 from h2_ufs_bundle import need, pinned, sha
 
 HERE, V2, UTS = h.HERE, h.V2, h.UTS
@@ -142,10 +144,7 @@ def baseline(d, pre, token, port, nic, serial):
              old[1][2:4] == (digest(d / 'sampler'), digest(d / 'drain')), 'C0 probes or link')
 
 
-def prior(d, pre, ram, token, port, serial):
-    files, excluded, _ = inputs(d)
-    ids = {identity(x) for x in (pre, ram, token)}
-    need(len(ids) == 3 and ids.isdisjoint(excluded), 'historical or repeated ID')
+def ram_cmdline(d, serial):
     cmd = (d / 'ram-cmdline.txt').read_text()
     prefix = h.A4['CMD'] + (' ' + h.A4['IGNORE'] if d.name == 'C1' else '')
     tail = cmd[len(prefix):]
@@ -155,6 +154,14 @@ def prior(d, pre, ram, token, port, serial):
     need(re.fullmatch('[a-zA-Z0-9]{8}', serial) and
          [x for x in tail.split() if x.startswith('androidboot.serialno=')] == ['androidboot.serialno=' + serial],
          'RAM serial identity')
+    return tail
+
+
+def prior(d, pre, ram, token, port, serial):
+    files, excluded, _ = inputs(d)
+    ids = {identity(x) for x in (pre, ram, token)}
+    need(len(ids) == 3 and ids.isdisjoint(excluded), 'historical or repeated ID')
+    tail = ram_cmdline(d, serial)
     if d.name == 'C1':
         a = previous(d, serial, files)
         need(pre == a[0][2] and ids.intersection(a[0]) == {pre}, 'C0 chain')
@@ -181,32 +188,46 @@ def timing(d, ram, token, prod):
             f'go_ns={ack} return_ns={end}\n')
 
 
+def guard_source():
+    return storage().split("<<'GUARD'\n")[1].split('\nGUARD\n')[0] + '\n'
+
+
 def backup(d, pre, token, serial):
-    plan = (d / 'rollback.txt').read_text().splitlines()
+    # sha256sum -c ignores comments, including the *entire* rollback scope.
+    # Reconstruct those lines from the pinned producer, never from the plan.
+    need(re.fullmatch('[a-zA-Z0-9]{8}', serial) and identity(pre) != identity(token), 'backup identity')
     device = sha(serial.encode())
-    need(plan[0] == f'# prod={PROD} slot=_b boot={pre} serial_sha256={device} challenge={token}',
-         'foreign plan')
-    match = re.fullmatch(r'# /dev/sda([1-9]\d*) \d+:\d+ \1 \d+ 125829120 /dev/sda (\d+) 4096', plan[2])
+    plan = d / 'rollback.txt'
+    need(not plan.is_symlink() and plan.is_file() and plan.stat().st_size <= 2048, 'rollback file')
+    raw = plan.read_bytes()
+    geometry = raw.decode('ascii').splitlines()[2]
+    match = re.fullmatch(r'# /dev/sda([1-9]\d*) \d+:\d+ \1 \d+ 125829120 /dev/sda ([1-9]\d{7,13}) 4096', geometry)
     need(match and int(match[2]) % 4096 == 0, 'geometry')
-    original = d / 'part.backup.img'
-    with original.open('rb') as f:
-        need(f.read(4096) == (d / 'sector').read_bytes(), 'wrong original sector')
+    guard = guard_source().encode()
     fields = {'full': ('part.backup.img', SIZE), 'sector': ('sector', 4096),
-              'primary': ('gpt0-primary.bin', 6 * 4096), 'secondary': ('gpt0-backup.bin', 5 * 4096),
-              'helper': ('guard.sh', None)}
+              'primary': ('gpt0-primary.bin', 6 * 4096), 'secondary': ('gpt0-backup.bin', 5 * 4096)}
     hashes = {k: digest(d / name, size) for k, (name, size) in fields.items()}
-    need([line for line in plan if not line.startswith('#')] ==
-         [f'{hashes[k]}  {name}' for k, (name, _) in fields.items()], 'backup hashes')
-    need((d / 'guard.sh').read_text() == storage().split("<<'GUARD'\n")[1].split('\nGUARD\n')[0] + '\n',
-         'storage helper')
-    # Recheck CRC, GUID, geometry and both partition arrays with the same
-    # pinned verifier. Neither the recovery plan nor export is executable.
-    body = storage().split("<<'PY'\n", 1)[1].split('\nPY\n', 1)[0]
-    guids = subprocess.check_output([sys.executable, '-I', '-c', body, d, plan[2][2:]], text=True)
-    need(plan[3] == '# ' + guids.strip(), 'GPT identity')
-    del hashes['helper']
-    result = dict(hashes, pre=pre, challenge=token, device=device, geometry=sha(plan[2].encode()),
-                  target='sda:pstoredump:0:125829120:4096', plan=digest(d / 'rollback.txt'))
+    need(digest(d / 'guard.sh', len(guard)) == sha(guard), 'storage helper')
+    need(digest(d / 'part.orig.sha256', 65) == sha((hashes['full'] + '\n').encode()), 'original digest')
+    with (d / 'part.backup.img').open('rb') as f:
+        need(f.read(4096) == (d / 'sector').read_bytes(), 'wrong original sector')
+    # Recheck CRC, GUID, geometry and both arrays before expanding the trusted
+    # template. No shell evaluation or code from the evidence directory.
+    src = storage()
+    body = src.split("<<'PY'\n", 1)[1].split('\nPY\n', 1)[0]
+    try:
+        guids = subprocess.check_output([sys.executable, '-I', '-c', body, d, geometry[2:]],
+                                        text=True, stderr=subprocess.PIPE)
+    except subprocess.CalledProcessError:
+        raise ValueError('GPT identity') from None
+    template = src.split('cat >"$OUT/rollback.txt" <<EOF\n')[1].split('\nEOF\n')[0] + '\n'
+    expected = Template(template).substitute(
+        PROD=PROD, old=pre, fingerprint=device, CHALLENGE=token, geometry=geometry[2:],
+        guids=guids.strip(), part=geometry.split()[1], original=hashes['full'], sector_sha=hashes['sector'],
+        primary=hashes['primary'], secondary=hashes['secondary'], helper_sha=sha(guard))
+    need(raw == expected.encode(), 'rollback scope or hashes')
+    result = dict(hashes, pre=pre, challenge=token, device=device, geometry=sha(geometry.encode()),
+                  target='sda:pstoredump:0:125829120:4096', plan=sha(raw))
     if d.name == 'C1':
         old = h.A4['load'](d.parent / 'C0/control.json')['backup']
         need(all(old[k] == result[k] for k in (*hashes, 'device', 'geometry', 'target')) and
@@ -214,10 +235,122 @@ def backup(d, pre, token, serial):
     return result
 
 
+def safe_tree(d):
+    need(not d.is_symlink() and d.is_dir() and
+         all(not p.is_symlink() and (p.is_file() or p.is_dir()) for p in d.rglob('*')),
+         'unsafe private evidence')
+
+
+def arm_data(d, ram, token):
+    arm = (d / 'arm.bin').read_bytes()
+    need(len(arm) == 512 and (d / 'arm.receipt').read_text() == f'{ram} {token} {sha(arm)}\n', 'ARM receipt')
+    post_arm = digest(d / 'part.backup.img', SIZE, arm)
+    need((d / 'post-arm.txt').read_text() == f'{post_arm}  -\n', 'post-ARM partition')
+    return arm
+
+
+def inspection_window(d, files, boot, saved, ram):
+    """The runner syncs this prefix before ARM, not the probe directories."""
+    pre, token = saved['pre'], saved['challenge']
+    rows = (d / 'window.txt').read_text().splitlines()
+    need(len(rows) >= 16, 'truncated pre-write history')
+    nic, port = h.C1['control_route'](rows[1], pre)
+    route = rows[1].replace('boot=' + pre, 'boot=' + ram)
+    transition = re.fullmatch(rf'NCM SSH boot={ram} after (\d+) s', rows[5])
+    need(transition and int(transition[1]) <= 190 and rows[:7] == [
+        f'LEASE critical bridge=held boot={pre}', rows[1], f'BACKUP {pre} {token} {saved["plan"]}',
+        f'MODULES {UTS} 1516/1516 {files["h2.sha256"]}', f'BOOT {d.name} {boot}', rows[5], route],
+        'pre-write identity')
+    # Check the IDs retained in the journal, not the health of the probes.
+    pos = 7
+    for gen, label in enumerate(h.C1['ROUNDS']):
+        mode = label.removesuffix('1')
+        need(re.fullmatch(rf'\S+ mode={mode} boot={ram} lock=1 port={re.escape(port)}', rows[pos]), 'probe boot')
+        pos += 1
+        if gen:
+            need(re.fullmatch(rf'\S+ SNAP final .+ state=idle owner=0 gen={gen} error=0 role_lost=0 .+ udc=configured',
+                              rows[pos]), 'probe return')
+            pos += 1
+        need(re.fullmatch(rf'\S+ NCM SSH same boot={ram}', rows[pos]), 'probe link')
+        pos += 1
+    need(rows[pos] == f'WITNESS {files["h2_blk_late.ko"]}' and
+         not any(s.startswith('RELEASE ') for s in rows), 'witness order or released round')
+    return (nic, port), route, rows[pos+1:]
+
+
+def interrupted_events(events, route, ram, prod, token, arm, line):
+    # A killed writer may have reported only a prefix. GO can be absent and
+    # SSH can fail even if the device rebooted. Do not infer either from LINE.
+    expected = [f'ARM {ram} {token} {sha(arm)}', 'PASS trace armed', 'PASS sampler armed', re.escape(route),
+                f'control NCM online boot={ram} reboot_via=wlan0', rf'request=\S+ boot={ram} via=wlan0 challenge={token}']
+    go = f'GO {ram} {token} wlan0'
+    if go in events:
+        expected.append(go)
+    expected += [r'normal reboot SSH rc=\d+', rf'NCM SSH boot={prod} after (?:\d|[1-9]\d|1[0-8]\d|190) s']
+    if go in events and 'normal reboot SSH rc=0' in events:
+        expected.append(f'AUTO {prod}')
+    if line is not None:
+        expected.append(f'LINE {ram} {token} {sha(line)}')
+    need(0 < len(events) <= len(expected) and all(re.fullmatch(pattern, actual)
+         for pattern, actual in zip(expected, events)), 'conflicting interrupted events')
+
+
+def inspect(d, snapshot, serial, prod, plan_sha):
+    """Independent storage-only review. STOP is expected; never resume the round."""
+    need(d.name in ('C0', 'C1'), 'unknown arm')
+    safe_tree(d)
+    snapshot = Path(snapshot)
+    safe_tree(snapshot)
+    need(not snapshot.resolve().is_relative_to(d.resolve()) and
+         {p.name for p in snapshot.iterdir()} == {'restored.txt', 'inspection.bin'}, 'inspection inputs')
+    need(not (d / 'control.json').exists(), 'not an interrupted round')
+    # A killed host may have left no STOP.txt. Never evaluate the incomplete
+    # directory via close_round, and never trust its own copy of the plan hash.
+    need(digest(d / 'rollback.txt') == plan_sha, 'different plan')
+    files, excluded = h.inputs()
+    pre = identity(h.C1['gate'](d, 'pre'))
+    ram = identity(h.A3['one'](r'^boot_id=(\S+)$', (d / 'ram.txt').read_text(), 'ram'))
+    token = identity((d / 'challenge.txt').read_text().strip())
+    ids = {pre, ram, token, identity(prod)}
+    need(len(ids) == 4 and ids.isdisjoint(excluded), 'historical or repeated ID')
+    gate(snapshot, 'restored', prod, token)
+    if (d / 'restored.txt').exists():
+        gate(d, 'restored', prod, token)
+    for stage, boot_id in [('pre', pre), ('post', pre), ('ram', ram)]:
+        gate(d, stage, boot_id, token)
+    tail = ram_cmdline(d, serial)
+    if d.name == 'C1':
+        old = previous(d, serial, files)
+        need(pre == old[0][2] and ids.intersection(old[0]) == {pre} and tail == old[1][0], 'C0 chain')
+    boot = files[V2['boot']] if d.name == 'C0' else V2['candidate']
+    need((d / 'input.txt').read_text() == f'{UTS} {boot} {V2["image"]} {V2["manifest"]}\n', 'bundle')
+    saved = backup(d, pre, token, serial)
+    need(saved['plan'] == plan_sha, 'changed plan')
+    link, route, events = inspection_window(d, files, boot, saved, ram)
+    if d.name == 'C1':
+        need(link == old[1][-3:-1], 'C0 chain: changed link')
+    current, slot = inspection.capture(snapshot / 'inspection.bin', prod, saved)
+    need(current == digest(d / 'part.backup.img', SIZE, slot), 'changed partition outside slot')
+    if current == saved['full']:
+        # Includes an interrupted restore with a lost ACK. Not proof that a
+        # restore was performed (or that there was a write in the first place).
+        return 'ORIGINAL'
+    need(not any((d / k).exists() for k in ('restore.intent', 'restore.txt')) and
+         not any(s.startswith('RESTORE ') for s in events), 'possible previous restore attempt')
+    arm = arm_data(d, ram, token)
+    state = inspection.classify(slot, arm, ram, token)
+    line = None
+    if (d / 'line.bin').exists():
+        need((d / 'line.bin').read_bytes() == slot, 'changed since production capture')
+        if state == 'STRICT-LINE':
+            line = slot
+    interrupted_events(events, route, ram, prod, token, arm, line)
+    return state
+
+
 def assemble(d, serial):
     files, excluded, boot = inputs(d)
-    need(d.is_dir() and all(not p.is_symlink() and (p.is_file() or p.is_dir()) for p in d.rglob('*')),
-         'unsafe private evidence')
+    safe_tree(d)
     pre, prod = (h.C1['gate'](d, k) for k in ('pre', 'restored'))
     ram = h.A3['one'](r'^boot_id=(\S+)$', (d / 'ram.txt').read_text(), 'ram')
     token = identity((d / 'challenge.txt').read_text().strip())
@@ -234,12 +367,11 @@ def assemble(d, serial):
     qemu(d)
     saved = backup(d, pre, token, serial)
     full = saved['full']
-    arm, line = ((d / (k + '.bin')).read_bytes() for k in ('arm', 'line'))
-    need(len(arm) == len(line) == 512, 'frame size')
-    need((d / 'arm.receipt').read_text() == f'{ram} {token} {sha(arm)}\n' and
-         (d / 'request-status.txt').read_text() == 'ssh=0 go=0\n', 'device receipt / request status')
-    post_arm = digest(d / 'part.backup.img', SIZE, arm)
-    need((d / 'post-arm.txt').read_text() == f'{post_arm}  -\n', 'post-ARM partition')
+    arm = arm_data(d, ram, token)
+    line = (d / 'line.bin').read_bytes()
+    need(len(line) == 512 and (d / 'request-status.txt').read_text() == 'ssh=0 go=0\n', 'request status')
+    intent = f'{prod} {ram} {token} {saved["plan"]} {sha(arm)} {sha(line)}\n'
+    need((d / 'restore.intent').read_text() == intent, 'restore intent')
     current = digest(d / 'part.backup.img', SIZE, line)
     need((d / 'restore.txt').read_text() == f'pre_restore_expected={current}\nreadback={full} expected={full}\n',
          'full restore receipt')
@@ -284,6 +416,8 @@ def main(args):
     d = Path(path)
     if mode == 'storage':
         sys.stdout.write(storage())
+    elif mode == 'inspection-script':
+        sys.stdout.write(inspection.script(guard_source(), PROD))
     elif mode == 'pins':
         files, _, boot = inputs(d)
         print(UTS, boot, V2['image'], V2['manifest'])
@@ -303,6 +437,9 @@ def main(args):
         prior(d, *rest)
     elif mode == 'backup':
         backup(d, *rest)
+    elif mode == 'inspect':
+        result = inspect(d, *rest)
+        sys.exit(f'VETO: snapshot={result}; offline only, no write, retry or control verdict')
     elif mode == 'go':
         receive_go(d, *rest, sys.stdin.buffer)
     elif mode == 'timing':

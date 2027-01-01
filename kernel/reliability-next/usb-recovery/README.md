@@ -12,7 +12,7 @@
 | [H2-C1 UFS 跨启动恢复 A4.6](reports/h2-c1-ufs-recovery-20270101.md) | QEMU 两组各 4/4：正常与中断后恢复、相邻或末字节变化时零写入；未上机 |
 | [H2-C1 UFS2 健康对照 A4.7](reports/h2-c1-ufs-healthy-20270101.md) | 旧核两轮回放一致，16/16 冲突拒收；UFS2 仅合成配对，真机 0/2 |
 | [H2-C1 QEMU ACM 断开与重绑 A4.8](../../../forensic/reports/h2-c1-ufs-acm-20270101.md) | 5 个客体 4 个复位、1 个截止仍为 ARM；重绑后仍见 Plymouth 超时。每种情形仅 1 次，真机根因未证实 |
-| [H2-C1 UFS2 健康单轮 A4.C](../../usb/reports/dwc3-v19-h2-c1-a4-c-device-20270101.md) | 生产只读预检 1 次，C0 写前停线；两臂仅主机准备，独立复核拒收 20/20 个反例，真机健康对照 0/2 |
+| [H2-C1 UFS2 健康单轮 A4.C](../../usb/reports/dwc3-v19-h2-c1-a4-c-device-20270101.md) | 生产只读预检 1 次，C0 写前停线；新版 QEMU 中断检查 6/6 无写入，真机健康对照 0/2，同机恢复未证实 |
 | [Held-C VBUS 反例](reports/dwc3-v19-h2-held-c-20261229.md) | 单口注入下 VBUS 撤销与通知合并的反例 |
 | [DD 模型（12-30）](reports/dwc3-v19-h2-dd-model-20261230.md) | 58 例 DD 轨迹检查，保留 S1 重叠拒绝 |
 | [普通断开对照](reports/dwc3-v19-h2-single-20261229.md) | 12 次单伙伴实机停机与重启 |
