@@ -4,7 +4,7 @@
 
 ## 操作边界与工作树
 
-- [无人值守上机边界](unattended-device-decision-20261231.md) · [人工设备批次](human-device-batches-20261226.md)
+- [真机派发与无人值守上机边界](unattended-device-decision-20261231.md) · [人工设备批次](human-device-batches-20261226.md)
 - [仓库精简、保留决策与工作树整合](repo-slim-audit-20261230.md) · [主题拆分依据](reorg-topic-split-coarse-20261226.md) · [重构后门禁与路径核对](local-gates-reorg-20261226.md)
 - 待办清理快照：[ATL、输入法、游戏和容器](todo-cleanup-atl-ime-gaming-droidloom-20261226.md) · [内核、桌面与平台](todo-cleanup-kernel-phosh-platform-20261226.md)
 
@@ -13,7 +13,7 @@
 - [夹具平台方案](fixture-test-platform-plan-20261226.md) · [首轮设备验证](fixture-platform-device-20261226.md) · [功能注册表](feature-registry-20261219.md)
 - [Android 与 UEFI/GRUB 只读预检](device-batch-android-uefi-20261226.md) · [D1 写盘尝试与切回 Android](device-d1-ondevice-20261226.md)
 - [ATL !383、GTK !10837 与 droid-juicer !46 设备核对](device-tests-atl-gtk-misc-20261226.md) · [droid-juicer !46 源码语义](droid-juicer-46-source-audit-20261226.md)
-- [1 月 1 日跨主题进度、七项派单与待测顺序](experiments-review-20261224.md) · [12 月 23 日上游跟进](upstream-followup-20261223.md)
+- [1 月 1 日跨主题进度、真机派单与待测顺序](experiments-review-20261224.md) · [12 月 23 日上游跟进](upstream-followup-20261223.md)
 
 ## 恢复与故障调查
 
