@@ -24,7 +24,7 @@
 ### 本批追加收尾（不改变签收）
 
 - **S2 / B14**： [Stevia S2 逐行复核](../../phosh/stevia/reports/stevia-pending-20270101.md)保留 3/10 超时及归属未证实；[H2-C1 B14](../../forensic/reports/h2-c1-early-file-20270101.md)真机可归属组为 0，未上机、未部署。
-- **D02 真机只读前置**：[生产清点](../../kernel/daily-next/display-input/reports/d02-production-20270101.md)为 4/4 工具、1 render、1 DSI、1 背光、1 SPI 触摸，前后同 boot Off/4；[会话探针](../../kernel/daily-next/display-input/reports/d02-dpms-20270101.md) `--check-session` 1/1，未发 `SetActive`。两者均不改变 D02 日用签收，20 轮灭亮仍 0/20。
+- **D02 真机只读前置**：[生产清点](../../kernel/daily-next/display-input/reports/d02-production-20270101.md)为 4/4 工具、1 render、1 DSI、1 背光、1 SPI 触摸，前后同 boot Off/4；[会话探针](../../kernel/daily-next/display-input/reports/d02-dpms-20270101.md) `--check-session` 1/1，未发 `SetActive`。两者均不改变 D02 日用签收，20 轮灭亮仍 0/20。另做[采集到验收隔离回归](../../kernel/daily-next/display-input/reports/d02-dpms-20270101.md#从采集到验收) 26/26、消费端 67/67；H09 仍用桩，单次 SSH 时限 90 秒短于 160 秒固定等待。
 - **P10 真机只读复核**：[逐包与 OSK 报告](../../phosh/shell/reports/phosh-packages-device-20270101.md)为 41 项中 29 项在机、9 项有候选、3 项无本地 policy；Stevia 单进程在役但文件校验与包清单不符，无 divert/hold，升级覆盖风险未解；未安装、卸载、升级或调屏。
 
 

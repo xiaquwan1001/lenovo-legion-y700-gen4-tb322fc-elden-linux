@@ -10,9 +10,17 @@
 # 用法（设备上）：g1-22-dpms-test.sh [cycles | --check-session]
 # --check-session 只读 GetActive 与节点，不发 SetActive（包括收尾）。
 # 输出：KEY=VALUE 行，便于主机侧解析。
+# --d02 仅供同卡采集器调用；未匹配指定启动、面板与亮屏起点时不请求调屏。
 set -u
-[ "$#" -le 1 ] || exit 2
 CYCLES=${1-5}
+d02=no
+if [ "$CYCLES" = --d02 ]; then
+	[ "$#" = 5 ] || exit 2
+	d02=yes CYCLES=20
+	want_uts=$2 want_boot=$3 want_dsi=$4 want_bl=$5
+else
+	[ "$#" -le 1 ] || exit 2
+fi
 case $CYCLES in
 	--check-session) ;;
 	''|0*|*[!0-9]*) exit 2 ;;
@@ -25,12 +33,15 @@ echo "BOOT_ID=$BOOT"
 echo "UPTIME_BEFORE=$(cut -d' ' -f1 /proc/uptime)"
 
 # 沿用最后匹配的 DSI，限 connected；固定完整目录，不能跨卡或临时借别的读数。
-DSI='' BL=''
+DSI='' BL='' panels=0 lights=0
 for d in /sys/class/drm/card*-DSI-*; do
-	[ "$(cat "$d/status" 2>/dev/null)" = connected ] && DSI=$d
+	[ "$(cat "$d/status" 2>/dev/null)" = connected ] || continue
+	DSI=$d panels=$((panels + 1))
 done
 for d in /sys/class/backlight/*; do
-	[ -d "$d" ] && { BL=$d; break; }
+	[ -d "$d" ] || continue
+	[ -n "$BL" ] || BL=$d
+	lights=$((lights + 1))
 done
 connector=${DSI##*/}
 echo "CONN=${connector#card*-}"
@@ -87,16 +98,43 @@ if [ "$CYCLES" = --check-session ]; then
 	echo "GET_ACTIVE=$active"
 	exit 0
 fi
+if [ "$d02" = yes ]; then
+	[ "$OUT" = "$want_uts" ] && [ "$BOOT" = "$want_boot" ] &&
+		[ "$panels/$lights" = 1/1 ] && [ "$connector" = "$want_dsi" ] &&
+		[ "${BL##*/}" = "$want_bl" ] && [ "$active" = '(false,)' ] &&
+		[ "$DPMS/$BL_POWER" = On/0 ] || exit 3
+fi
 ss() { saver SetActive "$1" >/dev/null 2>&1; }
 # 首个失败保留到收尾之后；请求 rc 与读回分别判断。
 result=0
 fail() { [ "$result" -ne 0 ] || result=$1; }
 off_now() { [ "$DPMS" = Off ] && [ "$BL_POWER" = 4 ]; }
 
-cnt() { dmesg 2>/dev/null | grep -cE "$1"; }
-echo "BASE_VBLANK=$(cnt 'vblank timeout')"
-echo "BASE_PPM=$(cnt 'PPM init failed')"
-echo "BASE_DPU_WAIT=$(cnt 'wait for commit done returned -110')"
+# POSIX sh 没有 pipefail。先核 dmesg 本身的返回码，再从同一份非空快照计三项。
+counts() {
+	ring=$(dmesg --color=never) || return "$?"
+	[ -n "$ring" ] || return 4
+	printf '%s\n' "$ring" | awk -v tag="$1" '
+		/vblank timeout/ { v++ }
+		/PPM init failed/ { p++ }
+		/wait for commit done returned -110/ { w++ }
+		END {
+			print tag "_VBLANK=" v+0
+			print tag "_PPM=" p+0
+			print tag "_DPU_WAIT=" w+0
+		}'
+}
+counts BASE || exit "$?"
+if [ "$d02" = yes ]; then
+	sample
+	[ "$DPMS/$BL_POWER" = On/0 ] && [ "$(cat "$DSI/status")" = connected ] || exit 3
+fi
+
+# 中断后不再唤醒或开下一轮，只走同一会话的一次收尾。保留更早的请求错误。
+cancelled=0
+trap 'cancelled=1; fail 129' HUP
+trap 'cancelled=1; fail 130' INT
+trap 'cancelled=1; fail 143' TERM
 
 # 缺基线不做循环；已开始的一对采完两端，失败不再开下一轮。
 [ "$DPMS" != na ] && [ "$BL_POWER" != na ] || fail 1
@@ -104,17 +142,20 @@ i=1
 while [ "$result" -eq 0 ] && [ "$i" -le "$CYCLES" ]; do
 	ss true; off_rc=$?
 	[ "$off_rc" -eq 0 ] || fail "$off_rc"
+	[ "$cancelled" = 0 ] || break
 	sleep 5 || fail "$?"
 	sample
 	echo "CYCLE_${i}_OFF_RC=$off_rc OFF_DPMS=$DPMS OFF_BL_POWER=$BL_POWER"
 	off_now || fail 1
+	[ "$cancelled" = 0 ] || break
 	ss false; on_rc=$?
 	[ "$on_rc" -eq 0 ] || fail "$on_rc"
+	[ "$cancelled" = 0 ] || break
 	sleep 3 || fail "$?"
 	sample
 	# 唤醒偶尔晚于 3 秒。两量等齐再采信，不补发请求。
 	j=0
-	while [ "$on_rc" = 0 ] && [ "$DPMS/$BL_POWER" != On/0 ] && [ "$j" -lt 8 ]; do
+	while [ "$cancelled" = 0 ] && [ "$on_rc" = 0 ] && [ "$DPMS/$BL_POWER" != On/0 ] && [ "$j" -lt 8 ]; do
 		sleep 0.25 || { fail "$?"; break; }
 		sample
 		j=$((j + 1))
@@ -124,9 +165,7 @@ while [ "$result" -eq 0 ] && [ "$i" -le "$CYCLES" ]; do
 	i=$((i + 1))
 done
 
-echo "AFTER_VBLANK=$(cnt 'vblank timeout')"
-echo "AFTER_PPM=$(cnt 'PPM init failed')"
-echo "AFTER_DPU_WAIT=$(cnt 'wait for commit done returned -110')"
+if [ "$cancelled" = 0 ]; then counts AFTER || fail "$?"; fi
 # 收尾统一屏态终态：DPMS 实验后不得把面板留在亮屏（restore On→Off 基线并读回断言）
 ss true; FINAL_OFF_RC=$?
 [ "$FINAL_OFF_RC" -eq 0 ] || fail "$FINAL_OFF_RC"

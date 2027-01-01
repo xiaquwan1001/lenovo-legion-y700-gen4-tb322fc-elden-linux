@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """仓根离线回归。只在私有临时目录运行改写了绝对路径的副本。"""
 import argparse
+from contextlib import contextmanager
 import os
 from pathlib import Path
 import re
@@ -37,13 +38,13 @@ setpriv() {
             if [ "$CASE" = not-unique ]; then echo "('org.gnome.ScreenSaver',)"; else echo "(':1.42',)"; fi ;;
         'timeout 10 gdbus call --session --dest :1.42 --object-path /org/gnome/ScreenSaver --method org.gnome.ScreenSaver.GetActive')
             echo active >> queries
-            case $CASE in no-active) return 1;; bad-active) echo '()';; check-off) echo '(true,)' ;; *) echo '(false,)' ;; esac ;;
+            case $CASE in no-active) return 1;; bad-active) echo '()';; check-off|active-on) echo '(true,)' ;; *) echo '(false,)' ;; esac ;;
         'timeout 10 gdbus call --session --dest :1.42 --object-path /org/gnome/ScreenSaver --method org.gnome.ScreenSaver.SetActive '*)
             shift; timeout "$@" ;;
         *) return 98 ;;
     esac
 }
-dmesg() { :; }
+dmesg() { echo '[    2.000000] ready'; }
 sleep() {
     if [ "$1:$CASE" = 0.25:late ]; then echo 4 > "$BL_FILE"; fi
     if [ "$1:$CASE" = 0.25:late-wake ]; then echo 0 > "$BL_FILE"; fi
@@ -76,13 +77,20 @@ n=0
 '''
 
 
-def check(source, case, rc, final='Off 4 PASS', *, cycles=1, completed=None, lines=(),
-          preflight=None):
+def remap(source):
+    copy = re.sub(r'/(proc|run|sys)/', r'./\1/', source)
+    if re.search(r'(?<!\.)(?<!\./proc)/(proc|run|sys)/', copy):
+        raise ValueError('unmapped device path')
+    return copy
+
+
+@contextmanager
+def sandbox(case, extra_commands=()):
     with tempfile.TemporaryDirectory(prefix='dpms-') as tmp:
         root = Path(tmp)
         commands = root / 'bin'
         commands.mkdir()
-        for cmd in ('awk', 'basename', 'cat', 'cut', 'grep', 'head', 'sed'):
+        for cmd in ('awk', 'basename', 'cat', 'cut', 'grep', 'head', 'sed', *extra_commands):
             (commands / cmd).symlink_to(shutil.which(cmd, path=os.defpath))
         boot = root / 'proc/sys/kernel/random/boot_id'
         boot.parent.mkdir(parents=True)
@@ -102,20 +110,25 @@ def check(source, case, rc, final='Off 4 PASS', *, cycles=1, completed=None, lin
         if case == 'check-off':
             (root / panel).write_text('Off\n')
             (root / bl).write_text('4\n')
-        if case in ('wrong', 'second-card'):
+        if case in ('wrong', 'second-card', 'two-connected'):
             other = root / 'sys/class/drm/card0-DSI-1'
             other.mkdir()
-            (other / 'status').write_text('disconnected\n')
+            (other / 'status').write_text('connected\n' if case == 'two-connected' else 'disconnected\n')
             (other / 'dpms').write_text('Off\n')
         if case == 'missing':
             (root / panel.with_name('status')).unlink()
+        if case == 'two-lights':
+            (root / 'sys/class/backlight/second').mkdir()
         # No inherited bus/display environment, real process lookup, or PATH fallback.
-        copy = re.sub(r'/(proc|run|sys)/', r'./\1/', source)
-        if re.search(r'(?<!\.)(?<!\./proc)/(proc|run|sys)/', copy):
-            raise ValueError('unmapped device path')
-        (root / 'copy.sh').write_text(STUBS + copy)
-        dest = ':1.42' if 'GetNameOwner' in source else 'org.gnome.ScreenSaver'
-        env = dict(PATH=str(commands), CASE=case, PANEL=str(panel), BL_FILE=str(bl), DEST=dest)
+        yield root, dict(PATH=str(commands), CASE=case, PANEL=str(panel), BL_FILE=str(bl), DEST=':1.42')
+
+
+def check(source, case, rc, final='Off 4 PASS', *, cycles=1, completed=None, lines=(),
+          preflight=None, extra_stubs=''):
+    with sandbox(case) as (root, env):
+        (root / 'copy.sh').write_text(STUBS + extra_stubs + remap(source))
+        if 'GetNameOwner' not in source:
+            env['DEST'] = 'org.gnome.ScreenSaver'
         p = subprocess.run(['/bin/sh', 'copy.sh', str(cycles)], cwd=root, env=env,
                            capture_output=True, text=True, timeout=5)
         calls = (root / 'calls').read_text().splitlines() if (root / 'calls').exists() else []
@@ -138,6 +151,7 @@ def check(source, case, rc, final='Off 4 PASS', *, cycles=1, completed=None, lin
                 any(p.stdout.splitlines().count(line) != 1 for line in want)):
             raise AssertionError((case, p.returncode, calls, p.stdout, p.stderr))
         print(f'{case:14} rc={p.returncode:2} final={final} calls={len(calls)}', *lines)
+        return p
 
 
 def main():

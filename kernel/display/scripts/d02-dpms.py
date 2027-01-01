@@ -34,7 +34,7 @@ def lines(path):
     return data[:-1].split('\n')
 
 
-def probe(path, connector, backlight, rows):
+def probe(path, connector, backlight, rows, expected_uts, expected_boot):
     stream = iter(enumerate(lines(path), 1))
 
     def take(pattern):
@@ -52,9 +52,10 @@ def probe(path, connector, backlight, rows):
     require(re.fullmatch(r'card[0-9]+-DSI-[0-9]+', connector), 'invalid connector')
     require(re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_.:-]*', backlight) and backlight != 'na',
             'invalid backlight')
-    field('UNAME', r'\S+')
+    uts = field('UNAME', r'\S+')
     boot = field('BOOT_ID', BOOT)
     require(int(boot.replace('-', ''), 16), 'empty boot identity')
+    require(uts == expected_uts and boot == expected_boot, 'wrong window identity')
     start = Decimal(field('UPTIME_BEFORE', TIME))
     take('CONN=' + connector.split('-', 1)[1])
     take('DRM_CONNECTOR=' + connector)
@@ -94,7 +95,12 @@ def snapshot(path, phase):
     require(match and body, f'{path.name}: insufficient snapshot evidence')
     uptime = Decimal(match[2])
     record = re.compile(fr'\[ *({TIME})\] +\S.*')
-    for i, line in enumerate(body, 2):
+    for index, line in enumerate(body):
+        # The real D01 rings include isolated blank lines. Retain them in the
+        # exact prefix and line numbers, but never accept arbitrary continuations.
+        if line == '' and 0 < index < len(body) - 1 and body[index - 1] and body[index + 1]:
+            continue
+        i = index + 2
         stamp = record.fullmatch(line)
         require(stamp, f'{path.name}:{i} invalid record')
         if phase == 'BEFORE':
@@ -126,6 +132,8 @@ def difference(root, probe_boot, start, end, base):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('bundle', type=Path, help='probe.log, probe.rc, before.log, after.log')
+    parser.add_argument('--uts', required=True, help='expected kernel release from the window')
+    parser.add_argument('--boot-id', required=True, help='expected boot ID from the window')
     parser.add_argument('--connector', required=True, help='expected full cardN-DSI-M')
     parser.add_argument('--backlight', required=True, help='expected backlight basename')
     parser.add_argument('--out', type=Path, help='new TSV, default BUNDLE/dpms.tsv')
@@ -137,7 +145,8 @@ def main():
         require(len(codes) == 1 and re.fullmatch(UINT, codes[0]) and int(codes[0]) <= 255,
                 'invalid probe.rc')
         rc = codes[0]
-        evidence = probe(root / 'probe.log', args.connector, args.backlight, rows)
+        evidence = probe(root / 'probe.log', args.connector, args.backlight, rows,
+                         args.uts, args.boot_id)
         require(rc == '0', f'probe.rc={rc}')
         difference(root, *evidence)
     except ValueError as exc:

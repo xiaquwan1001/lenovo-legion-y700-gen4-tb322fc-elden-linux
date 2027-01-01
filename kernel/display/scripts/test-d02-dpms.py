@@ -6,7 +6,6 @@ import runpy
 import subprocess
 import sys
 import tempfile
-from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 FIXTURE = runpy.run_path(str(HERE / 'test-g1-22-dpms.py'))
@@ -26,17 +25,7 @@ def capture(case='normal', cycles=20, code=0, **kw):
     now=42
     sleep() { now=$((now + $1)); echo "$now 0" > proc/uptime; }
     '''
-    run = subprocess.run
-    results = []
-
-    def record(*args, **kwargs):
-        results.append(run(*args, **kwargs))
-        return results[-1]
-
-    with patch.dict(check.__globals__, STUBS=FIXTURE['STUBS'] + clock), \
-            patch.object(subprocess, 'run', record):
-        check(FIXTURE['PROBE'].read_text(), case, code, cycles=cycles, **kw)
-    result, = results
+    result = check(FIXTURE['PROBE'].read_text(), case, code, cycles=cycles, extra_stubs=clock, **kw)
     return {'probe.log': result.stdout, 'probe.rc': f'{result.returncode}\n',
             'before.log': BEFORE, 'after.log': AFTER}
 
@@ -53,23 +42,28 @@ def test(label, files, error='', pairs=20):
         for name, value in files.items():
             if value is not None:
                 (root / name).write_text(value, encoding='utf-8')
-        p = subprocess.run([sys.executable, '-IB', HERE / 'd02-dpms.py', root,
-                            '--connector', 'card1-DSI-1', '--backlight', 'panel'],
-                           env={}, capture_output=True, text=True, timeout=5)
-        if p.returncode != int(bool(error)) or error not in p.stderr:
-            raise AssertionError((label, p.returncode, p.stdout, p.stderr))
-        with (root / 'dpms.tsv').open(newline='') as out:
-            rows = list(csv.DictReader(out, delimiter='\t'))
-        verdict = 'REJECT' if error else 'OFFLINE_ONLY'
-        if len(rows) != pairs or any(r['bundle_verdict'] != verdict for r in rows):
-            raise AssertionError((label, rows))
-        for i, row in enumerate(rows, 1):
-            if not error and list(row.values()) != [str(i), 'card1-DSI-1', 'panel', '0', 'Off',
-                                                   '4', '0', 'On', '0', '0', verdict]:
-                raise AssertionError((label, row))
-        if label == 'first-error' and (rows[0]['on_rc'], rows[0]['probe_rc']) != ('17', '17'):
-            raise AssertionError(rows)
-        print(f'{label:20} rc={p.returncode}', p.stderr.strip() or p.stdout.strip())
+        consume(label, root, error, pairs)
+
+
+def consume(label, root, error, pairs):
+    p = subprocess.run([sys.executable, '-IB', HERE / 'd02-dpms.py', root,
+                        '--uts', 'mock', '--boot-id', BOOT,
+                        '--connector', 'card1-DSI-1', '--backlight', 'panel'],
+                       env={}, capture_output=True, text=True, timeout=5)
+    if p.returncode != int(bool(error)) or error not in p.stderr:
+        raise AssertionError((label, p.returncode, p.stdout, p.stderr))
+    with (root / 'dpms.tsv').open(newline='') as out:
+        rows = list(csv.DictReader(out, delimiter='\t'))
+    verdict = 'REJECT' if error else 'OFFLINE_ONLY'
+    if len(rows) != pairs or any(r['bundle_verdict'] != verdict for r in rows):
+        raise AssertionError((label, rows))
+    for i, row in enumerate(rows, 1):
+        if not error and list(row.values()) != [str(i), 'card1-DSI-1', 'panel', '0', 'Off',
+                                               '4', '0', 'On', '0', '0', verdict]:
+            raise AssertionError((label, row))
+    if label == 'first-error' and (rows[0]['on_rc'], rows[0]['probe_rc']) != ('17', '17'):
+        raise AssertionError(rows)
+    print(f'{label:20} rc={p.returncode}', p.stderr.strip() or p.stdout.strip())
 
 
 def main():
@@ -116,7 +110,10 @@ def main():
     test('empty', {**good, 'before.log': ''}, 'before.log')
     test('failed-snapshot', change(good, 'rc=0', 'rc=1', 'after.log'), 'insufficient')
     test('boot', change(good, BOOT, '0' + BOOT[1:], 'after.log'), 'coverage')
-    test('borrowed-probe', change(good, BOOT, '0' + BOOT[1:]), 'coverage')
+    test('borrowed-probe', change(good, BOOT, '0' + BOOT[1:]), 'window identity', 0)
+    test('wrong-uts', change(good, 'UNAME=mock', 'UNAME=other'), 'window identity', 0)
+    test('other-window', {k: v.replace(BOOT, '0' + BOOT[1:]) for k, v in good.items()},
+         'window identity', 0)
     test('unknown-boot', change(good, BOOT, '0' * 8 + '-0000-0000-0000-' + '0' * 12),
          'empty boot identity', 0)
     test('missing-pid', change(good, 'PHOC_PID=234', 'PHOC_PID=none'), 'PHOC_PID', 0)
@@ -126,6 +123,14 @@ def main():
     test('bad-record', change(good, LATE, '???\n', 'after.log'), 'invalid record')
     test('future-record', change(good, '2.000000', '92.000000', 'before.log'), 'future record')
     test('quiet', change(good, LATE, '', 'after.log'))
+    blank = {k: v.replace('failed\n[', 'failed\n\n[') for k, v in good.items()}
+    test('blank-between', blank)
+    test('blank-removed', {**blank, 'after.log': AFTER}, 'prefix')
+    test('blank-then-error', change(blank, 'normal', 'vblank', 'after.log'), 'review after.log:5')
+    for label, body in [('leading', '\n' + OLD), ('trailing', OLD + '\n'), ('only', '\n'),
+                        ('consecutive', OLD.replace('failed\n', 'failed\n\n\n')),
+                        ('spaces', OLD.replace('failed\n', 'failed\n   \n'))]:
+        test('blank-' + label, change(good, OLD, body, 'before.log'), 'invalid record')
     # Same pre-existing errors in both snapshots are not new. Probe must agree.
     old = {k: v.replace('ready', 'vblank timeout') for k, v in good.items()}
     test('probe-undercount', old, 'independent=1')
