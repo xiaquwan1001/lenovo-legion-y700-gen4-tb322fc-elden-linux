@@ -1,0 +1,23 @@
+# kernel/usb
+set -euo pipefail
+base=../../device/out/h2-ufs-late-v2/acm-check-keep-ignore/base
+count_targets() {
+    awk -F/ '$NF ~ /^(systemd-udevd|systemd-udevd[.]service|udevadm|dbus-daemon|dbus-broker)$/ {n++} END{print "target_or_broker_entries=" n+0; exit (n>0)}'
+}
+for f in "$base"/*_arm64.deb; do
+    printf '%s : ' "$(basename "$f")"
+    dpkg-deb --fsys-tarfile "$f" | tar -tf - | count_targets
+done
+printf 'a1.cpio.gz : '
+gzip -dc "$base/a1.cpio.gz" | cpio --quiet -it | count_targets
+gzip -dc ../../device/out/h2-ufs-late-v2/bundle/readback/kernel | sha256sum
+
+# stdout
+libplymouth5_26.134.222-3_arm64.deb : target_or_broker_entries=0
+libsystemd0_263-1_arm64.deb : target_or_broker_entries=0
+libsystemd-shared_263-1_arm64.deb : target_or_broker_entries=0
+libudev1_263-1_arm64.deb : target_or_broker_entries=0
+plymouth_26.134.222-3_arm64.deb : target_or_broker_entries=0
+systemd_263-1_arm64.deb : target_or_broker_entries=0
+a1.cpio.gz : target_or_broker_entries=0
+0d62a2a8761a03c460975f0c9856c467be5e9b45734670e451359f43a6d8a547  -

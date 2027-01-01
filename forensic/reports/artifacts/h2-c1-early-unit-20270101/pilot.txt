@@ -1,0 +1,20 @@
+dc7633eba7feb4776717aae58464ec2f9ecaa1e897d54683b2da9658905382c2 b5.cpio.gz
+qemu-system-aarch64 -nodefaults -M virt,acpi=off -cpu cortex-a72 -m 1536 -smp 4 -kernel device/out/h2-ufs-late-v2-k/arch/arm64/boot/Image -initrd b5.cpio.gz -no-reboot -nic none -display none -monitor none -serial file:tty.log -device virtio-rng-device -device virtio-serial-device -chardev file,id=obs,path=hvc.log -device virtconsole,chardev=obs -append 'console=ttyAMA0,115200 loglevel=7 panic=-1 b5_guest'
+B5 pre-switch /run dev:inode=30:1
+[    4.314109][    T1] systemd[1]: systemd 263-1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +LIBARCHIVE +EXPERIMENTAL-ENVVAR)
+[    4.764866][    T1] systemd[1]: Starting b5-control.service...
+[    4.790509][    T1] systemd[1]: Starting b5-observe.service...
+[    6.928630][    T1] systemd[1]: Finished b5-control.service.
+[    8.441861][  T117] reboot: Power down
+B5 kernel=7.4.0-rc7-h2-c1-ufs2+ pid1=/usr/lib/systemd/systemd euid=0
+B5 post-switch /run dev:inode=30:1
+B5 private=socket public=absent udevd=absent
+B5 GetUnit b5-observe.service FragmentPath=/run/systemd/system/b5-observe.service
+B5 address=unix:path=/run/systemd/private peer_pid=1 peer_uid=0 method_timeout_us=1000000
+B5 GetUnit systemd-udevd.service rc=-2 org.freedesktop.systemd1.NoSuchUnit: Unit systemd-udevd.service not loaded.
+B5 GetUnit b5-control.service FragmentPath=/run/systemd/system/b5-control.service
+B5 b5-control.service sample_us=[5002124,5009918] activating/start ActiveEnterTimestampMonotonic=0 InvocationID=c4841c757c2a4fa0addfc94bc7c7605a end_id=c4841c757c2a4fa0addfc94bc7c7605a NRestarts=0
+B5 b5-control.service sample_us=[8010889,8019240] active/exited ActiveEnterTimestampMonotonic=6900709 InvocationID=c4841c757c2a4fa0addfc94bc7c7605a end_id=c4841c757c2a4fa0addfc94bc7c7605a NRestarts=0
+B5 b5-control.service sample_us=[8270161,8280303] active/exited ActiveEnterTimestampMonotonic=6900709 InvocationID=c4841c757c2a4fa0addfc94bc7c7605a end_id=c4841c757c2a4fa0addfc94bc7c7605a NRestarts=0
+B5 API-only complete public=absent
+qemu_rc= 0
