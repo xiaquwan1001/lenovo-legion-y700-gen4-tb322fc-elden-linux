@@ -29,10 +29,13 @@ PCI = H / 'pci/ufshcd-pci.ko'
 MODULE = H / 'bundle/h2_blk_late.ko'
 ACM = K / 'drivers/usb/class/cdc-acm.ko'
 GUEST = HERE / 'h2-ufs-acm-guest.sh'
+PTY = HERE / 'h2-ufs-acm-pty.sh'
 DUMMY_SHA = 'bd900e02aa7e932b81326215b0be56a46f7e92ed78fb44cc86286a9068580ece'
 ACM_SHA = '0937386c967d3d9ef33b9109d3ecc9f624d97fd0ad4260cd6af2084de47806b6'
 ROOT_SHA = '6e8c1866c410ee82a63cb93fe405418154af1aa3d9787ad88b216dbb7ff65f0f'
-CASES = ('keep', 'keep-ignore', 'drop-ignore', 'drop', 'rebind')
+GUEST_SHA = '2c13ae5b6a63ad66add5ade48164b3b94bd51e247762dbc46e00c8f13563379d'
+PTY_SHA = '862af31f4009b124b864a287bebc0fa15aeea68ecd3b719e2f91f93cae3fcd54'
+CASES = ('keep', 'keep-ignore', 'drop-ignore', 'drop', 'rebind', 'drop-nolog')
 DEVICES = ufs.DEVICES + ['-device', 'virtio-rng-device', '-device', 'virtio-serial-device',
                          '-chardev', 'file,id=obs,path=hvc0.log', '-device', 'virtconsole,chardev=obs']
 
@@ -42,13 +45,16 @@ AT = (112, 130)
 CUTOFFS = (145, 165)
 
 
-def cmdline(case, challenge, paired=False):
+def cmdline(case, challenge, paired=False, pty=False):
     need(case in CASES, 'unknown configuration')
-    flags = A1['ARMS']['ignore-serial' if case.endswith('-ignore') else 'disconnected']
+    need(not pty or paired, 'PTY probes require a timed arm')
+    need(case != 'drop-nolog' or pty, 'nolog requires timed PTY probes')
+    arm = 'ignore-serial' if case.endswith('-ignore') else 'disconnected'
+    flags = A1['ARMS']['nolog' if case == 'drop-nolog' else arm]
     link = 'keep' if case.startswith('keep') else 'drop'
     if paired:
-        need(case in ('drop', 'rebind'), 'paired arms require initial disconnect')
-        flags += ' h2pair'
+        need(case in ('drop', 'rebind', 'drop-nolog'), 'paired arms require initial disconnect')
+        flags += ' h2pair' + (' h2pty' if pty else '')
     return (f'console=ttyAMA0,115200 {flags} console=tty0 loglevel=8 ignore_loglevel '
             f'console_msg_format=syslog panic=-1 tp_printk a1_guest h2link={link} h2challenge={challenge}')
 
@@ -76,7 +82,7 @@ def build(dest, cache, dummy, m):
         probes = ufs.PROBES.replace('mkdir /trace\nmount -t tracefs tracefs /trace\ncd /trace',
                                     'cd /sys/kernel/tracing')
         (path / 'arm').write_text(f'''sh /guard - - "$boot" arm {args} "$challenge"
-''' + probes + ' >&3\n')
+''' + probes + ' >&3\n' + (PTY.read_text() if 'pty' in m else ''))
         files = sorted(p.name for p in path.iterdir())
         overlay = sp.check_output(['cpio', '--quiet', '-o', '--format=newc', '--owner=0:0', '--reproducible'],
                                   cwd=temp, input=('\n'.join(files) + '\n').encode())
@@ -96,7 +102,8 @@ def check_capture(m, serial, scsi, slot):
     raw = serial.replace(b'\r\n', b'\n')
     go = b'H2-GO ' + boot.encode() + b'\n'
     acm = f'H2-ACM {boot} {challenge} configured high-speed\n'.encode()
-    identity = (boot, m['module'], m['fdt'], cmdline(m['scenario'], challenge, 'at' in m))
+    need(not m.get('pty') or m['pty'] == PTY_SHA, 'PTY probe input')
+    identity = (boot, m['module'], m['fdt'], cmdline(m['scenario'], challenge, 'at' in m, 'pty' in m))
     before, marker, after = raw.partition(go)
     need(marker and raw.count(b'H2-GO ') == raw.count(b'H2-ACM ') == raw.count(b'H2-ARM ') == 1
          and acm in before and before.index(acm) < before.index(b'H2-ARM ')
@@ -116,10 +123,11 @@ def check_capture(m, serial, scsi, slot):
     return 'LINE and guest reset'
 
 
-def run(dest, cache, dummy, case, at=None, cutoff=None):
+def run(dest, cache, dummy, case, at=None, cutoff=None, *, pty=False):
+    cmdline(case, '', at is not None, pty)  # Reject invalid combinations before creating a disk.
     if at is not None:
         cutoff = CUTOFFS[0] if cutoff is None else cutoff
-        need(at in AT and cutoff in CUTOFFS and case in ('drop', 'rebind'), 'invalid timed arm')
+        need(at in AT and cutoff in CUTOFFS, 'invalid timed arm')
     else:
         need(cutoff is None, 'cutoff is for paired arms only')
     dest.mkdir(mode=0o700)
@@ -127,11 +135,13 @@ def run(dest, cache, dummy, case, at=None, cutoff=None):
              limit=165 if case in ('drop', 'rebind') else 45, shutdown=[], qmp=[])
     if at is not None:
         m.update(at=at, cutoff=cutoff, limit=cutoff + 45)
+    if pty:
+        m['pty'] = sha(PTY)
     disk = recovery.synthetic(m['challenge'])
     m.update(backup=recovery.backup(dest, disk), original=digest(disk))
     initrd = build(dest, cache, dummy, m)
     m.update(initrd=sha(initrd), acm=sha(ACM), dummy=sha(dummy), fixture=sha(GUEST), root=ROOT_SHA)
-    append = cmdline(case, m['challenge'], at is not None)
+    append = cmdline(case, m['challenge'], at is not None, pty)
     hvc = dest / 'hvc0.log'
     scsi = dest / 'stderr'
     blk = dest / 'blk.raw'
@@ -200,7 +210,8 @@ if __name__ == '__main__':
     p.add_argument('dest', type=Path)
     p.add_argument('case', choices=CASES)
     p.add_argument('--at', type=int, choices=AT,
-                   help='paired protocol: drop sends sham, rebind sends bind; seconds from host ACK')
+                   help='seconds from host ACK: rebind sends bind, drop/drop-nolog send sham if still running')
     p.add_argument('--cutoff', type=int, choices=CUTOFFS, help='paired arms only; default: 145s from ACK')
+    p.add_argument('--pty', action='store_true', help='trace TIOCCONS and PTY writes in both timed arms')
     a = p.parse_args()
-    run(a.dest.resolve(), a.cache.resolve(), a.dummy.resolve(), a.case, a.at, a.cutoff)
+    run(a.dest.resolve(), a.cache.resolve(), a.dummy.resolve(), a.case, a.at, a.cutoff, pty=a.pty)

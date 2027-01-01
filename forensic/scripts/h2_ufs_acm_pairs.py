@@ -34,7 +34,7 @@ def snapshots(data):
     return unique[-3:]
 
 
-def waits(groups, min_span):
+def waits(groups, min_span, *, polling=False):
     need(groups, 'need complete snapshots')
     pid = None
     rows = []
@@ -50,13 +50,17 @@ def waits(groups, min_span):
                 # one of the four slots; it is not a console writer.
                 continue
             stack = fields[-1].split(',')
-            need(stack[:2] == ['wait_woken', 'n_tty_write'], 'missing tty wait')
-            if kind == 'systemd':
-                need(fields[2:10] == '1 0 systemd S wait_woken writev console -'.split() and
+            if kind == 'systemd' and polling:
+                need(fields[2:10] == '1 0 systemd S do_epoll_wait epoll_pwait - -'.split() and
+                     stack[0] == 'do_epoll_wait' and '__arm64_sys_epoll_pwait' in stack, 'PID 1 poll')
+            elif kind == 'systemd':
+                need(stack[:2] == ['wait_woken', 'n_tty_write'] and
+                     fields[2:10] == '1 0 systemd S wait_woken writev console -'.split() and
                      'redirected_tty_write' in stack and '__arm64_sys_writev' in stack, 'PID 1 stack')
             else:
                 pid = pid or int(fields[2])
-                need(fields[2:10] == f'{pid} 1 plymouthd S wait_woken write ttyGS0 blocking'.split()
+                need(stack[:2] == ['wait_woken', 'n_tty_write'] and
+                     fields[2:10] == f'{pid} 1 plymouthd S wait_woken write ttyGS0 blocking'.split()
                      and pid > 1 and '__arm64_sys_write' in stack, 'Plymouth stack')
             have.add(kind)
             row = tuple(fields)
@@ -82,25 +86,24 @@ EVENTS = re.compile(r'  sda: sda15|USB disconnect|ttyACM0:|using dummy_hcd|\] (?
                     r'(?:final|reboot)|plymouth-reboot.service:)')
 
 
-def events(data, after):
+def events(data, after, *, extra=None):
     rows = []
     for line in data.splitlines():
         if line.startswith(b'H2-') or line == b'ok':
             rows.append(line.decode())
         elif re.match(rb'^<\d+>\[ *\d+\.\d{6}\]\[ *[CT]\d+\] ', line):
             s = line.decode()
-            if EVENTS.search(s) or (after and '] console_done:' in s):
+            if EVENTS.search(s) or (after and '] console_done:' in s) or (extra and extra.search(s)):
                 rows.append(s)
     return rows
 
 
-def extract(d):
+def capture(d):
     """Validate the unabridged local capture *before* exporting selected rows."""
     m = json.loads((d / 'run.json').read_bytes())
     serial, hvc, scsi = ((d / f).read_bytes() for f in ('serial.log', 'hvc0.log', 'stderr'))
-    pre, post = split(m, 'serial', serial)
-    a, b = split(m, 'hvc', hvc)
-    need(post.startswith(b'H2-STEP ') and hvc.count(b'boot=') == 1, 'cut point/boot')
+    need(hvc.count(b'boot=') == 1 and digest(serial) == m['serial_sha256'] and
+         digest(hvc) == m['hvc_sha256'], 'capture/boot')
     need(sha(d / 'guest.cpio.gz') == m['initrd'] and sha(acm.GUEST) == m['fixture'], 'guest input')
     disk = recovery.synthetic(m['challenge'])
     need(recovery.fingerprints(disk) == m['backup'] and digest(disk) == m['original'], 'synthetic LU')
@@ -110,6 +113,14 @@ def extract(d):
     slot = recovery.match_slot(d / 'blk.raw', disk)
     need(slot.hex() == m['final_hex'] and digest(disk) == m['writer_disk'], 'final disk')
     acm.check_capture(m, serial, scsi, slot)
+    return m, serial, hvc, scsi
+
+
+def extract(d):
+    m, serial, hvc, scsi = capture(d)
+    pre, post = split(m, 'serial', serial)
+    a, b = split(m, 'hvc', hvc)
+    need(post.startswith(b'H2-STEP ') and 'pty' not in m, 'cut point or wrong experiment')
     return dict(meta=m, header=a.decode().splitlines()[:6], before=snapshots(a),
                 cutoff=snapshots(b) if m['scenario'] == 'drop' else [], pre=events(pre, False),
                 post=events(post, True), scsi=scsi.decode())
@@ -130,35 +141,48 @@ ENUM = r'\] cdc_acm .* ttyACM0: USB ACM device$'
 PID1 = r'\[ +T1\] systemd\[1\]: '
 
 
-def review(row):
-    m, pre, post = row['meta'], row['pre'], row['post']
-    boot, at, case = m['boot'], m['at'], m['scenario']
-    req, step, stop = m['request_ns'], m['step_ns'], m['stop_ns']
-    need(case in ARMS and at in acm.AT and m['start_ns'] < m['arm_ns'] < req < step < stop and
-         at * SECOND <= step - req < (at + 1) * SECOND, 'host schedule')
+def guest(row):
+    m = row['meta']
+    boot = m['boot']
     need(ufs.variant(m) == 'v2' and (m['root'], m['acm'], m['dummy']) ==
          (acm.ROOT_SHA, acm.ACM_SHA, acm.DUMMY_SHA), 'guest identity')
     need(row['header'] == ['A1 consoles=ttyAMA0 ttyGS0 tty0', 'Before=systemd-reboot.service',
                            'TimeoutStartUSec=1min 30s', 'TimeoutStopUSec=15s',
                            f'boot={boot} clock=MONOTONIC_us format=1', ' debug_locks:                             1'],
          'wrong sampler/service')
-    pid, start, end = waits(row['before'], 1_500_000)
-    serial = ('\n'.join(pre + post) + '\n').encode()
-    disposition = acm.check_capture(m, serial, row['scsi'].encode(), bytes.fromhex(m['final_hex']))
-    action = 'bind' if case == 'rebind' else 'sham'
-    markers = ['ACM', 'LINK', 'UFS', 'ARM', 'GO', 'STEP'] + (['BIND', 'BACK'] if case == 'rebind' else ['SHAM'])
-    need(re.findall(rb'^H2-(\w+) ', serial, re.M) == [k.encode() for k in markers] and
-         post[0] == f'H2-STEP {boot} {action}', 'intervention identity')
-    timed_out = PID1 + 'plymouth-reboot.service: start-post operation timed out'
+    serial = ('\n'.join(row['pre'] + row['post']) + '\n').encode()
+    return acm.check_capture(m, serial, row['scsi'].encode(), bytes.fromhex(m['final_hex']))
+
+
+def disconnect(m, pre, pid):
+    boot = m['boot']
     ordered(pre, UP, ENUM, '^H2-ACM ', r'\] usb 1-1: USB disconnect, device number 2$',
             f'^H2-LINK {boot} drop ', f"^H2-UFS {m['pci']} sda 4096 0:0:0:49488$", '^H2-ARM ', '^ok$',
             '^H2-GO ', PID1 + 'Starting plymouth-reboot.service',
             rf'\[ +T{pid}\] room: \(tty_write_room\+\S+ <- gs_write_room\) ret=0$',
             PID1 + 'Reached target final.target')
+    need(sum('] up:' in s for s in pre) == 1 and sum('USB disconnect' in s for s in pre) == 1,
+         'initial link drift')
+
+
+def review(row):
+    m, pre, post = row['meta'], row['pre'], row['post']
+    boot, at, case = m['boot'], m['at'], m['scenario']
+    req, step, stop = m['request_ns'], m['step_ns'], m['stop_ns']
+    need(case in ARMS and at in acm.AT and m['start_ns'] < m['arm_ns'] < req < step < stop and
+         at * SECOND <= step - req < (at + 1) * SECOND, 'host schedule')
+    pid, start, end = waits(row['before'], 1_500_000)
+    disposition = guest(row)
+    disconnect(m, pre, pid)
+    action = 'bind' if case == 'rebind' else 'sham'
+    markers = ['ACM', 'LINK', 'UFS'] + (['PTY'] if 'pty' in m else []) + ['ARM', 'GO', 'STEP']
+    markers += ['BIND', 'BACK'] if case == 'rebind' else ['SHAM']
+    need(re.findall(r'^H2-(\w+) ', '\n'.join(pre + post), re.M) == markers and
+         len(post) >= 2 and post[0] == f'H2-STEP {boot} {action}', 'intervention identity')
+    timed_out = PID1 + 'plymouth-reboot.service: start-post operation timed out'
     need(not re.search(r'sent:|reboot.target|Restarting system|Killing process|Failed with result', '\n'.join(pre))
          and not any('Started plymouth-reboot.service' in s for s in pre)
-         and serial.count(b'USB disconnect') == 1
-         and sum('] up:' in s for s in pre) == 1, 'early progress/link drift')
+         and not any('USB disconnect' in s for s in post), 'early progress/link drift')
     if case == 'drop':
         ordered(pre, PID1 + 'Reached target final.target', timed_out)
         need(post == [post[0], f'H2-SHAM {boot} unbound'] and 'cut_ns' in m and not m['shutdown'] and
@@ -195,6 +219,7 @@ def review(row):
 
 def matrix(rows):
     keys = [(r['meta']['at'], r['meta']['scenario']) for r in rows]
+    need(all('pty' not in r['meta'] for r in rows), 'use the PTY matrix for instrumented guests')
     need(keys == [(at, case) for at in acm.AT for case in ARMS], 'incomplete or mixed pairs')
     ids = [r['meta'][field] for r in rows for field in ('boot', 'challenge')]
     need(len(set(ids)) == len(ids) and len({r['meta']['fixture'] for r in rows}) == 1, 'mixed guests or reused IDs')

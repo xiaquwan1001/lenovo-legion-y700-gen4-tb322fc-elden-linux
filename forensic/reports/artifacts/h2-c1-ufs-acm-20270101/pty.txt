@@ -1,0 +1,27 @@
+H2-C1 A4.8 timed PTY-probe controls (host QEMU only; not hardware evidence)
+Raw captures: device/out/h2-ufs-late-v2/pty.RBvnqF/{112,130}-{drop,rebind,drop-nolog}
+Image 0d62a2a8761a03c460975f0c9856c467be5e9b45734670e451359f43a6d8a547
+module fea26487f9188a5df1e7ee0d7acaa6e257453e0523d44de5832797aecb7f9288
+pci 23a8d58ce24521b2782f35786259aee8cb1d8fe5997e469479bd07d6a39bf482
+guest fixture 2c13ae5b6a63ad66add5ade48164b3b94bd51e247762dbc46e00c8f13563379d
+pty probe 862af31f4009b124b864a287bebc0fa15aeea68ecd3b719e2f91f93cae3fcd54
+
+$ python3 -B forensic/scripts/h2_ufs_acm_pty.py forensic/reports/artifacts/h2-c1-ufs-acm-20270101/pty.json
+112 drop sham-cutoff pid=206 waits_us=118423243-120749285 pty_out=345 console_done=175 zero_room_index=543 step_to_exit_ms=53020.447 ARM at host cutoff
+112 rebind rebind-timeout-reset pid=207 waits_us=118014069-120354969 pty_out=347 console_done=176 zero_room_index=548 step_to_exit_ms=972.316 LINE and guest reset
+112 drop-nolog nolog-timeout-restart pid=205 waits_us=112313255-114634280 pty_out=0 console_done=206 stop_from_request_ms=106308.040 LINE and guest reset
+130 drop sham-cutoff pid=204 waits_us=136606595-138930547 pty_out=347 console_done=176 zero_room_index=546 step_to_exit_ms=35021.376 ARM at host cutoff
+130 rebind rebind-timeout-reset pid=205 waits_us=136220876-138778158 pty_out=347 console_done=176 zero_room_index=548 step_to_exit_ms=1078.969 LINE and guest reset
+130 drop-nolog nolog-timeout-restart pid=206 waits_us=112400638-114722110 pty_out=0 console_done=214 stop_from_request_ms=106225.996 LINE and guest reset
+
+$ python3 -B forensic/scripts/test-h2-ufs-acm-pty.py
+----------------------------------------------------------------------
+Ran 7 tests in 0.305s
+
+OK
+
+$ sha256sum pty.json replay script test fixture
+6a40bf4102be5d29d04cda4916bec2eb92fc269ec8a4a4c62284535f56ae5534  forensic/reports/artifacts/h2-c1-ufs-acm-20270101/pty.json
+19f73f6f6c28edb4cb43c268decd715aa512b89a9c0579b8dffc16c1733aa4c8  forensic/scripts/h2_ufs_acm_pty.py
+97678b2de9e435ce2c6a74f1f1e1b89ef921c828947727cd68d4b2a5c13e2660  forensic/scripts/test-h2-ufs-acm-pty.py
+862af31f4009b124b864a287bebc0fa15aeea68ecd3b719e2f91f93cae3fcd54  forensic/scripts/h2-ufs-acm-pty.sh

@@ -11,7 +11,7 @@
 | [H2-C1 QEMU UFS-PCI A4.5](reports/h2-c1-ufs-pci-20270101.md) | 两版均能写 LINE 并复位，WLUN 关机 ufs1 0/5、ufs2 5/5；另组复跑一致，未上机 |
 | [H2-C1 UFS 跨启动恢复 A4.6](reports/h2-c1-ufs-recovery-20270101.md) | QEMU 两组各 4/4：正常与中断后恢复、相邻或末字节变化时零写入；未上机 |
 | [H2-C1 UFS2 健康对照 A4.7](reports/h2-c1-ufs-healthy-20270101.md) | 旧核两轮回放一致，16/16 冲突拒收；UFS2 仅合成配对，真机 0/2 |
-| [H2-C1 QEMU ACM 断开与重绑 A4.8](../../../forensic/reports/h2-c1-ufs-acm-20270101.md) | 先导 5 个客体 4 个复位、1 个截止仍为 ARM；定时配对延到 165 s 后 2 个 sham 仍为 ARM、2 个 bind 恢复写入并复位，服务路径分 Started 与 timeout/SIGKILL。QEMU 对照，真机根因未证实 |
+| [H2-C1 QEMU ACM 断开与重绑 A4.8](../../../forensic/reports/h2-c1-ufs-acm-20270101.md) | 先导 5 个客体 4 个复位、1 个截止仍为 ARM；定时配对延到 165 s 后 2 个 sham 仍为 ARM、2 个 bind 恢复写入并复位，服务路径分 Started 与 timeout/SIGKILL；追加 6 轮 PTY 探针中 4 轮默认配置见成功 TIOCCONS 与 PID1 写余量归零，2 轮 `plymouth.nolog` 无 TIOCCONS 且经超时清理后复位。QEMU 对照，真机根因未证实 |
 | [H2-C1 UFS2 健康单轮 A4.C](../../usb/reports/dwc3-v19-h2-c1-a4-c-device-20270101.md) | 生产只读预检 1 次，C0 写前停线；新版 QEMU 中断检查 6/6 无写入，真机健康对照 0/2，同机恢复未证实 |
 | [Held-C VBUS 反例](reports/dwc3-v19-h2-held-c-20261229.md) | 单口注入下 VBUS 撤销与通知合并的反例 |
 | [DD 模型（12-30）](reports/dwc3-v19-h2-dd-model-20261230.md) | 58 例 DD 轨迹检查，保留 S1 重叠拒绝 |
