@@ -1,0 +1,11 @@
+sample	hit	run	osk	order	IM	enter	removed	remove_gap_ms	sent	received	text_v3	timeout	anim_warn	ack_commits	server_U_before_stop	server_U_all	flags
+base-burst-1	1	1	-6	+NGRACWDT!!	47	WL-1	WL-1,WL-2	62.028	0	0	0	0	1	-	0	0	exit
+base-closed-1	1	1	-6	+NGRACWD-!!	47	WL-1	WL-1	-	0	0	0	0	1	-	-	1	exit
+base-healthy-1	1	0	0	+NGRA-D+NGRATD	47,46	WL-1,WL-1	-	-	0	0	0	0	2	-	0	1	-
+fix-burst-1	1	0	0	+NGRACWDT	47	WL-1	WL-1,WL-2	58.071	0	0	0	0	1	-	0	0	-
+fix-closed-1	1	0	0	+NGRACWD-+NGRATD	47,46	WL-1,WL-2	WL-1	-	1	1	1	0	2	-	0	1	-
+fix-closed-2	1	0	0	+NGRACWD-+NGRATD	47,46	WL-1,WL-2	WL-1	-	1	1	1	0	2	-	0	1	-
+fix-healthy-1	1	0	0	+NGRA-D+NGRATD	47,46	WL-1,WL-1	-	-	0	0	0	0	2	-	0	1	-
+fix-mapped-1	1	0	0	+NGRACWDNGRACWDT	47,59	WL-1,WL-2	WL-1,WL-2	670.684	0	0	0	1	1	32:0	0	0	timeout
+fix-newim-1	1	0	0	+NGRACWDNGR-D+NGRATD	47,58,57	WL-1,-,WL-2	WL-1	-	1	1	1	1	2	29:0	0	1	timeout
+fix-newim-2	1	0	0	+NGRACWDNGR-D+NGRATD	47,53,55	WL-1,-,WL-2	WL-1	-	1	1	1	1	2	29:0	0	1	timeout

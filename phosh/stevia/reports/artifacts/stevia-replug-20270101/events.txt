@@ -1,0 +1,692 @@
+
+[base-burst-1] run=1 exits={'osk': '-6', 'foot': '230', 'phoc': '-15', 'parent': '-15'}
+marks (osk,phoc bytes): {'start': (0, 7289), 'close-WL-1': (88179, 90278), 'close-WL-2': (89365, 91311), 'zero': (90854, 98545), 'on-rc1': (90854, 103126), 'still-zero': (90854, 107707), 'stop': (90854, 107707)}
+C3 wlr-randr WL-2 "Wayland output 2"
+C8   Transform: normal
+C11 WL-1 "Wayland output 1"
+C16   Transform: normal
+C24 wlrctl toplevel close app_id:wlroots title:wlroots - WL-1
+C25 wlrctl toplevel close app_id:wlroots title:wlroots - WL-2
+C26 wlr-randr
+C27 wlr-randr
+unknown output WL-2
+O214 [12:15:30.175242] {Default Queue} wl_registry#27.global(54, "wl_output", 4)
+O215 [12:15:30.175262] {Default Queue}  -> wl_registry#27.bind(54, "wl_output", 4, new id [unknown]#42)
+O217 [12:15:30.176007] {Default Queue} wl_registry#27.global(55, "wl_output", 4)
+O218 [12:15:30.176031] {Default Queue}  -> wl_registry#27.bind(55, "wl_output", 4, new id [unknown]#44)
+O222 pos-app-DEBUG: 12:15:30.176: Has DBus name: 1
+O225 pos-app-DEBUG: 12:15:30.178: Creating new input surface
+O229 [12:15:30.182261] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#47)
+O249 [12:15:32.141147] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+O269 [12:15:32.142624] {Default Queue} wl_output#42.name("WL-1")
+O282 [12:15:32.142943] {Default Queue} wl_output#44.name("WL-2")
+O311 [12:15:32.282887] {Default Queue} zwp_input_method_v2#47.activate()
+O349 [12:15:32.771778] {Default Queue} wl_surface#48.enter(wl_output#42)
+O350 [12:15:32.771839] {Default Queue} wl_surface#48.enter(wl_output#22)
+O1153 | close-WL-1
+O1156 [12:15:36.312625] {Default Queue} wl_registry#27.global_remove(54)
+O1164 [12:15:36.313825] {Default Queue} zwlr_layer_surface_v1#52.closed()
+O1170 | close-WL-2
+O1171 pos-app-DEBUG: 12:15:36.362: Input surface gone, recreating
+O1173 [12:15:36.371897] {Default Queue}  -> zwp_input_method_v2#47.destroy()
+O1177 [12:15:36.374653] {Default Queue} wl_registry#27.global_remove(55)
+O1193 | zero,on-rc1,still-zero,stop
+O1194 pos-app-INFO: 12:15:39.745: Caught signal, shutting down...
+O1197 pos-app:ERROR:../base/src/pos-app.c:240:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+O1198 Bail out! pos-app:ERROR:../base/src/pos-app.c:240:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+P94 | start
+P531 [12:15:32.181869] zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#47)
+P539 [12:15:32.191204] zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+P561 [12:15:32.193796]  -> zwp_input_method_v2#47.activate()
+P1461 | close-WL-1
+P1472 [12:15:36.311480]  -> zwlr_layer_surface_v1#52.closed()
+P1480 | close-WL-2
+P1509 [12:15:36.376620] zwp_input_method_v2#47.destroy()
+P1592 | zero
+P1652 | on-rc1
+P1712 | still-zero,stop
+
+[base-closed-1] run=1 exits={'busname': '-15', 'osk': '-6', 'foot': '230', 'phoc': '-15', 'parent': '-15'}
+marks (osk,phoc bytes): {'start': (0, 7289), 'close-WL-1': (81299, 85059), 'request': (82485, 86092), 'owned': (82719, 86092)}
+C3 wlr-randr WL-2 "Wayland output 2"
+C8   Transform: normal
+C11 WL-1 "Wayland output 1"
+C16   Transform: normal
+C24 wlrctl toplevel close app_id:wlroots title:wlroots - WL-1
+armed
+owned=1
+O214 [12:15:42.514054] {Default Queue} wl_registry#27.global(54, "wl_output", 4)
+O215 [12:15:42.514072] {Default Queue}  -> wl_registry#27.bind(54, "wl_output", 4, new id [unknown]#42)
+O217 [12:15:42.514623] {Default Queue} wl_registry#27.global(55, "wl_output", 4)
+O218 [12:15:42.514641] {Default Queue}  -> wl_registry#27.bind(55, "wl_output", 4, new id [unknown]#44)
+O222 pos-app-DEBUG: 12:15:42.514: Has DBus name: 1
+O225 pos-app-DEBUG: 12:15:42.516: Creating new input surface
+O229 [12:15:42.519546] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#47)
+O249 [12:15:44.353908] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+O269 [12:15:44.355302] {Default Queue} wl_output#42.name("WL-1")
+O282 [12:15:44.355602] {Default Queue} wl_output#44.name("WL-2")
+O311 [12:15:44.574715] {Default Queue} zwp_input_method_v2#47.activate()
+O349 [12:15:45.000114] {Default Queue} wl_surface#48.enter(wl_output#42)
+O350 [12:15:45.000175] {Default Queue} wl_surface#48.enter(wl_output#22)
+O1058 | close-WL-1
+O1061 [12:15:48.656886] {Default Queue} wl_registry#27.global_remove(54)
+O1069 [12:15:48.657688] {Default Queue} zwlr_layer_surface_v1#52.closed()
+O1075 | request
+O1076 pos-app-DEBUG: 12:15:48.702: Input surface gone, recreating
+O1078 [12:15:48.708013] {Default Queue}  -> zwp_input_method_v2#47.destroy()
+O1078 | owned
+O1082 pos-app-DEBUG: 12:15:48.710: Has DBus name: 0
+O1084 pos-app:ERROR:../base/src/pos-app.c:240:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+O1085 Bail out! pos-app:ERROR:../base/src/pos-app.c:240:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+P94 | start
+P531 [12:15:44.389033] zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#47)
+P539 [12:15:44.397945] zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+P561 [12:15:44.400649]  -> zwp_input_method_v2#47.activate()
+P1366 | close-WL-1
+P1377 [12:15:48.655792]  -> zwlr_layer_surface_v1#52.closed()
+P1385 | request,owned
+P1390 [12:15:48.787854]  -> zwp_input_method_v2#47.unavailable()
+
+[base-healthy-1] run=0 exits={'busname': '-15', 'osk': '0', 'foot': '230', 'phoc': '-15', 'parent': '-15'}
+marks (osk,phoc bytes): {'start': (0, 7289), 'request': (81299, 85058), 'owned': (81694, 85058), 'release': (82765, 87947), 'reactivated': (86909, 90770), 'stop': (137082, 137965)}
+C3 wlr-randr WL-2 "Wayland output 2"
+C8   Transform: normal
+C11 WL-1 "Wayland output 1"
+C16   Transform: normal
+C24 wlr-randr WL-2 "Wayland output 2"
+C29   Transform: normal
+C32 WL-1 "Wayland output 1"
+C37   Transform: normal
+armed
+owned=1
+O150 pos-app-DEBUG: 12:15:52.119: Has DBus name: 1
+O216 [12:15:52.121511] {Default Queue} wl_registry#27.global(54, "wl_output", 4)
+O217 [12:15:52.121528] {Default Queue}  -> wl_registry#27.bind(54, "wl_output", 4, new id [unknown]#42)
+O219 [12:15:52.122108] {Default Queue} wl_registry#27.global(55, "wl_output", 4)
+O220 [12:15:52.122129] {Default Queue}  -> wl_registry#27.bind(55, "wl_output", 4, new id [unknown]#44)
+O225 pos-app-DEBUG: 12:15:52.123: Creating new input surface
+O229 [12:15:52.126453] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#47)
+O249 [12:15:53.959817] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+O269 [12:15:53.961192] {Default Queue} wl_output#42.name("WL-1")
+O282 [12:15:53.961498] {Default Queue} wl_output#44.name("WL-2")
+O311 [12:15:54.066378] {Default Queue} zwp_input_method_v2#47.activate()
+O349 [12:15:54.499055] {Default Queue} wl_surface#48.enter(wl_output#42)
+O350 [12:15:54.499116] {Default Queue} wl_surface#48.enter(wl_output#22)
+O1058 | request
+O1059 pos-app-DEBUG: 12:15:58.208: Has DBus name: 0
+O1064 | owned
+O1066 [12:15:58.262943] {Default Queue}  -> zwp_input_method_v2#47.destroy()
+O1081 | release
+O1082 pos-app-DEBUG: 12:15:58.959: Has DBus name: 1
+O1083 pos-app-DEBUG: 12:15:58.959: Creating new input surface
+O1087 [12:15:58.959799] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#46)
+O1104 [12:15:59.236199] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+O1125 [12:15:59.257926] {Default Queue} zwp_input_method_v2#46.activate()
+O1129 | reactivated
+O1162 [12:15:59.366603] {Default Queue} wl_surface#48.enter(wl_output#42)
+O1163 [12:15:59.366616] {Default Queue} wl_surface#48.enter(wl_output#22)
+O1818 | stop
+O1828 pos-app-INFO: 12:16:01.329: Caught signal, shutting down...
+O1835 [12:16:01.405998] {Default Queue}  -> zwp_input_method_v2#46.destroy()
+P94 | start
+P531 [12:15:53.994570] zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#47)
+P539 [12:15:54.003610] zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+P561 [12:15:54.006057]  -> zwp_input_method_v2#47.activate()
+P1366 | request,owned
+P1385 [12:15:58.268348] zwp_input_method_v2#47.destroy()
+P1421 | release
+P1426 [12:15:59.247714] zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#46)
+P1434 [12:15:59.256068] zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+P1456 [12:15:59.256630]  -> zwp_input_method_v2#46.activate()
+P1463 | reactivated
+P2279 | stop
+P2299 [12:16:01.441609]  -> zwp_input_method_v2#46.unavailable()
+
+[fix-burst-1] run=0 exits={'osk': '0', 'foot': '230', 'phoc': '-15', 'parent': '-15'}
+marks (osk,phoc bytes): {'start': (0, 7289), 'close-WL-1': (99187, 98630), 'close-WL-2': (100373, 99663), 'zero': (101862, 106897), 'on-rc1': (101862, 111478), 'still-zero': (101862, 116059), 'stop': (101862, 116059)}
+C3 wlr-randr WL-2 "Wayland output 2"
+C8   Transform: normal
+C11 WL-1 "Wayland output 1"
+C16   Transform: normal
+C24 wlrctl toplevel close app_id:wlroots title:wlroots - WL-1
+C25 wlrctl toplevel close app_id:wlroots title:wlroots - WL-2
+C26 wlr-randr
+C27 wlr-randr
+unknown output WL-2
+O214 [12:13:52.635285] {Default Queue} wl_registry#27.global(54, "wl_output", 4)
+O215 [12:13:52.635303] {Default Queue}  -> wl_registry#27.bind(54, "wl_output", 4, new id [unknown]#42)
+O217 [12:13:52.635953] {Default Queue} wl_registry#27.global(55, "wl_output", 4)
+O218 [12:13:52.635975] {Default Queue}  -> wl_registry#27.bind(55, "wl_output", 4, new id [unknown]#44)
+O222 pos-app-DEBUG: 12:13:52.636: Has DBus name: 1
+O225 pos-app-DEBUG: 12:13:52.637: Creating new input surface
+O229 [12:13:52.641483] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#47)
+O249 [12:13:55.007040] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+O269 [12:13:55.008688] {Default Queue} wl_output#42.name("WL-1")
+O282 [12:13:55.009011] {Default Queue} wl_output#44.name("WL-2")
+O311 [12:13:55.170991] {Default Queue} zwp_input_method_v2#47.activate()
+O349 [12:13:55.672050] {Default Queue} wl_surface#48.enter(wl_output#42)
+O350 [12:13:55.672152] {Default Queue} wl_surface#48.enter(wl_output#22)
+O1305 | close-WL-1
+O1308 [12:13:59.213329] {Default Queue} wl_registry#27.global_remove(54)
+O1316 [12:13:59.214186] {Default Queue} zwlr_layer_surface_v1#52.closed()
+O1322 | close-WL-2
+O1323 pos-app-DEBUG: 12:13:59.263: Input surface gone, recreating
+O1325 [12:13:59.268030] {Default Queue}  -> zwp_input_method_v2#47.destroy()
+O1329 [12:13:59.271400] {Default Queue} wl_registry#27.global_remove(55)
+O1345 | zero,on-rc1,still-zero,stop
+O1346 pos-app-INFO: 12:14:02.291: Caught signal, shutting down...
+P94 | start
+P531 [12:13:55.076188] zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#47)
+P539 [12:13:55.085337] zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+P561 [12:13:55.089350]  -> zwp_input_method_v2#47.activate()
+P1613 | close-WL-1
+P1624 [12:13:59.212155]  -> zwlr_layer_surface_v1#52.closed()
+P1632 | close-WL-2
+P1661 [12:13:59.273802] zwp_input_method_v2#47.destroy()
+P1744 | zero
+P1804 | on-rc1
+P1864 | still-zero,stop
+
+[fix-closed-1] run=0 exits={'busname': '-15', 'osk': '0', 'foot': '230', 'phoc': '-15', 'parent': '-15'}
+marks (osk,phoc bytes): {'start': (0, 7289), 'close-WL-1': (99187, 98630), 'request': (100373, 99663), 'owned': (100373, 99663), 'release': (101852, 101975), 'reactivated': (105998, 104799), 'input': (144229, 151812), 'input-done': (151401, 164998), 'stop': (151401, 164998)}
+C3 wlr-randr WL-2 "Wayland output 2"
+C8   Transform: normal
+C11 WL-1 "Wayland output 1"
+C16   Transform: normal
+C24 wlrctl toplevel close app_id:wlroots title:wlroots - WL-1
+C25 wlr-randr --output WL-2 --transform 90
+C26 wlr-randr WL-2 "Wayland output 2"
+C31   Transform: 90
+C35 $tmp/click 761 1176 1523 1216 1
+armed
+owned=1
+O150 pos-app-DEBUG: 12:14:25.858: Has DBus name: 1
+O216 [12:14:25.861164] {Default Queue} wl_registry#27.global(54, "wl_output", 4)
+O217 [12:14:25.861182] {Default Queue}  -> wl_registry#27.bind(54, "wl_output", 4, new id [unknown]#42)
+O219 [12:14:25.862142] {Default Queue} wl_registry#27.global(55, "wl_output", 4)
+O220 [12:14:25.862193] {Default Queue}  -> wl_registry#27.bind(55, "wl_output", 4, new id [unknown]#44)
+O225 pos-app-DEBUG: 12:14:25.864: Creating new input surface
+O229 [12:14:25.868171] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#47)
+O249 [12:14:28.457758] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+O269 [12:14:28.459290] {Default Queue} wl_output#42.name("WL-1")
+O282 [12:14:28.459608] {Default Queue} wl_output#44.name("WL-2")
+O311 [12:14:28.579907] {Default Queue} zwp_input_method_v2#47.activate()
+O349 [12:14:29.181906] {Default Queue} wl_surface#48.enter(wl_output#42)
+O350 [12:14:29.181981] {Default Queue} wl_surface#48.enter(wl_output#22)
+O1305 | close-WL-1
+O1308 [12:14:32.804118] {Default Queue} wl_registry#27.global_remove(54)
+O1316 [12:14:32.804988] {Default Queue} zwlr_layer_surface_v1#52.closed()
+O1322 | request,owned
+O1323 pos-app-DEBUG: 12:14:32.867: Input surface gone, recreating
+O1325 [12:14:32.884698] {Default Queue}  -> zwp_input_method_v2#47.destroy()
+O1329 pos-app-DEBUG: 12:14:32.890: Has DBus name: 0
+O1330 pos-app-DEBUG: 12:14:32.890: Don't have DBus name yet, skipping input surface creation
+O1344 | release
+O1345 pos-app-DEBUG: 12:14:33.597: Has DBus name: 1
+O1346 pos-app-DEBUG: 12:14:33.597: Creating new input surface
+O1350 [12:14:33.598227] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#46)
+O1367 [12:14:34.002954] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+O1388 [12:14:34.048308] {Default Queue} zwp_input_method_v2#46.activate()
+O1392 | reactivated
+O1426 [12:14:34.356000] {Default Queue} wl_surface#48.enter(wl_output#44)
+O1427 [12:14:34.356026] {Default Queue} wl_surface#48.enter(wl_output#25)
+O1914 | input
+O1928 [12:14:40.336540] {Default Queue} wl_pointer#58.button(41, 137674234, 272, 1)
+O1964 [12:14:40.365181] {Default Queue} wl_surface#50.enter(wl_output#44)
+O1965 [12:14:40.365196] {Default Queue} wl_surface#50.enter(wl_output#25)
+O1969 [12:14:40.437754] {Default Queue} wl_pointer#58.button(42, 137674336, 272, 0)
+O1973 [12:14:40.438981] {Default Queue}  -> zwp_input_method_v2#46.commit_string("v")
+O1974 [12:14:40.439021] {Default Queue}  -> zwp_input_method_v2#46.commit(4)
+O2012 | input-done,stop
+O2013 pos-app-INFO: 12:14:41.788: Caught signal, shutting down...
+O2019 [12:14:41.831935] {Default Queue}  -> zwp_input_method_v2#46.destroy()
+P94 | start
+P531 [12:14:28.493975] zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#47)
+P539 [12:14:28.503783] zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+P561 [12:14:28.506714]  -> zwp_input_method_v2#47.activate()
+P1613 | close-WL-1
+P1624 [12:14:32.802835]  -> zwlr_layer_surface_v1#52.closed()
+P1632 | request,owned
+P1654 [12:14:32.894411] zwp_input_method_v2#47.destroy()
+P1677 | release
+P1682 [12:14:34.030123] zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#46)
+P1690 [12:14:34.045428] zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+P1712 [12:14:34.046925]  -> zwp_input_method_v2#46.activate()
+P1719 | reactivated
+P2495 | input
+P2640 [12:14:40.439204] zwp_input_method_v2#46.commit_string("v")
+P2641 [12:14:40.439251] zwp_input_method_v2#46.commit(4)
+P2642 [12:14:40.439337]  -> zwp_text_input_v3#21.commit_string("v")
+P2705 | input-done,stop
+P2710 [12:14:41.911543]  -> zwp_input_method_v2#46.unavailable()
+
+[fix-closed-2] run=0 exits={'busname': '-15', 'osk': '0', 'foot': '230', 'phoc': '-15', 'parent': '-15'}
+marks (osk,phoc bytes): {'start': (0, 7289), 'close-WL-1': (84051, 87146), 'request': (85237, 88179), 'owned': (85471, 88179), 'release': (86716, 90491), 'reactivated': (90862, 93790), 'input': (135904, 143885), 'input-done': (142954, 157071), 'stop': (142954, 157071)}
+C3 wlr-randr WL-2 "Wayland output 2"
+C8   Transform: normal
+C11 WL-1 "Wayland output 1"
+C16   Transform: normal
+C24 wlrctl toplevel close app_id:wlroots title:wlroots - WL-1
+C25 wlr-randr --output WL-2 --transform 90
+C26 wlr-randr WL-2 "Wayland output 2"
+C31   Transform: 90
+C35 $tmp/click 761 1176 1523 1216 1
+armed
+owned=1
+O150 pos-app-DEBUG: 12:16:33.917: Has DBus name: 1
+O216 [12:16:33.920077] {Default Queue} wl_registry#27.global(54, "wl_output", 4)
+O217 [12:16:33.920094] {Default Queue}  -> wl_registry#27.bind(54, "wl_output", 4, new id [unknown]#42)
+O219 [12:16:33.920649] {Default Queue} wl_registry#27.global(55, "wl_output", 4)
+O220 [12:16:33.920667] {Default Queue}  -> wl_registry#27.bind(55, "wl_output", 4, new id [unknown]#44)
+O225 pos-app-DEBUG: 12:16:33.921: Creating new input surface
+O229 [12:16:33.925003] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#47)
+O249 [12:16:35.832055] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+O269 [12:16:35.833448] {Default Queue} wl_output#42.name("WL-1")
+O282 [12:16:35.833755] {Default Queue} wl_output#44.name("WL-2")
+O311 [12:16:35.939652] {Default Queue} zwp_input_method_v2#47.activate()
+O349 [12:16:36.417035] {Default Queue} wl_surface#48.enter(wl_output#42)
+O350 [12:16:36.417100] {Default Queue} wl_surface#48.enter(wl_output#22)
+O1096 | close-WL-1
+O1099 [12:16:40.059214] {Default Queue} wl_registry#27.global_remove(54)
+O1107 [12:16:40.060037] {Default Queue} zwlr_layer_surface_v1#52.closed()
+O1113 | request
+O1114 pos-app-DEBUG: 12:16:40.105: Input surface gone, recreating
+O1116 [12:16:40.110986] {Default Queue}  -> zwp_input_method_v2#47.destroy()
+O1116 | owned
+O1120 pos-app-DEBUG: 12:16:40.113: Has DBus name: 0
+O1121 pos-app-DEBUG: 12:16:40.114: Don't have DBus name yet, skipping input surface creation
+O1135 | release
+O1136 pos-app-DEBUG: 12:16:40.819: Has DBus name: 1
+O1137 pos-app-DEBUG: 12:16:40.819: Creating new input surface
+O1141 [12:16:40.820269] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#46)
+O1158 [12:16:41.110191] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+O1179 [12:16:41.131298] {Default Queue} zwp_input_method_v2#46.activate()
+O1183 | reactivated
+O1213 [12:16:41.276278] {Default Queue} wl_surface#48.enter(wl_output#44)
+O1214 [12:16:41.276290] {Default Queue} wl_surface#48.enter(wl_output#25)
+O1799 | input
+O1811 [12:16:47.475520] {Default Queue} wl_pointer#53.button(40, 137801373, 272, 1)
+O1846 [12:16:47.498290] {Default Queue} wl_surface#50.enter(wl_output#44)
+O1847 [12:16:47.498308] {Default Queue} wl_surface#50.enter(wl_output#25)
+O1852 [12:16:47.576560] {Default Queue} wl_pointer#53.button(41, 137801475, 272, 0)
+O1856 [12:16:47.577776] {Default Queue}  -> zwp_input_method_v2#46.commit_string("v")
+O1857 [12:16:47.577816] {Default Queue}  -> zwp_input_method_v2#46.commit(3)
+O1895 | input-done,stop
+O1896 pos-app-INFO: 12:16:48.927: Caught signal, shutting down...
+O1902 [12:16:48.968430] {Default Queue}  -> zwp_input_method_v2#46.destroy()
+P94 | start
+P531 [12:16:35.863054] zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#47)
+P539 [12:16:35.872406] zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+P561 [12:16:35.874972]  -> zwp_input_method_v2#47.activate()
+P1404 | close-WL-1
+P1415 [12:16:40.058151]  -> zwlr_layer_surface_v1#52.closed()
+P1423 | request,owned
+P1445 [12:16:40.116350] zwp_input_method_v2#47.destroy()
+P1468 | release
+P1473 [12:16:41.121570] zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#46)
+P1481 [12:16:41.129654] zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+P1503 [12:16:41.130155]  -> zwp_input_method_v2#46.activate()
+P1519 | reactivated
+P2352 | input
+P2497 [12:16:47.578049] zwp_input_method_v2#46.commit_string("v")
+P2498 [12:16:47.578099] zwp_input_method_v2#46.commit(3)
+P2499 [12:16:47.578178]  -> zwp_text_input_v3#21.commit_string("v")
+P2562 | input-done,stop
+P2567 [12:16:48.997135]  -> zwp_input_method_v2#46.unavailable()
+
+[fix-healthy-1] run=0 exits={'busname': '-15', 'osk': '0', 'foot': '230', 'phoc': '-15', 'parent': '-15'}
+marks (osk,phoc bytes): {'start': (0, 7289), 'request': (78547, 82970), 'owned': (78942, 82970), 'release': (80013, 85859), 'reactivated': (84157, 88682), 'stop': (125496, 129336)}
+C3 wlr-randr WL-2 "Wayland output 2"
+C8   Transform: normal
+C11 WL-1 "Wayland output 1"
+C16   Transform: normal
+C24 wlr-randr WL-2 "Wayland output 2"
+C29   Transform: normal
+C32 WL-1 "Wayland output 1"
+C37   Transform: normal
+armed
+owned=1
+O150 pos-app-DEBUG: 12:16:04.306: Has DBus name: 1
+O216 [12:16:04.310347] {Default Queue} wl_registry#27.global(54, "wl_output", 4)
+O217 [12:16:04.310367] {Default Queue}  -> wl_registry#27.bind(54, "wl_output", 4, new id [unknown]#42)
+O219 [12:16:04.311006] {Default Queue} wl_registry#27.global(55, "wl_output", 4)
+O220 [12:16:04.311026] {Default Queue}  -> wl_registry#27.bind(55, "wl_output", 4, new id [unknown]#44)
+O225 pos-app-DEBUG: 12:16:04.312: Creating new input surface
+O229 [12:16:04.315687] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#47)
+O249 [12:16:06.820218] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+O269 [12:16:06.821722] {Default Queue} wl_output#42.name("WL-1")
+O282 [12:16:06.822087] {Default Queue} wl_output#44.name("WL-2")
+O311 [12:16:06.943811] {Default Queue} zwp_input_method_v2#47.activate()
+O349 [12:16:07.478718] {Default Queue} wl_surface#48.enter(wl_output#42)
+O350 [12:16:07.478795] {Default Queue} wl_surface#48.enter(wl_output#22)
+O1020 | request
+O1021 pos-app-DEBUG: 12:16:11.119: Has DBus name: 0
+O1026 | owned
+O1028 [12:16:11.175429] {Default Queue}  -> zwp_input_method_v2#47.destroy()
+O1043 | release
+O1044 pos-app-DEBUG: 12:16:11.869: Has DBus name: 1
+O1045 pos-app-DEBUG: 12:16:11.869: Creating new input surface
+O1049 [12:16:11.870446] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#46)
+O1066 [12:16:12.167582] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+O1087 [12:16:12.190377] {Default Queue} zwp_input_method_v2#46.activate()
+O1091 | reactivated
+O1124 [12:16:12.301719] {Default Queue} wl_surface#48.enter(wl_output#42)
+O1125 [12:16:12.301732] {Default Queue} wl_surface#48.enter(wl_output#22)
+O1659 | stop
+O1660 pos-app-INFO: 12:16:14.217: Caught signal, shutting down...
+O1667 [12:16:14.262701] {Default Queue}  -> zwp_input_method_v2#46.destroy()
+P94 | start
+P531 [12:16:06.857917] zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#47)
+P539 [12:16:06.872070] zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+P561 [12:16:06.874855]  -> zwp_input_method_v2#47.activate()
+P1328 | request,owned
+P1347 [12:16:11.182517] zwp_input_method_v2#47.destroy()
+P1383 | release
+P1388 [12:16:12.179541] zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#46)
+P1396 [12:16:12.188241] zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+P1418 [12:16:12.188920]  -> zwp_input_method_v2#46.activate()
+P1425 | reactivated
+P2122 | stop
+P2127 [12:16:14.289465]  -> zwp_input_method_v2#46.unavailable()
+
+[fix-mapped-1] run=0 exits={'osk': '0', 'foot': '230', 'phoc': '-15', 'parent': '-15'}
+marks (osk,phoc bytes): {'start': (0, 7289), 'close-WL-1': (95059, 95498), 'close-WL-2': (104309, 104298), 'zero': (106228, 111362), 'on-rc1': (106228, 115943), 'still-zero': (106228, 120734), 'stop': (106228, 120734)}
+C3 wlr-randr WL-2 "Wayland output 2"
+C8   Transform: normal
+C11 WL-1 "Wayland output 1"
+C16   Transform: normal
+C24 wlrctl toplevel close app_id:wlroots title:wlroots - WL-1
+C25 wlrctl toplevel close app_id:wlroots title:wlroots - WL-2
+C26 wlr-randr
+C27 wlr-randr
+unknown output WL-2
+O150 pos-app-DEBUG: 12:15:04.037: Has DBus name: 1
+O216 [12:15:04.039553] {Default Queue} wl_registry#27.global(54, "wl_output", 4)
+O217 [12:15:04.039571] {Default Queue}  -> wl_registry#27.bind(54, "wl_output", 4, new id [unknown]#42)
+O219 [12:15:04.040536] {Default Queue} wl_registry#27.global(55, "wl_output", 4)
+O220 [12:15:04.040563] {Default Queue}  -> wl_registry#27.bind(55, "wl_output", 4, new id [unknown]#44)
+O225 pos-app-DEBUG: 12:15:04.041: Creating new input surface
+O229 [12:15:04.045678] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#47)
+O249 [12:15:06.125069] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+O269 [12:15:06.126684] {Default Queue} wl_output#42.name("WL-1")
+O282 [12:15:06.127016] {Default Queue} wl_output#44.name("WL-2")
+O307 [12:15:06.242743] {Default Queue} zwp_input_method_v2#47.activate()
+O349 [12:15:06.734369] {Default Queue} wl_surface#48.enter(wl_output#42)
+O350 [12:15:06.734469] {Default Queue} wl_surface#48.enter(wl_output#22)
+O1248 | close-WL-1
+O1251 [12:15:10.304531] {Default Queue} wl_registry#27.global_remove(54)
+O1259 [12:15:10.305368] {Default Queue} zwlr_layer_surface_v1#52.closed()
+O1266 pos-app-DEBUG: 12:15:10.362: Input surface gone, recreating
+O1268 [12:15:10.393805] {Default Queue}  -> zwp_input_method_v2#47.destroy()
+O1272 pos-app-DEBUG: 12:15:10.397: Creating new input surface
+O1276 [12:15:10.398279] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#59)
+O1293 [12:15:10.764390] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#62, wl_surface#53, nil, 2, "osk")
+O1328 [12:15:10.789755] {Default Queue} zwp_input_method_v2#59.activate()
+O1362 [12:15:10.966238] {Default Queue} wl_surface#53.enter(wl_output#44)
+O1363 [12:15:10.966250] {Default Queue} wl_surface#53.enter(wl_output#25)
+O1366 | close-WL-2
+O1367 [12:15:10.975215] {Default Queue} wl_registry#27.global_remove(55)
+O1371 [12:15:10.975926] {Default Queue} zwlr_layer_surface_v1#62.closed()
+O1378 pos-app-DEBUG: 12:15:11.003: Input surface gone, recreating
+O1380 [12:15:11.004477] {Default Queue}  -> zwp_input_method_v2#59.destroy()
+O1395 | zero,on-rc1,still-zero,stop
+O1396 pos-app-INFO: 12:15:14.064: Caught signal, shutting down...
+P94 | start
+P531 [12:15:06.159769] zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#47)
+P539 [12:15:06.169209] zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+P561 [12:15:06.172632]  -> zwp_input_method_v2#47.activate()
+P587 phoc-layer-surface-DEBUG: 12:15:06.243: layer-surface ack'ed serial 14
+P674 phoc-layer-surface-DEBUG: 12:15:06.774: layer-surface ack'ed serial 19
+P1556 | close-WL-1
+P1567 [12:15:10.302973]  -> zwlr_layer_surface_v1#52.closed()
+P1597 [12:15:10.401154] zwp_input_method_v2#47.destroy()
+P1619 [12:15:10.777367] zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#59)
+P1627 [12:15:10.787276] zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#62, wl_surface#53, nil, 2, "osk")
+P1635 [12:15:10.787583]  -> zwlr_layer_surface_v1#62.configure(29, 1523, 200)
+P1655 [12:15:10.788126]  -> zwp_input_method_v2#59.activate()
+P1671 [12:15:10.790153] zwlr_layer_surface_v1#62.ack_configure(29)
+P1676 phoc-layer-surface-DEBUG: 12:15:10.867: layer-surface ack'ed serial 29
+P1702 [12:15:10.958494]  -> zwlr_layer_surface_v1#62.configure(32, 1523, 242)
+P1704 [12:15:10.966451] zwlr_layer_surface_v1#62.ack_configure(32)
+P1704 | close-WL-2
+P1705 [12:15:10.972031]  -> wl_registry#27.global_remove(55)
+P1706 [12:15:10.972077]  -> wl_registry#2.global_remove(55)
+P1707 [12:15:10.972091]  -> wl_registry#2.global_remove(55)
+P1708 [12:15:10.972325]  -> zwlr_layer_surface_v1#62.closed()
+P1709 [12:15:10.972744] zxdg_output_v1#25.destroy()
+P1710 [12:15:10.972817]  -> wl_display#1.delete_id(25)
+P1711 [12:15:10.972848] wl_output#24.release()
+P1712 [12:15:10.972867]  -> wl_display#1.delete_id(24)
+P1713 [12:15:11.008429] zxdg_output_v1#45.destroy()
+P1714 [12:15:11.008501]  -> wl_display#1.delete_id(45)
+P1715 [12:15:11.008537] wl_surface#53.set_buffer_scale(1)
+P1716 [12:15:11.008562] zwlr_layer_surface_v1#62.destroy()
+P1717 [12:15:11.008587]  -> wl_display#1.delete_id(62)
+P1718 [12:15:11.008606] wl_surface#55.destroy()
+P1719 [12:15:11.008685]  -> wl_display#1.delete_id(55)
+P1720 [12:15:11.008706] wl_surface#57.destroy()
+P1721 [12:15:11.008742]  -> wl_display#1.delete_id(57)
+P1722 [12:15:11.008768] wl_surface#58.destroy()
+P1723 [12:15:11.008805]  -> wl_display#1.delete_id(58)
+P1724 [12:15:11.008826] wl_surface#53.destroy()
+P1735 [12:15:11.010092] zwp_input_method_v2#59.destroy()
+P1814 | zero
+P1874 | on-rc1
+P1876 phoc-layout-transaction-WARNING **: 12:15:13.960: Timeout (3000ms) expired with 1 configures pending
+P1937 | still-zero,stop
+
+[fix-newim-1] run=0 exits={'busname': '-15', 'osk': '0', 'foot': '230', 'phoc': '-15', 'parent': '-15'}
+marks (osk,phoc bytes): {'start': (0, 7289), 'close-WL-1': (93683, 94454), 'request': (95810, 96681), 'owned': (95810, 97525), 'release': (101652, 103047), 'reactivated': (105676, 106363), 'input': (145340, 152526), 'input-done': (152512, 165712), 'stop': (152512, 165712)}
+C3 wlr-randr WL-2 "Wayland output 2"
+C8   Transform: normal
+C11 WL-1 "Wayland output 1"
+C16   Transform: normal
+C24 wlrctl toplevel close app_id:wlroots title:wlroots - WL-1
+C25 wlr-randr --output WL-2 --transform 90
+C26 wlr-randr WL-2 "Wayland output 2"
+C31   Transform: 90
+C35 $tmp/click 761 1176 1523 1216 1
+armed
+owned=1
+O150 pos-app-DEBUG: 12:14:44.970: Has DBus name: 1
+O216 [12:14:44.974664] {Default Queue} wl_registry#27.global(54, "wl_output", 4)
+O217 [12:14:44.974683] {Default Queue}  -> wl_registry#27.bind(54, "wl_output", 4, new id [unknown]#42)
+O219 [12:14:44.975420] {Default Queue} wl_registry#27.global(55, "wl_output", 4)
+O220 [12:14:44.975444] {Default Queue}  -> wl_registry#27.bind(55, "wl_output", 4, new id [unknown]#44)
+O225 pos-app-DEBUG: 12:14:44.976: Creating new input surface
+O229 [12:14:44.980319] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#47)
+O249 [12:14:47.592754] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+O269 [12:14:47.598350] {Default Queue} wl_output#42.name("WL-1")
+O282 [12:14:47.598990] {Default Queue} wl_output#44.name("WL-2")
+O311 [12:14:47.725734] {Default Queue} zwp_input_method_v2#47.activate()
+O349 [12:14:48.252774] {Default Queue} wl_surface#48.enter(wl_output#42)
+O350 [12:14:48.252841] {Default Queue} wl_surface#48.enter(wl_output#22)
+O1229 | close-WL-1
+O1232 [12:14:51.907621] {Default Queue} wl_registry#27.global_remove(54)
+O1240 [12:14:51.909259] {Default Queue} zwlr_layer_surface_v1#52.closed()
+O1247 pos-app-DEBUG: 12:14:51.963: Input surface gone, recreating
+O1249 [12:14:51.971678] {Default Queue}  -> zwp_input_method_v2#47.destroy()
+O1253 pos-app-DEBUG: 12:14:51.974: Creating new input surface
+O1257 [12:14:51.975647] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#58)
+O1257 | request,owned
+O1274 [12:14:52.293888] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#62, wl_surface#60, nil, 2, "osk")
+O1304 pos-app-DEBUG: 12:14:52.318: Has DBus name: 0
+O1313 [12:14:52.346255] {Default Queue}  -> zwp_input_method_v2#58.destroy()
+O1335 | release
+O1336 pos-app-DEBUG: 12:14:53.022: Has DBus name: 1
+O1337 pos-app-DEBUG: 12:14:53.022: Creating new input surface
+O1341 [12:14:53.022574] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#57)
+O1358 [12:14:53.344519] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#62, wl_surface#60, nil, 2, "osk")
+O1377 [12:14:53.375614] {Default Queue} zwp_input_method_v2#57.activate()
+O1381 | reactivated
+O1411 [12:14:53.573142] {Default Queue} wl_surface#60.enter(wl_output#44)
+O1412 [12:14:53.573165] {Default Queue} wl_surface#60.enter(wl_output#25)
+O1923 | input
+O1937 [12:14:59.661536] {Default Queue} wl_pointer#54.button(50, 137693559, 272, 1)
+O1973 [12:14:59.689650] {Default Queue} wl_surface#55.enter(wl_output#44)
+O1974 [12:14:59.689672] {Default Queue} wl_surface#55.enter(wl_output#25)
+O1978 [12:14:59.762772] {Default Queue} wl_pointer#54.button(51, 137693661, 272, 0)
+O1982 [12:14:59.764780] {Default Queue}  -> zwp_input_method_v2#57.commit_string("v")
+O1983 [12:14:59.764834] {Default Queue}  -> zwp_input_method_v2#57.commit(3)
+O2021 | input-done,stop
+O2022 pos-app-INFO: 12:15:01.113: Caught signal, shutting down...
+O2028 [12:15:01.157008] {Default Queue}  -> zwp_input_method_v2#57.destroy()
+P94 | start
+P531 [12:14:47.633176] zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#47)
+P539 [12:14:47.643923] zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+P561 [12:14:47.646553]  -> zwp_input_method_v2#47.activate()
+P593 phoc-layer-surface-DEBUG: 12:14:47.727: layer-surface ack'ed serial 14
+P674 phoc-layer-surface-DEBUG: 12:14:48.306: layer-surface ack'ed serial 19
+P1537 | close-WL-1
+P1548 [12:14:51.905253]  -> zwlr_layer_surface_v1#52.closed()
+P1578 [12:14:51.978222] zwp_input_method_v2#47.destroy()
+P1580 | request
+P1595 | owned
+P1600 [12:14:52.307593] zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#58)
+P1608 [12:14:52.317119] zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#62, wl_surface#60, nil, 2, "osk")
+P1616 [12:14:52.317519]  -> zwlr_layer_surface_v1#62.configure(29, 1523, 200)
+P1636 [12:14:52.318154]  -> zwp_input_method_v2#58.activate()
+P1652 [12:14:52.350270] zwlr_layer_surface_v1#62.ack_configure(29)
+P1653 [12:14:52.350282] zwlr_layer_surface_v1#62.destroy()
+P1654 [12:14:52.350441]  -> wl_display#1.delete_id(62)
+P1655 [12:14:52.350454] wl_surface#61.destroy()
+P1656 [12:14:52.350493]  -> wl_display#1.delete_id(61)
+P1657 [12:14:52.350503] wl_surface#55.destroy()
+P1658 [12:14:52.350519]  -> wl_display#1.delete_id(55)
+P1659 [12:14:52.350528] wl_surface#53.destroy()
+P1660 [12:14:52.350543]  -> wl_display#1.delete_id(53)
+P1661 [12:14:52.350552] wl_surface#60.destroy()
+P1673 [12:14:52.358037] zwp_input_method_v2#58.destroy()
+P1690 | release
+P1695 [12:14:53.362555] zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#57)
+P1703 [12:14:53.373783] zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#62, wl_surface#60, nil, 2, "osk")
+P1710 phoc-layout-transaction-DEBUG: 12:14:53.373: Layout transaction, adding 2th pending configure
+P1711 [12:14:53.374041]  -> zwlr_layer_surface_v1#62.configure(39, 1523, 200)
+P1725 [12:14:53.374385]  -> zwp_input_method_v2#57.activate()
+P1732 [12:14:53.375711] zwlr_layer_surface_v1#62.ack_configure(39)
+P1741 | reactivated
+P1746 phoc-layer-surface-DEBUG: 12:14:53.445: layer-surface ack'ed serial 39
+P1747 phoc-layout-transaction-DEBUG: 12:14:53.445: Layout transaction has 1 configures pending
+P1770 phoc-layout-transaction-DEBUG: 12:14:53.565: Layout transaction, adding 2th pending configure
+P1771 [12:14:53.565231]  -> zwlr_layer_surface_v1#62.configure(42, 1523, 242)
+P1773 [12:14:53.573436] zwlr_layer_surface_v1#62.ack_configure(42)
+P1777 phoc-layer-surface-DEBUG: 12:14:53.682: layer-surface ack'ed serial 42
+P1778 phoc-layout-transaction-DEBUG: 12:14:53.682: Layout transaction has 1 configures pending
+P2219 phoc-layout-transaction-WARNING **: 12:14:55.317: Timeout (3000ms) expired with 1 configures pending
+P2340 [12:14:55.405095]  -> zwlr_layer_surface_v1#62.configure(44, 1216, 242)
+P2357 [12:14:55.500058] zwlr_layer_surface_v1#62.ack_configure(44)
+P2377 phoc-layer-surface-DEBUG: 12:14:55.500: layer-surface ack'ed serial 44
+P2503 | input
+P2648 [12:14:59.765066] zwp_input_method_v2#57.commit_string("v")
+P2649 [12:14:59.765146] zwp_input_method_v2#57.commit(3)
+P2650 [12:14:59.765237]  -> zwp_text_input_v3#21.commit_string("v")
+P2713 | input-done,stop
+P2718 [12:15:01.192689]  -> zwp_input_method_v2#57.unavailable()
+
+[fix-newim-2] run=0 exits={'busname': '-15', 'osk': '0', 'foot': '230', 'phoc': '-15', 'parent': '-15'}
+marks (osk,phoc bytes): {'start': (0, 7289), 'close-WL-1': (81299, 85058), 'request': (83426, 86865), 'owned': (83426, 88129), 'release': (89268, 93651), 'reactivated': (93292, 96967), 'input': (142107, 149983), 'input-done': (149157, 163169), 'stop': (149157, 163169)}
+C3 wlr-randr WL-2 "Wayland output 2"
+C8   Transform: normal
+C11 WL-1 "Wayland output 1"
+C16   Transform: normal
+C24 wlrctl toplevel close app_id:wlroots title:wlroots - WL-1
+C25 wlr-randr --output WL-2 --transform 90
+C26 wlr-randr WL-2 "Wayland output 2"
+C31   Transform: 90
+C35 $tmp/click 761 1176 1523 1216 1
+armed
+owned=1
+O150 pos-app-DEBUG: 12:16:51.694: Has DBus name: 1
+O216 [12:16:51.696612] {Default Queue} wl_registry#27.global(54, "wl_output", 4)
+O217 [12:16:51.696629] {Default Queue}  -> wl_registry#27.bind(54, "wl_output", 4, new id [unknown]#42)
+O219 [12:16:51.697182] {Default Queue} wl_registry#27.global(55, "wl_output", 4)
+O220 [12:16:51.697199] {Default Queue}  -> wl_registry#27.bind(55, "wl_output", 4, new id [unknown]#44)
+O225 pos-app-DEBUG: 12:16:51.698: Creating new input surface
+O229 [12:16:51.701662] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#47)
+O249 [12:16:53.523494] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+O269 [12:16:53.524917] {Default Queue} wl_output#42.name("WL-1")
+O282 [12:16:53.525235] {Default Queue} wl_output#44.name("WL-2")
+O311 [12:16:53.625709] {Default Queue} zwp_input_method_v2#47.activate()
+O349 [12:16:54.081856] {Default Queue} wl_surface#48.enter(wl_output#42)
+O350 [12:16:54.081918] {Default Queue} wl_surface#48.enter(wl_output#22)
+O1058 | close-WL-1
+O1061 [12:16:57.705309] {Default Queue} wl_registry#27.global_remove(54)
+O1069 [12:16:57.706114] {Default Queue} zwlr_layer_surface_v1#52.closed()
+O1076 pos-app-DEBUG: 12:16:57.761: Input surface gone, recreating
+O1078 [12:16:57.767120] {Default Queue}  -> zwp_input_method_v2#47.destroy()
+O1082 pos-app-DEBUG: 12:16:57.770: Creating new input surface
+O1086 [12:16:57.770513] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#53)
+O1086 | request,owned
+O1103 [12:16:58.056048] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#62, wl_surface#56, nil, 2, "osk")
+O1133 pos-app-DEBUG: 12:16:58.077: Has DBus name: 0
+O1142 [12:16:58.100481] {Default Queue}  -> zwp_input_method_v2#53.destroy()
+O1164 | release
+O1165 pos-app-DEBUG: 12:16:58.784: Has DBus name: 1
+O1166 pos-app-DEBUG: 12:16:58.784: Creating new input surface
+O1170 [12:16:58.785260] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#55)
+O1187 [12:16:59.060161] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#62, wl_surface#56, nil, 2, "osk")
+O1206 [12:16:59.081777] {Default Queue} zwp_input_method_v2#55.activate()
+O1210 | reactivated
+O1240 [12:16:59.235576] {Default Queue} wl_surface#56.enter(wl_output#44)
+O1241 [12:16:59.235588] {Default Queue} wl_surface#56.enter(wl_output#25)
+O1878 | input
+O1890 [12:17:05.416619] {Default Queue} wl_pointer#63.button(50, 137819314, 272, 1)
+O1925 [12:17:05.439023] {Default Queue} wl_surface#61.enter(wl_output#44)
+O1926 [12:17:05.439043] {Default Queue} wl_surface#61.enter(wl_output#25)
+O1931 [12:17:05.517624] {Default Queue} wl_pointer#63.button(51, 137819416, 272, 0)
+O1935 [12:17:05.518750] {Default Queue}  -> zwp_input_method_v2#55.commit_string("v")
+O1936 [12:17:05.518793] {Default Queue}  -> zwp_input_method_v2#55.commit(3)
+O1974 | input-done,stop
+O1975 pos-app-INFO: 12:17:06.868: Caught signal, shutting down...
+O1981 [12:17:06.907727] {Default Queue}  -> zwp_input_method_v2#55.destroy()
+P94 | start
+P531 [12:16:53.554061] zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#47)
+P539 [12:16:53.563298] zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+P561 [12:16:53.565807]  -> zwp_input_method_v2#47.activate()
+P593 phoc-layer-surface-DEBUG: 12:16:53.628: layer-surface ack'ed serial 14
+P674 phoc-layer-surface-DEBUG: 12:16:54.117: layer-surface ack'ed serial 19
+P1366 | close-WL-1
+P1377 [12:16:57.704240]  -> zwlr_layer_surface_v1#52.closed()
+P1401 | request
+P1407 [12:16:57.772078] zwp_input_method_v2#47.destroy()
+P1424 | owned
+P1429 [12:16:58.067597] zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#53)
+P1437 [12:16:58.076022] zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#62, wl_surface#56, nil, 2, "osk")
+P1445 [12:16:58.076290]  -> zwlr_layer_surface_v1#62.configure(29, 1523, 200)
+P1465 [12:16:58.076815]  -> zwp_input_method_v2#53.activate()
+P1481 [12:16:58.103176] zwlr_layer_surface_v1#62.ack_configure(29)
+P1482 [12:16:58.103187] zwlr_layer_surface_v1#62.destroy()
+P1483 [12:16:58.103306]  -> wl_display#1.delete_id(62)
+P1484 [12:16:58.103317] wl_surface#59.destroy()
+P1485 [12:16:58.103350]  -> wl_display#1.delete_id(59)
+P1486 [12:16:58.103360] wl_surface#61.destroy()
+P1487 [12:16:58.103375]  -> wl_display#1.delete_id(61)
+P1488 [12:16:58.103383] wl_surface#60.destroy()
+P1489 [12:16:58.103397]  -> wl_display#1.delete_id(60)
+P1490 [12:16:58.103405] wl_surface#56.destroy()
+P1502 [12:16:58.110550] zwp_input_method_v2#53.destroy()
+P1519 | release
+P1524 [12:16:59.071737] zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#55)
+P1532 [12:16:59.079931] zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#62, wl_surface#56, nil, 2, "osk")
+P1539 phoc-layout-transaction-DEBUG: 12:16:59.080: Layout transaction, adding 2th pending configure
+P1540 [12:16:59.080172]  -> zwlr_layer_surface_v1#62.configure(39, 1523, 200)
+P1554 [12:16:59.080498]  -> zwp_input_method_v2#55.activate()
+P1561 [12:16:59.081856] zwlr_layer_surface_v1#62.ack_configure(39)
+P1570 | reactivated
+P1575 phoc-layer-surface-DEBUG: 12:16:59.147: layer-surface ack'ed serial 39
+P1576 phoc-layout-transaction-DEBUG: 12:16:59.147: Layout transaction has 1 configures pending
+P1599 phoc-layout-transaction-DEBUG: 12:16:59.227: Layout transaction, adding 2th pending configure
+P1600 [12:16:59.227771]  -> zwlr_layer_surface_v1#62.configure(42, 1523, 242)
+P1602 [12:16:59.235802] zwlr_layer_surface_v1#62.ack_configure(42)
+P1606 phoc-layer-surface-DEBUG: 12:16:59.410: layer-surface ack'ed serial 42
+P1607 phoc-layout-transaction-DEBUG: 12:16:59.410: Layout transaction has 1 configures pending
+P2229 phoc-layout-transaction-WARNING **: 12:17:01.076: Timeout (3000ms) expired with 1 configures pending
+P2312 [12:17:01.112937]  -> zwlr_layer_surface_v1#62.configure(44, 1216, 242)
+P2329 [12:17:01.194342] zwlr_layer_surface_v1#62.ack_configure(44)
+P2349 phoc-layer-surface-DEBUG: 12:17:01.194: layer-surface ack'ed serial 44
+P2456 | input
+P2601 [12:17:05.518959] zwp_input_method_v2#55.commit_string("v")
+P2602 [12:17:05.519005] zwp_input_method_v2#55.commit(3)
+P2603 [12:17:05.519087]  -> zwp_text_input_v3#21.commit_string("v")
+P2666 | input-done,stop
+P2671 [12:17:06.937315]  -> zwp_input_method_v2#55.unavailable()
