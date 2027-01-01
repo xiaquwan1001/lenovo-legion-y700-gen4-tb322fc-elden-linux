@@ -24,6 +24,7 @@
 - **设备写入口优先**：能用 fastboot 的不进 EDL；先查 `device/scripts/` 既有入口（`slot-switch.sh`/`linux-gpt-apply.sh`/`gpt-slot-*.py`）。
 - **`fastboot boot` 必须走槽闸**：统一入口 `device-ctl fb-boot <img>` / `device/scripts/fb-boot.sh`。两系统共存下 active=a 时 `fastboot boot` 卡 Lenovo logo 可能因为dtbo合并；先 `slot-switch.sh b`。因果链见 #194/#600。
 - **上机先过 QEMU**：凡要烧设备/人肉看屏/`fastboot` 的验证，先写一条 QEMU 对照（`device/scripts/qemu-full-chain-smoke.sh`）；QEMU 判不了的面显式写"需上机"。
+- **停下前复核**：准备等授权/`ready=0`/报告写“待裁”时，先按[决策复核](.agents/skills/elden-decision-review/SKILL.md)倒查依赖与权限；只问确实需要人的动作，不因任务板无卡全局停工。
 - **能力缺口默认上游化**：默认查上游是否已有人在做 + 尝试提 PR/MR/issue 并登记。
 - **上游发信**：机器检查 `kernel/upstream/scripts/msg-style-check.py`；真正发出前须经用户二次核对（`send-gate.sh`）。
 - **内核线 DCO 签署**:父会话发布前核对提交和正文的署名来源，U10 只判存在；非内核上游仓（如 fdo MR）不要求签名
