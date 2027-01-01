@@ -1,0 +1,7 @@
+wrote kernel/audio/reports/artifacts/audio-headset-fixture-20261231T122953Z/cases/c1-metrics-selftest/signals/tone1k.wav frames=24000 sha256=3b3d5b387462fc6f9d3700d888359dde4b1087aa98923ae8302e13d984860572
+wrote kernel/audio/reports/artifacts/audio-headset-fixture-20261231T122953Z/cases/c1-metrics-selftest/signals/sweep.wav frames=24000 sha256=71a96be6bfb9169d0decb85be420074556875aed22a22f1dfbb78358804cb403
+wrote kernel/audio/reports/artifacts/audio-headset-fixture-20261231T122953Z/cases/c1-metrics-selftest/signals/silence.wav frames=24000 sha256=ae030a5dce5c32322f0d34dc7043979ec53e482a82c92e7be9646810b303e0f3
+wrote kernel/audio/reports/artifacts/audio-headset-fixture-20261231T122953Z/cases/c1-metrics-selftest/signals/tone1k-L.wav frames=24000 sha256=ab1a34155769b9a324ed0d7c44233ea0e500f24217553835fb3c6c7e39b7afa7
+wrote kernel/audio/reports/artifacts/audio-headset-fixture-20261231T122953Z/cases/c1-metrics-selftest/signals/tone1k-R.wav frames=24000 sha256=16ae2f0db13d8434027b188611cc9f956d0f09984c72dce40f78079387c8bee4
+wrote kernel/audio/reports/artifacts/audio-headset-fixture-20261231T122953Z/cases/c1-metrics-selftest/signals/noise.wav frames=24000 sha256=516da21c47d05cc0f79c89e5b1c08391b0a5a6be6edfdaba3c8801966b378e31
+wrote kernel/audio/reports/artifacts/audio-headset-fixture-20261231T122953Z/cases/c1-metrics-selftest/signals/SHA256SUMS.txt

@@ -1,0 +1,11 @@
+tag=floor
+play_rc=na
+bytes_mon=210944
+bytes_mic=204800
+mon_err=
+mic_err=
+PLAY_RECORD_END
+[lock] acquired（1 pid=1631656）
+get: kernel/audio/reports/artifacts/audio-headset-fixture-20261231T122953Z/cases/c3-playback-capture/raw/floor-mon.raw sha=74a09a23fd3124cbe7c7e5935975fcd07c7bfc4d02243ef4ef8df97f897180cd size=210944
+[lock] acquired（1 pid=1631686）
+get: kernel/audio/reports/artifacts/audio-headset-fixture-20261231T122953Z/cases/c3-playback-capture/raw/floor-mic.raw sha=c0460a84d78370db2083060f1eddd70df377b480156c9d52bffa38f042182a06 size=204800

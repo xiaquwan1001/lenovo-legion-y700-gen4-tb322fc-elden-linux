@@ -1,0 +1,10 @@
+tag=tone
+play_rc=0
+bytes_mon=215040
+bytes_mic=0
+mon_err=
+mic_err=
+PLAY_RECORD_END
+/tmp/eld-fx/dev-play-record.sh: 65: cannot open /dev/shm/eld-fx/tone-mic.err: No such file
+[lock] acquired（1 pid=1627640）
+get: kernel/audio/reports/artifacts/audio-headset-fixture-20261231T122953Z/cases/c2-userspace-loopback/raw/tone-mon.raw sha=ba300a88d0bf5a2396c970427976973ed4f3d9992a7a8dd38903a0b4e5530038 size=215040

@@ -1,0 +1,11 @@
+tag=tone
+play_rc=0
+bytes_mon=215040
+bytes_mic=215040
+mon_err=
+mic_err=
+PLAY_RECORD_END
+[lock] acquired（1 pid=1632031）
+get: kernel/audio/reports/artifacts/audio-headset-fixture-20261231T122953Z/cases/c3-playback-capture/raw/tone-mon.raw sha=f455a8e74411198b47f36d59d940e7d6de230ce4abad3b11f74a8fdb9aa0aa53 size=215040
+[lock] acquired（1 pid=1632108）
+get: kernel/audio/reports/artifacts/audio-headset-fixture-20261231T122953Z/cases/c3-playback-capture/raw/tone-mic.raw sha=03767d7bf1b8120ecbc2896c44a2fc85e0584dfb5a4ef884ccaae07f3ad624f9 size=215040

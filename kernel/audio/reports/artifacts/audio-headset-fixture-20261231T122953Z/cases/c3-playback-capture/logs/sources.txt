@@ -1,0 +1,2 @@
+51	alsa_output.platform-sound.HiFi__Speaker__sink.monitor	PipeWire	s16le 2ch 48000Hz	RUNNING
+52	alsa_input.platform-sound.HiFi__Mic__source	PipeWire	s16le 2ch 48000Hz	SUSPENDED

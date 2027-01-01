@@ -10,7 +10,7 @@
 set -u
 
 CARD=${FX_CARD:-0}
-CTL_LIST=${FX_MIXER_CONTROLS:-"HPHL Switch|HPHR Switch|HPHL Volume|HPHR Volume|HPH Type|RX HPH Mode|HPHL Impedance|HPHR Impedance|ADC2 MUX|TX SMIC MUX0|TX DEC0 MUX|TX_AIF1_CAP Mixer DEC0|MultiMedia3 Mixer TX_CODEC_DMA_TX_3|SECONDARY_MI2S_RX Audio Mixer MultiMedia1|SECONDARY_MI2S_RX Audio Mixer MultiMedia2|RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia1|Left Playback Volume|Right Playback Volume|Left PCM Playback Volume|Right PCM Playback Volume|stream0.vol_ctrl0"}
+CTL_LIST=${FX_MIXER_CONTROLS:-"HPHL Switch|HPHR Switch|HPHL Volume|HPHR Volume|HPH Type|RX HPH Mode|HPHL Impedance|HPHR Impedance|ADC2 MUX|TX SMIC MUX0|TX DEC0 MUX|TX_AIF1_CAP Mixer DEC0|MultiMedia3 Mixer TX_CODEC_DMA_TX_3|SECONDARY_MI2S_RX Audio Mixer MultiMedia1|SECONDARY_MI2S_RX Audio Mixer MultiMedia2|RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia1|Left Playback Volume|Right Playback Volume|Left PCM Playback Volume|Right PCM Playback Volume|stream0.vol_ctrl0 MultiMedia1 Playback Volu"}
 
 echo "controls_total=$(amixer -c "$CARD" controls 2>/dev/null | grep -c . || true)"
 

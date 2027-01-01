@@ -1,0 +1,9 @@
+tag=mutesilent
+play_rc=na
+bytes_mon=212992
+bytes_mic=215040
+mon_err=
+mic_err=
+PLAY_RECORD_END
+[lock] acquired（1 pid=1633062）
+get: kernel/audio/reports/artifacts/audio-headset-fixture-20261231T122953Z/cases/c3-playback-capture/raw/mutesilent-mic.raw sha=1d3afe32a709a06ccfbf276d41dd10f2bc9ebd893316fba178ec179c9ffe429c size=215040

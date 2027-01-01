@@ -1,0 +1,209 @@
+summary_start=2026-12-31T12:29:54Z
+evidence_dir=kernel/audio/reports/artifacts/audio-headset-fixture-20261231T122953Z
+thresholds_file=/home/xuqianhui/y700-elden/kernel/audio/scripts/fixture/thresholds.env
+calibration_id=kernel/audio/reports/artifacts/audio-headset-fixture-20261231T122953Z/calibration.txt
+case=c1-metrics-selftest layer=L0 device=no hil=no human=no inject=- thresholds=T1,T4,T9,T10,T11
+layer=L0
+screen_teardown=N/A
+screen_teardown_reason=host-only case（零设备窗口，无 Linux 面板）
+sub[metrics-selftest]_rc=0
+sub[metrics-selftest-stdlib]_rc=0
+sub[legacy-metrics-selftest]_rc=0
+sub[gen-tones-selftest]_rc=0
+sub[alsa-init-selftest]_rc=0
+c1.tone1k band_frac=1.0 clip_frac=0.0 headroom_db=6.0 rms_dbfs=-9.0 band_dbfs=-9.0
+c1.silence band_frac=0.0 band_dbfs=-999.0
+c1.noise band_frac=0.004
+c1.tone1k-L sep_db=990.0
+c1.sweep fr_200_4000_max_abs_dev_db=0.3
+gate[T1/T4 正控: tone1k 纯度+削顶]=PASS
+gate[T1 变异: noise 误判为纯音]=PASS(门正确判红)
+gate[T6 变异: 假静音(带 1 kHz)必须打红]=PASS(门正确判红)
+c1_subchecks_pass=9 c1_subchecks_fail=0
+case=c1-metrics-selftest rc=0 verdict=PASS
+summary_case=c1-metrics-selftest
+summary_verdict=PASS
+summary_rc=0
+summary_end=2026-12-31T12:30:06Z
+run_start=2026-12-31T12:30:06Z case=c2-userspace-loopback
+case=c2-userspace-loopback layer=L0 device=yes hil=no human=no inject=tone1k,silence,noise thresholds=T1,T5,T6,T7
+layer=L0
+c2.loopback module_id=536870916 sink_id=1284 mon_id=1284
+c2.tone band_frac=1.0 rms_dbfs=-9.9 band_dbfs=-9.9 clip_frac=0.0 headroom_db=6.0
+c2.silence band_frac=0.0 rms_dbfs=-240.0 band_dbfs=-999.0
+c2.noise band_frac=0.004
+restore_gate=PASS
+screen_teardown=OFF
+drm_dpms=Off
+bl_power=4
+screen_off=1
+screen_teardown=PASS
+screen_teardown_gate=PASS
+case=c2-userspace-loopback rc=0 verdict=PASS
+summary_case=c2-userspace-loopback
+summary_verdict=PASS
+summary_rc=0
+summary_end=2026-12-31T12:30:31Z
+run_start=2026-12-31T12:30:31Z case=c3-playback-capture
+case=c3-playback-capture layer=L1 device=yes hil=no human=no inject=tone1k,silence thresholds=T1,T2,T4,T5,T6,T7
+layer=L1
+c3.ids mon=51 mic=52 sink=51
+c3.guard_monitor_rms_dbfs=-240.0 (要求 ≤ -55)
+c3.sink_volume_before=0.21
+c3.mute_on_get_volume=Volume: 0.55 [MUTED] 
+c3.sink_volume_after=0.21
+c3.mon floor_rms=-240.0 tone_rms=-9.8 band_frac=1.0 clip=0.0 headroom=6.0
+c3.mic floor_rms=-46.4 tone_rms=-28.6 tone_band_dbfs=-28.9
+c3.muted_mic band_frac=0.003 band_dbfs=-64.7 ; mutesilent_mic rms_dbfs=-49.2 band_frac=0.002
+c3.mon_gain_db=230.2 (门 ≥ 20)
+restore_gate=PASS
+screen_teardown=OFF
+drm_dpms=Off
+bl_power=4
+screen_off=1
+screen_teardown=PASS
+screen_teardown_gate=PASS
+case=c3-playback-capture rc=0 verdict=PASS
+summary_case=c3-playback-capture
+summary_verdict=PASS
+summary_rc=0
+summary_end=2026-12-31T12:31:04Z
+run_start=2026-12-31T12:31:04Z case=c4-mute-mixer-readonly
+case=c4-mute-mixer-readonly layer=L1 device=yes hil=no human=no inject=- thresholds=R
+layer=L1
+c4.wpctl_muted=1 pactl_mute_yes=1
+c4.mixer[Left Playback Volume] before=1023 muted=1023
+c4.mixer[Right Playback Volume] before=1023 muted=1023
+c4.mixer[stream0.vol_ctrl0 MultiMedia1 Playback Volu] before=8192 muted=8192
+restore_gate=PASS
+screen_teardown=OFF
+drm_dpms=Off
+bl_power=4
+screen_off=1
+screen_teardown=PASS
+screen_teardown_gate=PASS
+case=c4-mute-mixer-readonly rc=0 verdict=PASS
+summary_case=c4-mute-mixer-readonly
+summary_verdict=PASS
+summary_rc=0
+summary_end=2026-12-31T12:31:20Z
+run_start=2026-12-31T12:31:20Z case=c5-hph-readonly
+case=c5-hph-readonly layer=L1 device=yes hil=no human=no inject=- thresholds=R
+layer=L1
+c5.ctrl[HPHL Switch]=off
+c5.ctrl[HPHR Switch]=off
+c5.ctrl[HPHL Volume]=20
+c5.ctrl[HPHR Volume]=20
+c5.ctrl[HPH Type]=0
+c5.ctrl[RX HPH Mode]=0
+c5.ctrl[HPHL Impedance]=268435454
+c5.ctrl[HPHR Impedance]=268435454
+c5.rx_codec_dma_rx0_route_present=0
+c5.note=stock tplg 无 RX_CODEC_DMA_RX_0 路由控件（已知，见草案 §0 事实 1）⇒ 电声环回需新 tplg 779a4465 + card rebind
+c5.jack_lines=5
+restore_gate=PASS
+screen_teardown=OFF
+drm_dpms=Off
+bl_power=4
+screen_off=1
+screen_teardown=PASS
+screen_teardown_gate=PASS
+case=c5-hph-readonly rc=0 verdict=PASS
+summary_case=c5-hph-readonly
+summary_verdict=PASS
+summary_rc=0
+summary_end=2026-12-31T12:31:35Z
+run_start=2026-12-31T12:31:35Z case=c6-tx3-capture
+case=c6-tx3-capture layer=L1 device=yes hil=partial human=no inject=tone1k,silence thresholds=T8,T9,R
+layer=L1
+c6.tx3 floor_band_dbfs=-66.9 floor_rms=-46.2 floor_band_frac=0.009
+c6.tx3 tone_band_dbfs=-28.4 tone_rms=-28.1 tone_band_frac=0.998 clip=0.0 headroom=2.4 thd_db=-39.1
+c6.tx3 silence_band_frac=0.007 silence_band_dbfs=-67.9 ; route_off band_frac=NA band_dbfs=NA bytes=0
+c6.tx3 band_lift_db=38.5 band_frac_delta=1.0 (门 ≥ 3 / ≥ 0.4)
+gate[T6 阴性: TX3 路由断开]=PASS（路由 off 后无采集 raw，bytes=0，符合“无采集”预期）
+gate[T9]=PASS
+restore_gate=PASS
+screen_teardown=OFF
+drm_dpms=Off
+bl_power=4
+screen_off=1
+screen_teardown=PASS
+screen_teardown_gate=PASS
+case=c6-tx3-capture rc=0 verdict=PASS
+summary_case=c6-tx3-capture
+summary_verdict=PASS
+summary_rc=0
+summary_end=2026-12-31T12:32:02Z
+run_start=2026-12-31T12:32:02Z case=c7-jack-dmesg
+case=c7-jack-dmesg layer=L1 device=yes hil=partial human=yes inject=- thresholds=T13,T14,R
+layer=L1
+c7.jack headset_input=1 mic_input=0 control_lines=2
+c7.dmesg jack_hits=0 boot_jack_hits=2 total=2 audio_err_lines=0 non_whitelist_err=0
+c7.hotplug=not-exercised（物理插拔=需人工一次/继电器，L4/HIL 抽检项，不参与 PASS 判定）
+restore_gate=PASS
+screen_teardown=OFF
+drm_dpms=Off
+bl_power=4
+screen_off=1
+screen_teardown=PASS
+screen_teardown_gate=PASS
+case=c7-jack-dmesg rc=0 verdict=PASS
+summary_case=c7-jack-dmesg
+summary_verdict=PASS
+summary_rc=0
+summary_end=2026-12-31T12:32:17Z
+run_start=2026-12-31T12:32:17Z case=c8-restore-readback
+case=c8-restore-readback layer=L1 device=yes hil=no human=no inject=- thresholds=R
+layer=L1
+c8.note=恢复读回在收尾阶段统一执行（logs/restore-before.txt vs logs/restore-after.txt → logs/restore-gate.txt）
+restore_gate=PASS
+screen_teardown=OFF
+drm_dpms=Off
+bl_power=4
+screen_off=1
+screen_teardown=PASS
+screen_teardown_gate=PASS
+case=c8-restore-readback rc=0 verdict=PASS
+summary_case=c8-restore-readback
+summary_verdict=PASS
+summary_rc=0
+summary_end=2026-12-31T12:32:32Z
+run_start=2026-12-31T12:34:22Z case=c5-hph-loopback
+case=c5-hph-loopback layer=L3 device=yes hil=yes human=no inject=tone1k,sweep,tone1k-L,tone1k-R,silence thresholds=T1,T3,T4,T9,T10,T11,T12,R
+layer=L3
+case=c5-hph-loopback layer=L3 hil=yes verdict=BLOCKED
+未上机(HIL 缺件)
+summary_case=c5-hph-loopback
+summary_verdict=BLOCKED
+summary_rc=4
+summary_end=2026-12-31T12:34:22Z
+run_start=2026-12-31T12:34:22Z case=c6-headset-mic-inject
+case=c6-headset-mic-inject layer=L3 device=yes hil=yes human=no inject=tone1k,noise thresholds=T3,T4,T9,R
+layer=L3
+case=c6-headset-mic-inject layer=L3 hil=yes verdict=BLOCKED
+未上机(HIL 缺件)
+summary_case=c6-headset-mic-inject
+summary_verdict=BLOCKED
+summary_rc=4
+summary_end=2026-12-31T12:34:22Z
+run_start=2026-12-31T12:34:28Z case=restore
+PREEXISTING_NONZERO=systemctl_failed value=62 (起跑=收尾，非本次夹具引入)
+restore_gate=PASS
+screen_teardown=OFF
+drm_dpms=Off
+bl_power=4
+screen_off=1
+screen_teardown=PASS
+screen_teardown_gate=PASS
+summary_case=restore
+summary_verdict=PASS
+summary_rc=0
+summary_end=2026-12-31T12:34:38Z
+run_start=2026-12-31T12:33:40Z case=p1-2-snd-aloop-probe
+case=p1-2-snd-aloop-probe layer=L1 device=yes hil=no human=no inject=- thresholds=-
+p1-2.aloop modinfo=present ko=/lib/modules/7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb/kernel/sound/drivers/snd-aloop.ko modprobe_rc=0 cards_before=1 cards_after=2 pcm_before=3 pcm_after=5 new_card=Loopback rmmod_rc=0 cards_restored=1 pcm_restored=3 aloop_after_rm=0 wireplumber_after=active
+p1-2.note=wireplumber 自动 open /dev/snd/controlC1 持 snd_aloop refcnt；必须临时 stop wireplumber 再 rmmod，随后恢复 active
+case=p1-2-snd-aloop-probe rc=0 verdict=PASS
+final_case_verdicts=c1=PASS c2=PASS c3=PASS c4=PASS c5=PASS c6=PASS c7=PASS c8=PASS p1-2-snd-aloop=PASS c5-hph-loopback=BLOCKED(HIL缺件) c6-headset-mic-inject=BLOCKED(HIL缺件) restore=PASS
+final_conclusion=PASS（P1 机检 9/9 PASS + restore PASS；P2 HIL 2 项 BLOCKED 未上机；物理插拔/L4 听感/真 codec 模拟通路=未上机，不冒充机判）
+summary_end=2026-12-31T12:35:00Z

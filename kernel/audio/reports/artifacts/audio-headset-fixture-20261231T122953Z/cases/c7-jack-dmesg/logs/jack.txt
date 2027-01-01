@@ -1,0 +1,10 @@
+=== JACK CONTROLS (amixer contents) ===
+  numid=57,iface=CARD,name='Headphone Jack'
+  numid=56,iface=CARD,name='Mic Jack'
+=== JACK INPUT DEVICES ===
+  I: Bus=0000 Vendor=0000 Product=0000 Version=0000 | N: Name="Lenovo-Y700-Gen4 Headset Jack" | P: Phys=ALSA | S: Sysfs=/devices/platform/sound/sound/card0/input6 | U: Uniq= | H: Handlers=kbd event6  | B: PROP=0 | B: EV=23 | B: KEY=40 0 0 0 0 30 400000000 0 c000000000000 0 | B: SW=d4
+headset_jack_input=1
+mic_jack_input=0
+jack_control_lines=2
+=== JACK SYSFS ===
+JACK_PROBE_END

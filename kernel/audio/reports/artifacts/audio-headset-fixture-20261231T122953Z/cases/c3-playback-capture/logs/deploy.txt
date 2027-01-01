@@ -1,0 +1,12 @@
+[lock] acquired（1 pid=1630831）
+put: /tmp/eld-fx/tone1k.wav sha=04a69af5f7ffabe0c49f9663b930fba69bfaeab49326af517af4bc0d8613479d size=384044
+[lock] acquired（1 pid=1630880）
+put: /tmp/eld-fx/sweep.wav sha=154a113e8cc4a60bf1b3ecb893365148e67809733ed6c903b8cc465168c4e9ce size=384044
+[lock] acquired（1 pid=1630946）
+put: /tmp/eld-fx/silence.wav sha=e3a90286b3b5420103c5d188beff5aeb90737b9ee66c505ee43582c8af92a32b size=384044
+[lock] acquired（1 pid=1631012）
+put: /tmp/eld-fx/tone1k-L.wav sha=fb406e557ef3518adec345f8181f00a8dd7c28350f41c050ef29f45323f0a929 size=384044
+[lock] acquired（1 pid=1631061）
+put: /tmp/eld-fx/tone1k-R.wav sha=df1a33ad58ad2ed9c494d0b8ab3896d8c99c2bf189b099af0a398016d4b9e43e size=384044
+[lock] acquired（1 pid=1631114）
+put: /tmp/eld-fx/noise.wav sha=c58d86adfc0e79fb190216c746f40fefaf63bca4389b574aba52f155c44c71e6 size=384044

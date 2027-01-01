@@ -1,0 +1,20 @@
+pcm_dev=hw:0,2
+channels=2
+route_apply_rc=0
+route_off_rc=0
+volume_before=0.21
+volume_after=0.21
+bytes_floor=384044
+bytes_silence=384044
+bytes_tone=384044
+bytes_tone_off=0
+TX3_CAPTURE_END
+[lock] acquired（1 pid=1647902）
+get: kernel/audio/reports/artifacts/audio-headset-fixture-20261231T122953Z/cases/c6-tx3-capture/raw/tx3-floor.raw sha=7c9cbde8464854dd24c581d22750be90fbf84b0ae859972592f704c17975152a size=384044
+[lock] acquired（1 pid=1648081）
+get: kernel/audio/reports/artifacts/audio-headset-fixture-20261231T122953Z/cases/c6-tx3-capture/raw/tx3-silence.raw sha=3a40cf21ea159583a9f4ba23dcf5058775076dd44e5d336d2ac1d208ca46e17a size=384044
+[lock] acquired（1 pid=1648250）
+get: kernel/audio/reports/artifacts/audio-headset-fixture-20261231T122953Z/cases/c6-tx3-capture/raw/tx3-tone.raw sha=3963d991b10a123acf460d75d59f9d3ceb464d8b25758094731e48996b05181f size=384044
+[lock] acquired（1 pid=1648443）
+scp: /dev/shm/eld-fx/tx3-tone_off.raw: No such file or directory
+device-ctl: scp 下载失败（root@192.168.7.1:/dev/shm/eld-fx/tx3-tone_off.raw → kernel/audio/reports/artifacts/audio-headset-fixture-20261231T122953Z/cases/c6-tx3-capture/raw/tx3-tone_off.raw）

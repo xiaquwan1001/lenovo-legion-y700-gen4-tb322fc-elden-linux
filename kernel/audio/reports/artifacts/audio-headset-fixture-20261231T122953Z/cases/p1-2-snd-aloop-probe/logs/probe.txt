@@ -1,0 +1,47 @@
+[lock] acquired（1 pid=1663128）
+kernel=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+modules_before=52
+cards_before=1
+pcm_before_count=3
+=== cards_before ===
+ 0 [LenovoY700Gen4 ]: sm8750 - Lenovo-Y700-Gen4
+                      Lenovo-Y700-Gen4
+=== modinfo ===
+filename:       /lib/modules/7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb/kernel/sound/drivers/snd-aloop.ko
+license:        GPL
+description:    A loopback soundcard
+author:         Jaroslav Kysela <perex@perex.cz>
+depends:        
+intree:         Y
+name:           snd_aloop
+vermagic:       7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb SMP preempt mod_unload aarch64
+parm:           index:Index value for loopback soundcard. (array of int)
+parm:           id:ID string for loopback soundcard. (array of charp)
+parm:           enable:Enable this loopback soundcard. (array of bool)
+parm:           pcm_substreams:PCM substreams # (1-8) for loopback driver. (array of int)
+parm:           pcm_notify:Break capture when PCM format/rate/channels changes. (array of int)
+parm:           timer_source:Sound card name or number and device/subdevice number of timer to be used. Empty string for jiffies timer [default], 'hrtimer' for high-resolution timer. (array of charp)
+ko_path=/lib/modules/7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb/kernel/sound/drivers/snd-aloop.ko
+=== modprobe ===
+modprobe_rc=0
+loaded=1
+cards_after=2
+pcm_after_count=5
+=== cards_after ===
+ 0 [LenovoY700Gen4 ]: sm8750 - Lenovo-Y700-Gen4
+                      Lenovo-Y700-Gen4
+ 1 [Loopback       ]: Loopback - Loopback
+                      Loopback 1
+=== stop wireplumber for rmmod ===
+=== rmmod ===
+rmmod_rc=0
+=== start wireplumber ===
+wireplumber_after=active
+cards_restored=1
+pcm_restored_count=3
+aloop_after_rm=0
+=== cards_restored ===
+ 0 [LenovoY700Gen4 ]: sm8750 - Lenovo-Y700-Gen4
+                      Lenovo-Y700-Gen4
+ALOOP_PROBE_END
+probe_rc=0

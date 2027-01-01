@@ -1,0 +1,79 @@
+=== META ===
+2026-12-31T12:32:08Z
+Linux elden 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026 aarch64 GNU/Linux
+UTS_RELEASE=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+BOOT_ID=3d5b1999-d58a-4ffb-8a0d-b6cef67ec921
+=== TPLG ===
+c6fffdbc86fbc063d609ecbd8adddc232d07d246cbc00d15cfb466166b73eb42  /lib/firmware/qcom/sm8750/Lenovo-Y700-Gen4-tplg.bin
+size=18236 mtime=2026-12-26 11:12:50.582920059 +0800
+=== CARD ===
+ 0 [LenovoY700Gen4 ]: sm8750 - Lenovo-Y700-Gen4
+                      Lenovo-Y700-Gen4
+card_id=LenovoY700Gen4
+pcm_count=3
+00-00: MultiMedia1 Playback (*) :  : playback 1
+00-01: MultiMedia2 Playback (*) :  : playback 1
+00-02: MultiMedia3 Capture (*) :  : capture 1
+controls_count=130
+=== ROUTES (read-only cget) ===
+route[SECONDARY_MI2S_RX Audio Mixer MultiMedia1]=values=on,off 
+route[SECONDARY_MI2S_RX Audio Mixer MultiMedia2]=values=off,off 
+route[RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia1]=ABSENT
+route[MultiMedia3 Mixer TX_CODEC_DMA_TX_3]=values=on,off 
+route[TX_AIF1_CAP Mixer DEC0]=values=on 
+=== HPH / TX3 CONTROLS (value + enum domain) ===
+ctrl[HPHL Switch]=off
+  domain[HPHL Switch]=type=BOOLEAN,access=rw------,values=1
+ctrl[HPHR Switch]=off
+  domain[HPHR Switch]=type=BOOLEAN,access=rw------,values=1
+ctrl[HPHL Volume]=20
+  domain[HPHL Volume]=type=INTEGER,access=rw---R--,values=1,min=0,max=20,step=0
+ctrl[HPHR Volume]=20
+  domain[HPHR Volume]=type=INTEGER,access=rw---R--,values=1,min=0,max=20,step=0
+ctrl[HPH Type]=0
+  domain[HPH Type]=type=INTEGER,access=rw------,values=1,min=0,max=-1,step=0
+ctrl[RX HPH Mode]=0
+  domain[RX HPH Mode]=type=ENUMERATED,access=rw------,values=1,items=9
+ctrl[HPHL Impedance]=268435454
+  domain[HPHL Impedance]=type=INTEGER,access=rw------,values=1,min=0,max=-1,step=0
+ctrl[HPHR Impedance]=268435454
+  domain[HPHR Impedance]=type=INTEGER,access=rw------,values=1,min=0,max=-1,step=0
+ctrl[ADC2 MUX]=1
+  domain[ADC2 MUX]=type=ENUMERATED,access=rw------,values=1,items=6
+ctrl[TX SMIC MUX0]=2
+  domain[TX SMIC MUX0]=type=ENUMERATED,access=rw------,values=1,items=13
+ctrl[TX DEC0 MUX]=1
+  domain[TX DEC0 MUX]=type=ENUMERATED,access=rw------,values=1,items=3
+ctrl[Left Playback Volume]=1023
+  domain[Left Playback Volume]=type=INTEGER,access=rw------,values=1,min=0,max=1023,step=0
+ctrl[Right Playback Volume]=1023
+  domain[Right Playback Volume]=type=INTEGER,access=rw------,values=1,min=0,max=1023,step=0
+ctrl[Left PCM Playback Volume]=ABSENT
+ctrl[Right PCM Playback Volume]=ABSENT
+=== JACK ===
+  numid=57,iface=CARD,name='Headphone Jack'
+  numid=56,iface=CARD,name='Mic Jack'
+  input: N: Name="Lenovo-Y700-Gen4 Headset Jack"
+=== SERVICES / PID ===
+unit_pipewire=active
+unit_pipewire.socket=active
+unit_pipewire-pulse=active
+unit_pipewire-pulse.socket=active
+unit_wireplumber=active
+pid_pipewire=1
+pid_wireplumber=1
+pid_pipewire_pulse=1
+pid_aplay=0
+pid_pw_play=0
+pid_pw_record=0
+pid_arecord=0
+systemd_failed=62
+user_failed=0
+=== SINK ===
+sink_volume_line=Volume: 0.21 
+sink_mute_line=Mute: no 
+default_sink=alsa_output.platform-sound.HiFi__Speaker__sink 
+=== DMESG (audio/jack tail) ===
+PROBE_END
+screen_teardown=N/A
+screen_teardown_reason=device-side read-only audio probe: 只读采集，不改屏态（收尾由 audio-fixture.sh 统一做）

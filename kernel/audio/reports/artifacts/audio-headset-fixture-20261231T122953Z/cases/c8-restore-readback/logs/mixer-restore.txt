@@ -1,0 +1,3 @@
+mixer_changed=0
+mixer_mismatch=0
+RESTORE_OK=1

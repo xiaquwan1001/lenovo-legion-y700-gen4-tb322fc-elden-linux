@@ -24,21 +24,25 @@ SIG=${7:--}
 
 DEV_UID=${FX_DEV_UID:-1001}
 RUN_DIR=/run/user/$DEV_UID
-AS_USER="setpriv --reuid=$DEV_UID --regid=$DEV_UID --init-groups env HOME=$RUN_DIR XDG_RUNTIME_DIR=$RUN_DIR DBUS_SESSION_BUS_ADDRESS=unix:path=$RUN_DIR/bus"
+AS_USER="setpriv --init-groups --reuid=$DEV_UID --regid=$DEV_UID env HOME=$RUN_DIR XDG_RUNTIME_DIR=$RUN_DIR DBUS_SESSION_BUS_ADDRESS=unix:path=$RUN_DIR/bus"
 
 OUTDIR=/dev/shm/eld-fx
 mkdir -p "$OUTDIR" || exit 1
+# pw-record 以 uid 1001 运行，目录由 root 创建时必须可写
+chmod 777 "$OUTDIR" 2>/dev/null || true
 OUT_MON=$OUTDIR/$TAG-mon.raw
 OUT_MIC=$OUTDIR/$TAG-mic.raw
-rm -f "$OUT_MON" "$OUT_MIC"
+ERR_MON=$OUTDIR/$TAG-mon.err
+ERR_MIC=$OUTDIR/$TAG-mic.err
+rm -f "$OUT_MON" "$OUT_MIC" "$ERR_MON" "$ERR_MIC"
 
 SEC=$(awk -v ms="$MS" 'BEGIN { printf "%.3f", ms / 1000 + 0.25 }')
 
 if [ "$MON" != "-" ]; then
-	$AS_USER timeout -s INT "$SEC" pw-record --target "$MON" --rate "$RATE" --channels 1 --format s16 "$OUT_MON" >/dev/null 2>&1 &
+	$AS_USER timeout -s INT "$SEC" pw-record --target "$MON" --rate "$RATE" --channels 1 --format s16 "$OUT_MON" >"$ERR_MON" 2>&1 &
 fi
 if [ "$MIC" != "-" ]; then
-	$AS_USER timeout -s INT "$SEC" pw-record --target "$MIC" --rate "$RATE" --channels 1 --format s16 "$OUT_MIC" >/dev/null 2>&1 &
+	$AS_USER timeout -s INT "$SEC" pw-record --target "$MIC" --rate "$RATE" --channels 1 --format s16 "$OUT_MIC" >"$ERR_MIC" 2>&1 &
 fi
 
 play_rc=na
@@ -57,4 +61,6 @@ echo "tag=$TAG"
 echo "play_rc=$play_rc"
 echo "bytes_mon=$(stat -c %s "$OUT_MON" 2>/dev/null || echo 0)"
 echo "bytes_mic=$(stat -c %s "$OUT_MIC" 2>/dev/null || echo 0)"
+echo "mon_err=$(tr '\n' ' ' <"$ERR_MON" 2>/dev/null | head -c 240)"
+echo "mic_err=$(tr '\n' ' ' <"$ERR_MIC" 2>/dev/null | head -c 240)"
 echo "PLAY_RECORD_END"

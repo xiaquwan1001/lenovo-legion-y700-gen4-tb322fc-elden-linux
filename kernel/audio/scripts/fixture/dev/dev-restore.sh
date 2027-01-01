@@ -12,7 +12,7 @@ set -u
 CARD=${FX_CARD:-0}
 DEV_UID=${FX_DEV_UID:-1001}
 RUN_DIR=/run/user/$DEV_UID
-AS_USER="setpriv --reuid=$DEV_UID --regid=$DEV_UID --init-groups env HOME=$RUN_DIR XDG_RUNTIME_DIR=$RUN_DIR DBUS_SESSION_BUS_ADDRESS=unix:path=$RUN_DIR/bus"
+AS_USER="setpriv --init-groups --reuid=$DEV_UID --regid=$DEV_UID env HOME=$RUN_DIR XDG_RUNTIME_DIR=$RUN_DIR DBUS_SESSION_BUS_ADDRESS=unix:path=$RUN_DIR/bus"
 TPL=/lib/firmware/qcom/sm8750/Lenovo-Y700-Gen4-tplg.bin
 
 echo "ts=$(date -u +%FT%TZ)"

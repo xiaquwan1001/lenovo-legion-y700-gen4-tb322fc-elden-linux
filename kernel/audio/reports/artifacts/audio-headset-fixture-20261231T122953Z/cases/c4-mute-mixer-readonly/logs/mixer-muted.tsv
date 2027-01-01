@@ -1,0 +1,23 @@
+controls_total=130
+HPHL Switch	13	off
+HPHR Switch	14	off
+HPHL Volume	19	20
+HPHR Volume	20	20
+HPH Type	10	0
+RX HPH Mode	3	0
+HPHL Impedance	8	268435454
+HPHR Impedance	9	268435454
+ADC2 MUX	64	1
+TX SMIC MUX0	123	2
+TX DEC0 MUX	115	1
+TX_AIF1_CAP Mixer DEC0	83	on
+MultiMedia3 Mixer TX_CODEC_DMA_TX_3	60	on,off
+SECONDARY_MI2S_RX Audio Mixer MultiMedia1	62	on,off
+SECONDARY_MI2S_RX Audio Mixer MultiMedia2	61	off,off
+RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia1	-	ABSENT
+Left Playback Volume	1	1023
+Right Playback Volume	2	1023
+Left PCM Playback Volume	-	ABSENT
+Right PCM Playback Volume	-	ABSENT
+stream0.vol_ctrl0 MultiMedia1 Playback Volu	58	8192
+SNAPSHOT_END

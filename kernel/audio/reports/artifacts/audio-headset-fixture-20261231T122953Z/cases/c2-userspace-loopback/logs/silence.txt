@@ -1,0 +1,10 @@
+tag=silence
+play_rc=0
+bytes_mon=215040
+bytes_mic=0
+mon_err=
+mic_err=
+PLAY_RECORD_END
+/tmp/eld-fx/dev-play-record.sh: 65: cannot open /dev/shm/eld-fx/silence-mic.err: No such file
+[lock] acquired（1 pid=1627878）
+get: kernel/audio/reports/artifacts/audio-headset-fixture-20261231T122953Z/cases/c2-userspace-loopback/raw/silence-mon.raw sha=2ec3a6d3c0274e885a97dda06c53eb2e4d02aeaed87ff502d7435a8efc3fe7a9 size=215040

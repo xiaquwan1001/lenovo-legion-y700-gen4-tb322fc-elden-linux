@@ -11,7 +11,7 @@
 | `thresholds.env` | 门表（§4.2 T1–T14，机器可读，`FX_*` 可覆盖）+ 未标定门清单 + 恢复读回必查键 |
 | `cases/cases.tsv` | 用例表：`id / layer / device / hil / human / inject / metric / thresholds / desc` |
 | `gen-tones.py` | 确定性信号件生成（`tone1k` / `tone1k-L` / `tone1k-R` / `sweep` / `silence` / `noise` / `clip` / `harmonic`；`--all <dir>` 写标准 6 件 + `SHA256SUMS.txt`） |
-| `dev/*.sh` | 设备侧 POSIX sh：`dev-probe.sh` `dev-restore.sh` `dev-mixer-snapshot.sh` `dev-mixer-restore.sh` `dev-play-record.sh` `dev-loopback.sh` `dev-dmesg.sh`（整文件 `device-ctl put` 到 `/tmp/eld-fx/` 再 `sh`） |
+| `dev/*.sh` | 设备侧 POSIX sh：`dev-probe.sh` `dev-restore.sh` `dev-mixer-snapshot.sh` `dev-mixer-restore.sh` `dev-play-record.sh` `dev-loopback.sh` `dev-dmesg.sh` `dev-tx3-capture.sh` `dev-jack-probe.sh`（整文件 `device-ctl put` 到 `/tmp/eld-fx/` 再 `sh`） |
 | `../audio-fixture-metrics.py` | 指标补件：`--split`（逐通道不混音 + `sep_db`）/ `--thd`（THD+N）/ `--sweep`（频响）/ `--selftest`（合成夹具 + 变异）；numpy 缺失时自动降级到标准库（`wave`+`math`+radix-2 FFT） |
 
 ## 常用命令（P0 = 0 设备窗口）
@@ -44,4 +44,4 @@ bash kernel/audio/scripts/fixture/audio-fixture.sh --restore --go \
 * L3（HIL 电声环回 / 假麦头）只证明**电信号通路**；需 USB 声卡 + 3.5 mm 环回线等硬件（草案 §6），
   未接硬件时 `--go` 返回 rc=4 BLOCKED（不冒充 PASS）。
 * 未标定门（`T3/T9/T10/T11/T12` 的 `*_CALIBRATED=no`）默认只记录不判；`FX_STRICT_UNCALIBRATED=1` 才参与判。
-* C6/C7 的设备侧 body 属 P1/P2 窗口，本批（P0）未实现，`--go` 返回 rc=4 BLOCKED 并说明原因。
+* C6（`c6-tx3-capture`）走 bare-ALSA `hw:0,2` + 内置麦声学耦合（`dev-tx3-capture.sh`）；C7（`c7-jack-dmesg`）机检 jack input/控件/dmesg 洁净，物理插拔为 L4/HIL 抽检项不参与 PASS。L3 HIL 电声 case 未接硬件时 `--go` 仍返回 rc=4 BLOCKED（不冒充 PASS）。

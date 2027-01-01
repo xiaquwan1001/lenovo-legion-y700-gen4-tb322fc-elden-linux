@@ -8,7 +8,7 @@ set -u
 CARD=${FX_CARD:-0}
 DEV_UID=${FX_DEV_UID:-1001}
 RUN_DIR=/run/user/$DEV_UID
-AS_USER="setpriv --reuid=$DEV_UID --regid=$DEV_UID --init-groups env HOME=$RUN_DIR XDG_RUNTIME_DIR=$RUN_DIR DBUS_SESSION_BUS_ADDRESS=unix:path=$RUN_DIR/bus"
+AS_USER="setpriv --init-groups --reuid=$DEV_UID --regid=$DEV_UID env HOME=$RUN_DIR XDG_RUNTIME_DIR=$RUN_DIR DBUS_SESSION_BUS_ADDRESS=unix:path=$RUN_DIR/bus"
 TPL=/lib/firmware/qcom/sm8750/Lenovo-Y700-Gen4-tplg.bin
 
 echo "=== META ==="
@@ -28,23 +28,36 @@ echo "pcm_count=$(grep -c . /proc/asound/pcm 2>/dev/null || true)"
 cat /proc/asound/pcm 2>&1
 echo "controls_count=$(amixer -c "$CARD" controls 2>/dev/null | grep -c . || true)"
 
+# sget-by-name is unreliable for DAPM controls on this card (see audio-alsa-init.sh);
+# always resolve numid from `controls` then cget numid.
+numid_of() {
+	amixer -c "$CARD" controls 2>/dev/null | grep -F "name='$1'" | \
+		sed -n 's/^numid=\([0-9][0-9]*\),.*/\1/p' | head -1
+}
+
 echo "=== ROUTES (read-only cget) ==="
 for n in 'SECONDARY_MI2S_RX Audio Mixer MultiMedia1' \
 	'SECONDARY_MI2S_RX Audio Mixer MultiMedia2' \
 	'RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia1' \
 	'MultiMedia3 Mixer TX_CODEC_DMA_TX_3' \
 	'TX_AIF1_CAP Mixer DEC0'; do
-	v=$(amixer -c "$CARD" sget name="$n" 2>&1 | grep -E '^  : values=|^amixer:' | tr '\n' ' ')
-	echo "route[$n]=$v"
+	numid=$(numid_of "$n")
+	if [ -n "$numid" ]; then
+		v=$(amixer -c "$CARD" cget numid="$numid" 2>/dev/null | sed -n 's/^  : values=//p' | tr '\n' ' ')
+		echo "route[$n]=values=$v"
+	else
+		echo "route[$n]=ABSENT"
+	fi
 done
 
 echo "=== HPH / TX3 CONTROLS (value + enum domain) ==="
 for n in 'HPHL Switch' 'HPHR Switch' 'HPHL Volume' 'HPHR Volume' 'HPH Type' 'RX HPH Mode' \
 	'HPHL Impedance' 'HPHR Impedance' 'ADC2 MUX' 'TX SMIC MUX0' 'TX DEC0 MUX' \
 	'Left Playback Volume' 'Right Playback Volume' 'Left PCM Playback Volume' 'Right PCM Playback Volume'; do
-	if amixer -c "$CARD" sget name="$n" >/dev/null 2>&1; then
-		dom=$(amixer -c "$CARD" cget name="$n" 2>/dev/null | sed -n 's/^  ; //p' | head -1)
-		val=$(amixer -c "$CARD" cget name="$n" 2>/dev/null | sed -n 's/^  : values=//p' | head -1)
+	numid=$(numid_of "$n")
+	if [ -n "$numid" ]; then
+		dom=$(amixer -c "$CARD" cget numid="$numid" 2>/dev/null | sed -n 's/^  ; //p' | head -1)
+		val=$(amixer -c "$CARD" cget numid="$numid" 2>/dev/null | sed -n 's/^  : values=//p' | head -1)
 		echo "ctrl[$n]=$val"
 		echo "  domain[$n]=$dom"
 	else

@@ -1,0 +1,9 @@
+tag=muted
+play_rc=0
+bytes_mon=215040
+bytes_mic=215040
+mon_err=
+mic_err=
+PLAY_RECORD_END
+[lock] acquired（1 pid=1632464）
+get: kernel/audio/reports/artifacts/audio-headset-fixture-20261231T122953Z/cases/c3-playback-capture/raw/muted-mic.raw sha=25e2e1dfcbf2466202c7618d54c654ccf9859c8a01bfc2a9360fd88c5779366f size=215040

@@ -1,0 +1,10 @@
+tag=noise
+play_rc=0
+bytes_mon=215040
+bytes_mic=0
+mon_err=
+mic_err=
+PLAY_RECORD_END
+/tmp/eld-fx/dev-play-record.sh: 65: cannot open /dev/shm/eld-fx/noise-mic.err: No such file
+[lock] acquired（1 pid=1628732）
+get: kernel/audio/reports/artifacts/audio-headset-fixture-20261231T122953Z/cases/c2-userspace-loopback/raw/noise-mon.raw sha=b27d3c34a8fdb9dada915e2eb55800785ef6ec5c798fac062013a6d40aba5185 size=215040

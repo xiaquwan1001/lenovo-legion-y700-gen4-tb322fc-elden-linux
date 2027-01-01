@@ -12,7 +12,7 @@ set -u
 ACTION=${1:-}
 DEV_UID=${FX_DEV_UID:-1001}
 RUN_DIR=/run/user/$DEV_UID
-AS_USER="setpriv --reuid=$DEV_UID --regid=$DEV_UID --init-groups env HOME=$RUN_DIR XDG_RUNTIME_DIR=$RUN_DIR DBUS_SESSION_BUS_ADDRESS=unix:path=$RUN_DIR/bus"
+AS_USER="setpriv --init-groups --reuid=$DEV_UID --regid=$DEV_UID env HOME=$RUN_DIR XDG_RUNTIME_DIR=$RUN_DIR DBUS_SESSION_BUS_ADDRESS=unix:path=$RUN_DIR/bus"
 SINK_NAME=elden_fixture_sink
 
 case "$ACTION" in

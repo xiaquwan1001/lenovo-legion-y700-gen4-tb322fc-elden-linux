@@ -47,7 +47,7 @@ THRESHOLDS=${FX_THRESHOLDS:-$HERE/thresholds.env}
 CASES=${FX_CASES:-$HERE/cases/cases.tsv}
 DEV_SRC=${FX_DEV_SRC:-$HERE/dev}
 DEV_TMP=${FX_DEV_TMP:-/tmp/eld-fx}
-DEV_SCRIPTS="dev-probe.sh dev-restore.sh dev-mixer-snapshot.sh dev-mixer-restore.sh dev-play-record.sh dev-loopback.sh dev-dmesg.sh"
+DEV_SCRIPTS="dev-probe.sh dev-restore.sh dev-mixer-snapshot.sh dev-mixer-restore.sh dev-play-record.sh dev-loopback.sh dev-dmesg.sh dev-tx3-capture.sh dev-jack-probe.sh dev-aloop-probe.sh"
 
 RC_PASS=0
 RC_FAIL=1
@@ -65,7 +65,7 @@ IMPLEMENTED_CASES="c1-metrics-selftest c2-userspace-loopback c3-playback-capture
 . "$THRESHOLDS"
 
 # 设备侧 user 会话包装（与 audio-path-verdict.sh / art99 dev-probe.sh 同口径）
-AS_USER="setpriv --reuid=$FX_DEV_UID --regid=$FX_DEV_UID --init-groups env HOME=/run/user/$FX_DEV_UID XDG_RUNTIME_DIR=/run/user/$FX_DEV_UID DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$FX_DEV_UID/bus"
+AS_USER="setpriv --init-groups --reuid=$FX_DEV_UID --regid=$FX_DEV_UID env HOME=/run/user/$FX_DEV_UID XDG_RUNTIME_DIR=/run/user/$FX_DEV_UID DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$FX_DEV_UID/bus"
 
 MODE=""
 CASE_ID=""
@@ -153,7 +153,12 @@ fx_gate_restore() {
 	done
 	for k in $FX_RESTORE_ZERO_KEYS; do
 		a=$(fx_kv "$after" "$k")
+		b=$(fx_kv "$before" "$k")
 		[ -n "$a" ] || continue
+		if [ "$k" = systemctl_failed ] && [ -n "$b" ] && [ "$a" = "$b" ] && [ "$a" != 0 ]; then
+			echo "PREEXISTING_NONZERO=$k value=$a (起跑=收尾，非本次夹具引入)"
+			continue
+		fi
 		awk -v v="$a" 'BEGIN { exit (v + 0 == 0) ? 0 : 1 }' || {
 			echo "NONZERO_AFTER=$k value=$a"
 			rc=1
@@ -215,11 +220,15 @@ fx_ev_init() {
 		EV=$(mktemp -d "${TMPDIR:-/tmp}/audio-fixture-evidence.XXXXXX")
 	fi
 	mkdir -p "$EV/cases" "$EV/logs" "$EV/signals" "$EV/metrics"
-	: >"$EV/summary.txt"
-	printf 'summary_start=%s\n' "$(date -u +%FT%TZ)" >>"$EV/summary.txt"
-	printf 'evidence_dir=%s\n' "$EV" >>"$EV/summary.txt"
-	printf 'thresholds_file=%s\n' "$THRESHOLDS" >>"$EV/summary.txt"
-	printf 'calibration_id=%s\n' "${FX_CALIBRATION_ID:-$EV/calibration.txt}" >>"$EV/summary.txt"
+	if [ -s "$EV/summary.txt" ]; then
+		printf 'run_start=%s case=%s\n' "$(date -u +%FT%TZ)" "${CASE_ID:-${MODE:-}}" >>"$EV/summary.txt"
+	else
+		: >"$EV/summary.txt"
+		printf 'summary_start=%s\n' "$(date -u +%FT%TZ)" >>"$EV/summary.txt"
+		printf 'evidence_dir=%s\n' "$EV" >>"$EV/summary.txt"
+		printf 'thresholds_file=%s\n' "$THRESHOLDS" >>"$EV/summary.txt"
+		printf 'calibration_id=%s\n' "${FX_CALIBRATION_ID:-$EV/calibration.txt}" >>"$EV/summary.txt"
+	fi
 }
 
 fx_note() { printf '%s\n' "$*" | tee -a "$EV/summary.txt"; }
@@ -306,7 +315,14 @@ fx_dev_put_all() {
 }
 
 fx_dev_ssh() { # <remote cmd...>
-	S_TIMEOUT=$FX_S_TIMEOUT timeout $((FX_S_TIMEOUT + 60)) "$DC" ssh "$*"
+	local err rc
+	err=$(mktemp "${TMPDIR:-/tmp}/fx-dc-err.XXXXXX")
+	S_TIMEOUT=$FX_S_TIMEOUT timeout $((FX_S_TIMEOUT + 60)) "$DC" ssh "$*" 2>"$err"
+	rc=$?
+	# device-ctl 每条子命令会把 `[lock] acquired...` 打到 stderr；不进设备输出/读数
+	grep -v '^\[lock\] acquired' "$err" >&2 || true
+	rm -f "$err"
+	return $rc
 }
 
 fx_as() { fx_dev_ssh "$AS_USER $*"; }
@@ -332,8 +348,8 @@ fx_dev_restore_phase() { # <cdir> → 0 绿 / 1 红
 	local cdir=$1
 	fx_dev_ssh "sh $DEV_TMP/dev-mixer-restore.sh $DEV_TMP/mixer-before.tsv" >"$cdir/logs/mixer-restore.txt" 2>&1 || true
 	fx_dev_ssh "sh $DEV_TMP/dev-mixer-snapshot.sh" >"$EV/mixer-after.txt" 2>&1 || true
-	fx_dev_ssh "sh $DEV_TMP/dev-restore.sh" >"$cdir/logs/restore-after.txt" 2>&1 || true
 	fx_dev_ssh "rm -rf /dev/shm/eld-fx $DEV_TMP/*.wav" >/dev/null 2>&1 || true
+	fx_dev_ssh "sh $DEV_TMP/dev-restore.sh" >"$cdir/logs/restore-after.txt" 2>&1 || true
 	fx_gate_restore "$cdir/logs/restore-before.txt" "$cdir/logs/restore-after.txt" >"$cdir/logs/restore-gate.txt" 2>&1 || return 1
 	return 0
 }
@@ -436,7 +452,7 @@ fx_body_c2() { # <cdir>  userspace loopback 先验（L0；P1）
 	local cdir=$1
 	local ids_bad=0
 	local up mod sink mon
-	up=$(fx_as "sh $DEV_TMP/dev-loopback.sh up" 2>&1 | tee "$cdir/logs/loopback-up.txt")
+	up=$(fx_dev_ssh "sh $DEV_TMP/dev-loopback.sh up" 2>&1 | tee "$cdir/logs/loopback-up.txt")
 	mod=$(printf '%s\n' "$up" | sed -n 's/^module_id=//p' | head -1)
 	sink=$(printf '%s\n' "$up" | sed -n 's/^sink_id=//p' | head -1)
 	mon=$(printf '%s\n' "$up" | sed -n 's/^mon_id=//p' | head -1)
@@ -456,13 +472,13 @@ fx_body_c2() { # <cdir>  userspace loopback 先验（L0；P1）
 		silence) wav=silence.wav ;;
 		noise) wav=noise.wav ;;
 		esac
-		fx_as "sh $DEV_TMP/dev-play-record.sh $seg $mon - $sink $FX_RATE $FX_REC_MS $DEV_TMP/$wav" >"$cdir/logs/$seg.txt" 2>&1 || true
+		fx_dev_ssh "sh $DEV_TMP/dev-play-record.sh $seg $mon - $sink $FX_RATE $FX_REC_MS $DEV_TMP/$wav" >"$cdir/logs/$seg.txt" 2>&1 || true
 		"$DC" get "/dev/shm/eld-fx/$seg-mon.raw" "$cdir/raw/$seg-mon.raw" >>"$cdir/logs/$seg.txt" 2>&1 || true
 		if [ -f "$cdir/raw/$seg-mon.raw" ]; then
 			fx_metrics "$cdir/raw/$seg-mon.raw" "$cdir/metrics/$seg-mon.metrics" --channels 1 --thd
 		fi
 	done
-	fx_as "sh $DEV_TMP/dev-loopback.sh down $mod" >"$cdir/logs/loopback-down.txt" 2>&1 || true
+	fx_dev_ssh "sh $DEV_TMP/dev-loopback.sh down $mod" >"$cdir/logs/loopback-down.txt" 2>&1 || true
 
 	local m=$cdir/metrics
 	local t_bf t_cf t_hr t_rms t_bd s_bf s_bd s_rms n_bf
@@ -503,8 +519,8 @@ fx_body_c3() { # <cdir>  默认 sink 播放 + monitor/mic 成对采集 + mute �
 	printf 'c3.ids mon=%s mic=%s sink=%s\n' "$mon" "$mic" "${sink:--}" | tee -a "$EV/summary.txt"
 
 	local sink_arg=${sink:--}
-	# 安全门：monitor 地板高于门槛 ⇒ 有人在放音频 ⇒ SKIP
-	fx_as "sh $DEV_TMP/dev-play-record.sh guard $mon - - $FX_RATE $FX_REC_MS -" >"$cdir/logs/guard.txt" 2>&1 || true
+	# 安全门：monitor 地板高于门槛 ⇒ 有人在放音频 ⇒ SKIP（未改音量，直接退）
+	fx_dev_ssh "sh $DEV_TMP/dev-play-record.sh guard $mon - - $FX_RATE $FX_REC_MS -" >"$cdir/logs/guard.txt" 2>&1 || true
 	"$DC" get "/dev/shm/eld-fx/guard-mon.raw" "$cdir/raw/guard-mon.raw" >>"$cdir/logs/guard.txt" 2>&1 || true
 	if [ -f "$cdir/raw/guard-mon.raw" ]; then
 		fx_metrics "$cdir/raw/guard-mon.raw" "$cdir/metrics/guard-mon.metrics" --channels 1
@@ -517,10 +533,17 @@ fx_body_c3() { # <cdir>  默认 sink 播放 + monitor/mic 成对采集 + mute �
 		return $RC_SKIP
 	fi
 
+	# 草案 §9 #8：默认音量 0.18 下声学段/T6 不可判 ⇒ 临时设 0.55，跑完还原
+	local vol0
+	vol0=$(fx_as "wpctl get-volume @DEFAULT_SINK@" 2>/dev/null | awk '{print $2}')
+	[ -n "$vol0" ] || vol0=0.18
+	printf 'c3.sink_volume_before=%s\n' "$vol0" | tee -a "$EV/summary.txt"
+	fx_as "wpctl set-volume @DEFAULT_SINK@ 0.55" >"$cdir/logs/vol-up.txt" 2>&1 || true
+
 	local tag sig
 	for tag in floor tone; do
 		if [ "$tag" = floor ]; then sig="-"; else sig="$DEV_TMP/tone1k.wav"; fi
-		fx_as "sh $DEV_TMP/dev-play-record.sh $tag $mon $mic - $FX_RATE $FX_REC_MS $sig" >"$cdir/logs/$tag.txt" 2>&1 || true
+		fx_dev_ssh "sh $DEV_TMP/dev-play-record.sh $tag $mon $mic - $FX_RATE $FX_REC_MS $sig" >"$cdir/logs/$tag.txt" 2>&1 || true
 		"$DC" get "/dev/shm/eld-fx/$tag-mon.raw" "$cdir/raw/$tag-mon.raw" >>"$cdir/logs/$tag.txt" 2>&1 || true
 		"$DC" get "/dev/shm/eld-fx/$tag-mic.raw" "$cdir/raw/$tag-mic.raw" >>"$cdir/logs/$tag.txt" 2>&1 || true
 		[ -f "$cdir/raw/$tag-mon.raw" ] && fx_metrics "$cdir/raw/$tag-mon.raw" "$cdir/metrics/$tag-mon.metrics" --channels 1 --thd
@@ -532,15 +555,17 @@ fx_body_c3() { # <cdir>  默认 sink 播放 + monitor/mic 成对采集 + mute �
 	printf 'c3.mute_on_get_volume=%s\n' "$(fx_as "wpctl get-volume @DEFAULT_SINK@" 2>&1 | tr '\n' ' ')" | tee -a "$EV/summary.txt"
 	for tag in muted mutesilent; do
 		if [ "$tag" = muted ]; then sig="$DEV_TMP/tone1k.wav"; else sig="-"; fi
-		fx_as "sh $DEV_TMP/dev-play-record.sh $tag $mon $mic - $FX_RATE $FX_REC_MS $sig" >"$cdir/logs/$tag.txt" 2>&1 || true
+		fx_dev_ssh "sh $DEV_TMP/dev-play-record.sh $tag $mon $mic - $FX_RATE $FX_REC_MS $sig" >"$cdir/logs/$tag.txt" 2>&1 || true
 		"$DC" get "/dev/shm/eld-fx/$tag-mic.raw" "$cdir/raw/$tag-mic.raw" >>"$cdir/logs/$tag.txt" 2>&1 || true
 		[ -f "$cdir/raw/$tag-mic.raw" ] && fx_metrics "$cdir/raw/$tag-mic.raw" "$cdir/metrics/$tag-mic.metrics" --channels 1
 	done
 	fx_as "wpctl set-mute @DEFAULT_SINK@ 0" >"$cdir/logs/mute-off.txt" 2>&1 || true
+	fx_as "wpctl set-volume @DEFAULT_SINK@ $vol0" >"$cdir/logs/vol-restore.txt" 2>&1 || true
+	printf 'c3.sink_volume_after=%s\n' "$(fx_as "wpctl get-volume @DEFAULT_SINK@" 2>/dev/null | awk '{print $2}')" | tee -a "$EV/summary.txt"
 
 	local m=$cdir/metrics rc=0
 	local t_mon_rms f_mon_rms t_mon_bf t_mon_cf t_mon_hr f_mic_rms t_mic_rms
-	local mu_mic_bf mu_mic_bd t_mic_bd ms_mic_rms f_mic_rms2
+	local mu_mic_bf mu_mic_bd t_mic_bd ms_mic_rms ms_mic_bf f_mic_rms2
 	t_mon_rms=$(fx_kv "$m/tone-mon.metrics" rms_dbfs)
 	f_mon_rms=$(fx_kv "$m/floor-mon.metrics" rms_dbfs)
 	t_mon_bf=$(fx_kv "$m/tone-mon.metrics" band_frac)
@@ -552,9 +577,10 @@ fx_body_c3() { # <cdir>  默认 sink 播放 + monitor/mic 成对采集 + mute �
 	mu_mic_bd=$(fx_kv "$m/muted-mic.metrics" band_dbfs)
 	t_mic_bd=$(fx_kv "$m/tone-mic.metrics" band_dbfs)
 	ms_mic_rms=$(fx_kv "$m/mutesilent-mic.metrics" rms_dbfs)
+	ms_mic_bf=$(fx_kv "$m/mutesilent-mic.metrics" band_frac)
 	printf 'c3.mon floor_rms=%s tone_rms=%s band_frac=%s clip=%s headroom=%s\n' "$f_mon_rms" "$t_mon_rms" "$t_mon_bf" "$t_mon_cf" "$t_mon_hr" | tee -a "$EV/summary.txt"
 	printf 'c3.mic floor_rms=%s tone_rms=%s tone_band_dbfs=%s\n' "$f_mic_rms" "$t_mic_rms" "$t_mic_bd" | tee -a "$EV/summary.txt"
-	printf 'c3.muted_mic band_frac=%s band_dbfs=%s ; mutesilent_mic rms_dbfs=%s\n' "$mu_mic_bf" "$mu_mic_bd" "$ms_mic_rms" | tee -a "$EV/summary.txt"
+	printf 'c3.muted_mic band_frac=%s band_dbfs=%s ; mutesilent_mic rms_dbfs=%s band_frac=%s\n' "$mu_mic_bf" "$mu_mic_bd" "$ms_mic_rms" "$ms_mic_bf" | tee -a "$EV/summary.txt"
 
 	# T1/T4 数字侧纯度；T2 数字增益（tone_mon − floor_mon）
 	fx_gate_pure "$t_mon_bf" "$T1_BAND_FRAC_MIN" "$t_mon_cf" "$t_mon_hr" || rc=1
@@ -567,7 +593,7 @@ fx_body_c3() { # <cdir>  默认 sink 播放 + monitor/mic 成对采集 + mute �
 	# T7 mutesilent：静音态自身噪声不高于 floor + 2 dB，且 band_frac < max
 	awk -v a="$ms_mic_rms" -v f="$f_mic_rms" -v k="$T7_MUTESILENT_RMS_OVER_FLOOR_DB" \
 		'BEGIN { exit (a + 0 <= f + k) ? 0 : 1 }' || rc=1
-	awk -v v="$mu_mic_bf" -v mx="$T7_MUTESILENT_BAND_FRAC_MAX" 'BEGIN { exit (v + 0 < mx + 0) ? 0 : 1 }' || rc=1
+	awk -v v="$ms_mic_bf" -v mx="$T7_MUTESILENT_BAND_FRAC_MAX" 'BEGIN { exit (v + 0 < mx + 0) ? 0 : 1 }' || rc=1
 	[ "$rc" = 0 ] && return $RC_PASS
 	return $RC_FAIL
 }
@@ -591,7 +617,7 @@ fx_body_c4() { # <cdir>  mute 前后 mixer 只读逐值不变（L1；P1）
 	local n1 n2 n3 v_b v_m
 	while IFS='	' read -r name numid val; do
 		case "$name" in
-		'Left Playback Volume' | 'Right Playback Volume' | 'stream0.vol_ctrl0') ;;
+		'Left Playback Volume' | 'Right Playback Volume' | 'stream0.vol_ctrl0'*) ;;
 		*) continue ;;
 		esac
 		v_b=$(grep -F "$name	" "$EV/mixer-before.txt" | awk -F'\t' '{ print $3 }' | head -1)
@@ -623,6 +649,91 @@ fx_body_c5_readonly() { # <cdir>  HPH 控件/路由只读探测（L1；P1）
 	local jack
 	jack=$(grep -icE 'jack' "$pre" || true)
 	printf 'c5.jack_lines=%s\n' "$jack" | tee -a "$EV/summary.txt"
+	[ "$rc" = 0 ] && return $RC_PASS
+	return $RC_FAIL
+}
+
+fx_body_c6() { # <cdir>  TX3 模拟麦通路直测（L1；P1，内置麦声学耦合）
+	local cdir=$1 rc=0
+	local sec=$((FX_TONE_MS / 1000))
+	[ "$sec" -ge 2 ] || sec=2
+	fx_dev_ssh "sh $DEV_TMP/dev-tx3-capture.sh tx3 $sec $FX_RATE" >"$cdir/logs/tx3-capture.txt" 2>&1 || true
+	local tag ch
+	ch=$(sed -n 's/^channels=//p' "$cdir/logs/tx3-capture.txt" | head -1)
+	case "$ch" in 1 | 2) ;; *) ch=1 ;; esac
+	for tag in floor silence tone tone_off; do
+		"$DC" get "/dev/shm/eld-fx/tx3-$tag.raw" "$cdir/raw/tx3-$tag.raw" >>"$cdir/logs/tx3-capture.txt" 2>&1 || true
+		if [ -f "$cdir/raw/tx3-$tag.raw" ]; then
+			fx_metrics "$cdir/raw/tx3-$tag.raw" "$cdir/metrics/tx3-$tag.metrics" --channels "$ch" --thd
+		fi
+	done
+	local m=$cdir/metrics
+	local f_bf f_bd f_rms t_bf t_bd t_rms t_cf t_hr t_thd s_bf s_bd o_bf o_bd
+	f_bf=$(fx_kv "$m/tx3-floor.metrics" band_frac)
+	f_bd=$(fx_kv "$m/tx3-floor.metrics" band_dbfs)
+	f_rms=$(fx_kv "$m/tx3-floor.metrics" rms_dbfs)
+	t_bf=$(fx_kv "$m/tx3-tone.metrics" band_frac)
+	t_bd=$(fx_kv "$m/tx3-tone.metrics" band_dbfs)
+	t_rms=$(fx_kv "$m/tx3-tone.metrics" rms_dbfs)
+	t_cf=$(fx_kv "$m/tx3-tone.metrics" clip_frac)
+	t_hr=$(fx_kv "$m/tx3-tone.metrics" headroom_db)
+	t_thd=$(fx_kv "$m/tx3-tone.metrics" thd_db)
+	s_bf=$(fx_kv "$m/tx3-silence.metrics" band_frac)
+	s_bd=$(fx_kv "$m/tx3-silence.metrics" band_dbfs)
+	o_bf=$(fx_kv "$m/tx3-tone_off.metrics" band_frac)
+	o_bd=$(fx_kv "$m/tx3-tone_off.metrics" band_dbfs)
+	printf 'c6.tx3 floor_band_dbfs=%s floor_rms=%s floor_band_frac=%s\n' "$f_bd" "$f_rms" "$f_bf" | tee -a "$EV/summary.txt"
+	printf 'c6.tx3 tone_band_dbfs=%s tone_rms=%s tone_band_frac=%s clip=%s headroom=%s thd_db=%s\n' "$t_bd" "$t_rms" "$t_bf" "$t_cf" "$t_hr" "$t_thd" | tee -a "$EV/summary.txt"
+	local off_bytes
+	off_bytes=$(sed -n 's/^bytes_tone_off=//p' "$cdir/logs/tx3-capture.txt" | head -1)
+	printf 'c6.tx3 silence_band_frac=%s silence_band_dbfs=%s ; route_off band_frac=%s band_dbfs=%s bytes=%s\n' "$s_bf" "$s_bd" "${o_bf:-NA}" "${o_bd:-NA}" "${off_bytes:-?}" | tee -a "$EV/summary.txt"
+
+	# T8 声学段正控（band 口径）：band_frac ≥ 0.5、band_dbfs 抬升 ≥ 3 dB、band_frac 增量 ≥ 0.4
+	fx_gate_pure "$t_bf" "$T8_AC_BAND_FRAC_MIN" "$t_cf" "$t_hr" || { printf 'gate[T8 正控: TX3 声学纯度+削顶]=FAIL\n' | tee -a "$EV/summary.txt"; rc=1; }
+	local lift delta
+	lift=$(fx_delta "$t_bd" "$f_bd" 2>/dev/null || echo "")
+	delta=$(fx_delta "$t_bf" "$f_bf" 2>/dev/null || echo "")
+	printf 'c6.tx3 band_lift_db=%s band_frac_delta=%s (门 ≥ %s / ≥ %s)\n' "${lift:-NA}" "${delta:-NA}" "$T8_AC_GAIN_DB_MIN" "$T8_AC_BAND_DELTA" | tee -a "$EV/summary.txt"
+	[ -n "$lift" ] && fx_ge "$lift" "$T8_AC_GAIN_DB_MIN" || rc=1
+	[ -n "$delta" ] && fx_ge "$delta" "$T8_AC_BAND_DELTA" || rc=1
+	# 阴性对照：静音注入 / 断 TX3 路由后播 tone 都必须落回 floor（1 kHz 带口径）
+	fx_gate_negative "$s_bf" "$s_bd" "$t_bd" "$T6_MUTED_BAND_FRAC_MAX" "$T6_MUTED_BAND_DROP_DB" || { printf 'gate[T6 阴性: TX3 静音注入]=FAIL\n' | tee -a "$EV/summary.txt"; rc=1; }
+	if [ -z "$o_bf" ] && [ "${off_bytes:-0}" = 0 ]; then
+		printf 'gate[T6 阴性: TX3 路由断开]=PASS（路由 off 后无采集 raw，bytes=0，符合“无采集”预期）\n' | tee -a "$EV/summary.txt"
+	else
+		fx_gate_negative "$o_bf" "$o_bd" "$t_bd" "$T6_MUTED_BAND_FRAC_MAX" "$T6_MUTED_BAND_DROP_DB" || { printf 'gate[T6 阴性: TX3 路由断开]=FAIL\n' | tee -a "$EV/summary.txt"; rc=1; }
+	fi
+	# T9 THD+N 未标定：默认只记录不判
+	local t9ok=0
+	awk -v v="$t_thd" -v mx="$T9_THD_DB_MAX" 'BEGIN { exit (v ~ /^-?[0-9]/ && v + 0 <= mx + 0) ? 0 : 1 }' || t9ok=1
+	fx_gate_eval T9 "$T9_CALIBRATED" "$t9ok" | tee -a "$EV/summary.txt" || rc=1
+	[ "$rc" = 0 ] && return $RC_PASS
+	return $RC_FAIL
+}
+
+fx_body_c7() { # <cdir>  jack/dmesg 机检（L1；P1，物理插拔为 L4/HIL 抽检项不参与 PASS）
+	local cdir=$1 rc=0
+	fx_dev_ssh "sh $DEV_TMP/dev-jack-probe.sh" >"$cdir/logs/jack.txt" 2>&1 || true
+	fx_dev_ssh "sh $DEV_TMP/dev-dmesg.sh" >"$cdir/logs/dmesg.txt" 2>&1 || true
+	local hj mj jl dh dbh err_all err_new
+	hj=$(fx_kv "$cdir/logs/jack.txt" headset_jack_input)
+	mj=$(fx_kv "$cdir/logs/jack.txt" mic_jack_input)
+	jl=$(fx_kv "$cdir/logs/jack.txt" jack_control_lines)
+	dh=$(fx_kv "$cdir/logs/dmesg.txt" dmesg_jack_hits)
+	dbh=$(fx_kv "$cdir/logs/dmesg.txt" boot_dmesg_jack_hits)
+	err_all=$(fx_kv "$cdir/logs/dmesg.txt" dmesg_audio_err_lines)
+	err_new=$(awk '/=== AUDIO-CONTEXT ERROR LINES/{f=1;next} /^DMESG_END/{f=0} f' "$cdir/logs/dmesg.txt" | grep -v '^(none)' | grep -ivE "$T14_DMESG_ALLOW_RE" | grep -c . || true)
+	# 当前 ring 或 boot 日志命中均可（ring 可能被 Android 容器日志冲掉 boot 行）
+	local dh_total
+	dh_total=$(awk -v a="${dh:-0}" -v b="${dbh:-0}" 'BEGIN{ print (a+0)+(b+0) }')
+	printf 'c7.jack headset_input=%s mic_input=%s control_lines=%s\n' "${hj:-?}" "${mj:-?}" "${jl:-?}" | tee -a "$EV/summary.txt"
+	printf 'c7.dmesg jack_hits=%s boot_jack_hits=%s total=%s audio_err_lines=%s non_whitelist_err=%s\n' "${dh:-?}" "${dbh:-?}" "$dh_total" "${err_all:-?}" "${err_new:-?}" | tee -a "$EV/summary.txt"
+	printf 'c7.hotplug=not-exercised（物理插拔=需人工一次/继电器，L4/HIL 抽检项，不参与 PASS 判定）\n' | tee -a "$EV/summary.txt"
+	local hj_n=${hj:-0} jl_n=${jl:-0} dh_n=$dh_total en_n=${err_new:-0}
+	awk -v v="$hj_n" 'BEGIN { exit (v + 0 >= 1) ? 0 : 1 }' || { printf 'gate[T13 Headset Jack input 存在]=FAIL\n' | tee -a "$EV/summary.txt"; rc=1; }
+	awk -v v="$jl_n" 'BEGIN { exit (v + 0 >= 1) ? 0 : 1 }' || { printf 'gate[T13 CARD jack 控件可读]=FAIL\n' | tee -a "$EV/summary.txt"; rc=1; }
+	fx_ge "$dh_n" "$T13_DMESG_HITS_MIN" || { printf 'gate[T13 dmesg jack 命中 ≥ %s]=FAIL\n' "$T13_DMESG_HITS_MIN" | tee -a "$EV/summary.txt"; rc=1; }
+	fx_le "$en_n" "$T14_DMESG_ERR_MAX" || { printf 'gate[T14 dmesg audio 非白名单错误=0]=FAIL\n' | tee -a "$EV/summary.txt"; rc=1; }
 	[ "$rc" = 0 ] && return $RC_PASS
 	return $RC_FAIL
 }
@@ -716,9 +827,10 @@ run_case() {
 		c3-playback-capture) fx_body_c3 "$cdir" ;;
 		c4-mute-mixer-readonly) fx_body_c4 "$cdir" ;;
 		c5-hph-readonly) fx_body_c5_readonly "$cdir" ;;
+		c6-tx3-capture) fx_body_c6 "$cdir" ;;
+		c7-jack-dmesg) fx_body_c7 "$cdir" ;;
 		c8-restore-readback) fx_body_c8 "$cdir" ;;
 		c5-hph-loopback | c6-headset-mic-inject) fx_body_hil "$cdir" ;;
-		c6-tx3-capture | c7-jack-dmesg) fx_body_pending "$cdir" ;;
 		*) fx_body_pending "$cdir" ;;
 		esac
 		rc=$?

@@ -1,0 +1,20 @@
+[lock] acquired（1 pid=1665904）
+put: /tmp/eld-fx/dev-probe.sh sha=ce565225833f503f0e360951b422dcd66ddb7b01caa01d5b494e060918ef5bf5 size=4443
+[lock] acquired（1 pid=1666027）
+put: /tmp/eld-fx/dev-restore.sh sha=3e942e142d3562b13753015b3aa128d38585b299444aeb18a59466e47b0d5b31 size=2954
+[lock] acquired（1 pid=1666081）
+put: /tmp/eld-fx/dev-mixer-snapshot.sh sha=7596b80ce68579cf0c25e928130cb5e65f30835922b1e683d1775ee00152d2d8 size=1739
+[lock] acquired（1 pid=1666134）
+put: /tmp/eld-fx/dev-mixer-restore.sh sha=7fbb85e0a56863f4a41612c76ea69a1d9a5ff2f7763d180856cdeb486b44ee29 size=1818
+[lock] acquired（1 pid=1666192）
+put: /tmp/eld-fx/dev-play-record.sh sha=3687a11050b943dd77a4110f0973f1d63450fc8637329168b81098a39f8d9212 size=2636
+[lock] acquired（1 pid=1666245）
+put: /tmp/eld-fx/dev-loopback.sh sha=43289ca983d6888e2ad9f00f00d93c8997ee51740fb1a14736923b54dcad9f1f size=1966
+[lock] acquired（1 pid=1666298）
+put: /tmp/eld-fx/dev-dmesg.sh sha=c94976b7b381258a4364c86b6cc107e592f95161b0f1d3e85a4d87632c126d9f size=1753
+[lock] acquired（1 pid=1666351）
+put: /tmp/eld-fx/dev-tx3-capture.sh sha=3d2d6e993e0703c5c11c39872176886b98e00ff0412ab6096cabe6441f6e10b7 size=4494
+[lock] acquired（1 pid=1666414）
+put: /tmp/eld-fx/dev-jack-probe.sh sha=65cdcc272267f7da22655cf5ff593ac08c0d6e1e1a7d45064607ade50d293475 size=1102
+[lock] acquired（1 pid=1666473）
+put: /tmp/eld-fx/dev-aloop-probe.sh sha=2d6475683f40063ff897461bba612413ce267ff7512ce64baa387d72dc49240b size=2400

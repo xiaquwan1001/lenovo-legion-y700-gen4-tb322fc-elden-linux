@@ -1,0 +1,8 @@
+dmesg_lines=10733
+dmesg_jack_hits=0
+boot_dmesg_jack_hits=2
+dmesg_audio_err_lines=0
+=== JACK / HPH DMESG (tail 40) ===
+=== AUDIO-CONTEXT ERROR LINES (ALL) ===
+(none)
+DMESG_END
