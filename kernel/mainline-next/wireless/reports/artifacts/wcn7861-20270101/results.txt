@@ -1,0 +1,14 @@
+PMU: 4 paths +794/-2
+PCIe: 5 paths +32/-0
+Peach: 10 paths +778/-14
+BT: 4 paths +511/-17
+H01/H04 additions: GDSC=2 awake_path=2; 110e binding/pwrctrl/wifi7; MSI 0..31
+H08 additions: inputs=7/6 distinct; WLAN/BT=9/7 shared ldo1; PDC=4 pins=10 rails=4
+OL-CPR shared: rc=0 calls=2 warnings=0
+OL-CPR mixed: rc=0 calls=2 warnings=1
+OL-CPR unknown: rc=-61 calls=0 warnings=1
+OL-CPR fail-first: rc=-5 calls=1 warnings=0
+OL-CPR fail-second: rc=-5 calls=2 warnings=0
+OL-CPR overflow: rc=-34 calls=0 warnings=0
+OL-CPR no-valid-bits: rc=0 calls=0 warnings=0
+BT guard only: 7861 dual 3.2M reject / 8M pass; each missing reject; 7850 bypass

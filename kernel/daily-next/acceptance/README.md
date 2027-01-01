@@ -1,0 +1,25 @@
+# 日用验收（daily-next/acceptance）
+
+本叶集中日用验收编排、分母和放行边界；它不是第二份验收表。唯一验收原表是[日用验收表](../../build/drafts/vk214-daily-acceptance.md)，路线依据是[内核路线](../../upstream/reports/elden-kernel-roadmap-20261231.md)。本轮对 60 篇剩余一级报告重扫后，迁出 **0 篇**；原件仍在原路径，已移除 `.gitkeep` 占位。
+
+## 直接验收入口
+
+- [D00 生产基线与恢复预演](../../build/drafts/vk214-daily-acceptance.md#d00-生产基线与恢复预演)
+- [D01 预部署、三轮独立 RAM 启动与恢复](../../build/drafts/vk214-daily-acceptance.md#d01-预部署三轮独立-ram-启动与恢复)
+- [D05 充放电、温控、双口 USB 与 DP](../../build/drafts/vk214-daily-acceptance.md#d05-充放电温控双口-usb-与-dp)
+- [D09 性能收益 A/B（非阻断）](../../build/drafts/vk214-daily-acceptance.md#d09-性能收益-ab非阻断)
+- [R00 独立复核和放行建议](../../build/drafts/vk214-daily-acceptance.md#r00-独立复核和放行建议)
+- [最新 D00 4/4 记录](../../build/reports/artifacts/daily-elden-20261231T090126Z/D00/result.md) · [最新 D01 3/3 记录](../../build/reports/artifacts/daily-elden-20261231T090126Z/D01/result.md)
+- [验收前置差距](../../build/reports/vk214-daily-gap-20261230.md) · [vk216 窗口与回归边界](../../build/reports/vk216-window-75-20261231.md)
+
+## 迁移扫描结论
+
+复核集合固定为 **60 篇**：`c24fd58d7a` 的 59 篇未迁一级报告，加 `kernel/wifi-bt/reports/vk218-bt-peri-20261231.md`。按冻结判据重扫任务板、脚本/配方字面量、版本/哈希台账、活动 Markdown 入链、同簇互链和报告相对链接；任务板、活动入链、脚本/配方、台账/产物分别触及 20、27、20、9 篇。报告簇和共享构建证据仍有消费者，故四叶本轮迁出 **0 篇**，无报告副本、无软链、无冻结原件改写。
+
+## 保留原位的验收证据
+
+- D00/D01 的 `kernel/build/reports/artifacts/daily-elden-*` 是按 RUN、boot_id、模块哈希和恢复读回组织的签收证据，直接留在 `build/reports/artifacts/`；其路径不改写成叶内别名。
+- [D01 早期蓝牙分析](../../wifi-bt/reports/vk218-bt-peri-20261231.md)与构建卡有相对链接，且仍连接 `vk217` 诊断簇；保留在 `wifi-bt/reports/`，不在验收叶复制。
+- [D05 的 USB 交叉口参考](../../usb/reports/dwc3-v19-hwtest-result-20261229.md)是验收表直接引用的原位报告，保留在 `usb/reports/`；对应冻结和任务消费者登记见 [USB 日用电源叶](../usb-power/README.md)。
+
+D09 当前仅是性能对照入口，样本不足或未做时写**未证实**；R00 只读核对签收、证据和恢复状态，不能把 README、历史 RUN 或单次临时启动当作放行。

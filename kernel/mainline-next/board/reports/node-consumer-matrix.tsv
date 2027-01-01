@@ -1,0 +1,15 @@
+consumer_or_node	dt_property	rail	parent	root	vk212_enable_count	driver_or_binding	dt_connection_evidence	hardware_measurement	status
+M31 USB HS PHY (phy@88e3000)	phys -> redriver@4f	-	-	-	-	qcom-m31eusb2-phy; qcom,sm8750-m31-eusb2-phy.yaml	vk218 B01 DTB libfdt phys == redriver@4f phandle 0xb8; 生产 88e3000.phy 已绑定	未测	DT连接已证（指向外置NXP，非PMIH0108）
+M31 USB HS PHY (phy@88e3000)	vdd	vreg_l2d_0p88	vreg_s1d_0p97	vph_pwr	1	qcom-m31eusb2-phy	vk212 regulator_summary 与 OF phandle 对齐	无电压/电流读数	DT连接已证；硬件事后未证实
+M31 USB HS PHY (phy@88e3000)	vdda12	vreg_l3g_1p2	vreg_s7i_1p2	vph_pwr	1	qcom-m31eusb2-phy	vk212 regulator_summary 与 OF phandle 对齐	无电压/电流读数	DT连接已证；L3G与UFS PLL等共享
+NXP PTN3222 (redriver@4f)	vdd1v8	vreg_l15b_1p8	vreg_s3g_1p8	vph_pwr	1	nxp,ptn3222 (ptn3222 driver)	生产 5-004f 绑定；原厂8/8 overlay描述一致	未测；原厂DT为软件描述非原理图	DT连接已证；硬件走线未实测
+NXP PTN3222 (redriver@4f)	vdd3v3	vreg_l5b_3p1	vreg_bob1	vph_pwr	1	nxp,ptn3222 (ptn3222 driver)	同上	未测	DT连接已证；硬件走线未实测
+PMIH0108 repeater (pmic@7/phy@fd00)	vdd18	vreg_l15b_1p8	vreg_s3g_1p8	vph_pwr	0	qcom-eusb2-repeater; qcom,snps-eusb2-repeater.yaml	日用/vk218有；已投系列和W缺此项；本地增量补 L15B	未测；驱动bulk_get在probe取电、enable在init	DT连接已证（日用）；硬件事后未证实；投稿缺口
+PMIH0108 repeater (pmic@7/phy@fd00)	vdd3	vreg_l5b_3p1	vreg_bob1	vph_pwr	0	qcom-eusb2-repeater; qcom,snps-eusb2-repeater.yaml	日用/vk218有；已投系列和W缺此项；本地增量补 L5B	未测	DT连接已证（日用）；硬件事后未证实；投稿缺口
+UFS host controller (ufs@1d84000)	vcc	vreg_l17b_2p5	vreg_bob2	vph_pwr	1	ufshcd-qcom	vk212捕捞与OF phandle对齐；投稿已含	无电压/电流读数；驱动请求1300mA	DT连接已证；硬件事后未证实
+UFS host controller (ufs@1d84000)	vccq	vreg_l1d_1p2	vreg_s7i_1p2	vph_pwr	1	ufshcd-qcom	同上	无电压/电流读数；驱动请求1200mA	DT连接已证；缺VCCQ2不等于实物不需要
+UFS PHY (phy@1d80000)	vdda-phy	vreg_l1j_0p91	vreg_s1d_0p97	vph_pwr	1	qcom-qmp-ufs-phy	投稿已含；捕获取证一致	无电压/电流读数	DT连接已证；硬件事后未证实
+UFS PHY (phy@1d80000)	vdda-pll	vreg_l3g_1p2	vreg_s7i_1p2	vph_pwr	1	qcom-qmp-ufs-phy	投稿已含；捕获取证一致	无电压/电流读数	DT连接已证；与USB HS PHY共享L3G
+PM8550VE G组 SMPS4 (vreg_s4g_0p75)	vdd-s4-supply(缺)	-	未描述(生产显示regulator-dummy)	未追到vph_pwr	0	qcom-rpmh-regulator; regulators-3	生产40路RPMh中唯S4G父输入缺失；投稿/日用/W均缺	仅OCP notifier periph-6a4-supply引用；无走线证据	未证实；不在UFS四条链上；禁止猜接VPH
+PM8550VE D组 SMPS4 (vreg_s4d_0p85)	vdd-s4-supply	vph_pwr	-	vph_pwr	-	qcom-rpmh-regulator; regulators-1	投稿/reference中存在	不适用于G组	对照项：同名不同PMIC bank，不能跨组复用
+WL2868C inputs (pmic@2f)	vin12/vin34/vin5/vin7 -> wl2868c_vsys	占位fixed	-	-	0	wl2868c-regulator	全仓无原厂/驱动映射；保持占位	无原理图/电气测量	未证实；不属本轮USB/UFS链
