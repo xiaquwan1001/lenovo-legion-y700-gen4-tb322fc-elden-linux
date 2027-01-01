@@ -6,7 +6,7 @@
 
 - [D00 生产基线与恢复预演](../../build/drafts/vk214-daily-acceptance.md#d00-生产基线与恢复预演)
 - [D01 预部署、三轮独立 RAM 启动与恢复](../../build/drafts/vk214-daily-acceptance.md#d01-预部署三轮独立-ram-启动与恢复)
-- [D02 内屏、GPU、触控和桌面](../../build/drafts/vk214-daily-acceptance.md#d02-gpu内屏触控和桌面) · [H09 候选窗口串联渲染、亮度、触控与 DPMS](../../build/reports/daily-d02-window-20270101.md)（隔离 222/222，含[单包钩子 15/15 与独立恢复 12/12](../../build/reports/daily-d02-window-20270101.md#钩子单包与独立恢复)，仅 1 例恢复后释放；真机渲染 0/2、亮度 0/3、触点 0/10、灭亮 0/20；不改 D00/D01 签收，无实机启动模式）
+- [D02 内屏、GPU、触控和桌面](../../build/drafts/vk214-daily-acceptance.md#d02-gpu内屏触控和桌面) · [H09 候选窗口串联渲染、亮度、触控与 DPMS](../../build/reports/daily-d02-window-20270101.md)（隔离 222/222，含[单包钩子 15/15 与独立恢复 12/12](../../build/reports/daily-d02-window-20270101.md#钩子单包与独立恢复)，仅 1 例恢复后释放；另验[独立触控面与键盘](../display-input/reports/d02-touch-20270101.md#隔离测试面与屏幕键盘)；真机渲染 0/2、亮度 0/3、触点 0/10、灭亮 0/20；不改 D00/D01 签收，无实机启动模式）
 - [D05 充放电、温控、双口 USB 与 DP](../../build/drafts/vk214-daily-acceptance.md#d05-充放电温控双口-usb-与-dp)
 - [D09 性能收益 A/B（非阻断）](../../build/drafts/vk214-daily-acceptance.md#d09-性能收益-ab非阻断)
 - [R00 独立复核和放行建议](../../build/drafts/vk214-daily-acceptance.md#r00-独立复核和放行建议)

@@ -778,3 +778,4 @@
 | 745 | **#965** AW99706 两列亮度可同显失败写入的目标值；调档和恢复均须核写返回 | [965](../../kernel/display/pitfalls/sessions/965-backlight-echo.md) |
 | 746 | **#966** evtest 的 Type B 选槽与坐标会省略不变值；不能数 SLOT 行或两个 ID 判双指 | [966](../../kernel/display/pitfalls/sessions/966-type-b-slot.md) |
 | 747 | **#967** `set -e` 下记录 trace 首错后继续运行，服务错误可抢先退出；用双错对照核返回码 | [967](../../kernel/build/pitfalls/sessions/967-d02-hook-first-error.md) |
+| 748 | **#968** 清空 GTK 输入框不等于键盘收起；先移焦再禁用，关窗前核空串和隐藏 | [968](../../kernel/display/pitfalls/sessions/968-d02-surface.md) |

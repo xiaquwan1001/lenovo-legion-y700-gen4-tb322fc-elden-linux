@@ -1,0 +1,539 @@
+SHA256
+46dc482f7dc7d47c5e8e403baee712901ac3b2182451745586505f539f0fb3c5  kernel/display/scripts/d02-surface.py
+eed3b64effa86a5d00cf84fbd70732c48f52ee031d6e5f66cd7e3225f048f613  kernel/display/scripts/test-d02-surface.py
+d4448000e0a968929c5fad0e50ea845b4211a6bd6dd6581235aeca5391683b00  kernel/display/scripts/test-d02-surface.sh
+
+=== startup-A1 ===
+2027-01-01T18:30:37+00:00
+root/usr/bin/phoc: OK
+root/usr/bin/wlr-randr: OK
+build-A/src/phosh-osk-stevia: OK
+build-A/data/gschemas.compiled: OK
+click: OK
+HEADLESS-1 "Headless output 1"
+  Physical size: 118x190 mm
+  Enabled: yes
+  Modes:
+    1904x3040 px (current)
+  Position: 0,0
+  Transform: normal
+  Scale: 3.199219
+  Adaptive Sync: disabled
+
+P305 [18:30:41.357243] wl_surface#44.set_buffer_scale(4)
+P306 [18:30:41.357299] zwlr_layer_shell_v1#34.get_layer_surface(new id zwlr_layer_surface_v1#48, wl_surface#44, nil, 2, "osk")
+P307 [18:30:41.358881] zwlr_layer_surface_v1#48.set_exclusive_zone(200)
+P308 [18:30:41.358936] zwlr_layer_surface_v1#48.set_size(0, 200)
+P309 [18:30:41.358974] zwlr_layer_surface_v1#48.set_anchor(14)
+P310 [18:30:41.359009] zwlr_layer_surface_v1#48.set_margin(0, 0, -200, 0)
+P311 [18:30:41.359049] zwlr_layer_surface_v1#48.set_keyboard_interactivity(0)
+P312 [18:30:41.359111] wl_surface#44.commit()
+P313 (phoc:34): phoc-layout-transaction-DEBUG: 18:30:41.359: Starting new layout transaction
+P314 [18:30:41.360118]  -> zwlr_layer_surface_v1#48.configure(2, 595, 200)
+P315 (phoc:34): phoc-layer-surface-DEBUG: 18:30:41.360: Layersurface <ptr>: current pending serial: 0, new pending serial 2
+P322 [18:30:41.458906] zwlr_layer_surface_v1#48.ack_configure(2)
+P323 [18:30:41.458965] zwlr_layer_surface_v1#48.destroy()
+P331 [18:30:41.460115] wl_surface#44.destroy()
+P338 (phoc:34): phoc-layout-transaction-WARNING **: 18:30:44.362: Timeout (3000ms) expired with 1 configures pending
+P339 (phoc:34): phoc-layout-transaction-DEBUG: 18:30:44.362: Would apply layout transaction
+BASELINE A serial=2 ack=1 commit=0 current=0 timeout=1
+OFFLINE_ONLY A startup startup_timeout=1 no physical evidence
+exit=1
+2027-01-01T18:30:45+00:00
+
+=== startup-A2 ===
+2027-01-01T18:30:45+00:00
+root/usr/bin/phoc: OK
+root/usr/bin/wlr-randr: OK
+build-A/src/phosh-osk-stevia: OK
+build-A/data/gschemas.compiled: OK
+click: OK
+HEADLESS-1 "Headless output 1"
+  Physical size: 118x190 mm
+  Enabled: yes
+  Modes:
+    1904x3040 px (current)
+  Position: 0,0
+  Transform: normal
+  Scale: 3.199219
+  Adaptive Sync: disabled
+
+P305 [18:30:48.695790] wl_surface#44.set_buffer_scale(4)
+P306 [18:30:48.695844] zwlr_layer_shell_v1#34.get_layer_surface(new id zwlr_layer_surface_v1#48, wl_surface#44, nil, 2, "osk")
+P307 [18:30:48.697353] zwlr_layer_surface_v1#48.set_exclusive_zone(200)
+P308 [18:30:48.697406] zwlr_layer_surface_v1#48.set_size(0, 200)
+P309 [18:30:48.697445] zwlr_layer_surface_v1#48.set_anchor(14)
+P310 [18:30:48.697480] zwlr_layer_surface_v1#48.set_margin(0, 0, -200, 0)
+P311 [18:30:48.697518] zwlr_layer_surface_v1#48.set_keyboard_interactivity(0)
+P312 [18:30:48.697580] wl_surface#44.commit()
+P313 (phoc:30): phoc-layout-transaction-DEBUG: 18:30:48.698: Starting new layout transaction
+P314 [18:30:48.698545]  -> zwlr_layer_surface_v1#48.configure(2, 595, 200)
+P315 (phoc:30): phoc-layer-surface-DEBUG: 18:30:48.698: Layersurface <ptr>: current pending serial: 0, new pending serial 2
+P322 [18:30:48.759683] zwlr_layer_surface_v1#48.ack_configure(2)
+P327 [18:30:48.761390] zwlr_layer_surface_v1#48.destroy()
+P335 [18:30:48.761974] wl_surface#44.destroy()
+P338 (phoc:30): phoc-layout-transaction-WARNING **: 18:30:51.700: Timeout (3000ms) expired with 1 configures pending
+P339 (phoc:30): phoc-layout-transaction-DEBUG: 18:30:51.700: Would apply layout transaction
+BASELINE A serial=2 ack=1 commit=0 current=0 timeout=1
+OFFLINE_ONLY A startup startup_timeout=1 no physical evidence
+exit=1
+2027-01-01T18:30:52+00:00
+
+=== startup-A3 ===
+2027-01-01T18:30:52+00:00
+root/usr/bin/phoc: OK
+root/usr/bin/wlr-randr: OK
+build-A/src/phosh-osk-stevia: OK
+build-A/data/gschemas.compiled: OK
+click: OK
+HEADLESS-1 "Headless output 1"
+  Physical size: 118x190 mm
+  Enabled: yes
+  Modes:
+    1904x3040 px (current)
+  Position: 0,0
+  Transform: normal
+  Scale: 3.199219
+  Adaptive Sync: disabled
+
+P305 [18:30:55.933465] wl_surface#44.set_buffer_scale(4)
+P306 [18:30:55.933520] zwlr_layer_shell_v1#34.get_layer_surface(new id zwlr_layer_surface_v1#48, wl_surface#44, nil, 2, "osk")
+P307 [18:30:55.935102] zwlr_layer_surface_v1#48.set_exclusive_zone(200)
+P308 [18:30:55.935156] zwlr_layer_surface_v1#48.set_size(0, 200)
+P309 [18:30:55.935201] zwlr_layer_surface_v1#48.set_anchor(14)
+P310 [18:30:55.935237] zwlr_layer_surface_v1#48.set_margin(0, 0, -200, 0)
+P311 [18:30:55.935280] zwlr_layer_surface_v1#48.set_keyboard_interactivity(0)
+P312 [18:30:55.935342] wl_surface#44.commit()
+P313 (phoc:34): phoc-layout-transaction-DEBUG: 18:30:55.936: Starting new layout transaction
+P314 [18:30:55.936480]  -> zwlr_layer_surface_v1#48.configure(2, 595, 200)
+P315 (phoc:34): phoc-layer-surface-DEBUG: 18:30:55.936: Layersurface <ptr>: current pending serial: 0, new pending serial 2
+P322 [18:30:55.998391] zwlr_layer_surface_v1#48.ack_configure(2)
+P327 [18:30:56.000101] zwlr_layer_surface_v1#48.destroy()
+P335 [18:30:56.000691] wl_surface#44.destroy()
+P338 (phoc:34): phoc-layout-transaction-WARNING **: 18:30:58.939: Timeout (3000ms) expired with 1 configures pending
+P339 (phoc:34): phoc-layout-transaction-DEBUG: 18:30:58.939: Would apply layout transaction
+BASELINE A serial=2 ack=1 commit=0 current=0 timeout=1
+OFFLINE_ONLY A startup startup_timeout=1 no physical evidence
+exit=1
+2027-01-01T18:30:59+00:00
+
+=== startup-B1 ===
+2027-01-01T18:30:37+00:00
+root/usr/bin/phoc: OK
+root/usr/bin/wlr-randr: OK
+build-B/src/phosh-osk-stevia: OK
+build-B/data/gschemas.compiled: OK
+click: OK
+HEADLESS-1 "Headless output 1"
+  Physical size: 118x190 mm
+  Enabled: yes
+  Modes:
+    1904x3040 px (current)
+  Position: 0,0
+  Transform: normal
+  Scale: 3.199219
+  Adaptive Sync: disabled
+
+P305 [18:30:41.387271] wl_surface#44.set_buffer_scale(4)
+P306 [18:30:41.387358] zwlr_layer_shell_v1#34.get_layer_surface(new id zwlr_layer_surface_v1#48, wl_surface#44, nil, 2, "osk")
+P307 [18:30:41.389020] zwlr_layer_surface_v1#48.set_exclusive_zone(200)
+P308 [18:30:41.389074] zwlr_layer_surface_v1#48.set_size(0, 200)
+P309 [18:30:41.389112] zwlr_layer_surface_v1#48.set_anchor(14)
+P310 [18:30:41.389146] zwlr_layer_surface_v1#48.set_margin(0, 0, -200, 0)
+P311 [18:30:41.389186] zwlr_layer_surface_v1#48.set_keyboard_interactivity(0)
+P312 [18:30:41.389248] wl_surface#44.commit()
+P313 (phoc:30): phoc-layout-transaction-DEBUG: 18:30:41.389: Starting new layout transaction
+P314 [18:30:41.390243]  -> zwlr_layer_surface_v1#48.configure(2, 595, 200)
+P315 (phoc:30): phoc-layer-surface-DEBUG: 18:30:41.390: Layersurface <ptr>: current pending serial: 0, new pending serial 2
+P322 [18:30:41.473166] zwlr_layer_surface_v1#48.ack_configure(2)
+P323 [18:30:41.473221] wl_surface#44.commit()
+P324 (phoc:30): phoc-layer-surface-DEBUG: 18:30:41.473: layer-surface ack'ed serial 2
+P326 (phoc:30): phoc-layout-transaction-DEBUG: 18:30:41.473: Would apply layout transaction
+P327 [18:30:41.473538] zwlr_layer_surface_v1#48.destroy()
+P335 [18:30:41.474170] wl_surface#44.destroy()
+BASELINE B serial=2 ack=1 commit=1 current=1 timeout=0
+OFFLINE_ONLY B startup startup_timeout=0 no physical evidence
+exit=0
+2027-01-01T18:30:45+00:00
+
+=== startup-B2 ===
+2027-01-01T18:30:45+00:00
+root/usr/bin/phoc: OK
+root/usr/bin/wlr-randr: OK
+build-B/src/phosh-osk-stevia: OK
+build-B/data/gschemas.compiled: OK
+click: OK
+HEADLESS-1 "Headless output 1"
+  Physical size: 118x190 mm
+  Enabled: yes
+  Modes:
+    1904x3040 px (current)
+  Position: 0,0
+  Transform: normal
+  Scale: 3.199219
+  Adaptive Sync: disabled
+
+P305 [18:30:48.643058] wl_surface#44.set_buffer_scale(4)
+P306 [18:30:48.643110] zwlr_layer_shell_v1#34.get_layer_surface(new id zwlr_layer_surface_v1#48, wl_surface#44, nil, 2, "osk")
+P307 [18:30:48.644601] zwlr_layer_surface_v1#48.set_exclusive_zone(200)
+P308 [18:30:48.644652] zwlr_layer_surface_v1#48.set_size(0, 200)
+P309 [18:30:48.644692] zwlr_layer_surface_v1#48.set_anchor(14)
+P310 [18:30:48.644725] zwlr_layer_surface_v1#48.set_margin(0, 0, -200, 0)
+P311 [18:30:48.644767] zwlr_layer_surface_v1#48.set_keyboard_interactivity(0)
+P312 [18:30:48.644827] wl_surface#44.commit()
+P313 (phoc:30): phoc-layout-transaction-DEBUG: 18:30:48.645: Starting new layout transaction
+P314 [18:30:48.645802]  -> zwlr_layer_surface_v1#48.configure(2, 595, 200)
+P315 (phoc:30): phoc-layer-surface-DEBUG: 18:30:48.645: Layersurface <ptr>: current pending serial: 0, new pending serial 2
+P322 [18:30:48.713180] zwlr_layer_surface_v1#48.ack_configure(2)
+P323 [18:30:48.713236] wl_surface#44.commit()
+P324 (phoc:30): phoc-layer-surface-DEBUG: 18:30:48.713: layer-surface ack'ed serial 2
+P326 (phoc:30): phoc-layout-transaction-DEBUG: 18:30:48.713: Would apply layout transaction
+P331 [18:30:48.715171] zwlr_layer_surface_v1#48.destroy()
+P339 [18:30:48.715746] wl_surface#44.destroy()
+BASELINE B serial=2 ack=1 commit=1 current=1 timeout=0
+OFFLINE_ONLY B startup startup_timeout=0 no physical evidence
+exit=0
+2027-01-01T18:30:52+00:00
+
+=== startup-B3 ===
+2027-01-01T18:30:52+00:00
+root/usr/bin/phoc: OK
+root/usr/bin/wlr-randr: OK
+build-B/src/phosh-osk-stevia: OK
+build-B/data/gschemas.compiled: OK
+click: OK
+HEADLESS-1 "Headless output 1"
+  Physical size: 118x190 mm
+  Enabled: yes
+  Modes:
+    1904x3040 px (current)
+  Position: 0,0
+  Transform: normal
+  Scale: 3.199219
+  Adaptive Sync: disabled
+
+P305 [18:30:55.798790] wl_surface#44.set_buffer_scale(4)
+P306 [18:30:55.798845] zwlr_layer_shell_v1#34.get_layer_surface(new id zwlr_layer_surface_v1#48, wl_surface#44, nil, 2, "osk")
+P307 [18:30:55.800344] zwlr_layer_surface_v1#48.set_exclusive_zone(200)
+P308 [18:30:55.800394] zwlr_layer_surface_v1#48.set_size(0, 200)
+P309 [18:30:55.800432] zwlr_layer_surface_v1#48.set_anchor(14)
+P310 [18:30:55.800466] zwlr_layer_surface_v1#48.set_margin(0, 0, -200, 0)
+P311 [18:30:55.800505] zwlr_layer_surface_v1#48.set_keyboard_interactivity(0)
+P312 [18:30:55.800564] wl_surface#44.commit()
+P313 (phoc:30): phoc-layout-transaction-DEBUG: 18:30:55.801: Starting new layout transaction
+P314 [18:30:55.801530]  -> zwlr_layer_surface_v1#48.configure(2, 595, 200)
+P315 (phoc:30): phoc-layer-surface-DEBUG: 18:30:55.801: Layersurface <ptr>: current pending serial: 0, new pending serial 2
+P322 [18:30:55.867328] zwlr_layer_surface_v1#48.ack_configure(2)
+P323 [18:30:55.867383] wl_surface#44.commit()
+P324 (phoc:30): phoc-layer-surface-DEBUG: 18:30:55.867: layer-surface ack'ed serial 2
+P326 (phoc:30): phoc-layout-transaction-DEBUG: 18:30:55.867: Would apply layout transaction
+P331 [18:30:55.869324] zwlr_layer_surface_v1#48.destroy()
+P339 [18:30:55.869908] wl_surface#44.destroy()
+BASELINE B serial=2 ack=1 commit=1 current=1 timeout=0
+OFFLINE_ONLY B startup startup_timeout=0 no physical evidence
+exit=0
+2027-01-01T18:30:59+00:00
+
+=== startup-C1 ===
+2027-01-01T18:30:37+00:00
+root/usr/bin/phoc: OK
+root/usr/bin/wlr-randr: OK
+build-C/src/phosh-osk-stevia: OK
+build-C/data/gschemas.compiled: OK
+click: OK
+HEADLESS-1 "Headless output 1"
+  Physical size: 118x190 mm
+  Enabled: yes
+  Modes:
+    1904x3040 px (current)
+  Position: 0,0
+  Transform: normal
+  Scale: 3.199219
+  Adaptive Sync: disabled
+
+P305 [18:30:41.624901] wl_surface#44.set_buffer_scale(4)
+P306 [18:30:41.624956] zwlr_layer_shell_v1#34.get_layer_surface(new id zwlr_layer_surface_v1#48, wl_surface#44, nil, 2, "osk")
+P307 [18:30:41.626458] zwlr_layer_surface_v1#48.set_exclusive_zone(200)
+P308 [18:30:41.626508] zwlr_layer_surface_v1#48.set_size(0, 200)
+P309 [18:30:41.626545] zwlr_layer_surface_v1#48.set_anchor(14)
+P310 [18:30:41.626579] zwlr_layer_surface_v1#48.set_margin(0, 0, -200, 0)
+P311 [18:30:41.626618] zwlr_layer_surface_v1#48.set_keyboard_interactivity(0)
+P312 [18:30:41.626679] wl_surface#44.commit()
+P313 (phoc:38): phoc-layout-transaction-DEBUG: 18:30:41.627: Starting new layout transaction
+P314 [18:30:41.627665]  -> zwlr_layer_surface_v1#48.configure(2, 595, 200)
+P315 (phoc:38): phoc-layer-surface-DEBUG: 18:30:41.627: Layersurface <ptr>: current pending serial: 0, new pending serial 2
+P322 [18:30:41.689986] zwlr_layer_surface_v1#48.ack_configure(2)
+P327 [18:30:41.691657] zwlr_layer_surface_v1#48.destroy()
+P335 [18:30:41.692250] wl_surface#44.destroy()
+P338 (phoc:38): phoc-layout-transaction-WARNING **: 18:30:44.630: Timeout (3000ms) expired with 1 configures pending
+P339 (phoc:38): phoc-layout-transaction-DEBUG: 18:30:44.630: Would apply layout transaction
+BASELINE C serial=2 ack=1 commit=0 current=0 timeout=1
+OFFLINE_ONLY C startup startup_timeout=1 no physical evidence
+exit=1
+2027-01-01T18:30:45+00:00
+
+=== startup-C2 ===
+2027-01-01T18:30:45+00:00
+root/usr/bin/phoc: OK
+root/usr/bin/wlr-randr: OK
+build-C/src/phosh-osk-stevia: OK
+build-C/data/gschemas.compiled: OK
+click: OK
+HEADLESS-1 "Headless output 1"
+  Physical size: 118x190 mm
+  Enabled: yes
+  Modes:
+    1904x3040 px (current)
+  Position: 0,0
+  Transform: normal
+  Scale: 3.199219
+  Adaptive Sync: disabled
+
+P305 [18:30:48.909505] wl_surface#44.set_buffer_scale(4)
+P306 [18:30:48.909559] zwlr_layer_shell_v1#34.get_layer_surface(new id zwlr_layer_surface_v1#48, wl_surface#44, nil, 2, "osk")
+P307 [18:30:48.911035] zwlr_layer_surface_v1#48.set_exclusive_zone(200)
+P308 [18:30:48.911082] zwlr_layer_surface_v1#48.set_size(0, 200)
+P309 [18:30:48.911119] zwlr_layer_surface_v1#48.set_anchor(14)
+P310 [18:30:48.911152] zwlr_layer_surface_v1#48.set_margin(0, 0, -200, 0)
+P311 [18:30:48.911191] zwlr_layer_surface_v1#48.set_keyboard_interactivity(0)
+P312 [18:30:48.911250] wl_surface#44.commit()
+P313 (phoc:30): phoc-layout-transaction-DEBUG: 18:30:48.911: Starting new layout transaction
+P314 [18:30:48.912206]  -> zwlr_layer_surface_v1#48.configure(2, 595, 200)
+P315 (phoc:30): phoc-layer-surface-DEBUG: 18:30:48.912: Layersurface <ptr>: current pending serial: 0, new pending serial 2
+P322 [18:30:48.972729] zwlr_layer_surface_v1#48.ack_configure(2)
+P323 [18:30:48.972787] zwlr_layer_surface_v1#48.destroy()
+P331 [18:30:48.973408] wl_surface#44.destroy()
+P338 (phoc:30): phoc-layout-transaction-WARNING **: 18:30:51.915: Timeout (3000ms) expired with 1 configures pending
+P339 (phoc:30): phoc-layout-transaction-DEBUG: 18:30:51.915: Would apply layout transaction
+BASELINE C serial=2 ack=1 commit=0 current=0 timeout=1
+OFFLINE_ONLY C startup startup_timeout=1 no physical evidence
+exit=1
+2027-01-01T18:30:52+00:00
+
+=== startup-C3 ===
+2027-01-01T18:30:52+00:00
+root/usr/bin/phoc: OK
+root/usr/bin/wlr-randr: OK
+build-C/src/phosh-osk-stevia: OK
+build-C/data/gschemas.compiled: OK
+click: OK
+HEADLESS-1 "Headless output 1"
+  Physical size: 118x190 mm
+  Enabled: yes
+  Modes:
+    1904x3040 px (current)
+  Position: 0,0
+  Transform: normal
+  Scale: 3.199219
+  Adaptive Sync: disabled
+
+P305 [18:30:56.111572] wl_surface#44.set_buffer_scale(4)
+P306 [18:30:56.111624] zwlr_layer_shell_v1#34.get_layer_surface(new id zwlr_layer_surface_v1#48, wl_surface#44, nil, 2, "osk")
+P307 [18:30:56.113075] zwlr_layer_surface_v1#48.set_exclusive_zone(200)
+P308 [18:30:56.113125] zwlr_layer_surface_v1#48.set_size(0, 200)
+P309 [18:30:56.113164] zwlr_layer_surface_v1#48.set_anchor(14)
+P310 [18:30:56.113198] zwlr_layer_surface_v1#48.set_margin(0, 0, -200, 0)
+P311 [18:30:56.113237] zwlr_layer_surface_v1#48.set_keyboard_interactivity(0)
+P312 [18:30:56.113296] wl_surface#44.commit()
+P313 (phoc:30): phoc-layout-transaction-DEBUG: 18:30:56.113: Starting new layout transaction
+P314 [18:30:56.114250]  -> zwlr_layer_surface_v1#48.configure(2, 595, 200)
+P315 (phoc:30): phoc-layer-surface-DEBUG: 18:30:56.114: Layersurface <ptr>: current pending serial: 0, new pending serial 2
+P322 [18:30:56.172561] zwlr_layer_surface_v1#48.ack_configure(2)
+P323 [18:30:56.172615] zwlr_layer_surface_v1#48.destroy()
+P331 [18:30:56.173284] wl_surface#44.destroy()
+P338 (phoc:30): phoc-layout-transaction-WARNING **: 18:30:59.116: Timeout (3000ms) expired with 1 configures pending
+P339 (phoc:30): phoc-layout-transaction-DEBUG: 18:30:59.116: Would apply layout transaction
+BASELINE C serial=2 ack=1 commit=0 current=0 timeout=1
+OFFLINE_ONLY C startup startup_timeout=1 no physical evidence
+exit=1
+2027-01-01T18:30:59+00:00
+
+=== full-A ===
+2027-01-01T18:30:37+00:00
+root/usr/bin/phoc: OK
+root/usr/bin/wlr-randr: OK
+build-A/src/phosh-osk-stevia: OK
+build-A/data/gschemas.compiled: OK
+click: OK
+HEADLESS-1 "Headless output 1"
+  Physical size: 118x190 mm
+  Enabled: yes
+  Modes:
+    1904x3040 px (current)
+  Position: 0,0
+  Transform: normal
+  Scale: 3.199219
+  Adaptive Sync: disabled
+
+P305 [18:30:41.653104] wl_surface#44.set_buffer_scale(4)
+P306 [18:30:41.653156] zwlr_layer_shell_v1#34.get_layer_surface(new id zwlr_layer_surface_v1#48, wl_surface#44, nil, 2, "osk")
+P307 [18:30:41.654669] zwlr_layer_surface_v1#48.set_exclusive_zone(200)
+P308 [18:30:41.654717] zwlr_layer_surface_v1#48.set_size(0, 200)
+P309 [18:30:41.654756] zwlr_layer_surface_v1#48.set_anchor(14)
+P310 [18:30:41.654792] zwlr_layer_surface_v1#48.set_margin(0, 0, -200, 0)
+P311 [18:30:41.654831] zwlr_layer_surface_v1#48.set_keyboard_interactivity(0)
+P312 [18:30:41.654891] wl_surface#44.commit()
+P313 (phoc:30): phoc-layout-transaction-DEBUG: 18:30:41.655: Starting new layout transaction
+P314 [18:30:41.655878]  -> zwlr_layer_surface_v1#48.configure(2, 595, 200)
+P315 (phoc:30): phoc-layer-surface-DEBUG: 18:30:41.655: Layersurface <ptr>: current pending serial: 0, new pending serial 2
+P322 [18:30:41.718707] zwlr_layer_surface_v1#48.ack_configure(2)
+P323 [18:30:41.718765] zwlr_layer_surface_v1#48.destroy()
+P331 [18:30:41.719407] wl_surface#44.destroy()
+P338 (phoc:30): phoc-layout-transaction-WARNING **: 18:30:44.658: Timeout (3000ms) expired with 1 configures pending
+P339 (phoc:30): phoc-layout-transaction-DEBUG: 18:30:44.658: Would apply layout transaction
+BASELINE A serial=2 ack=1 commit=0 current=0 timeout=1
+OFFLINE_ONLY taps=10 dual=1 swipe=1 before=160239.84 after=160359.89 sha256=4865b4ad3a60c207b83ba468d77c8ddb8cd50286464af0c49755460b0cad27e6
+UNVERIFIED physical operator, keyboard open/input/close, brightness direction, banding/flicker/half-panel
+evtest seconds=120.05 rest=94.09 lines=200 synthetic=12/12
+ok rc=0 open=0.78 idle=2 ready cue-TL cue-TR cue-BR cue-BL cue-C cue-TL cue-TR cue-BR cue-BL cue-C cue-DUAL cue-SWIPE rest entry shown echo cleared empty-hidden closed
+ok zwlr_layer_surface_v1#47 serial=9 ack=1 current=1 applied=1 destroy=1
+layout mutations rejected=6/6
+ok keyboard=5.91 IM=2 text-input=2 disable=1 destroy=1
+busy rc=65 open=0.00 idle=0 stop-idle
+blank rc=65 open=0.00 idle=0 stop-blank
+lost rc=65 open=0.30 idle=2 ready stop-idle
+empty-row rc=65 open=0.00 idle=2 stop-targets
+order rc=65 open=0.30 idle=2 ready stop-order
+stale rc=65 open=0.30 idle=2 ready stop-order
+repeat rc=65 open=0.30 idle=2 ready cue-TL stop-order
+eof rc=65 open=0.30 idle=2 ready stop-eof
+signal rc=65 open=0.30 idle=2 ready stop-signal
+sticky rc=65 open=0.30 idle=2 ready cue-TL cue-TR cue-BR cue-BL cue-C cue-TL cue-TR cue-BR cue-BL cue-C cue-DUAL cue-SWIPE rest entry shown echo cleared empty-hidden release-failed stop-release
+sticky zwlr_layer_surface_v1#62 serial=90 ack=1 current=1 applied=1 destroy=1
+sticky keyboard=6.01 IM=2 text-input=2 disable=1 destroy=1
+wrong rc=65 open=0.30 idle=2 ready cue-TL cue-TR cue-BR cue-BL cue-C cue-TL cue-TR cue-BR cue-BL cue-C cue-DUAL cue-SWIPE rest entry shown stop-wrong-echo
+wrong zwlr_layer_surface_v1#51 serial=115 ack=1 current=1 applied=1 destroy=1
+old-focus rc=65 open=0.43 idle=2 ready cue-TL cue-TR cue-BR cue-BL cue-C cue-TL cue-TR cue-BR cue-BL cue-C cue-DUAL cue-SWIPE rest entry shown echo cleared stop-timeout
+old-focus zwlr_layer_surface_v1#62 serial=129 ack=1 current=1 applied=1 destroy=1
+rotate rc=65 open=0.30 idle=2 ready stop-portrait
+post-startup layer_acks=4 xdg_acks=25
+OFFLINE_ONLY A full surface=14/14 startup_timeout=1 new_timeout=0 current=4/4 no physical evidence
+exit=1
+2027-01-01T18:33:27+00:00
+
+=== full-B ===
+2027-01-01T18:30:37+00:00
+root/usr/bin/phoc: OK
+root/usr/bin/wlr-randr: OK
+build-B/src/phosh-osk-stevia: OK
+build-B/data/gschemas.compiled: OK
+click: OK
+HEADLESS-1 "Headless output 1"
+  Physical size: 118x190 mm
+  Enabled: yes
+  Modes:
+    1904x3040 px (current)
+  Position: 0,0
+  Transform: normal
+  Scale: 3.199219
+  Adaptive Sync: disabled
+
+P305 [18:30:41.484983] wl_surface#44.set_buffer_scale(4)
+P306 [18:30:41.485036] zwlr_layer_shell_v1#34.get_layer_surface(new id zwlr_layer_surface_v1#48, wl_surface#44, nil, 2, "osk")
+P307 [18:30:41.486569] zwlr_layer_surface_v1#48.set_exclusive_zone(200)
+P308 [18:30:41.486621] zwlr_layer_surface_v1#48.set_size(0, 200)
+P309 [18:30:41.486660] zwlr_layer_surface_v1#48.set_anchor(14)
+P310 [18:30:41.486694] zwlr_layer_surface_v1#48.set_margin(0, 0, -200, 0)
+P311 [18:30:41.486734] zwlr_layer_surface_v1#48.set_keyboard_interactivity(0)
+P312 [18:30:41.486803] wl_surface#44.commit()
+P313 (phoc:34): phoc-layout-transaction-DEBUG: 18:30:41.487: Starting new layout transaction
+P314 [18:30:41.487817]  -> zwlr_layer_surface_v1#48.configure(2, 595, 200)
+P315 (phoc:34): phoc-layer-surface-DEBUG: 18:30:41.487: Layersurface <ptr>: current pending serial: 0, new pending serial 2
+P322 [18:30:41.553564] zwlr_layer_surface_v1#48.ack_configure(2)
+P323 [18:30:41.553653] wl_surface#44.commit()
+P324 (phoc:34): phoc-layer-surface-DEBUG: 18:30:41.553: layer-surface ack'ed serial 2
+P326 (phoc:34): phoc-layout-transaction-DEBUG: 18:30:41.554: Would apply layout transaction
+P327 [18:30:41.554160] zwlr_layer_surface_v1#48.destroy()
+P335 [18:30:41.555323] wl_surface#44.destroy()
+BASELINE B serial=2 ack=1 commit=1 current=1 timeout=0
+OFFLINE_ONLY taps=10 dual=1 swipe=1 before=160239.60 after=160359.61 sha256=268dd3b0b5659b42acbad527192a3daba44d68679ec77ab78cfe4f88802317e0
+UNVERIFIED physical operator, keyboard open/input/close, brightness direction, banding/flicker/half-panel
+evtest seconds=120.01 rest=94.11 lines=200 synthetic=12/12
+ok rc=0 open=0.68 idle=2 ready cue-TL cue-TR cue-BR cue-BL cue-C cue-TL cue-TR cue-BR cue-BL cue-C cue-DUAL cue-SWIPE rest entry shown echo cleared empty-hidden closed
+ok zwlr_layer_surface_v1#47 serial=9 ack=1 current=1 applied=1 destroy=1
+layout mutations rejected=6/6
+ok keyboard=6.06 IM=2 text-input=2 disable=1 destroy=1
+busy rc=65 open=0.00 idle=0 stop-idle
+blank rc=65 open=0.00 idle=0 stop-blank
+lost rc=65 open=0.30 idle=2 ready stop-idle
+empty-row rc=65 open=0.00 idle=2 stop-targets
+order rc=65 open=0.30 idle=2 ready stop-order
+stale rc=65 open=0.30 idle=2 ready stop-order
+repeat rc=65 open=0.30 idle=2 ready cue-TL stop-order
+eof rc=65 open=0.30 idle=2 ready stop-eof
+signal rc=65 open=0.30 idle=2 ready stop-signal
+sticky rc=65 open=0.30 idle=2 ready cue-TL cue-TR cue-BR cue-BL cue-C cue-TL cue-TR cue-BR cue-BL cue-C cue-DUAL cue-SWIPE rest entry shown echo cleared empty-hidden release-failed stop-release
+sticky zwlr_layer_surface_v1#62 serial=90 ack=1 current=1 applied=1 destroy=1
+sticky keyboard=6.01 IM=2 text-input=2 disable=1 destroy=1
+wrong rc=65 open=0.30 idle=2 ready cue-TL cue-TR cue-BR cue-BL cue-C cue-TL cue-TR cue-BR cue-BL cue-C cue-DUAL cue-SWIPE rest entry shown stop-wrong-echo
+wrong zwlr_layer_surface_v1#66 serial=115 ack=1 current=1 applied=1 destroy=1
+old-focus rc=65 open=0.33 idle=2 ready cue-TL cue-TR cue-BR cue-BL cue-C cue-TL cue-TR cue-BR cue-BL cue-C cue-DUAL cue-SWIPE rest entry shown echo cleared stop-timeout
+old-focus zwlr_layer_surface_v1#62 serial=129 ack=1 current=1 applied=1 destroy=1
+rotate rc=65 open=0.30 idle=2 ready stop-portrait
+post-startup layer_acks=4 xdg_acks=25
+OFFLINE_ONLY B full surface=14/14 startup_timeout=0 new_timeout=0 current=4/4 no physical evidence
+exit=0
+2027-01-01T18:33:26+00:00
+
+=== full-C ===
+2027-01-01T18:30:37+00:00
+root/usr/bin/phoc: OK
+root/usr/bin/wlr-randr: OK
+build-C/src/phosh-osk-stevia: OK
+build-C/data/gschemas.compiled: OK
+click: OK
+HEADLESS-1 "Headless output 1"
+  Physical size: 118x190 mm
+  Enabled: yes
+  Modes:
+    1904x3040 px (current)
+  Position: 0,0
+  Transform: normal
+  Scale: 3.199219
+  Adaptive Sync: disabled
+
+P305 [18:30:41.404673] wl_surface#44.set_buffer_scale(4)
+P306 [18:30:41.404769] zwlr_layer_shell_v1#34.get_layer_surface(new id zwlr_layer_surface_v1#48, wl_surface#44, nil, 2, "osk")
+P307 [18:30:41.407091] zwlr_layer_surface_v1#48.set_exclusive_zone(200)
+P308 [18:30:41.407175] zwlr_layer_surface_v1#48.set_size(0, 200)
+P309 [18:30:41.407241] zwlr_layer_surface_v1#48.set_anchor(14)
+P310 [18:30:41.407303] zwlr_layer_surface_v1#48.set_margin(0, 0, -200, 0)
+P311 [18:30:41.407375] zwlr_layer_surface_v1#48.set_keyboard_interactivity(0)
+P312 [18:30:41.407478] wl_surface#44.commit()
+P313 (phoc:38): phoc-layout-transaction-DEBUG: 18:30:41.408: Starting new layout transaction
+P314 [18:30:41.408959]  -> zwlr_layer_surface_v1#48.configure(2, 595, 200)
+P315 (phoc:38): phoc-layer-surface-DEBUG: 18:30:41.409: Layersurface <ptr>: current pending serial: 0, new pending serial 2
+P322 [18:30:41.487794] zwlr_layer_surface_v1#48.ack_configure(2)
+P327 [18:30:41.490457] zwlr_layer_surface_v1#48.destroy()
+P335 [18:30:41.491455] wl_surface#44.destroy()
+P338 (phoc:38): phoc-layout-transaction-WARNING **: 18:30:44.411: Timeout (3000ms) expired with 1 configures pending
+P339 (phoc:38): phoc-layout-transaction-DEBUG: 18:30:44.411: Would apply layout transaction
+BASELINE C serial=2 ack=1 commit=0 current=0 timeout=1
+OFFLINE_ONLY taps=10 dual=1 swipe=1 before=160239.53 after=160359.54 sha256=e0fa4b1ee3b29ee97bcfa3c33d5a3f8b0085f96ce76c2ea782a3eca0e8203fcc
+UNVERIFIED physical operator, keyboard open/input/close, brightness direction, banding/flicker/half-panel
+evtest seconds=120.01 rest=94.11 lines=200 synthetic=12/12
+ok rc=0 open=0.70 idle=2 ready cue-TL cue-TR cue-BR cue-BL cue-C cue-TL cue-TR cue-BR cue-BL cue-C cue-DUAL cue-SWIPE rest entry shown echo cleared empty-hidden closed
+ok zwlr_layer_surface_v1#47 serial=9 ack=1 current=1 applied=1 destroy=1
+layout mutations rejected=6/6
+ok keyboard=5.94 IM=2 text-input=2 disable=1 destroy=1
+busy rc=65 open=0.00 idle=0 stop-idle
+blank rc=65 open=0.00 idle=0 stop-blank
+lost rc=65 open=0.30 idle=2 ready stop-idle
+empty-row rc=65 open=0.00 idle=2 stop-targets
+order rc=65 open=0.30 idle=2 ready stop-order
+stale rc=65 open=0.30 idle=2 ready stop-order
+repeat rc=65 open=0.30 idle=2 ready cue-TL stop-order
+eof rc=65 open=0.30 idle=2 ready stop-eof
+signal rc=65 open=0.30 idle=2 ready stop-signal
+sticky rc=65 open=0.30 idle=2 ready cue-TL cue-TR cue-BR cue-BL cue-C cue-TL cue-TR cue-BR cue-BL cue-C cue-DUAL cue-SWIPE rest entry shown echo cleared empty-hidden release-failed stop-release
+sticky zwlr_layer_surface_v1#62 serial=90 ack=1 current=1 applied=1 destroy=1
+sticky keyboard=5.92 IM=2 text-input=2 disable=1 destroy=1
+wrong rc=65 open=0.30 idle=2 ready cue-TL cue-TR cue-BR cue-BL cue-C cue-TL cue-TR cue-BR cue-BL cue-C cue-DUAL cue-SWIPE rest entry shown stop-wrong-echo
+wrong zwlr_layer_surface_v1#51 serial=115 ack=1 current=1 applied=1 destroy=1
+old-focus rc=65 open=0.38 idle=2 ready cue-TL cue-TR cue-BR cue-BL cue-C cue-TL cue-TR cue-BR cue-BL cue-C cue-DUAL cue-SWIPE rest entry shown echo cleared stop-timeout
+old-focus zwlr_layer_surface_v1#46 serial=129 ack=1 current=1 applied=1 destroy=1
+rotate rc=65 open=0.30 idle=2 ready stop-portrait
+post-startup layer_acks=4 xdg_acks=25
+OFFLINE_ONLY C full surface=14/14 startup_timeout=1 new_timeout=0 current=4/4 no physical evidence
+exit=1
+2027-01-01T18:33:26+00:00
