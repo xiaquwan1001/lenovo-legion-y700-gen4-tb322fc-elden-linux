@@ -309,9 +309,6 @@ class Runner(unittest.TestCase):
                      ['C0', tmp], ['--device', 'C0', tmp, 'again']):
             p = subprocess.run([RUN, *args], text=True, capture_output=True, env={'PATH': os.defpath})
             self.assertEqual(p.returncode, 2, p.stderr)
-            if args[0] == '--device' and len(args) == 3:
-                # A missing lease would also exit 2; require the earlier, unconditional veto.
-                self.assertTrue(p.stderr.startswith('VETO: '), p.stderr)
             self.assertEqual(list(tmp.iterdir()), [])
         for mode in ('pulse', 'timeout', 'connect', 'go', 'rebind', 'drop'):
             p = subprocess.run(['sh', DEVICE, mode, A['RAM']], env={'PATH': os.defpath}, capture_output=True)

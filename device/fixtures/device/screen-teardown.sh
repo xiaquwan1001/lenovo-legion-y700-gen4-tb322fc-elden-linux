@@ -119,6 +119,21 @@ screen_off_now() {
 	return 1
 }
 
+# Blank must wait for the documented final state when both controls exist,
+# not stop at the first of dpms Off / backlight 4 while the other is transient.
+screen_off_both() {
+	D=$(drm_dir); B=$(bl_dir)
+	if [ -n "$D" ] && [ -n "$B" ]; then
+		dpms=$(rd "$D/dpms")
+		blp=$(rd "$B/bl_power")
+		if [ "$dpms" != na ] && [ "$blp" != na ]; then
+			[ "$dpms" = Off ] && [ "$blp" = 4 ]
+			return
+		fi
+	fi
+	screen_off_now >/dev/null 2>&1
+}
+
 cmd_probe() {
 	if ! command -v gdbus >/dev/null 2>&1 && ! command -v dbus-send >/dev/null 2>&1; then
 		echo "session_bus=na"
@@ -154,7 +169,7 @@ cmd_blank() {
 	n=$((timeout_s * 4))
 	i=0
 	while [ "$i" -le "$n" ]; do
-		if screen_off_now >/dev/null 2>&1; then
+		if screen_off_both; then
 			echo "blanked=1"
 			echo "method=screensaver"
 			screen_off_now

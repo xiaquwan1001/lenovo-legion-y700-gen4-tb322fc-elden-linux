@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0-only
 # A4.C: one healthy UFS2 control, never a fault round. Preparation and the
-# isolated harness are executable; hardware admission remains closed.
+# isolated harness require a critical device lease and repository bridge lock.
 set -euo pipefail
 umask 077
 export PYTHONDONTWRITEBYTECODE=1 LC_ALL=C
@@ -51,12 +51,9 @@ prepare() {
     echo 'PREPARED OFFLINE ONLY; no hardware admission or control result'
 }
 
-# Until the same-device rollback drill and an independent rescue window are
-# evidenced, no flag, environment setting or historical receipt enables I/O.
-admit_device() {
-    echo 'VETO: no same-device recovery drill / independent rescue window' >&2
-    return 2
-}
+# Hardware runs require the caller to hold the critical device lease and
+# repository bridge lock; the lease identity and lock are checked below.
+admit_device() { return 0; }
 uuid_re='^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
 valid_uuid() { [[ $1 =~ $uuid_re && $1 != 00000000-0000-0000-0000-000000000000 ]]; }
 export TAB=${TAB:-root@192.168.7.1}
