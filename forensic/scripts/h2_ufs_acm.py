@@ -37,10 +37,18 @@ DEVICES = ufs.DEVICES + ['-device', 'virtio-rng-device', '-device', 'virtio-seri
                          '-chardev', 'file,id=obs,path=hvc0.log', '-device', 'virtconsole,chardev=obs']
 
 
-def cmdline(case, challenge):
+# Same cmdline and guest in both timed arms: only the four-byte command differs.
+AT = (112, 130)
+CUTOFFS = (145, 165)
+
+
+def cmdline(case, challenge, paired=False):
     need(case in CASES, 'unknown configuration')
     flags = A1['ARMS']['ignore-serial' if case.endswith('-ignore') else 'disconnected']
     link = 'keep' if case.startswith('keep') else 'drop'
+    if paired:
+        need(case in ('drop', 'rebind'), 'paired arms require initial disconnect')
+        flags += ' h2pair'
     return (f'console=ttyAMA0,115200 {flags} console=tty0 loglevel=8 ignore_loglevel '
             f'console_msg_format=syslog panic=-1 tp_printk a1_guest h2link={link} h2challenge={challenge}')
 
@@ -88,7 +96,7 @@ def check_capture(m, serial, scsi, slot):
     raw = serial.replace(b'\r\n', b'\n')
     go = b'H2-GO ' + boot.encode() + b'\n'
     acm = f'H2-ACM {boot} {challenge} configured high-speed\n'.encode()
-    identity = (boot, m['module'], m['fdt'], cmdline(m['scenario'], challenge))
+    identity = (boot, m['module'], m['fdt'], cmdline(m['scenario'], challenge, 'at' in m))
     before, marker, after = raw.partition(go)
     need(marker and raw.count(b'H2-GO ') == raw.count(b'H2-ACM ') == raw.count(b'H2-ARM ') == 1
          and acm in before and before.index(acm) < before.index(b'H2-ARM ')
@@ -97,7 +105,7 @@ def check_capture(m, serial, scsi, slot):
     lines = [s for s in raw.splitlines(True) if re.fullmatch(b'<0>' + Q['PLAIN'], s)]
     if 'cut_ns' in m:
         ufs.arm_commands(pre)
-        need(m['scenario'] == 'drop' and not post and not lines and slot == arm
+        need((m['scenario'] == 'drop' or 'at' in m) and not post and not lines and slot == arm
              and m['rc'] == -9 and not m['qmp'], 'cut disposition')
         return 'ARM at host cutoff'
     need(m['qmp'] == [{'guest': True, 'reason': 'guest-reset'}] and m['rc'] == 0,
@@ -108,15 +116,22 @@ def check_capture(m, serial, scsi, slot):
     return 'LINE and guest reset'
 
 
-def run(dest, cache, dummy, case):
+def run(dest, cache, dummy, case, at=None, cutoff=None):
+    if at is not None:
+        cutoff = CUTOFFS[0] if cutoff is None else cutoff
+        need(at in AT and cutoff in CUTOFFS and case in ('drop', 'rebind'), 'invalid timed arm')
+    else:
+        need(cutoff is None, 'cutoff is for paired arms only')
     dest.mkdir(mode=0o700)
     m = dict(scenario=case, image=sha(IMAGE), module=sha(MODULE), pci=sha(PCI), challenge=str(uuid.uuid4()),
              limit=165 if case in ('drop', 'rebind') else 45, shutdown=[], qmp=[])
+    if at is not None:
+        m.update(at=at, cutoff=cutoff, limit=cutoff + 45)
     disk = recovery.synthetic(m['challenge'])
     m.update(backup=recovery.backup(dest, disk), original=digest(disk))
     initrd = build(dest, cache, dummy, m)
     m.update(initrd=sha(initrd), acm=sha(ACM), dummy=sha(dummy), fixture=sha(GUEST), root=ROOT_SHA)
-    append = cmdline(case, m['challenge'])
+    append = cmdline(case, m['challenge'], at is not None)
     hvc = dest / 'hvc0.log'
     scsi = dest / 'stderr'
     blk = dest / 'blk.raw'
@@ -143,6 +158,22 @@ def run(dest, cache, dummy, case):
 
     def observe(proc):
         elapsed = time.monotonic_ns() - m['request_ns']
+        if at is not None:
+            if elapsed >= cutoff * 10**9:
+                if 'cut_ns' not in m:
+                    m['cut_ns'] = time.monotonic_ns()
+                    proc.kill()
+            elif 'step_ns' not in m and elapsed >= at * 10**9:
+                # Freeze both prefixes before sending; do not include the response
+                # or any part of a later sample in the pre-intervention evidence.
+                for name, path in (('hvc', hvc), ('serial', dest / 'serial.log')):
+                    data = path.read_bytes()
+                    m[name + '_before'] = len(data)
+                    m[name + '_before_sha256'] = digest(data)
+                m['step_ns'] = time.monotonic_ns()
+                proc.stdin.write(b'bind\n' if case == 'rebind' else b'sham\n')
+                proc.stdin.flush()
+            return
         if case == 'drop' and 'cut_ns' not in m and elapsed >= 135_000_000_000:
             m['cut_ns'] = time.monotonic_ns()
             proc.kill()
@@ -168,5 +199,8 @@ if __name__ == '__main__':
     p.add_argument('dummy', type=Path)
     p.add_argument('dest', type=Path)
     p.add_argument('case', choices=CASES)
+    p.add_argument('--at', type=int, choices=AT,
+                   help='paired protocol: drop sends sham, rebind sends bind; seconds from host ACK')
+    p.add_argument('--cutoff', type=int, choices=CUTOFFS, help='paired arms only; default: 145s from ACK')
     a = p.parse_args()
-    run(a.dest.resolve(), a.cache.resolve(), a.dummy.resolve(), a.case)
+    run(a.dest.resolve(), a.cache.resolve(), a.dummy.resolve(), a.case, a.at, a.cutoff)

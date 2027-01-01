@@ -1,0 +1,141 @@
+### first-145s
+== 112-drop at=112 scenario=drop rc=-9 shutdown=[] qmp=[]
+boot a9a18fe3-a30a-43f4-9b58-74e17f765c87 challenge bacfc99a-53b3-4f7d-af7c-d973ea006881
+step_ns 119745141598958
+stop_ns 119778159978327
+cut_ns 119778139520512
+request_ns 119633137483381
+serial_sha256 7e51ed7cc13a30572d80ab42d2cf41ca4eb98d921ceb71a2e1c1f834f80e27b4
+hvc_sha256 6066c7ad155639159017b19ab5a5bff9704d4b4c494d38b662b274e237b61256
+scsi_sha256 ebfd608340e5e1823b18cc15b8fc0fd47876467f33305bc5b652da57ceece5ac
+arm_disk 7f63cc2afdc951b749e210f7a49a5304ec482176326772ac6ec9815c8a0eb33b
+writer_disk 7f63cc2afdc951b749e210f7a49a5304ec482176326772ac6ec9815c8a0eb33b
+<28>[  100.003613][    T1] systemd[1]: plymouth-reboot.service: start-post operation timed out. Terminating.
+H2-STEP a9a18fe3-a30a-43f4-9b58-74e17f765c87 sham
+H2-SHAM a9a18fe3-a30a-43f4-9b58-74e17f765c87 unbound
+
+== 112-rebind at=112 scenario=rebind rc=0 shutdown=['guest-reset'] qmp=[{'guest': True, 'reason': 'guest-reset'}]
+boot 0acfe2d7-8d3c-47e2-984e-6f0c3e9529f3 challenge d49eb03c-0248-4242-bf07-0c48243e12c0
+step_ns 119745045342217
+stop_ns 119746008128401
+request_ns 119633044381482
+serial_sha256 5ba1438ad47837cfb1883f26e7eff1b274026046a608be6a10bfb117808593c9
+hvc_sha256 541897195225d3fa48c189163a35367f313e25c06a1da468e2bcabb493348057
+scsi_sha256 910c410fee55ed2b5f162f0f42200a7488e6dcfdcd7bd72d87a8187fe9e9d5e5
+arm_disk 8fed0670bb7e9e23faae3a3a4d34ab72a0cb269b8c63910f4ac0a2a9b2190643
+writer_disk 22f81bba15acbaaf2777875df31c2fa3088dd94c5d9ba67866918cfc1839b571
+<28>[   99.969170][    T1] systemd[1]: plymouth-reboot.service: start-post operation timed out. Terminating.
+H2-STEP 0acfe2d7-8d3c-47e2-984e-6f0c3e9529f3 bind
+H2-BIND 0acfe2d7-8d3c-47e2-984e-6f0c3e9529f3
+<29>[  122.041231][    T1] systemd[1]: plymouth-reboot.service: Killing process 203 (plymouthd) with signal SIGKILL.
+<28>[  122.057337][    T1] systemd[1]: plymouth-reboot.service: Failed with result 'timeout'.
+<30>[  122.079551][    T1] systemd[1]: Reached target reboot.target - System Reboot.
+H2-BACK 0acfe2d7-8d3c-47e2-984e-6f0c3e9529f3 configured high-speed
+<0>[  122.540165][    T1] reboot: Restarting system
+<4>[  122.549920][    T1] line_result: (commit+0xec/0x100 [h2_blk_late] <- put_frame) ret=0
+<4>[  122.567010][    T1] wl_end: (scsi_bus_shutdown+0x2c/0x48 <- ufshcd_wl_shutdown) locks=1
+
+== 130-drop at=130 scenario=drop rc=-9 shutdown=[] qmp=[]
+boot 87895cca-64b4-4ef2-826f-3aac9ddb835e challenge 6ce96631-bce7-4260-a0d7-c5d3d96fbf72
+step_ns 119835653826390
+stop_ns 119850674538038
+cut_ns 119850654078243
+request_ns 119705652133808
+serial_sha256 682ddd5f16d5f7970e2a10f7421ba71cfb2074bce55c189e8a25fa5c76ee711d
+hvc_sha256 df8d2e24a40ef5806fef989d7ad5259d6514520005dee12881c7a4cbcde19723
+scsi_sha256 2e180304b4a4f81ed4ce958e43dfb23e694f21e1f5fb54083c29573c62d9c261
+arm_disk 28e8f3485a289a7587da4118d79c062339783abc129fd012318c86eca61b866f
+writer_disk 28e8f3485a289a7587da4118d79c062339783abc129fd012318c86eca61b866f
+<28>[   99.920221][    T1] systemd[1]: plymouth-reboot.service: start-post operation timed out. Terminating.
+H2-STEP 87895cca-64b4-4ef2-826f-3aac9ddb835e sham
+H2-SHAM 87895cca-64b4-4ef2-826f-3aac9ddb835e unbound
+
+== 130-rebind at=130 scenario=rebind rc=0 shutdown=['guest-reset'] qmp=[{'guest': True, 'reason': 'guest-reset'}]
+boot b020eb0e-fa31-4e07-86b3-23da2e04b341 challenge 8493b5bb-4dcf-4306-8770-094ebb96dadc
+step_ns 119835562535494
+stop_ns 119836524704046
+request_ns 119705561133121
+serial_sha256 0e89d327af308c7c227621604ea2571c828dc84f069b8b5215bcd6e13555b6b5
+hvc_sha256 f64204d22d8a474f66501977618797828ca21509a678bf01bcc99e7296950dcd
+scsi_sha256 335802e75760277d873efd0f10a013e0ea9cbdeb62b9deedbcf2f7ba5e663628
+arm_disk e888ddb4542d1190416058b5d7dfdb52d8c11f34f212fffb54113fa6f1c9200c
+writer_disk b67111fc79f2aed051b76fb93d37beb759a3226caaef81dbedf7a32e22d4ec2a
+<28>[   99.826443][    T1] systemd[1]: plymouth-reboot.service: start-post operation timed out. Terminating.
+H2-STEP b020eb0e-fa31-4e07-86b3-23da2e04b341 bind
+H2-BIND b020eb0e-fa31-4e07-86b3-23da2e04b341
+<29>[  139.852649][    T1] systemd[1]: plymouth-reboot.service: Killing process 203 (plymouthd) with signal SIGKILL.
+<28>[  139.869744][    T1] systemd[1]: plymouth-reboot.service: Failed with result 'timeout'.
+<30>[  139.891996][    T1] systemd[1]: Reached target reboot.target - System Reboot.
+H2-BACK b020eb0e-fa31-4e07-86b3-23da2e04b341 configured high-speed
+<0>[  140.346587][    T1] reboot: Restarting system
+<4>[  140.362473][    T1] line_result: (commit+0xec/0x100 [h2_blk_late] <- put_frame) ret=0
+<4>[  140.385862][    T1] wl_end: (scsi_bus_shutdown+0x2c/0x48 <- ufshcd_wl_shutdown) locks=1
+
+### repeat-145s
+== repeat/112-drop at=112 scenario=drop rc=-9 shutdown=[] qmp=[]
+boot 55c5446b-3f0b-4b85-aed3-88de21a8bd12 challenge 939e705a-ed99-437c-8516-181ddcf464f2
+step_ns 120163469493191
+stop_ns 120196494309026
+cut_ns 120196468793287
+request_ns 120051466158506
+serial_sha256 17e5b444e4f4635cd8ef987df9918ff10e8d58aff69d20a6bbc54f04ef9f6e03
+hvc_sha256 d9caa09bdcd50f9798bdfc2f093304d4e29a459ef4e342c76e9df323bb9e4a0b
+scsi_sha256 3a2b8c3d4cd2351ae4b6e95ff74ed1824be45cfc72280a0d0b13d259048650cc
+arm_disk 020504c93194d1eb839f6d3ae2bec1173d8092e9729ae0f013afe39905eb5438
+writer_disk 020504c93194d1eb839f6d3ae2bec1173d8092e9729ae0f013afe39905eb5438
+<28>[   99.650773][    T1] systemd[1]: plymouth-reboot.service: start-post operation timed out. Terminating.
+H2-STEP 55c5446b-3f0b-4b85-aed3-88de21a8bd12 sham
+H2-SHAM 55c5446b-3f0b-4b85-aed3-88de21a8bd12 unbound
+
+== repeat/112-rebind at=112 scenario=rebind rc=0 shutdown=['guest-reset'] qmp=[{'guest': True, 'reason': 'guest-reset'}]
+boot 5bb50dae-e4a5-4535-a107-fa9657f9f94f challenge 289991c2-2fa6-4391-a1d5-02ff98223bf8
+step_ns 120163477534701
+stop_ns 120179581692938
+request_ns 120051470388634
+serial_sha256 9a4f36edae27908c2164feda8a3c33cc7c4ded5361d77f478d38da863cefa3bd
+hvc_sha256 5d2c7f4df2953ef0739530b2e24592e6f082af38a9e4186dbf1ccb3ca67149bd
+scsi_sha256 029afd8b871faf625029dea6f4e800c89eb2f420d29bcc59f0ed13bc8eb66953
+arm_disk a1ad7f3c7f8bb38fa73911cf9fff0671625f54bdafb1e8eac0741df48b8ed3a6
+writer_disk 52e638088373e1872d0d5ede833f9d7ae8813dd5fe7363c11fc9f72f56ea0836
+H2-STEP 5bb50dae-e4a5-4535-a107-fa9657f9f94f bind
+H2-BIND 5bb50dae-e4a5-4535-a107-fa9657f9f94f
+<30>[  121.727027][    T1] systemd[1]: Started plymouth-reboot.service - Show Plymouth Reboot Screen.
+[K[  [0;31m*[0<30>[  121.736107][    T1] systemd[1]: Reached target reboot.target - System Reboot.
+H2-BACK 5bb50dae-e4a5-4535-a107-fa9657f9f94f configured high-speed
+<28>[  131.974685][    T1] systemd-shutdown[1]: Waiting for process: 202 (plymouthd)
+<0>[  137.285313][    T1] reboot: Restarting system
+<4>[  137.309140][    T1] line_result: (commit+0xec/0x100 [h2_blk_late] <- put_frame) ret=0
+<4>[  137.332649][    T1] wl_end: (scsi_bus_shutdown+0x2c/0x48 <- ufshcd_wl_shutdown) locks=1
+
+== repeat/130-drop at=130 scenario=drop rc=-9 shutdown=[] qmp=[]
+boot a06110f9-5793-4a47-917b-ccb30186a92d challenge dbb99433-15da-4b67-ba4f-4f7e421b9bea
+step_ns 120024202529069
+stop_ns 120039235828877
+cut_ns 120039205316303
+request_ns 119894201274033
+serial_sha256 443b21e8205eb360a069e1944bf9b947760ce7f815c5c7b35f7218bc716efdfd
+hvc_sha256 2f54c45adb6f7663fbe7abd678b25f80f1a4b0b94e0b0ac9ab671fbf2d7a9e9c
+scsi_sha256 d283464ac52b642c432397e15c22c754e7dda5673f0edd9e03a79e9f81e8c494
+arm_disk 8b2eb0cda064480b36eceb03ab3c65d15c11fd8410352521ed9d517adbabce03
+writer_disk 8b2eb0cda064480b36eceb03ab3c65d15c11fd8410352521ed9d517adbabce03
+H2-STEP a06110f9-5793-4a47-917b-ccb30186a92d sham
+H2-SHAM a06110f9-5793-4a47-917b-ccb30186a92d unbound
+
+== repeat/130-rebind at=130 scenario=rebind rc=-9 shutdown=[] qmp=[]
+boot 4e4c1765-737e-4980-9657-8421bc1aacc2 challenge f996fbe5-b9e1-4b09-9709-539d0e65d2d7
+step_ns 120024207611112
+stop_ns 120039230711257
+cut_ns 120039205147244
+request_ns 119894203803169
+serial_sha256 6ed5515800c834995095c6f1160bf530d637b4a4c647469908922ee92bcbc1e6
+hvc_sha256 9e52376599fe917a43d39b8272d5431fcd330c54147548cbac8e2e2575a2243a
+scsi_sha256 94035f7b7993e22b8208e441d29bc0b49949daf53f20dec1db61507e0e63efc9
+arm_disk a906779dadf5c2483e3c605e5646c4ea6429da850d4b9f1a417fa6fc45ea4b7d
+writer_disk a906779dadf5c2483e3c605e5646c4ea6429da850d4b9f1a417fa6fc45ea4b7d
+H2-STEP 4e4c1765-737e-4980-9657-8421bc1aacc2 bind
+H2-BIND 4e4c1765-737e-4980-9657-8421bc1aacc2
+<30>[  139.600513][    T1] systemd[1]: Started plymouth-reboot.service - Show Plymouth Reboot Screen.
+<30>[  139.608479][    T1] systemd[1]: Reached target reboot.target - System Reboot.
+H2-BACK 4e4c1765-737e-4980-9657-8421bc1aacc2 configured high-speed
+<28>[  149.821015][    T1] systemd-shutdown[1]: Waiting for process: 203 (plymouthd)
+

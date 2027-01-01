@@ -73,6 +73,21 @@ case $link in
     *) exit 3 ;;
 esac
 printf 'H2-LINK %s %s %s\n' "$boot" "$link" "$(cat "$u/state")" >&3
+if grep -qw h2pair /proc/cmdline; then
+    [ "$link" = drop ]
+    # Only in paired guests, after closing the challenge fds. Log completed
+    # writes rather than inferring them from USB enumeration or a wakeup.
+    cd /sys/kernel/tracing
+    # shellcheck disable=SC2016,SC2129
+    {
+        echo 'r:pair/sent gs_write ret=$retval:s64' >>kprobe_events
+        echo 'r:pair/console_done redirected_tty_write ret=$retval:s64' >>kprobe_events
+    }
+    echo 'ret > 0' >events/pair/sent/filter
+    echo 'common_pid == 1' >events/pair/console_done/filter
+    echo 1 >events/pair/enable
+    cd /
+fi
 printf 'A1 consoles='; cat /sys/class/tty/console/active
 systemctl show plymouth-reboot.service -p TimeoutStartUSec -p TimeoutStopUSec -p Before
 mod=$(sha256sum /h2_blk_late.ko | cut -d' ' -f1)
@@ -92,10 +107,21 @@ systemctl --no-block --job-mode=replace-irreversibly start reboot.target
 while :; do
     echo 'A1 snapshot'
     tail -n 4 /run/samples
-    # The host requests at most one timed rebind; verify the earlier waits offline.
+    # A single host command, independent of the sampled stacks.
     # shellcheck disable=SC3045
     if read -r -t 1 ack <&3; then
-        [ "$link" = drop ] && [ "$ack" = bind ] || exit 4
+        [ "$link" = drop ] || exit 4
+        if grep -qw h2pair /proc/cmdline; then
+            [ ! -e /dev/ttyACM0 ] && [ -c /dev/ttyGS0 ] || exit 4
+            [ -z "$(cat "$g/UDC")" ]
+            printf 'H2-STEP %s %s\n' "$boot" "$ack" >&3
+            if [ "$ack" = sham ]; then
+                link=sham
+                printf 'H2-SHAM %s unbound\n' "$boot" >&3
+                continue
+            fi
+        fi
+        [ "$ack" = bind ]
         link=bound
         printf 'H2-BIND %s\n' "$boot" >&3
         echo "$udc" >"$g/UDC"
