@@ -15,7 +15,7 @@
 +    print('sandbox: private D-Bus and Wayland, mock device, no hardware clients, unshared network',flush=True)
 --- a/H09/run-mock.sh
 +++ b/H09/run-mock.sh
-@@ -47,1 +47,24 @@
+@@ -47,1 +47,25 @@
 -exec bwrap "${args[@]}" /usr/bin/python3 -IB /in/mock.py
 +here=$PWD/kernel/display/scripts
 +arm=${D02_ARM:-A}
@@ -30,6 +30,7 @@
 +done
 +args+=(--ro-bind /usr/bin/gnudate /usr/bin/date
 +       --ro-bind "$here/d02-seat.py" /test/d02-seat.py
++       --ro-bind "$here/test-d02-seat-exit.py" /test/test-d02-seat-exit.py
 +       --setenv D02_SEAT_CASE "${D02_SEAT_CASE:-ok}")
 +# No GTK or dbus mounts in the default full suite. As before, no real
 +# input, display, HOME, network, SSH client or hardware control tools.

@@ -39,18 +39,63 @@ TAIL = ['entry', 'shown', 'echo', 'cleared', 'empty-hidden', 'closed']
 
 def publish(name, body, budget=None):
     part = Path(name + '.part')
-    with part.open('x') as out:
-        out.write(body + '\n')
-    if budget:
-        budget.timeout()  # last check before linking; consumer also checks its own clock
-    Path(name).hardlink_to(part)
-    part.unlink()
+    out = part.open('x')
+    try:
+        with out:
+            out.write(body + '\n')
+        if budget:
+            budget.timeout()  # last check before linking; consumer also checks its own clock
+        Path(name).hardlink_to(part)
+    finally:
+        part.unlink()
 
 
 def directory(path, uid):
     st = path.lstat()
     require(st.st_uid == uid and st.st_mode == (stat.S_IFDIR | 0o700), 'private directory')
     return st.st_dev, st.st_ino
+
+
+def retire(folder, prefix, *, pin=None, close=None):
+    """Read back both receipts before removing any per-round control files.
+
+    The independent close can also find an already completed keyboard run.
+    A caller waiting for keyboard success must never accept a stopped UI.
+    """
+    require(folder.parent == CONTROL and re.fullmatch(r'd02-dpms\.[A-Za-z0-9]{10}', folder.name)
+            and re.fullmatch(r'[0-9a-f]{32} /tmp/' + re.escape(folder.name) + r' \S+ \S+ \S+', prefix), 'control path')
+    for path in (CONTROL, folder):
+        directory(path, os.geteuid())
+    names = {'ui', 'diag', 'ready', 'final', 'exited'}
+    if close is not None:
+        names.add('close')
+    if pin is not None:
+        names.add('verified')
+    require({p.name for p in folder.iterdir()} == names, 'control leftovers')
+    rows = {}
+    for name in names:
+        path = folder / name
+        st = path.lstat()
+        require(stat.S_ISREG(st.st_mode) and not st.st_mode & 0o077 and st.st_uid == os.geteuid()
+                and st.st_nlink == 1 and st.st_size <= 65536, 'control file')
+        rows[name] = path.read_bytes()
+    require(rows['ready'] == f'{prefix}\n'.encode(), 'ready identity')
+    if pin is not None:
+        require(re.fullmatch('[0-9a-f]{64}', pin) and rows['verified'] == f'{prefix} {pin}\n'.encode(), 'pin')
+    if close is not None:
+        require(rows['close'] == f'{prefix} {close}\n'.encode() and 0 < time.monotonic_ns() - close < 4_000_000_000,
+                'close identity or deadline')
+    ok = rows['final'] == f'{prefix} ok\n'.encode()
+    require((ok and 'verified' in rows) or (close is not None and rows['final'] == f'{prefix} stopped\n'.encode()),
+            'surface result')
+    require(rows['exited'] == f'{prefix} {0 if ok else 65}\n'.encode(), 'controller result')
+    for name in names:
+        (folder / name).unlink()
+    folder.rmdir()
+    require(not os.path.lexists(folder), 'control remains')
+    if close is not None:
+        require(time.monotonic_ns() - close < 4_000_000_000, 'late cleanup')
+    return rows
 
 
 def endpoints(uid):
@@ -326,20 +371,7 @@ def supervise(root, tag, identity, check, ui, events):
         os.close(with_guard)
 
 
-def main():
-    os.umask(0o077)
-    uid, gid, path, uts, boot, dsi = sys.argv[1:]
-    ids = int(uid), int(gid)
-    root = Path(path)
-    require(re.fullmatch(r'/tmp/d02-dpms\.[A-Za-z0-9]{10}', path) and root.resolve() == root and
-            Path.cwd() == CONTROL / root.name, 'wrong path')
-    for folder in (CONTROL, Path.cwd(), root):
-        directory(folder, os.geteuid())
-    require((root / 'light.done').read_bytes() == b'0\n'
-            and (root / 'light.origin').read_text().split()[:3] == [uts, boot, dsi]
-            and not any((root / n).exists() for n in ('touch.log', 'touch.done', 'dpms')), 'wrong window')
-    identity = ' '.join(sys.argv[3:])
-    tag = secrets.token_hex(16)
+def controller(ids, root, identity, tag, deadline):
     success = False
     budget = CloseBudget()
     with monitor(ids, budget) as check, open('ui', 'xb', buffering=0) as log:
@@ -369,7 +401,51 @@ def main():
                             and actions[-1] == 'stop-eof'), 'unconfirmed exit')
         check('restored')
     publish('final', f'{tag} {identity} ' + ('ok' if success else 'stopped'), budget)
+    # The parent must finish in the *same* allowance, even on local EOF
+    # without a close request. No desktop child inherits this pipe.
+    require(os.write(deadline, budget.end.to_bytes(8, 'big')) == 8, 'short deadline')
     return 0 if success else 65
+
+
+def main(run=controller):
+    os.umask(0o077)
+    uid, gid, path, uts, boot, dsi = sys.argv[1:]
+    ids = int(uid), int(gid)
+    root = Path(path)
+    require(re.fullmatch(r'/tmp/d02-dpms\.[A-Za-z0-9]{10}', path) and root.resolve() == root and
+            Path.cwd() == CONTROL / root.name, 'wrong path')
+    for folder in (CONTROL, Path.cwd(), root):
+        directory(folder, os.geteuid())
+    require((root / 'light.done').read_bytes() == b'0\n'
+            and (root / 'light.origin').read_text().split()[:3] == [uts, boot, dsi]
+            and not any((root / n).exists() for n in ('touch.log', 'touch.done', 'dpms')), 'wrong window')
+    require(all(p.name == 'diag' for p in Path.cwd().iterdir()), 'stale controller')
+    identity = ' '.join(sys.argv[3:])
+    tag = secrets.token_hex(16)
+    # The detached starter outlives the opening request. Fork once, before
+    # any threads, child handles or desktop connections. Only the direct
+    # parent can attest the controller's exit, not a later close request.
+    reader, writer = os.pipe()
+    pid = os.fork()
+    if not pid:
+        os.close(reader)
+        return run(ids, root, identity, tag, writer)
+    os.close(writer)
+    rc = os.waitstatus_to_exitcode(os.waitpid(pid, 0)[1])
+    raw = os.read(reader, 9)
+    os.close(reader)
+    prefix = f'{tag} {identity}'
+    if rc not in (0, 65):
+        print('unconfirmed: controller exit', rc, flush=True)
+        return 75
+    budget = CloseBudget()
+    require(len(raw) == 8, 'missing deadline')
+    budget.end = int.from_bytes(raw, 'big')
+    verdict = 'ok' if rc == 0 else 'stopped'
+    require(Path('ready').read_bytes() == f'{prefix}\n'.encode() and
+            Path('final').read_bytes() == f'{prefix} {verdict}\n'.encode(), 'controller verdict')
+    publish('exited', f'{prefix} {rc}', budget)
+    return rc
 
 
 if __name__ == '__main__':

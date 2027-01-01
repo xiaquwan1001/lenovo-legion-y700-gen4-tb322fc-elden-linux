@@ -59,7 +59,7 @@ def build(work):
     (root / 'init').chmod(0o755)
     (root / 'in/suite').write_text('seat-uid\n')
     (root / 'in/uts').write_text(identity['UTS'])
-    for name in ('d02-seat.py', 'd02-touch.py', 'test-d02-touch.py'):
+    for name in ('d02-seat.py', 'd02-touch.py', 'test-d02-touch.py', 'test-d02-seat-exit.py'):
         shutil.copyfile(HERE / name, root / 'test' / name)
     shutil.copyfile(HERE / 'test-d02-seat-guest.py', root / 'test/uid.py')
     (root / 'test/d02-surface.py').symlink_to('uid.py')  # no GTK in this test
@@ -111,7 +111,7 @@ def main():
         finally:
             path = work / 'tty.log'
             trace = path.read_text(errors='replace') if path.exists() else ''
-            print(trace[-4000:], flush=True)
+            print(trace[-6500:], flush=True)
         totals = re.findall(r'^D02_UID .* cases= (\d+)$', trace, re.M)
         cases = re.findall(r'^D02_UID ([a-z-]+) rc=\d+ denied=\d entry=[01] final=[01] .+$', trace, re.M)
         if (not cases or totals != [str(len(cases))] or len(set(cases)) != len(cases) or

@@ -124,6 +124,7 @@ def exercise(n, name, expected, reason, data, uts, boot):
     folder = CONTROL / root.name
     root.mkdir(mode=0o700)
     folder.mkdir(mode=0o700)
+    (folder / 'diag').touch(mode=0o600)
     identity = [str(root), uts, boot, 'card1-DSI-1']
     (root / 'light.done').write_text('0\n')
     (root / 'light.origin').write_text(' '.join(identity[1:]) + ' backlight renderD129 913 4:2\n')
@@ -146,10 +147,12 @@ def exercise(n, name, expected, reason, data, uts, boot):
 
     bind('bus')
     bind('inner')
-    cmd = [*PY, '/test/d02-seat.py', str(owner), str(GID), *identity]
+    fault = name.startswith('exit-')
+    script = ['/test/test-d02-seat-exit.py', name] if fault else ['/test/d02-seat.py']
+    cmd = [*PY, *script, str(owner), str(GID), *identity]
     startup = name in ('public', 'wrong-uid', 'wrong-socket', 'short', 'long', 'premature', 'no-ready')
     ui = folder / 'ui'
-    close = None
+    close = pin = None
     with sp.Popen(cmd, cwd=folder, env={'D02_PARENT': 'must-not-pass'}, stdin=sp.DEVNULL,
                   stdout=sp.PIPE, stderr=sp.STDOUT, text=True) as proc:
         try:
@@ -202,19 +205,25 @@ def exercise(n, name, expected, reason, data, uts, boot):
         print(f'D02_CLOSE {name} elapsed={elapsed:.3f} rc={rc} final={int(final.exists())}', flush=True)
         assert elapsed < 5 and (not final.exists() or elapsed < 4), (name, elapsed, diag)
     assert rc == expected and reason in diag and (expected or not diag), (name, rc, diag)
-    assert final.exists() == (rc in (0, 65)), (name, diag)
+    exited = folder / 'exited'
+    assert exited.exists() == (rc in (0, 65)) and not (folder / 'exited.part').exists(), (name, diag)
+    assert final.exists() == (exited.exists() or fault), (name, diag)
+    if exited.exists():
+        assert exited.read_bytes() == f'{tag} {binding} {rc}\n'.encode()
     if final.exists():
-        verdict = 'ok' if not rc else 'stopped'
+        verdict = 'ok' if not rc or fault else 'stopped'
         assert final.read_text() == f'{tag} {binding} {verdict}\n'
+    if fault:
+        assert f'after final: {name} expected 0' in diag, diag
     entries = ui.read_text() if ui.exists() else ''
-    assert (' entry ' in entries) == (name in ('ok', 'post-error', 'observer-lost', 'local')), name
+    assert (' entry ' in entries) == (fault or name in ('ok', 'post-error', 'observer-lost', 'local')), name
     checks = audit.read_text().splitlines() if audit.exists() else []
     if name in ('public', 'wrong-uid', 'wrong-socket'):
         assert not checks
     else:
         assert checks[:3] == [f'observer {UID} {GID} denied=2', 'initial', f'ui {UID} {GID} denied=2']
         assert checks.count('raw-denied') == int(not startup), (name, checks)
-        if name in ('ok', 'local'):
+        if fault or name in ('ok', 'local'):
             assert checks[3:] == ['ready', 'raw-denied', 'keyboard', 'restored'] and ' closed ' in entries
         if name in ('within', 'slow-read', 'slow-exit'):
             assert checks[3:] == ['ready', 'raw-denied', 'restored'] and ' stop-eof ' in entries
@@ -224,9 +233,27 @@ def exercise(n, name, expected, reason, data, uts, boot):
             assert checks[3:] == ['ready', 'raw-denied'] and ' stop-bus ' in entries and 'cancelled' in diag
         if name == 'mid-check':
             assert checks[3:] == ['ready', 'raw-denied', 'keyboard'] and 'keyboard cancelled' in diag, diag
+    saw_final, saw_exit = final.exists(), exited.exists()
+    if saw_exit or fault:
+        retire = runpy.run_path('/test/d02-seat.py')['retire']
+        prefix = f'{tag} {binding}'
+        if not fault and rc == 65 and close is None:
+            close = time.monotonic_ns()
+            (folder / 'close').write_text(f'{prefix} {close}\n')
+        if fault:
+            try:
+                retire(folder, prefix, pin=pin)
+            except ValueError as exc:
+                assert str(exc) == 'control leftovers' and final.exists()
+            else:
+                raise AssertionError('retired without controller exit')
+        else:
+            rows = retire(folder, prefix, pin=pin, close=close)
+            assert rows['ui'].decode() == entries and not folder.exists()
     count = 2 * sum('denied=' in s for s in checks) + checks.count('raw-denied')
     print(f'D02_UID {name} rc={rc} denied={count} '
-          f'entry={int(" entry " in entries)} final={int(final.exists())} {reason or "ok"}', flush=True)
+          f'entry={int(" entry " in entries)} final={int(saw_final)} exited={int(saw_exit)} retired={int(not folder.exists())} '
+          f'{reason or "ok"}', flush=True)
 
 
 def guest():
@@ -250,7 +277,9 @@ def guest():
              ('slow-read', 75, 'close deadline'), ('slow-exit', 75, 'close deadline'),
              ('within', 65, 'cancelled'), ('mid-check', 75, 'close deadline'), ('local', 75, 'close deadline'),
              ('wrong-close', 75, 'close identity'), ('expired-close', 75, 'close time'),
-             ('future-close', 75, 'close time'), ('bus-error', 75, 'unconfirmed exit')]
+             ('future-close', 75, 'close time'), ('bus-error', 75, 'unconfirmed exit'),
+             ('exit-error', 75, 'controller exit 77'), ('exit-signal', 75, 'controller exit -9'),
+             ('exit-mismatch', 75, 'controller verdict'), ('exit-delay', 75, 'close deadline')]
     print('D02_UID', uts, 'uid=0', f'children={UID}:{GID}', 'cases=', len(cases), flush=True)
     for n, case in enumerate(cases):
         exercise(n, *case, data, uts, boot)

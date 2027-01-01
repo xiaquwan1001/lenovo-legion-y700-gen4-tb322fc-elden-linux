@@ -1,0 +1,441 @@
+OFFLINE_ONLY  2027-01-01 UTC. Selected lines. No device run, no sign-off.
+H09: private GTK B at one uid, mock hardware and transport. QEMU: diskless vk218, two uids, mock UI.
+Group rc / case rc = host test status, not the H09 event or controller status. D02- is the original window; recover is separate.
+H09 observer lists requests only. exited=1 means file present, not necessarily valid. retired=1 means the control subdirectory was removed.
+close elapsed ends before retire and audit copy, not an SSH duration.
+
+# Old 253ffe0882 + return 77 after final (both old checks still accepted a simulated reboot)
+old.log 2027-01-01T21:19:52+00:00 .. 2027-01-01T21:22:17+00:00 old.rc=0
+
+## old.ok.log  ok rc=0
+D02-ok 0 ram 1 reboot 1 lease - run,restore,stage,health,run,restore,unstage
+ok elapsed=135.17s ready cue-TL cue-TR cue-BR cue-BL cue-C cue-TL cue-TR cue-BR cue-BL cue-C cue-DUAL cue-SWIPE rest entry shown echo cleared empty-hidden closed
+observer: readback idle,hold,readback held,readback held,release,readback released
+ok zwlr_layer_surface_v1#47 serial=9 current=1 destroy=1
+seat ok hold=1 release=1 final=1 consumed=1 enabled=1
+injected after final: controller exiting 77
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+
+## old.bad-head.log  bad-head rc=0
+seat verdict bad-head exit/restore=[('17', '0')] pending=0
+D02-seat-bad-head 17 ram 1 reboot 1 lease recovery run,restore,stage,health,run,restore,unstage
+close bad-head sent=0.000s elapsed=0.000s valid=1 preexisting=1
+seat-bad-head elapsed=9.30s ready stop-eof
+observer: readback idle,hold,readback held,release,readback released
+seat bad-head hold=1 release=1 final=1 consumed=0 enabled=0
+stop: evtest properties
+injected after final: controller exiting 77
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+
+# First guest, NOT counted (29/30 case lines; exit-delay failed the publication check)
+uid0.log 2027-01-01T21:25:02+00:00 .. 2027-01-01T21:26:51+00:00 uid0.rc=1
+initrd d22d1474196d6c1a6ee6ba925f2e9bfbc347347f4a5bac2fef4f8454e443e5a3
+D02_UID 7.4.0-debug-vk218-suspend-rustbinder-g5cedc06ef711 uid=0 children=1001:1002 cases= 30
+D02_UID exit-error rc=75 denied=5 entry=1 final=1 exited=0 controller exit 77
+D02_UID exit-signal rc=75 denied=5 entry=1 final=1 exited=0 controller exit -9
+D02_UID exit-mismatch rc=75 denied=5 entry=1 final=1 exited=0 controller verdict
+    assert exited.exists() == (rc in (0, 65)) and not (folder / 'exited.part').exists(), (name, diag)
+AssertionError: ('exit-delay', 'after final: exit-delay expected 0\nunconfirmed: close deadline\n')
+D02_UID_GUEST_EXIT=1
+incomplete seat-uid guest
+
+# QEMU final, uid1
+uid1.log 2027-01-01T21:28:28+00:00 .. 2027-01-01T21:30:19+00:00 uid1.rc=0
+IMAGE 4934e4ee686f68e5f2fcccef744ef6edff4147090178670e7dc8bef5d39496cf
+SLIM 48d950591f75855ee8e735ee6d74811759a6024b1409143660132893466910c8
+python3.14 cdb6dd71e09827af4834983ac757549ed55616a70995ba244b9834bc6ade4984
+initrd 576cd231036199bde48545ce1f78215e94d37daa2c885824ec79ad3cc9a7efae
+[    0.607966][    T1] Failed to register ath12k Wi-Fi 8 driver: -22
+D02_UID 7.4.0-debug-vk218-suspend-rustbinder-g5cedc06ef711 uid=0 children=1001:1002 cases= 30
+D02_UID ok rc=0 denied=5 entry=1 final=1 exited=1 retired=1 ok
+D02_UID public rc=75 denied=0 entry=0 final=0 exited=0 retired=0 private directory
+D02_UID wrong-uid rc=75 denied=0 entry=0 final=0 exited=0 retired=0 private directory
+D02_UID wrong-socket rc=75 denied=0 entry=0 final=0 exited=0 retired=0 session socket
+D02_UID short rc=75 denied=4 entry=0 final=0 exited=0 retired=0 short ui event
+D02_UID long rc=75 denied=4 entry=0 final=0 exited=0 retired=0 long ui event
+D02_UID premature rc=75 denied=4 entry=0 final=0 exited=0 retired=0 ui order
+D02_UID pin rc=65 denied=5 entry=0 final=1 exited=1 retired=1 wrong consumer pin
+D02_UID no-ready rc=75 denied=4 entry=0 final=0 exited=0 retired=0 unconfirmed exit
+D02_UID replace rc=65 denied=5 entry=0 final=1 exited=1 retired=1 changed stream
+D02_CLOSE cancel elapsed=0.316 rc=65 final=1
+D02_UID cancel rc=65 denied=5 entry=0 final=1 exited=1 retired=1 cancelled
+D02_CLOSE stuck elapsed=3.233 rc=75 final=0
+D02_UID stuck rc=75 denied=5 entry=0 final=0 exited=0 retired=0 unconfirmed child exit
+D02_UID owners rc=75 denied=5 entry=0 final=0 exited=0 retired=0 changed owners
+D02_UID socket-drift rc=75 denied=5 entry=0 final=0 exited=0 retired=0 changed session
+D02_UID old-reply rc=75 denied=5 entry=0 final=0 exited=0 retired=0 observer reply
+D02_UID observer-lost rc=75 denied=5 entry=1 final=0 exited=0 retired=0 observer reply
+D02_UID post-error rc=75 denied=5 entry=1 final=0 exited=0 retired=0 observer exit
+D02_CLOSE slow-read elapsed=3.745 rc=75 final=0
+D02_UID slow-read rc=75 denied=5 entry=0 final=0 exited=0 retired=0 close deadline
+D02_CLOSE slow-exit elapsed=3.742 rc=75 final=0
+D02_UID slow-exit rc=75 denied=5 entry=0 final=0 exited=0 retired=0 close deadline
+D02_CLOSE within elapsed=2.435 rc=65 final=1
+D02_UID within rc=65 denied=5 entry=0 final=1 exited=1 retired=1 cancelled
+D02_CLOSE mid-check elapsed=3.742 rc=75 final=0
+D02_UID mid-check rc=75 denied=5 entry=0 final=0 exited=0 retired=0 close deadline
+D02_UID local rc=75 denied=5 entry=1 final=0 exited=0 retired=0 close deadline
+D02_CLOSE wrong-close elapsed=0.268 rc=75 final=0
+D02_UID wrong-close rc=75 denied=5 entry=0 final=0 exited=0 retired=0 close identity
+D02_CLOSE expired-close elapsed=0.267 rc=75 final=0
+D02_UID expired-close rc=75 denied=5 entry=0 final=0 exited=0 retired=0 close time
+D02_CLOSE future-close elapsed=0.268 rc=75 final=0
+D02_UID future-close rc=75 denied=5 entry=0 final=0 exited=0 retired=0 close time
+D02_CLOSE bus-error elapsed=0.268 rc=75 final=0
+D02_UID bus-error rc=75 denied=5 entry=0 final=0 exited=0 retired=0 unconfirmed exit
+D02_UID exit-error rc=75 denied=5 entry=1 final=1 exited=0 retired=0 controller exit 77
+D02_UID exit-signal rc=75 denied=5 entry=1 final=1 exited=0 retired=0 controller exit -9
+D02_UID exit-mismatch rc=75 denied=5 entry=1 final=1 exited=0 retired=0 controller verdict
+D02_UID exit-delay rc=75 denied=5 entry=1 final=1 exited=0 retired=0 close deadline
+OFFLINE_ONLY seat-uid complete
+D02_UID_GUEST_EXIT=0
+[  109.413262][  T200] reboot: Power down
+
+# QEMU final, uid2
+uid2.log 2027-01-01T21:31:32+00:00 .. 2027-01-01T21:33:25+00:00 uid2.rc=0
+IMAGE 4934e4ee686f68e5f2fcccef744ef6edff4147090178670e7dc8bef5d39496cf
+SLIM 48d950591f75855ee8e735ee6d74811759a6024b1409143660132893466910c8
+python3.14 cdb6dd71e09827af4834983ac757549ed55616a70995ba244b9834bc6ade4984
+initrd 576cd231036199bde48545ce1f78215e94d37daa2c885824ec79ad3cc9a7efae
+[    0.562732][    T1] Failed to register ath12k Wi-Fi 8 driver: -22
+D02_UID 7.4.0-debug-vk218-suspend-rustbinder-g5cedc06ef711 uid=0 children=1001:1002 cases= 30
+D02_UID ok rc=0 denied=5 entry=1 final=1 exited=1 retired=1 ok
+D02_UID public rc=75 denied=0 entry=0 final=0 exited=0 retired=0 private directory
+D02_UID wrong-uid rc=75 denied=0 entry=0 final=0 exited=0 retired=0 private directory
+D02_UID wrong-socket rc=75 denied=0 entry=0 final=0 exited=0 retired=0 session socket
+D02_UID short rc=75 denied=4 entry=0 final=0 exited=0 retired=0 short ui event
+D02_UID long rc=75 denied=4 entry=0 final=0 exited=0 retired=0 long ui event
+D02_UID premature rc=75 denied=4 entry=0 final=0 exited=0 retired=0 ui order
+D02_UID pin rc=65 denied=5 entry=0 final=1 exited=1 retired=1 wrong consumer pin
+D02_UID no-ready rc=75 denied=4 entry=0 final=0 exited=0 retired=0 unconfirmed exit
+D02_UID replace rc=65 denied=5 entry=0 final=1 exited=1 retired=1 changed stream
+D02_CLOSE cancel elapsed=0.317 rc=65 final=1
+D02_UID cancel rc=65 denied=5 entry=0 final=1 exited=1 retired=1 cancelled
+D02_CLOSE stuck elapsed=3.237 rc=75 final=0
+D02_UID stuck rc=75 denied=5 entry=0 final=0 exited=0 retired=0 unconfirmed child exit
+D02_UID owners rc=75 denied=5 entry=0 final=0 exited=0 retired=0 changed owners
+D02_UID socket-drift rc=75 denied=5 entry=0 final=0 exited=0 retired=0 changed session
+D02_UID old-reply rc=75 denied=5 entry=0 final=0 exited=0 retired=0 observer reply
+D02_UID observer-lost rc=75 denied=5 entry=1 final=0 exited=0 retired=0 observer reply
+D02_UID post-error rc=75 denied=5 entry=1 final=0 exited=0 retired=0 observer exit
+D02_CLOSE slow-read elapsed=3.738 rc=75 final=0
+D02_UID slow-read rc=75 denied=5 entry=0 final=0 exited=0 retired=0 close deadline
+D02_CLOSE slow-exit elapsed=3.741 rc=75 final=0
+D02_UID slow-exit rc=75 denied=5 entry=0 final=0 exited=0 retired=0 close deadline
+D02_CLOSE within elapsed=2.385 rc=65 final=1
+D02_UID within rc=65 denied=5 entry=0 final=1 exited=1 retired=1 cancelled
+D02_CLOSE mid-check elapsed=3.747 rc=75 final=0
+D02_UID mid-check rc=75 denied=5 entry=0 final=0 exited=0 retired=0 close deadline
+D02_UID local rc=75 denied=5 entry=1 final=0 exited=0 retired=0 close deadline
+D02_CLOSE wrong-close elapsed=0.318 rc=75 final=0
+D02_UID wrong-close rc=75 denied=5 entry=0 final=0 exited=0 retired=0 close identity
+D02_CLOSE expired-close elapsed=0.268 rc=75 final=0
+D02_UID expired-close rc=75 denied=5 entry=0 final=0 exited=0 retired=0 close time
+D02_CLOSE future-close elapsed=0.267 rc=75 final=0
+D02_UID future-close rc=75 denied=5 entry=0 final=0 exited=0 retired=0 close time
+D02_CLOSE bus-error elapsed=0.268 rc=75 final=0
+D02_UID bus-error rc=75 denied=5 entry=0 final=0 exited=0 retired=0 unconfirmed exit
+D02_UID exit-error rc=75 denied=5 entry=1 final=1 exited=0 retired=0 controller exit 77
+D02_UID exit-signal rc=75 denied=5 entry=1 final=1 exited=0 retired=0 controller exit -9
+D02_UID exit-mismatch rc=75 denied=5 entry=1 final=1 exited=0 retired=0 controller verdict
+D02_UID exit-delay rc=75 denied=5 entry=1 final=1 exited=0 retired=0 close deadline
+OFFLINE_ONLY seat-uid complete
+D02_UID_GUEST_EXIT=0
+[  111.040174][  T201] reboot: Power down
+
+# H09 B pilot only, NOT counted
+pre.log 2027-01-01T21:29:36+00:00 .. 2027-01-01T21:32:02+00:00 pre.rc=0
+foreign rc=0
+bad-head rc=0
+exit-error rc=0
+ok rc=0
+
+# H09 B final (24 separate invocations; common lines below checked in each log; case order = submission order)
+seat.log 2027-01-01T21:30:27+00:00 .. 2027-01-01T21:38:49+00:00 seat.rc=0
+BASELINE B serial=2 ack=1 commit=1 current=1 timeout=0
+sandbox: private D-Bus and Wayland, mock device, no hardware clients, unshared network
+window.sha256 6e1d378f90a8a68051f01aeaea43d527c1de2330592aa230fe00a71e2ea05a82
+suite=seat cases=1 D02=1 bad=0
+
+## seat.ok-error.log  ok-error rc=0
+seat verdict ok-error exit/restore=[('75', '75')] pending=1
+D02-seat-ok-error 75 ram 1 reboot 0 lease recovery run,restore,stage,health,run,restore
+controller final=1 exited=0 retired=0
+close ok-error sent=0.000s elapsed=4.015s valid=1 preexisting=1
+seat-ok-error elapsed=140.73s ready cue-TL cue-TR cue-BR cue-BL cue-C cue-TL cue-TR cue-BR cue-BL cue-C cue-DUAL cue-SWIPE rest entry shown echo cleared empty-hidden closed
+observer: readback idle,hold,readback held,readback held,release,readback released
+seat-ok-error zwlr_layer_surface_v1#47 serial=9 current=1 destroy=1
+seat ok-error hold=1 release=1 final=1 consumed=1 enabled=1
+after final: exit-error expected 0
+unconfirmed: controller exit 77
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+
+## seat.resume-touch-ok.log  resume-touch-ok rc=0
+resume-touch-ok recover 0 reboot 1 unstage 1 blank 1 free 1 lost touch close 1 guard 1
+D02-resume-touch-ok 255 ram 1 reboot 0 lease recovery run,restore,stage,health,run
+controller final=1 exited=1 retired=1
+close resume-touch-ok sent=0.000s elapsed=0.151s valid=1 preexisting=0
+resume-touch-ok elapsed=129.13s ready cue-TL cue-TR cue-BR cue-BL cue-C cue-TL cue-TR cue-BR cue-BL cue-C cue-DUAL cue-SWIPE rest stop-eof
+observer: readback idle,hold,readback held,release,readback released
+seat resume-touch-ok hold=1 release=1 final=1 consumed=0 enabled=0
+stop: cancelled
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+
+## seat.resume-touch-close.log  resume-touch-close rc=0
+resume-touch-close recover 75 reboot 0 unstage 0 blank 0 free 0 lost touch close 1 guard 0
+D02-resume-touch-close 255 ram 1 reboot 0 lease recovery run,restore,stage,health,run
+controller final=0 exited=0 retired=0
+close resume-touch-close sent=0.000s elapsed=4.015s valid=0 preexisting=0
+resume-touch-close elapsed=131.36s ready cue-TL cue-TR cue-BR cue-BL cue-C cue-TL cue-TR cue-BR cue-BL cue-C cue-DUAL cue-SWIPE rest stop-eof
+observer: readback idle,hold,readback held,release,readback released
+seat resume-touch-close hold=1 release=1 final=0 consumed=0 enabled=0
+stop: cancelled
+unconfirmed: observer reply
+unconfirmed: controller exit 75
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+
+## seat.cancel.log  cancel rc=0
+seat verdict cancel exit/restore=[('255', '0')] pending=0
+D02-seat-cancel 255 ram 1 reboot 1 lease recovery run,restore,stage,health,run,restore,unstage
+controller final=1 exited=1 retired=1
+close cancel sent=0.000s elapsed=0.176s valid=1 preexisting=0
+seat-cancel elapsed=129.34s ready cue-TL cue-TR cue-BR cue-BL cue-C cue-TL cue-TR cue-BR cue-BL cue-C cue-DUAL cue-SWIPE rest entry shown stop-eof
+observer: readback idle,hold,readback held,readback held,release,readback released
+seat-cancel zwlr_layer_surface_v1#47 serial=9 current=1 destroy=1
+seat cancel hold=1 release=1 final=1 consumed=1 enabled=1
+stop: keyboard cancelled
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+
+## seat.exit-error.log  exit-error rc=0
+seat verdict exit-error exit/restore=[('17', '75')] pending=1
+D02-seat-exit-error 17 ram 1 reboot 0 lease recovery run,restore,stage,health,run,restore
+controller final=1 exited=0 retired=0
+close exit-error sent=0.000s elapsed=4.013s valid=1 preexisting=1
+seat-exit-error elapsed=12.31s ready stop-eof
+observer: readback idle,hold,readback held,release,readback released
+seat exit-error hold=1 release=1 final=1 consumed=0 enabled=0
+stop: evtest properties
+after final: exit-error expected 65
+unconfirmed: controller exit 77
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+
+## seat.exit-mismatch.log  exit-mismatch rc=0
+seat verdict exit-mismatch exit/restore=[('17', '75')] pending=1
+D02-seat-exit-mismatch 17 ram 1 reboot 0 lease recovery run,restore,stage,health,run,restore
+controller final=1 exited=0 retired=0
+close exit-mismatch sent=0.000s elapsed=4.013s valid=1 preexisting=1
+seat-exit-mismatch elapsed=12.10s ready stop-eof
+observer: readback idle,hold,readback held,release,readback released
+seat exit-mismatch hold=1 release=1 final=1 consumed=0 enabled=0
+stop: evtest properties
+after final: exit-mismatch expected 65
+unconfirmed: controller verdict
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+
+## seat.exit-delay.log  exit-delay rc=0
+seat verdict exit-delay exit/restore=[('17', '75')] pending=1
+D02-seat-exit-delay 17 ram 1 reboot 0 lease recovery run,restore,stage,health,run,restore
+controller final=1 exited=0 retired=0
+close exit-delay sent=0.000s elapsed=4.014s valid=1 preexisting=1
+seat-exit-delay elapsed=12.36s ready stop-eof
+observer: readback idle,hold,readback held,release,readback released
+seat exit-delay hold=1 release=1 final=1 consumed=0 enabled=0
+stop: evtest properties
+after final: exit-delay expected 65
+unconfirmed: close deadline
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+
+## seat.exit-signal.log  exit-signal rc=0
+seat verdict exit-signal exit/restore=[('17', '75')] pending=1
+D02-seat-exit-signal 17 ram 1 reboot 0 lease recovery run,restore,stage,health,run,restore
+controller final=1 exited=0 retired=0
+close exit-signal sent=0.000s elapsed=4.015s valid=1 preexisting=1
+seat-exit-signal elapsed=12.25s ready stop-eof
+observer: readback idle,hold,readback held,release,readback released
+seat exit-signal hold=1 release=1 final=1 consumed=0 enabled=0
+stop: evtest properties
+after final: exit-signal expected 65
+unconfirmed: controller exit -9
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+
+## seat.wrong-exit.log  wrong-exit rc=0
+seat verdict wrong-exit exit/restore=[('17', '75')] pending=1
+D02-seat-wrong-exit 17 ram 1 reboot 0 lease recovery run,restore,stage,health,run,restore
+retire rejected: controller result
+controller final=1 exited=1 retired=0
+close wrong-exit sent=0.000s elapsed=0.000s valid=1 preexisting=1
+seat-wrong-exit elapsed=7.97s ready stop-eof
+observer: readback idle,hold,readback held,release,readback released
+seat wrong-exit hold=1 release=1 final=1 consumed=0 enabled=0
+stop: evtest properties
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+
+## seat.foreign.log  foreign rc=0
+seat verdict foreign exit/restore=[('17', '75')] pending=1
+D02-seat-foreign 17 ram 1 reboot 0 lease recovery run,restore,stage,health,run,restore
+retire rejected: control leftovers
+controller final=1 exited=1 retired=0
+close foreign sent=0.000s elapsed=0.000s valid=1 preexisting=1
+seat-foreign elapsed=7.92s ready stop-eof
+observer: readback idle,hold,readback held,release,readback released
+seat foreign hold=1 release=1 final=1 consumed=0 enabled=0
+stop: evtest properties
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+
+## seat.bad-head.log  bad-head rc=0
+seat verdict bad-head exit/restore=[('17', '0')] pending=0
+D02-seat-bad-head 17 ram 1 reboot 1 lease recovery run,restore,stage,health,run,restore,unstage
+controller final=1 exited=1 retired=1
+close bad-head sent=0.000s elapsed=0.000s valid=1 preexisting=1
+seat-bad-head elapsed=9.67s ready stop-eof
+observer: readback idle,hold,readback held,release,readback released
+seat bad-head hold=1 release=1 final=1 consumed=0 enabled=0
+stop: evtest properties
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+
+## seat.blind.log  blind rc=0
+seat verdict blind exit/restore=[('17', '75')] pending=1
+D02-seat-blind 17 ram 1 reboot 0 lease recovery run,restore,stage,health,run,restore
+controller final=0 exited=0 retired=0
+close blind sent=0.000s elapsed=4.013s valid=0 preexisting=0
+seat-blind elapsed=11.93s ready stop-eof
+observer: readback idle,hold,readback held,release,readback released
+seat blind hold=1 release=1 final=0 consumed=0 enabled=0
+stop: evtest properties
+unconfirmed: observer reply
+unconfirmed: controller exit 75
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+
+## seat.late.log  late rc=0
+seat verdict late exit/restore=[('17', '75')] pending=1
+D02-seat-late 17 ram 1 reboot 0 lease recovery run,restore,stage,health,run,restore
+controller final=1 exited=1 retired=0
+close late sent=0.000s elapsed=4.100s valid=1 preexisting=1
+seat-late elapsed=12.07s ready stop-eof
+observer: readback idle,hold,readback held,release,readback released
+seat late hold=1 release=1 final=1 consumed=0 enabled=0
+stop: evtest properties
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+
+## seat.hung.log  hung rc=0
+seat verdict hung exit/restore=[('17', '124')] pending=1
+D02-seat-hung 17 ram 1 reboot 0 lease recovery run,restore,stage,health,run,restore
+controller final=1 exited=1 retired=0
+close hung operator timed out; no reply
+seat-hung elapsed=12.90s ready stop-eof
+observer: readback idle,hold,readback held,release,readback released
+seat hung hold=1 release=1 final=1 consumed=0 enabled=0
+stop: evtest properties
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+
+## seat.preexpired.log  preexpired rc=0
+seat verdict preexpired exit/restore=[('17', '75')] pending=1
+D02-seat-preexpired 17 ram 1 reboot 0 lease recovery run,restore,stage,health,run,restore
+controller final=1 exited=1 retired=0
+close preexpired sent=3.650s elapsed=3.650s valid=1 preexisting=1
+seat-preexpired elapsed=11.72s ready stop-eof
+observer: readback idle,hold,readback held,release,readback released
+seat preexpired hold=1 release=1 final=1 consumed=0 enabled=0
+stop: evtest properties
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+
+## seat.early.log  early rc=0
+seat verdict early exit/restore=[('17', '0')] pending=0
+D02-seat-early 17 ram 1 reboot 1 lease recovery run,restore,stage,health,run,restore,unstage
+controller final=1 exited=1 retired=1
+close early sent=0.000s elapsed=0.000s valid=1 preexisting=1
+seat-early elapsed=12.06s ready cue-TL stop-eof
+observer: readback idle,hold,readback held,release,readback released
+seat early hold=1 release=1 final=1 consumed=0 enabled=0
+stop: reader failed
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+
+## seat.lost.log  lost rc=0
+seat verdict lost exit/restore=[('255', '1')] pending=1
+D02-seat-lost 255 ram 1 reboot 0 lease recovery run,restore,stage,health,run
+controller final=1 exited=1 retired=0
+seat-lost elapsed=8.80s ready cue-TL stop-eof
+observer: readback idle,hold,readback held,release,readback released
+seat lost hold=1 release=1 final=1 consumed=0 enabled=0
+stop: reader failed
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+
+## seat.ok.log  ok rc=0
+D02-ok 0 ram 1 reboot 1 lease - run,restore,stage,health,run,restore,unstage
+controller final=1 exited=1 retired=1
+ok elapsed=135.24s ready cue-TL cue-TR cue-BR cue-BL cue-C cue-TL cue-TR cue-BR cue-BL cue-C cue-DUAL cue-SWIPE rest entry shown echo cleared empty-hidden closed
+observer: readback idle,hold,readback held,readback held,release,readback released
+ok zwlr_layer_surface_v1#47 serial=9 current=1 destroy=1
+seat ok hold=1 release=1 final=1 consumed=1 enabled=1
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+
+## seat.expired.log  expired rc=0
+seat verdict expired exit/restore=[('255', '75')] pending=1
+D02-seat-expired 255 ram 1 reboot 0 lease recovery run,restore,stage,health,run,restore
+controller final=0 exited=0 retired=0
+close expired sent=3.650s elapsed=4.001s valid=0 preexisting=0
+seat-expired elapsed=131.25s ready cue-TL cue-TR cue-BR cue-BL cue-C cue-TL cue-TR cue-BR cue-BL cue-C cue-DUAL cue-SWIPE rest entry shown stop-eof
+observer: readback idle,hold,readback held,readback held,release
+seat-expired zwlr_layer_surface_v1#47 serial=9 current=1 destroy=1
+seat expired hold=1 release=1 final=0 consumed=1 enabled=1
+stop: keyboard cancelled
+unconfirmed: close time
+unconfirmed: controller exit 75
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+
+## seat.sticky.log  sticky rc=0
+seat verdict sticky exit/restore=[('255', '75')] pending=1
+D02-seat-sticky 255 ram 1 reboot 0 lease recovery run,restore,stage,health,run,restore
+controller final=0 exited=0 retired=0
+close sticky sent=0.000s elapsed=4.013s valid=0 preexisting=0
+seat-sticky elapsed=131.37s ready cue-TL cue-TR cue-BR cue-BL cue-C cue-TL cue-TR cue-BR cue-BL cue-C cue-DUAL cue-SWIPE rest entry shown release-failed stop-eof
+observer: readback idle,hold,readback held,readback held,release
+seat-sticky zwlr_layer_surface_v1#47 serial=9 current=1 destroy=1
+seat sticky hold=1 release=1 final=0 consumed=1 enabled=1
+stop: keyboard cancelled
+unconfirmed release
+unconfirmed: controller exit 75
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+
+## seat.orphan.log  orphan rc=0
+seat verdict orphan exit/restore=[('255', '1')] pending=1
+D02-seat-orphan 255 ram 1 reboot 0 lease recovery run,restore,stage,health,run
+controller final=1 exited=1 retired=0
+seat-orphan elapsed=196.61s ready cue-TL cue-TR cue-BR cue-BL cue-C cue-TL cue-TR cue-BR cue-BL cue-C cue-DUAL cue-SWIPE rest stop-eof
+observer: readback idle,hold,readback held,release,readback released
+seat orphan hold=1 release=1 final=1 consumed=0 enabled=0
+stop: child or deadline
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+
+## seat.reject.log  reject rc=0
+seat verdict reject exit/restore=[('1', '0')] pending=0
+D02-seat-reject 1 ram 1 reboot 1 lease recovery run,restore,stage,health,run,restore,unstage
+controller final=1 exited=1 retired=1
+close reject sent=0.000s elapsed=0.151s valid=1 preexisting=0
+seat-reject elapsed=128.86s ready cue-TL cue-TR cue-BR cue-BL cue-C cue-TL cue-TR cue-BR cue-BL cue-C cue-DUAL cue-SWIPE rest stop-eof
+observer: readback idle,hold,readback held,release,readback released
+seat reject hold=1 release=1 final=1 consumed=0 enabled=0
+stop: cancelled
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+
+## seat.pin.log  pin rc=0
+seat verdict pin exit/restore=[('65', '0')] pending=0
+D02-seat-pin 65 ram 1 reboot 1 lease recovery run,restore,stage,health,run,restore,unstage
+controller final=1 exited=1 retired=1
+close pin sent=0.000s elapsed=0.000s valid=1 preexisting=1
+seat-pin elapsed=129.05s ready cue-TL cue-TR cue-BR cue-BL cue-C cue-TL cue-TR cue-BR cue-BL cue-C cue-DUAL cue-SWIPE rest stop-eof
+observer: readback idle,hold,readback held,release,readback released
+seat pin hold=1 release=1 final=1 consumed=1 enabled=0
+stop: wrong consumer pin
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+
+## seat.ahead.log  ahead rc=0
+seat verdict ahead exit/restore=[('65', '0')] pending=0
+D02-seat-ahead 65 ram 1 reboot 1 lease recovery run,restore,stage,health,run,restore,unstage
+controller final=1 exited=1 retired=1
+close ahead sent=0.000s elapsed=0.000s valid=1 preexisting=1
+seat-ahead elapsed=128.78s ready cue-TL cue-TR cue-BR cue-BL cue-C cue-TL cue-TR cue-BR cue-BL cue-C cue-DUAL cue-SWIPE rest stop-eof
+observer: readback idle,hold,readback held,release,readback released
+seat ahead hold=1 release=1 final=1 consumed=1 enabled=0
+stop: outside cue
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
