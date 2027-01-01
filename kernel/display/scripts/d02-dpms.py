@@ -5,6 +5,7 @@ import csv
 from decimal import Decimal
 from pathlib import Path
 import re
+import runpy
 import sys
 
 ROUNDS = 20
@@ -140,6 +141,18 @@ def brightness(args):
     return when, '\n'.join(result) + '\n'
 
 
+def touch(args, light_end, until=None):
+    module = runpy.run_path(str(Path(__file__).with_name('d02-touch.py')))
+    pin = args.bundle.parent / 'touch.sha256'
+    evidence = module['receipt'](argparse.Namespace(
+        root=args.bundle.parent, remote=args.brightness[0], connector=args.connector,
+        uts=args.uts, boot_id=args.boot_id, after=light_end, until=until, pin=pin))
+    if args.touch_only:
+        with pin.open('x', encoding='ascii') as out:
+            print(evidence[-1], file=out)
+        module['report'](args.out, evidence)
+
+
 def difference(root, probe_boot, start, end, base, render_after=None, light_end=None):
     boot, t0, before = snapshot(root / 'before.log', 'BEFORE')
     other, t1, after = snapshot(root / 'after.log', 'AFTER')
@@ -158,6 +171,7 @@ def difference(root, probe_boot, start, end, base, render_after=None, light_end=
         # Include messages from the transfer and review gap, not just the cycles.
         before = prior
         watch = {**WATCH, 'GPU': GPU_WATCH,
+                 'TOUCH': fr'(?:nvt36|novatek|a90000[.]spi|spi[0-9]+[.]0).*(?:{FAULT})',
                  'BACKLIGHT': fr'(?:aw99706|backlight).*(?:{FAULT})|(?:{FAULT}).*(?:aw99706|backlight)'}
     tail = after[len(before):]
     hits = {}
@@ -180,11 +194,24 @@ def main():
     parser.add_argument('--render-after', type=Path, help='require contiguous evidence from prior load')
     parser.add_argument('--brightness', nargs=4, metavar=('REMOTE', 'GPU', 'ORIGINAL', 'COOKIE'),
                         help='also verify brightness.log and brightness.rc next to BUNDLE')
-    parser.add_argument('--brightness-only', action='store_true', help='check before allowing DPMS')
+    parser.add_argument('--brightness-only', action='store_true', help='check before allowing touch')
+    parser.add_argument('--touch', action='store_true', help='require touch receipt after brightness')
+    parser.add_argument('--touch-only', action='store_true', help='check before allowing DPMS')
     parser.add_argument('--out', type=Path, help='new TSV, default BUNDLE/dpms.tsv for cycle checks')
     args = parser.parse_args()
     if args.brightness and not args.render_after:
         parser.error('brightness needs --render-after')
+    if (args.touch_only and not args.touch) or (args.touch and (not args.brightness or args.brightness_only)):
+        parser.error('touch needs --brightness and --touch')
+    if args.touch_only:
+        if not args.out:
+            parser.error('--touch-only needs --out')
+        try:
+            touch(args, brightness(args)[0])
+        except (ValueError, OSError) as exc:
+            print('REJECT', exc, file=sys.stderr)
+            return 1
+        return 0
     if args.brightness_only:
         if not args.brightness or not args.out:
             parser.error('--brightness-only needs --brightness and --out')
@@ -209,7 +236,9 @@ def main():
         require(rc == '0', f'probe.rc={rc}')
         last = brightness(args)[0] if args.brightness else None
         difference(root, *evidence, args.render_after, last)
-    except ValueError as exc:
+        if args.touch:
+            touch(args, last, snapshot(root / 'before.log', 'BEFORE')[1])
+    except (ValueError, OSError) as exc:
         reason = str(exc)
     verdict = 'REJECT' if reason else 'OFFLINE_ONLY'
     try:

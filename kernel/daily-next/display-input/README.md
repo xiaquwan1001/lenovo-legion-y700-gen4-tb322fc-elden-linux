@@ -9,6 +9,8 @@
 - [D02 渲染进程采证](reports/d02-render-20270101.md)：隔离 28/28、证据变体 44/44；宿主两次 llvmpipe 负对照均拒收。[H09 单包复核与清理](../../build/reports/daily-d02-window-20270101.md#渲染单包与异常恢复)隔离 29/29，候选 0/2。
 - [D02 三档亮度与原值恢复](../../build/reports/daily-d02-window-20270101.md#三档亮度与原值恢复)：隔离 31/31，候选 0/3。[AW99706 的两列读数](../../display/pitfalls/sessions/965-backlight-echo.md)不能单独证明写入成功或面板亮暗。
 
+- [D02 SPI 触摸与现场动作单](reports/d02-touch-20270101.md)：H09 隔离 35/35、消费端 44/44，宿主真实 evtest 仅回放合成输入；[双指判据](../../display/pitfalls/sessions/966-type-b-slot.md)按同帧重叠核对。候选实体点按 0/10，双指、滑动、键盘及观感未证实。
+
 ## 已迁报告
 
 - `kernel/display/reports/gpu-old-account-audit-20261227.md` → [reports/gpu-old-account-audit-20261227.md](reports/gpu-old-account-audit-20261227.md)

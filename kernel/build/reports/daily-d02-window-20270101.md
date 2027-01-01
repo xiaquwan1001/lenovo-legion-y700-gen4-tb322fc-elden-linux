@@ -1,6 +1,6 @@
 # D02：隔离复跑 H09 窗口与失败恢复（2027-01-01）
 
-**独立窗口隔离回归 162/162 符合预期（原 55、D02 107）。渲染 29/29、亮度 31/31、DPMS 19/19，候选实测分别为 0/2、0/3、0/20，日用签收仍为 15/22。** 旧内层 4/4 没有调用临时条件，3/3 熄屏反例返回 0；候选 3/3 拒收。仅演练 [D02](../drafts/vk214-daily-acceptance.md#d02-gpu内屏触控和桌面) 的调度、采证、取件和失败恢复，未上机、未部署。后续上机 `t-20270101-acffe4`。
+**独立窗口隔离回归 196/196 符合预期（原 55、D02 141）。渲染 29/29、亮度 31/31、触控 35/35、DPMS 19/19，候选实测分别为 0/2、0/3、五点 0/10、0/20，日用签收仍为 15/22。** 旧内层 4/4 没有调用临时条件，3/3 熄屏反例返回 0；候选 3/3 拒收。仅演练 [D02](../drafts/vk214-daily-acceptance.md#d02-gpu内屏触控和桌面) 的调度、采证、取件和失败恢复，未上机、未部署。后续上机 `t-20270101-acffe4`。
 
 ## 为什么不能在旧入口增加一个卡号
 
@@ -20,15 +20,17 @@ bash kernel/build/scripts/test-daily-d02.sh legacy
 bash kernel/build/scripts/test-daily-d02.sh dpms
 bash kernel/build/scripts/test-daily-d02.sh render
 bash kernel/build/scripts/test-daily-d02.sh light
+bash kernel/build/scripts/test-daily-d02.sh touch
 bash kernel/build/scripts/test-daily-d02.sh full
+python3 -IB kernel/display/scripts/test-d02-touch.py
 python3 -IB kernel/display/scripts/test-d02-dpms.py
 ```
 
-[回归入口](../scripts/test-daily-d02.sh)从 Git 中的[起始窗口](artifacts/daily-elden-20261230T044140Z/H09/window.sh)及存档差异重建，补齐未随 [wake](artifacts/daily-elden-20261231T082443Z/H09/wake.patch) 归档的[桩差异](../patches/daily-d02/wake-mock.patch)。原窗口、桩、隔离封装和夹具 4 项逐字节核 SHA，才给临时副本加[测试差异](../patches/daily-d02/mock.patch)。既有隔离封装固定调度器、桥锁库和编排器摘要，要求本机 x86-64、Python 3.14、非特权 bwrap；不满足即停，不直接运行桩。独立网络、设备目录、HOME 和租约板，不接真实设备、会话或调度板。只读挂入 GNU 工具及 `flock`；[设备桩](../scripts/test-daily-d02-dpms.py)记录并核 argv，不执行 SSH 命令串。仅在沙箱以固定参数调 POSIX sh 副本，重映射 `/proc`、`/sys`、`/run`，替换所有权读数、总线、日志、时钟与身份，复用[采集串联夹具](../../display/scripts/test-d02-dpms-capture.py)。不依赖历史 `device/out` 产物。`d02` 只跑 107 个 D02 用例，`dpms`、`render`、`light` 分别只跑其中 19、29、31 个；`/dev/dri` 也经重映射。
+[回归入口](../scripts/test-daily-d02.sh)从 Git 中的[起始窗口](artifacts/daily-elden-20261230T044140Z/H09/window.sh)及存档差异重建，补齐未随 [wake](artifacts/daily-elden-20261231T082443Z/H09/wake.patch) 归档的[桩差异](../patches/daily-d02/wake-mock.patch)。原窗口、桩、隔离封装和夹具 4 项逐字节核 SHA，才给临时副本加[测试差异](../patches/daily-d02/mock.patch)。既有隔离封装固定调度器、桥锁库和编排器摘要，要求本机 x86-64、Python 3.14、非特权 bwrap；不满足即停，不直接运行桩。独立网络、设备目录、HOME 和租约板，不接真实设备、会话或调度板。只读挂入 GNU 工具及 `flock`；[设备桩](../scripts/test-daily-d02-dpms.py)记录并核 argv，不执行 SSH 命令串。仅在沙箱以固定参数调 POSIX sh 副本，重映射 `/proc`、`/sys`、`/run`，替换所有权读数、总线、日志、时钟与身份，复用[采集串联夹具](../../display/scripts/test-d02-dpms-capture.py)。不依赖历史 `device/out` 产物。`d02` 只跑 141 个 D02 用例，`dpms`、`render`、`light`、`touch` 分别只跑其中 19、29、31、35 个；`/dev/dri` 和 `/dev/input` 也经重映射。
 
 ## 实测结果
 
-[111 条 D02 轨迹](artifacts/daily-d02-window-20270101/d02.tsv)从 `legacy`、`full` 的 `D02-` 行提取，列命令返回、模拟 RAM 启动和普通重启次数、租约末态、探针和钩子顺序。2027-01-01 UTC 16:04:22–16:04:40 `legacy` 4/4；16:01:14–16:11:22 `full` 162/162。独立 `light` 16:01:24–16:04:22 为 31/31，与 `full` 中同名行逐项一致。三组专项共用正常例，不累加。候选窗口 SHA-256 `093d74d430620a21c881ee6b43dd43d33aa467fa60aed29ea73fbbb4584a2699`。`full` 禁用动作 0；D02 模拟 RAM 启动 88 次、普通回程 61 次、模块部署 0 次，93 个反例保留 `recovery`。原 81 条轨迹逐行一致，追加 30 条。下表为最初的 31 个窗口用例。
+[145 条 D02 轨迹](artifacts/daily-d02-window-20270101/d02.tsv)列命令返回、模拟 RAM 启动和普通重启次数、租约末态、探针和钩子顺序。2027-01-01 UTC 16:04:22–16:04:40 旧版 `legacy` 4/4。接续核到旧版 full 在外层 240 秒只留 91/162 条，16:40:37–16:50:32 整组复跑 162/162，107 条 D02 与归档相同。初测触控专项外层 15 秒仅留 3 条，不计。现版 16:58:30–17:01:55 独立 touch 35/35；16:57:37 起 full 196/196。先前 111 条轨迹不变，追加 34 条；专项共用正常例，不累加。候选窗口 SHA-256 `5ab4514725382cb6b0c317c94fa0548b41d2ae08a67e13fcbe781623827f6de7`。full 禁用动作 0；D02 模拟 RAM 启动 121 次、普通回程 89 次、模块部署 0 次，126 个反例保留 recovery。下表为最初的 31 个窗口用例。
 
 | D02 输入 | 结果 |
 |---|---|
@@ -44,13 +46,13 @@ python3 -IB kernel/display/scripts/test-d02-dpms.py
 
 [主机子步骤](../scripts/d02-dpms-window.sh)只接受隔离演练。专项用例的 `probe.sh` 桩记录动作后以 `exec` 交给它；其余故障用例仍注入桩返回码。生产 `run/restore` 不调屏。候选 `quick` 后，复算本卡清单，私有目录逐件 `put`；[设备侧守卫](../../display/scripts/d02-dpms-guard.sh)独立核 `_b`、UTS、boot_id、唯一 connected DSI、唯一背光、唯一 render 字符设备及 On/0。采集前重新核对，`flock` 非阻塞持有目录直至子进程退出。调[采集器](../../display/scripts/d02-dpms-capture.sh)一次；同启动才给出退出码和逐件 SHA。无匹配回执不取件、不重发。白名单逐件 `get` 到 `.download`，与采集回执核 SHA 才改名，取完再核本地脚本清单，交[消费端](../../display/scripts/d02-dpms.py)写 TSV。原始件及诊断留 `W`，不是 Git 交付件。
 
-- **时间按层分开。** 外层要求 `2000 ≤ PROBE_TIMEOUT < 2580` 秒；启动前工作余量须大于复核时限加 480，候选 `run` 不接受截短。最小预算按 650 + 500 + 50 + 800 划分：前段两次短 SSH 和四次 [put](../../../device/scripts/device-ctl#L1126) 正常路径限时合计 2×25 + 4×130 = 570 秒；[渲染前](../scripts/d02-dpms-window.sh#L76)还须余 **>1350**，调亮度前 **>850**，DPMS 前 **>800**。调亮度仅用一次短 SSH，20+5 秒，余 25 秒本地开销；不增加 put 或 get。两次长 [SSH](../../../device/scripts/device-ctl#L904) 各单设 360 秒，含强杀余量各 365；正常 [get](../../../device/scripts/device-ctl#L1157) 各 60+5+15+5 = 85 秒。渲染一次取包，余 50 秒本地开销；DPMS 四次，余 95 秒。异常取件受进程组总限，未保证取齐。非整卡耗时证明，不借 540 秒回程。
+- **时间按层分开。** 外层要求 `2350 ≤ PROBE_TIMEOUT < 2580` 秒；启动前工作余量须大于复核时限加 480，候选 `run` 不接受截短。最小预算按 800 + 500 + 50 + 200 + 800 划分：前段两次短 SSH 和五次 [put](../../../device/scripts/device-ctl#L1126) 正常路径限时合计 2×25 + 5×130 = 700 秒；[渲染前](../scripts/d02-dpms-window.sh#L76)还须余 **>1550**，调亮度前 **>1050**，触控前 **>1000**，DPMS 前 **>800**。调亮度仅用一次短 SSH，20+5 秒，余 25 秒本地开销；不增加 put 或 get。触控 SSH 与本地验收见下文。渲染和 DPMS 两次长 [SSH](../../../device/scripts/device-ctl#L904) 各单设 360 秒，含强杀余量各 365；正常 [get](../../../device/scripts/device-ctl#L1157) 各 60+5+15+5 = 85 秒。渲染一次取包，余 50 秒本地开销；DPMS 四次，余 95 秒。异常取件受进程组总限，未保证取齐。非整卡耗时证明，不借 540 秒回程。
 - **清理不靠原 SSH 存活。** 独立 `restore` 按本轮 boot 和临时路径处理部分上传；已标记 DPMS 开始则要求同目录锁、同节点 Off/4 和目录移除回执。只删指定文件，不追杀 PID，不补发调屏请求。旧逻辑在清理报错后仍继续普通重启；专项初版锁忙 75 时也重启 1 次。现版在采集开始后清理未证实时保留首错和恢复码，停止自动回程并隔离，不能把目录删除或 SSH 消失当成已恢复。身份不明时仍不猜测清理目标。
 
 | 专项输入（1 正、18 负） | 实测结果 |
 |---|---|
 | 正常 | 41 次模拟请求、20 行 `OFFLINE_ONLY`，4/4 回执与实取 SHA 相同，独立 Off/4、移除、回生产、租约释放 |
-| 缺消费端清单项、1999 秒、quick 后脚本漂移、取件时替换消费端 | 均 65；前两例不进租约，第三例不上传，末例不运行替代件 |
+| 缺消费端清单项、2349 秒、quick 后脚本漂移、取件时替换消费端 | 均 65；前两例不进租约，第三例不上传，末例不运行替代件 |
 | 仅余 799 秒、首件上传失败、双 connected | 124、11、65；均 0 次采集，临时目录移除 |
 | 首次唤醒 17 且后快照 10、收尾新增 PLL、后快照复制中断 | 17 保留首错；采集 rc=0 仍被消费端以 `after.log:6` 拒收；复制失败 74 留 `.raw` 和 `.part`，无 `after.log` |
 | 取件报错、截尾但返回成功 | 12、74；均只留 `.download`，未发布后快照 |
@@ -64,13 +66,13 @@ python3 -IB kernel/display/scripts/test-d02-dpms.py
 
 - **同目录锁。** [守卫](../../display/scripts/d02-dpms-guard.sh#L169)先持锁，再让[采集器](../../display/scripts/d02-render-capture.sh#L10)确认继承的 fd 8 指向本目录，同一打开描述上再核锁。宿主以子 sh 对照：继承 8 再锁返回 0，另开同目录 9 再锁返回 1。只在返回状态与进程收尾可核时写结束标记。DPMS 前另核同节点、On/0、渲染返回 0；未获主机消费通过也不会发 DPMS。
 - **一次取回。** [封包](../../display/scripts/d02-dpms-guard.sh#L135)只写 D02R1 长度帧，不调用通用解包器。头绑定本次远端随机目录、UTS、boot_id、DSI、背光、render 节点及状态；回执另带整包长度和 SHA-256。成员只能是普通单链接文件，逐件记名字、长度和 SHA，尾部记总数。单件 ≤16 MiB，合计 ≤32 MiB，另限帧开销，总文件 ≤32 MiB + 4096 字节。先写私有半件，封完再给回执。主机在包外记 SSH 实际返回值为 `W/render/capture.rc`；[先核回执](../scripts/d02-dpms-window.sh#L83)再对固定路径做一次限大小的 get。取后重验代码清单，[复算整包及各帧](../../display/scripts/d02-render.py#L167)，不拼件、不信包内路径。只有完整核过才从 `.download` 写出成员并改名。非零采集可留缺件、原始日志和未写完的快照作诊断，不能出渲染结论。摘要用于发现错传、错轮，不是签名。
-- **连查两段。** [DPMS 消费端](../../display/scripts/d02-dpms.py#L143)额外核渲染末次与 DPMS 首次快照同 boot、uptime 不倒退、内核环前缀连续，从渲染结束到灭亮收尾均查显示及 GPU 异常。覆盖传输期间才出现的故障，不以后一段基线吞掉。
+- **连查两段。** [DPMS 消费端](../../display/scripts/d02-dpms.py#L155)额外核渲染末次与 DPMS 首次快照同 boot、uptime 不倒退、内核环前缀连续，从渲染结束到灭亮收尾均查显示及 GPU 异常。覆盖传输期间才出现的故障，不以后一段基线吞掉。
 - **独立清理。** 另起进程，经 H09 同机核对、[设备侧身份与锁](../../display/scripts/d02-dpms-guard.sh#L226)确认。未开始 DPMS 时要求原 On/0；发过 DPMS 才要求 Off/4。负载遗留、无完成标记、节点漂移或未取得目录锁均不能当作可重启点。正常路径只删本轮指定件，核目录移除；隔离不等于恢复。
 
 | 专项输入（1 正、28 负） | 实测结果 |
 |---|---|
 | 正常（与 DPMS 专项共用） | 1 次渲染 get、9 日志 + 14 fdinfo + 独立 rc；两段各 7 样、跨度各 60 秒，`renderer.txt` 标 `OFFLINE_ONLY`，才进入 20 轮 |
-| 缺渲染消费端、仅余 1349 秒、第四件上传中断、双 render | 65、124、11、65；首例不进租约，其余 0 次渲染并清掉暂存 |
+| 缺渲染消费端、仅余 1549 秒、第四件上传中断、双 render | 65、124、11、65；首例不进租约，其余 0 次渲染并清掉暂存 |
 | 回执错轮、硬链接、单件 16 MiB + 1 | 均 74、0 次 get；后两例拒绝封包 |
 | get 中断、截尾却返回成功、取件时替换消费端 | 12、74、65；只留下载半件及独立 rc，不运行替代件 |
 | 重算整包摘要后换轮、重件、少件、冒充 capture.rc、非文件帧、成员摘要错 | 6/6 为 74，分别核拒收原因，0 个成员落地，0 次 DPMS |
@@ -87,7 +89,7 @@ python3 -IB kernel/display/scripts/test-d02-dpms.py
 - [B01 DTB](artifacts/daily-elden-20261231T090126Z/B01/identity.tsv#L12)复算 SHA-256 与表中一致。对 `/soc@0/geniqup@8c0000/i2c@888000/backlight@76` 用 `fdtget` 读出 `awinic,aw99706`、默认 511、上限 4095；[D01 第 1 轮](artifacts/daily-elden-20261231T090126Z/D01/round-1/candidate/functions.tsv#L14)、[第 2 轮](artifacts/daily-elden-20261231T090126Z/D01/round-2/candidate/functions.tsv#L14)、[第 3 轮](artifacts/daily-elden-20261231T090126Z/D01/round-3/candidate/functions.tsv#L14)均为 1024。两者都不能拿来恢复。驱动未实现硬件读回，[两列同时变化也可写失败](../../display/pitfalls/sessions/965-backlight-echo.md)。
 - [设备守卫](../../display/scripts/d02-dpms-guard.sh#L160)在渲染前冻结同一启动、唯一 DSI、背光和 render、亮度属性的设备号及 inode、当前非零原值，分别留设备和主机副本。渲染核过才在同目录锁内以 On/0 二次确认，依次请求 512、2048、3072，避开全灭和满档。每次先记上档和拟写值，核写返回、等 1 秒、核两列与目标一致。退出时恢复原值，读回成功再标记。独立清理在发过 DPMS 后须读回 Off/4 及同一原值，否则不能回程。
 - [中断恢复](../../display/scripts/d02-dpms-guard.sh#L87)区分调档未完和已经开始恢复。若调档时进程被杀，主机只在重新确认同机同启动、取得锁、同属性 On/0 且当前请求仍为上档或拟写值时，允许独立清理进行第一次恢复。恢复前另记 `light.returning`，写返回或核读不明都不重发。新读数可能与上档或拟写值碰巧相等，不能凭此排除同值并发写；真机仍要确认空闲和自动调光策略。
-- [主机](../scripts/d02-dpms-window.sh#L98)记录 SSH 返回和原始 7 行回执；[消费端](../../display/scripts/d02-dpms.py#L117)先按本轮参数校验基线、三档和恢复、采集及恢复双零、渲染末时刻和样本间隔，才写 `brightness.tsv` 并允许 DPMS。最终再查同一回执、恢复时间不晚于 DPMS 前快照，以及从渲染末到灭亮收尾的连续内核增量。只有亮度子项成立不能签整轮；失败未进入 DPMS 时没有该段后快照。原始件和清理 stderr 留私有目录。
+- [主机](../scripts/d02-dpms-window.sh#L98)记录 SSH 返回和原始 7 行回执；[消费端](../../display/scripts/d02-dpms.py#L117)先按本轮参数校验基线、三档和恢复、采集及恢复双零、渲染末时刻和样本间隔，才写 `brightness.tsv` 并允许触控采集。最终再查同一回执、恢复时间不晚于 DPMS 前快照，以及从渲染末到灭亮收尾的连续内核增量。只有亮度子项成立不能签整轮；失败未进入 DPMS 时没有该段后快照。原始件和清理 stderr 留私有目录。
 
 | 输入 | 实测结果 |
 |---|---|
@@ -100,6 +102,14 @@ python3 -IB kernel/display/scripts/test-d02-dpms.py
 | 错目录、截尾、中档冒用低档、间隔不足、伪造恢复错误 | 5/5 主机拒收，不发 DPMS |
 | 亮度段新增 AW99706 写错、DPMS 起点早于恢复 | 两者单项采集均 0，整轮分别按 `BACKLIGHT review after.log:6`、时序断裂拒收 |
 
+## 触控与整窗时间
+
+**隔离 35/35（1 正、34 负），其中 34 次模拟 RAM、29 次普通回程，0 次实机。** 亮度恢复后先用一次 160+5 秒 SSH 内联取回触摸流，留 35 秒本地处理；[设备采证](../../display/scripts/d02-touch-capture.sh)限 120+5 秒。主机首检、尾部摘要与整段复审均须通过。实时时钟和 uptime 各核持续时间；还要核恢复 ≤ 触控起止 ≤ 灭亮前快照。五点两轮、双指同帧和单指滑动分开计，输出标 `OFFLINE_ONLY`。见[源树、实包 evtest 对照和现场动作单](../../daily-next/display-input/reports/d02-touch-20270101.md)。
+
+- [专项反例](../scripts/test-daily-d02-touch.py)覆盖未上传、输入源不唯一、丢帧、替换消费端、伪重算摘要、跨段报错。读流早退 17 保留已采诊断；同时锁忙时保留恢复 75。身份不明不发清理，未证实已停不自动回程。准备进入灭亮时才接受触控成功标记；若止于触控，独立清理应读回原亮度和 On/0，不冒充已做 20 轮。
+- **60 分钟无法只凭子步骤上限放行。** 按 2350 秒下限，工作 3060 秒中，启动前复核须在第 230 秒之前结束，候选 run 最晚第 710 秒开始。用 [D01 第一轮](artifacts/daily-elden-20261231T090126Z/D01/round-1/events.tsv)、[第二轮](artifacts/daily-elden-20261231T090126Z/D01/round-2/events.tsv)、[第三轮](artifacts/daily-elden-20261231T090126Z/D01/round-3/events.tsv)的 UTC 秒级事件，从各自 pre-who 到 stage 为 11/9/10 秒，到 candidate-run 为 281/271/315 秒（第三轮另有 UI）；从 candidate-restore 到 exit 为 107/109/108 秒。D02 另有生产探针、二次基线，不能借历史时延保证本轮。
+- **两处仍不足。** [实际钩子原型](artifacts/daily-elden-20261231T020934Z/D01/fixture/hooks.sh)只在隔离副本上改卡名和轮次；stage、health、unstage 分别有 12、4、11 次 put，单次 put 正常路径上限 130 秒就超过每钩子 120 秒。回程仅两次身份（每次 60+45）、restore 120、reboot 25、等新 boot 180、unstage 120、熄屏 90 的上限之和已达 745 秒，还未计生产读回。540 秒是预留而非完成保证。后继先收敛实际钩子传输与分步时限、补独立恢复演练和现场键盘步骤，再复核整窗；不能简单加长探针或向恢复期借时。
+
 ## 还需验证
 
-模拟传输不证明真实 `device-ctl` 时延、在役工具、临时启动条件或断联恢复。`hooks.sh` 仍用桩，实际夹具副本只核摘要及 Bash 语法。下一步补实体输入采证，复审临时条件、独立恢复和最坏耗时。需上机核实际三档亮暗方向、面板观感、实体触控和恢复；本轮不以缓存、模拟写入或历史 D01 代替。执行器摘要变化，应另开 RUN 复核前置，不修改[已签收记录](artifacts/daily-elden-20261231T090126Z/accepted.tsv)。同包 QEMU、生产基线、三轮临时启动、设备窗口及现场观察仍要分别落实。未签收 D02，未生成实机许可。
+模拟传输不证明真实 `device-ctl` 时延、在役工具、临时启动条件或断联恢复。`hooks.sh` 仍用桩，实际夹具副本只核摘要及 Bash 语法。下一步按上节补实际 hooks、独立恢复、键盘及观察时间。需上机核实际三档亮暗方向、面板观感、实体触控和恢复；本轮不以缓存、模拟写入或历史 D01 代替。执行器摘要变化，应另开 RUN 复核前置，不修改[已签收记录](artifacts/daily-elden-20261231T090126Z/accepted.tsv)。同包 QEMU、生产基线、三轮临时启动、设备窗口及现场观察仍要分别落实。未签收 D02，未生成实机许可。

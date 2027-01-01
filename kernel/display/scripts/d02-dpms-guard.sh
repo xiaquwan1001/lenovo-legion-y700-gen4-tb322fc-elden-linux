@@ -203,9 +203,33 @@ brightness)
 	step_light 2048 3072 HIGH || exit "$?"
 	exit 0
 	;;
+touch)
+	[ "$#" = 8 ] && [ ! -e dpms ] && [ ! -e touch.log ] && [ ! -e touch.done ] &&
+		[ "$(cat render.done)" = 0 ] && [ "$(cat light.done)" = 0 ] && [ -f light.restored ] || exit 65
+	bind_light "$@"
+	read_level On/0 "$original"
+	rc=0
+	(ulimit -f 16384 && exec sh ./d02-touch-capture.sh --capture) >touch.log || rc=$?
+	# A lost transport or signal isn't a confirmed stop. No guessed PID kills.
+	post=0
+	read_level On/0 "$original" || post=$?
+	if [ "$post" = 0 ] && [ "$rc" -lt 124 ]; then
+		printf '%s\n' "$rc" >touch.done.part && mv touch.done.part touch.done || post=74
+	fi
+	if [ "$rc" != 0 ]; then
+		# Diagnostic only: a nonzero SSH status can never publish a gesture result.
+		if [ "$post" = 0 ]; then cat touch.log || :; fi
+		exit "$rc"
+	fi
+	[ "$post" = 0 ] || exit "$post"
+	sum=$(sha256sum touch.log)
+	printf 'D02T1 %s %s %s %s\n' "$here" "$2" "$3" "$4"
+	cat touch.log
+	printf 'SHA256 %s\n' "${sum%% *}"
+	;;
 capture)
 	[ "$#" = 8 ] && [ ! -e dpms ] && [ ! -L dpms ] && [ "$(cat render.done)" = 0 ] &&
-		[ "$(cat light.done)" = 0 ] && [ -f light.restored ] || exit 65
+		[ "$(cat light.done)" = 0 ] && [ -f light.restored ] && [ "$(cat touch.done)" = 0 ] || exit 65
 	bind_light "$@"
 	read_level On/0 "$original"
 	rc=0
@@ -242,7 +266,11 @@ restore)
 				cat light.log >&2
 				if [ -f light.pending ]; then printf 'last_request=%s\n' "$(cat light.pending)" >&2; fi
 				;;
-			dpms) [ "$(cat light.done)" = 0 ] && [ -f light.restored ] || exit 65 ;;
+			touch|dpms)
+				[ "$(cat light.done)" = 0 ] && [ -f light.restored ] && [ -f touch.log ] && [ -s touch.done ] || exit 65
+				if [ "$9" = dpms ]; then [ "$(cat touch.done)" = 0 ] || exit 65; fi
+				rm -f touch.log touch.done
+				;;
 			*) exit 65 ;;
 		esac
 		panel
@@ -268,7 +296,7 @@ restore)
 		rm -f render.pack render.pack.part render.done
 	fi
 	rm -f light.origin light.log light.part light.pending light.restored light.done
-	for file in g1-22-dpms-test.sh d02-render-capture.sh d02-dpms-capture.sh d02-dpms-guard.sh; do
+	for file in g1-22-dpms-test.sh d02-touch-capture.sh d02-render-capture.sh d02-dpms-capture.sh d02-dpms-guard.sh; do
 		rm -f "$file" "$file.dctl-new"
 	done
 	cd /tmp

@@ -776,3 +776,4 @@
 | 743 | **#963** 普通原线程回信同版只确认一次；不要求补丁 DCO 或独立审阅声明，须本人报送的发现不代发 | [963](../../kernel/upstream/pitfalls/sessions/963-kernel-reply-gate.md) |
 | 744 | **#964** 渲染主动停止与超时不能都收 124；GNU 和 uutils 返回码不同 | [964](../../kernel/display/pitfalls/sessions/964-render-timeout.md) |
 | 745 | **#965** AW99706 两列亮度可同显失败写入的目标值；调档和恢复均须核写返回 | [965](../../kernel/display/pitfalls/sessions/965-backlight-echo.md) |
+| 746 | **#966** evtest 的 Type B 选槽与坐标会省略不变值；不能数 SLOT 行或两个 ID 判双指 | [966](../../kernel/display/pitfalls/sessions/966-type-b-slot.md) |

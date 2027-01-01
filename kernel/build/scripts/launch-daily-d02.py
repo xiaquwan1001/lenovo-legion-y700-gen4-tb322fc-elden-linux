@@ -14,7 +14,7 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[3]
-WINDOW_SHA = '093d74d430620a21c881ee6b43dd43d33aa467fa60aed29ea73fbbb4584a2699'
+WINDOW_SHA = '5ab4514725382cb6b0c317c94fa0548b41d2ae08a67e13fcbe781623827f6de7'
 
 
 class Stop(Exception):
@@ -81,13 +81,14 @@ def preflight():
     until, timeout = int(data.pop('UNTIL')), int(data.pop('PROBE_TIMEOUT'))
     now = time.time()
     require(len(rows) == len(expected) + 2 and data == expected and now + 3600 < until < now + 86400
-            and 2000 <= timeout < 2580, 'invalid review or budget')
+            and 2350 <= timeout < 2580, 'invalid review or budget')
     manifest(h09, {window, Path(__file__).resolve()})
     manifest(w / 'inputs.sha256', {w / f for f in ('probe.sh', 'hooks.sh', 'service', 'on-device.sh',
                                                    'boot-stage.sh', 'elden-dpu-trace.service',
                                                    'd02-dpms-window.sh', 'd02-dpms-guard.sh',
                                                    'd02-dpms-capture.sh', 'g1-22-dpms-test.sh',
-                                                   'd02-dpms.py', 'd02-render-capture.sh', 'd02-render.py')})
+                                                   'd02-dpms.py', 'd02-render-capture.sh', 'd02-render.py',
+                                                   'd02-touch-capture.sh', 'd02-touch.py')})
     return dict(os.environ, TASK='D02', A=str(a), O=str(o), W=str(w), E=str(e)), window
 
 

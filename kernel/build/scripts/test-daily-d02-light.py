@@ -111,7 +111,7 @@ def verify(key, env, args, events, must):
     dpms = case in ('ok', 'same', 'clock', 'final', 'driver')
     actions = [a[1].split('guard.sh ')[1].split()[0] for a in args if a[0] == 'ssh' and 'guard.sh ' in a[1]]
     expected = ['inventory'] + ['render', 'brightness'] * (case not in EARLY)
-    expected += ['capture'] * dpms + ['restore'] * (case != 'lost')
+    expected += ['touch', 'capture'] * dpms + ['restore'] * (case != 'lost')
     must(actions == expected, 'light-order')
     must(tmp.exists() == (not reboot), 'light-remote')
     if not reboot and case != 'lost':

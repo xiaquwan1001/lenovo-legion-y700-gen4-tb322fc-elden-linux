@@ -42,6 +42,7 @@ if [[ $1 == restore ]]; then
         read_panel
         stage=render power='On 0'
         if [[ -e $W/brightness-started ]]; then stage=brightness; fi
+        if [[ -e $W/touch-started ]]; then stage='touch'; fi
         if [[ -e $W/dpms-started ]]; then stage=dpms; power='Off 4'; fi
         args=" $dsi $bl $gpu $original $cookie $stage"
         expected="restore=$dsi $bl $power $gpu $original $original"$'\nremoved'
@@ -69,11 +70,12 @@ read_panel
 put g1-22-dpms-test.sh
 put d02-dpms-capture.sh
 put d02-render-capture.sh
+put d02-touch-capture.sh
 remaining() {
     python3 -IB -c 'import os,time,sys; sys.exit(0 if float(os.environ["D02_RUN_END"]) - time.monotonic() > int(sys.argv[1]) else 124)' "$1"
 }
-# 500s render, 50s brightness (one 20+5 SSH with inline log), 800s DPMS.
-remaining 1350
+# 500s render, 50s brightness, 200s touch (one 160+5 SSH), 800s DPMS.
+remaining 1550
 : > "$W/started"
 rc=0
 S_TIMEOUT=360 "$ctl" ssh "cd $tmp && sh ./$guard render $UTS $BOOT_ID $dsi $bl $gpu" > "$W/render.receipt" || rc=$?
@@ -95,7 +97,7 @@ fetch_render || post=$?
 printf '%s\n' "$post" > "$W/render.consume.rc"
 if (( rc || post )); then exit "$((rc ? rc : post))"; fi
 
-remaining 850
+remaining 1050
 : > "$W/brightness-started"
 rc=0
 nodes="$UTS $BOOT_ID $dsi $bl $gpu $original $cookie"
@@ -107,6 +109,16 @@ verify=(python3 -IB "$D/d02-dpms.py" "$bundle" --uts "$UTS" --boot-id "$BOOT_ID"
         --connector "$dsi" --backlight "$bl" --render-after "$W/render/after.log"
         --brightness "$tmp" "$gpu" "$original" "$cookie")
 "${verify[@]}" --brightness-only --out "$E/brightness.tsv" > "$W/brightness.verdict" 2>&1
+
+remaining 1000
+: > "$W/touch-started"
+rc=0
+(ulimit -f 8193 && S_TIMEOUT=160 "$ctl" ssh "cd $tmp && sh ./$guard touch $nodes") > "$W/touch.log" || rc=$?
+printf '%s\n' "$rc" > "$W/touch.rc" || exit "$((rc ? rc : 74))"
+(( ! rc )) || exit "$rc"
+check_inputs || exit 65
+verify+=(--touch)
+"${verify[@]}" --touch-only --out "$E/touch.tsv" > "$W/touch.verdict" 2>&1
 
 # 360+5 for ssh, 4*(60+5+15+5) for the normal gets, 95 for local
 # verification and overhead. H09 separately caps the group and recovery.

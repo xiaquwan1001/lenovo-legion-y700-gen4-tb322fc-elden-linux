@@ -10,11 +10,13 @@ import secrets
 
 HERE = Path('/in/dpms')
 FILES = ('d02-dpms-window.sh', 'd02-dpms-guard.sh', 'g1-22-dpms-test.sh',
-         'd02-dpms-capture.sh', 'd02-render-capture.sh', 'd02-dpms.py', 'd02-render.py')
+         'd02-dpms-capture.sh', 'd02-render-capture.sh', 'd02-touch-capture.sh',
+         'd02-dpms.py', 'd02-render.py', 'd02-touch.py')
 render = runpy.run_path(str(HERE / 'test-daily-d02-render.py'))
 light = runpy.run_path(str(HERE / 'test-daily-d02-light.py'))
+touch = runpy.run_path(str(HERE / 'test-daily-d02-touch.py'))
 LAMP = light['LAMP']
-PRE = ('no-consumer', 'short-dpms', 'no-render')
+PRE = ('no-consumer', 'short-dpms', 'no-render', 'no-touch')
 # case, H09 exit, simulated RAM entries, ordinary returns
 CASES = [(key, 65, 0, 0) for key in PRE[:2]] + [
     ('dpms-drift', 65, 1, 1), ('dpms-short', 124, 1, 1), ('dpms-put', 11, 1, 1),
@@ -29,7 +31,10 @@ CASES = [(key, 65, 0, 0) for key in PRE[:2]] + [
 def cases(suite):
     extra = [('no-render', 65, 0, 0), *render['CASES']]
     lights = [('light-' + k, rc, 1, reboots) for k, (rc, reboots, _) in light['CASES'].items()]
-    return {'render': extra, 'dpms': CASES, 'light': lights}.get(suite, CASES + extra + lights)
+    touches = [('no-touch', 65, 0, 0)] + [('touch-' + k, rc, 1, reboots)
+                                         for k, (rc, reboots) in touch['CASES'].items()]
+    return {'render': extra, 'dpms': CASES, 'light': lights, 'touch': touches}.get(
+        suite, CASES + extra + lights + touches)
 
 
 def install(directory):
@@ -48,9 +53,9 @@ def device(case, argv, state, reply, uts, boot):
     tmp = Path(state['dpms'])
     if argv[0] == 'put':
         src = Path(argv[1])
-        assert src.name in FILES[1:5] and argv[2:] == [str(tmp / src.name), '--mode', '600']
+        assert src.name in FILES[1:6] and argv[2:] == [str(tmp / src.name), '--mode', '600']
         assert src.read_bytes() == (HERE / src.name).read_bytes()
-        if case == 'dpms-put' or case == 'render-put' and src.name == FILES[4]:
+        if case == 'dpms-put' or (case, src.name) in (('render-put', FILES[4]), ('touch-put', FILES[5])):
             shutil.copyfile(src, argv[2] + '.dctl-new')
             reply(code=11)
         shutil.copyfile(src, argv[2])
@@ -84,14 +89,15 @@ def device(case, argv, state, reply, uts, boot):
     prefix = f'cd {tmp} && sh ./{guard} '
     assert cmd.startswith(prefix)
     action, *args = cmd[len(prefix):].split()
-    assert action in ('inventory', 'render', 'brightness', 'capture', 'restore') and args[:2] == [uts, boot]
+    assert action in ('inventory', 'render', 'brightness', 'touch', 'capture', 'restore') and args[:2] == [uts, boot]
     nodes = ['card1-DSI-1', LAMP, 'renderD129']
     if action != 'render' and state.get('rendered'):
         nodes.extend(state['light'])
         if action == 'restore':
-            nodes.append('dpms' if state.get('started') else 'brightness' if state.get('lit') else 'render')
+            nodes.append('dpms' if state.get('started') else 'touch' if state.get('touched') else
+                         'brightness' if state.get('lit') else 'render')
     assert args[2:] == (nodes if action == 'render' or state.get('rendered') else [])
-    assert os.environ['S_TIMEOUT'] == ('360' if action in ('render', 'capture') else '20')
+    assert os.environ['S_TIMEOUT'] == ('360' if action in ('render', 'capture') else '160' if action == 'touch' else '20')
     if action == 'render':
         assert not state.get('rendered')
         state['rendered'] = True
@@ -103,15 +109,29 @@ def device(case, argv, state, reply, uts, boot):
     if action == 'brightness':
         assert not state.get('lit') and state.get('rendered')
         state['lit'] = True
+    if action == 'touch':
+        assert state.get('lit') and not state.get('touched')
+        state['touched'] = True
+        if case == 'touch-lost':
+            state['mode'] = 'unknown'
+            reply(code=255)
+        if case in ('touch-timeout', 'touch-busy'):
+            reply(code=124)
     if action == 'capture':
-        assert not state.get('started') and state.get('lit')
+        assert not state.get('started') and state.get('touched')
+        if case == 'touch-late':
+            path = Path(os.environ['W']) / 'touch.log'
+            head, body = path.read_text().split('\n', 1)
+            data = body.rsplit('SHA256 ', 1)[0].replace('value 1904\n', 'value 1914\n', 1)
+            path.write_text(head + '\n' + data + 'SHA256 ' + hashlib.sha256(data.encode()).hexdigest() + '\n')
         state['started'] = True
         if case == 'dpms-lost':
             state['mode'] = 'unknown'
             reply(code=255)
         if case == 'dpms-timeout':
             reply(code=124)
-    if action == 'restore' and case in ('dpms-busy', 'dpms-both', 'render-busy', 'render-both', 'light-busy'):
+    if action == 'restore' and case in ('dpms-busy', 'dpms-both', 'render-busy', 'render-both', 'light-busy',
+                                        'touch-busy', 'touch-both'):
         # Actual nonblocking lock conflict, not a canned return code.
         import fcntl
         fd = os.open(tmp, os.O_RDONLY)
@@ -122,7 +142,11 @@ def device(case, argv, state, reply, uts, boot):
     receipt = result.stdout.removesuffix('\n')
     if action == 'inventory' and not result.returncode:
         state['light'] = receipt.split()[-2:]
+    if action == 'touch':
+        receipt = touch['alter'](case, receipt)
     if action == 'brightness':
+        if case == 'touch-drift':
+            (Path(os.environ['O']) / 'D02/d02-touch-capture.sh').write_text('changed')
         reply(*light['alter'](tmp, case, receipt, result.returncode, state))
     if action == 'render' and not result.returncode:
         receipt = render['alter'](tmp, receipt, case)
@@ -156,17 +180,23 @@ def simulate(tmp, action, args, fake, case):
         marker = "echo '[  122.000000] marker'"
         if case == 'render-gap':
             marker += "; echo '[  172.000000] GPU reset'"
+        if case == 'touch-gap':
+            marker += "; echo '[  250.000000] spi3.0: touch timeout'"
         if case == 'light-driver':
             marker += "; echo '[  174.000000] aw99706: write failed'"
         return script.replace('old vblank timeout', 'old GMU firmware fault').replace(
             "echo '[    2.000000] ready'", "echo '[    2.000000] ready'; " + marker).replace(
-            'now=42', 'now=176')
+            'now=42', 'now=296')
 
     outer = version(ring(test['OUTER']))
     if action == 'render':
         (tmp / FILES[2]).write_text(version(fixture['STUBS']) + fixture['remap']((HERE / FILES[2]).read_text()))
         render['setup'](tmp, args[0], case, fake)
+    if action == 'touch':
+        touch['setup'](tmp, case)
     if action == 'capture':
+        if case == 'touch-overlap':
+            (tmp / 'proc/uptime').write_text('295 0\n')
         if case == 'dpms-boot':
             (tmp / boot).write_text('wrong-boot\n')
         if case == 'render-clock':
@@ -205,6 +235,10 @@ def simulate(tmp, action, args, fake, case):
 def verify(key, env, calls, events, must):
     path = Path(env['W']) / 'round-1/candidate'
     args = [a for tool, a in calls if tool == 'device-ctl' and '/tmp/d02-dpms.' in ' '.join(a)]
+    if key == 'ok' or key.startswith('touch-'):
+        touch['verify'](key, env, args, events, must)
+        if key != 'ok':
+            return
     if key == 'ok' or key.startswith('light-'):
         light['verify'](key, env, args, events, must)
         if key != 'ok':
