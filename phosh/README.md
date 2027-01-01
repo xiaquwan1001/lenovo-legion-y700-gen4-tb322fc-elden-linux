@@ -8,7 +8,7 @@
 - `phoc/`：**phoc 合成器**。主题内任务小节：`phoc-838/`（MR !838 layout-transaction 拆分/rework + upstream draft）、
   `edge-swipe/`（!829 edge swipe + 复现）、`rotation/`（旋转过渡动画 r113–r122）、`osk/`（输入法激活/弹出/键盘抓取/extkbd）；
   其余 output-power / syncobj / touch-swipe / pointer-drag 等留组件根。
-- `stevia/`：**stevia OSK**。[!353 单屏上机清单与双屏对照](stevia/reports/stevia-353-device-plan-20261229.md) · [GTK3 主机实验](stevia/reports/stevia-353-host-20261229.md) · [GTK3 设备报告](stevia/reports/stevia-353-device-20261230.md)；`stevia-350/`（!350 split two-thumb 键盘 r111–r117 + rework）；
+- `stevia/`：**stevia OSK**。[!353 路线](stevia/reports/stevia-353-history-20261229.md) · [上机清单与双屏对照](stevia/reports/stevia-353-device-plan-20261229.md) · [!350 双拇指键盘 MR 与流水线回读](stevia/stevia-350/reports/stevia-350-release-pipeline-20261231.md)；
   formal IME 协议在 `ime/stevia-formal-ime/`（不属 phosh 组件）；其余 0.59/127/keypad/swipe 补丁留组件根。
 - `pms/`：**phosh-mobile-settings**。主题内任务小节：`pms-418/`（MR !418 rework/a11y 复核）、`pms-26/`（#26 applications 面板）；
   gcc-panels T138 等留组件根。
@@ -43,6 +43,11 @@
 - 脚本：`phosh/scripts/`（构建/部署/会话/工具）+ `phosh/<组>/scripts/`（组件探针与自检）
 - 报告：`phosh/<组>/reports/`；证据留 `phosh/reports/artifacts/`
 - 不含：中文输入法栈（已独立到 `armlinux-ime`）、设备 gsettings/dconf/服务清单、`gmobile-elden-*.json`（留 y700）
+
+## Stevia !353：单屏与多屏分开看（2026-12-31）
+
+- **固定单屏**：[GTK3 主机](stevia/reports/stevia-353-host-20261229.md) · [服务端](stevia/reports/stevia-353-server-20261229.md) · [设备 A/C](stevia/reports/stevia-353-device-20261230.md) · [协议复核](stevia/reports/stevia-353-audit-20261230.md)。[采集器校准](stevia/reports/stevia-353-capture-20261231.md)后，[8 轮设备对照](stevia/reports/stevia-353-maskcap-20261231.md)中两处旋转的合成输出撤罩时间从 A 的 3.100–3.130 s 降至 C 的 0.488–0.536 s，不是面板实测时延。
+- **主机反例**：[固定尺度动画](stevia/reports/stevia-353-anim-20261230.md)的结果不能推广到[跨尺度切换](stevia/reports/stevia-353-xscale-20261230.md)（24/24 个特定交叠样本断连，A/C 都有）或[撤屏后退出](stevia/reports/stevia-353-lifecycle-20261231.md)（两臂均有断言）。[嵌套遮挡](stevia/reports/stevia-353-occ-20261231.md)单独统计，不并入设备样本。
 
 ## 上游
 `gitlab.gnome.org/World/Phosh/{phoc,phosh,stevia,gmobile}`、`guidog/phosh-mobile-settings`、`wayland-protocols`。

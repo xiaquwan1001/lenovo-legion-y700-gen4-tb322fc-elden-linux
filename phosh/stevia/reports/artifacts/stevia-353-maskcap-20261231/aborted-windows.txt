@@ -1,0 +1,22 @@
+Stevia !353 mask capture — 2026-12-31 UTC, excluded windows (0 samples)
+2027-01-01: selected lines from local device/out/stevia-353-<UTC>/ logs.
+SHA-256 values cover the complete original files, not these excerpts.
+
+20261231T124544Z
+who.txt     d809ab6bdfddf13f7ea578687027cbb88640197089197cae1ecc61adc2c4e2db
+  状态     : **SSH 不通**（可能在 BL/fastboot，或宿主 NCM 未起）
+window.log  e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  (empty)
+
+20261231T124755Z
+window.log  3c035a10cc2e4bee511c51994023614702894846f0cff3dd341ed867bf4679cc
+STOP: foot
+restore_bad=0 experiment_rc=1
+screen_teardown=PASS
+window_rc=1 cleanup=1
+
+20261231T124920Z
+window.log  72b3d7f4c6b637f2b9644fc7eb7d52e5339d892e9ca902d3ae092dbd863a3e0a
+STOP: foot
+restore_bad=0 experiment_rc=1
+screen_teardown=PASS
+window_rc=1 cleanup=1

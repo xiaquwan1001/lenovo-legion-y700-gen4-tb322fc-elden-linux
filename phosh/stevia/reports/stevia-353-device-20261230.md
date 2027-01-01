@@ -33,7 +33,7 @@
 
 **设备与窗口**：TB322FC/elden，SSH 在线 Linux，active 槽 `_b`；`device-lock.sh -w 0` 包住整个窗口（含失败恢复），首个设备动作是 `device-ctl who`，`lock-state` 实测 `state=no`。原始文件全部在设备私有 `/tmp/stevia-353.XXXXXXXX/`，证据目录为 `device/out/stevia-353-<UTC>/`（不入库）。窗口脚本：[device-window.sh](../scripts/stevia-353/device-window.sh)、设备侧 [device-run.sh](../scripts/stevia-353/device-run.sh)；宿主汇总 [device-summary.py](../scripts/stevia-353/device-summary.py)。
 
-**屏幕/锁屏门槛**：发现 `LockedHint=no` 不能排除 phosh 真锁屏；准备阶段有一次窗口因此停在锁屏、foot 无法获得焦点而在采样前中止（证据保留在 [aborted/](artifacts/stevia-353-device-20261230/aborted/)）。最终脚本在设置 active=false 后**必须再读 `ScreenSaver.GetActive=b false`**，否则 `STOP: locked`，不开始任何实验。测试使用屏（DSI-1）单输出、1904×3040、scale 3.199219；从 `normal` 起测，原朝向 270 在 restore 恢复。无真实屏幕像素抓取或逐帧录像，因此下文不写“已证实呈现/无闪动”。
+**屏幕/锁屏门槛**：发现 `LockedHint=no` 不能排除 phosh 真锁屏；准备阶段有一次窗口因此停在锁屏、foot 无法获得焦点而在采样前中止。[中止窗口原行与摘要](artifacts/stevia-353-device-20261230/aborted/excerpts.txt)中的 `STOP: foot` 只能证明焦点检查失败，不能单凭这一行归因锁屏。另一次 `foot-unit-stop` 虽熄屏成功，但 `restore_bad=1 cleanup=0`，不计入正式轮。最终脚本在设置 active=false 后**必须再读 `ScreenSaver.GetActive=b false`**，否则 `STOP: locked`，不开始任何实验。测试使用屏（DSI-1）单输出、1904×3040、scale 3.199219；从 `normal` 起测，原朝向 270 在 restore 恢复。无真实屏幕像素抓取或逐帧录像，因此下文不写“已证实呈现/无闪动”。
 
 ## 2. 实验方法
 

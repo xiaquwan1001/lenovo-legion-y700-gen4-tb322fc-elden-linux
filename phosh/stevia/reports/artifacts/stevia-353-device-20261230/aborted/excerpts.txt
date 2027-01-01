@@ -1,0 +1,29 @@
+Stevia !353 — excluded windows from the 2026-12-30 device report
+2027-01-01: SHA-256 of each original local log, followed by selected lines.
+STOP: foot alone does not identify the lock state. A successful screen
+teardown does not imply successful restoration (see foot-unit-stop.log).
+
+9c11fc6d6b26e63725040d4a212e4307bea1e7aed62c399cd1a4619f82364189  awk-syntax.log
+awk: cmd. line:1: BEGIN{x=t+d-n-0.38;print x>0?x:0}
+awk: cmd. line:1:                             ^ syntax error
+restore_bad=0 experiment_rc=1
+screen_teardown=PASS
+window_rc=1 cleanup=1
+
+7141284562b112b522e0ab10fed0c94279f71c3254297afdefde65025141eb07  foot-focus.log
+STOP: foot
+restore_bad=0 experiment_rc=1
+screen_teardown=PASS
+window_rc=1 cleanup=1
+
+3bdeab0d8eff3166415c18155426b79fb7da13bcb73657308cfaf3d8090830dd  foot-unit-stop.log
+Failed to stop stevia-353.r3BTQdnW-foot1.service: Unit stevia-353.r3BTQdnW-foot1.service not loaded.
+restore_bad=1 experiment_rc=0
+screen_teardown=PASS
+window_rc=1 cleanup=0
+
+525704e15b74cdc2b1b07ad71e259d9db9b14ef769934367841c526a75b6e1ab  lockscreen.log
+STOP: foot
+restore_bad=0 experiment_rc=1
+screen_teardown=PASS
+window_rc=1 cleanup=1
