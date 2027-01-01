@@ -4,12 +4,14 @@
 
 | 报告 | 内容 |
 |---|---|
+| [H2-C1 UFS 离线准入 A4.1](../../usb/reports/dwc3-v19-h2-c1-a4-preflight-20261231.md) | [帧回放](../../usb/reports/dwc3-v19-h2-c1-a3-frame.md)与[配对实验](../../../forensic/reports/h2-c1-a3-ufs-pair.md)是取证对照，不能替代真机健康轮或救援演练 |
 | [H2-C1 UFS 同核对照 A4.2](reports/h2-c1-ufs-bundle-decision-20270101.md) | 两份 v2 镜像只差 32 B，核对模块、依赖与 QEMU 启动；跳过存储关机，禁止无人值守上机 |
 | [H2-C1 UFS 补调关机 A4.3](reports/h2-c1-ufs-deferred-shutdown-20270101.md) | 0002 补丁：commit 后补调 deferred shutdown，QEMU 5/5；真机 0 次、未部署 |
 | [H2-C1 UFS2 包离线复核 A4.4](reports/h2-c1-ufs2-bundle-20270101.md) | ufs2 本地包 7/7、模块 1513、full-chain 4/4；真机 0 次、未部署、未授权 |
 | [H2-C1 QEMU UFS-PCI A4.5](reports/h2-c1-ufs-pci-20270101.md) | 两版均能写 LINE 并复位，WLUN 关机 ufs1 0/5、ufs2 5/5；另组复跑一致，未上机 |
 | [H2-C1 UFS 跨启动恢复 A4.6](reports/h2-c1-ufs-recovery-20270101.md) | QEMU 两组各 4/4：正常与中断后恢复、相邻或末字节变化时零写入；未上机 |
 | [H2-C1 UFS2 健康对照 A4.7](reports/h2-c1-ufs-healthy-20270101.md) | 旧核两轮回放一致，16/16 冲突拒收；UFS2 仅合成配对，真机 0/2 |
+| [H2-C1 QEMU ACM 断开与重绑 A4.8](../../../forensic/reports/h2-c1-ufs-acm-20270101.md) | 5 个客体 4 个复位、1 个截止仍为 ARM；重绑后仍见 Plymouth 超时。每种情形仅 1 次，真机根因未证实 |
 | [Held-C VBUS 反例](reports/dwc3-v19-h2-held-c-20261229.md) | 单口注入下 VBUS 撤销与通知合并的反例 |
 | [DD 模型（12-30）](reports/dwc3-v19-h2-dd-model-20261230.md) | 58 例 DD 轨迹检查，保留 S1 重叠拒绝 |
 | [普通断开对照](reports/dwc3-v19-h2-single-20261229.md) | 12 次单伙伴实机停机与重启 |

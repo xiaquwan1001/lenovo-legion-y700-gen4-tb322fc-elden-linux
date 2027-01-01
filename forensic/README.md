@@ -10,7 +10,7 @@
 
 | 目录 | 放什么 |
 |---|---|
-| `reports/` | 5 篇现行报告：`forensic-channel-serial-ramoops-20261219.md`（三通道盘点 + 21:23 ADSP 事故现场）、`forensic-channel-pstore-fix-20261220.md`（pstore 判据三态修复 + 夹具自证）、`kexec-warm-boot-panic-test-20261222.md`（暖启 panic 隔离与 root cause）、`kexec-quiesce-plan-20261224.md`（`.shutdown` 调研方案）、`pstore-uefi-grub-path-research-20261224.md`（原 Mu UEFI/GRUB 分配路径只读调研） |
+| [报告](reports/) | [串口、ramoops 与 ADSP 事故](reports/forensic-channel-serial-ramoops-20261219.md) · [pstore 三态判据](reports/forensic-channel-pstore-fix-20261220.md) · kexec、UEFI 和 H2-C1 见下方问题索引 |
 | `scripts/` | `forensic-channel.sh`（`--check` / `--selftest` / `--arm` / `--collect`）、`kdump-load.sh`（`--deploy` / `--load` / `--status` / `--rehearse`）、`d23-kdump-run.sh`（D23 六阶段链，默认 `--dry-run`） |
 | `drafts/` | 预留（当前空；内核侧 pstore 补丁草稿见下方指针） |
 | `patches/` | 预留（当前空） |
@@ -19,24 +19,24 @@
 
 ## 按问题找入口
 
-- **H2-C1 串口与重启** → [QEMU ACM 断开、重绑和 UFS 晚期见证先导](reports/h2-c1-ufs-acm-20270101.md)（只在客体内打开模拟串口，未上机）
+- **H2-C1 串口与重启** → [晚期重启原行和独立出口](reports/h2-c1-late-restart-20261230.md) · [A3.4：Plymouth 与 UFS 配对](reports/h2-c1-a3-ufs-pair.md) · [A4.8：模拟 ACM 断开与重绑](reports/h2-c1-ufs-acm-20270101.md)。后者 5 个客体中 4 个读到重启原行并复位，1 个截止时只有初始 ARM 帧。QEMU 不证明真机根因。
 - **做风险操作前起/切取证窗** → `scripts/forensic-channel.sh --arm <label>` → 做操作 → `--collect <label>`
   （落 `device/out/forensics/<label>/`；判据/纪律见脚本头注与 `reports/forensic-channel-serial-ramoops-20261219.md`）
 - **当前通道是否就绪（只读门）** → `scripts/forensic-channel.sh --check`（全绿 rc=0；红 rc=1；证据不足 SKIP rc=3）
 - **改 pstore 判据后离线自证（不碰设备）** → `scripts/forensic-channel.sh --selftest`
 - **panic 落盘装/查/空跑** → `scripts/kdump-load.sh --status|--load|--deploy|--rehearse`
 - **D23 kdump 可行性全链（先看命令序列）** → `scripts/d23-kdump-run.sh --dry-run`（`--go` 才会碰设备）
-- **kexec 暖启 iris/PAS external abort 根因/方案** → `reports/kexec-warm-boot-panic-test-20261222.md`、
-  `reports/kexec-quiesce-plan-20261224.md`（修复前暖启须先 `rmmod qcom_iris` 或旧核启动 `blacklist qcom_iris`）
-- **pstore 原 Mu UEFI/GRUB 路径为何未复现** → `reports/pstore-uefi-grub-path-research-20261224.md`
+- **kexec 暖启 iris/PAS external abort 根因/方案** → [暖启对照](reports/kexec-warm-boot-panic-test-20261222.md)、[关机方案](reports/kexec-quiesce-plan-20261224.md)（修复前暖启须先 `rmmod qcom_iris` 或旧核启动 `blacklist qcom_iris`）
+- **pstore 原 Mu UEFI/GRUB 路径为何未复现** → [原引导链调研](reports/pstore-uefi-grub-path-research-20261224.md)
 
 ## 路径锚点与纪律
 
-- 三枚脚本的 `ROOT` 均从 `$(dirname "$0")/../..` 派生 ⇒ `forensic/scripts/` 与迁出前 `device/scripts/` 同深度，
+- 2026-12-25 迁入的三枚脚本的 `ROOT` 均从 `$(dirname "$0")/../..` 派生 ⇒ `forensic/scripts/` 与迁出前 `device/scripts/` 同深度，
   仍指向仓根；对 `$ROOT/device/scripts/{device-lock.sh,lib-device-lock.sh,lib-fastboot.sh,device-ctl,…}` 的引用不变。
 - 设备访问一律经 `device/scripts/device-lock.sh`（全局单资源）；**绝不开 `/dev/ttyACM0` 端口**（常驻 logger 独占）。
 - 设备侧脚本/只读查询走 `TAB`（默认 `root@192.168.7.1`）；序列号用 `SER`/`ELDEN_SERIAL` 覆盖。
-- 证据件（artifacts）**本次未移动**，仍在 `device/reports/artifacts/`（`forensic-channel-20261219/`、`forensic-pstore-20261220/`、
+- H2-C1 取证材料在[本主题证据目录](reports/artifacts/)，[UFS-PCI 对照](../kernel/reliability-next/usb-recovery/reports/h2-c1-ufs-pci-20270101.md)和[跨启动恢复](../kernel/reliability-next/usb-recovery/reports/h2-c1-ufs-recovery-20270101.md)归内核保护与恢复。
+- 2026-12-25 迁入报告的证据仍在 `device/reports/artifacts/`（`forensic-channel-20261219/`、`forensic-pstore-20261220/`、
   `kexec-pstore-probe-20261024/`、`kexec-warm-test-20261222/`、`pstore-battmgr-rebase-20261224/`、`qemu-pstore-ab-20261224/`、`d23-kdump-20261201/`）；
   报告内 `artifacts/...` 路径保持指向原位。
 
