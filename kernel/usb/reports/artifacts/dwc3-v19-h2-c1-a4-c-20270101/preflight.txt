@@ -1,0 +1,92 @@
+# H2-C1 A4.C / C0 preflight: selected host output and redacted production reads; NOT a RAM round
+2027-01-01T12:51:40+08:00
+700d5aabb2c4c4ab756814eb5caf08f40b946d41
+
+# sha256 (sources and candidate inputs)
+4f7d6034e47594a98f9c00c0bf0c9e6ec1a4851ef47cbca18778d20df007a12e  kernel/usb/scripts/hs-mux-h2-ufs-late.sh
+e69bb431f2c0522d097cc7debe689b8cba1e07252e557109d5779af51c44c489  kernel/usb/scripts/hs-mux-h2-a4-preflight.py
+914715fa18afa3d93135492ec79173dbbda30c4bef6d201d5658e00d30f9482a  kernel/usb/scripts/hs-mux-h2-lab-gate.sh
+448e1ba3c3b4a71f8a9b018fd9f1401c14c0ac7ca7520c5b7773e2ef5c51aaeb  kernel/usb/scripts/hs-mux-h2-lab-device.sh
+5f4e24bd7a888a397132dac1f818ab7e3d9ef74dae0674f46adc4ac8010dabca  kernel/usb/scripts/hs-mux-h2-shutdown-trace.sh
+cf52f00042e4f10d842b12e478607e6eda0b393dbb4bc5118dc93242c90cbef8  kernel/usb/scripts/hs-mux-h2-manual-readback.sh
+5b360f7d0782436f6ae1b74fefa2d9b6d49f073459427eff60caf6fa07dd241a  kernel/usb/scripts/h2_ufs_bundle.py
+9ab188ae34affca4871b9c1ce9f9fcf14051aa8c79f24dde44bc1d87a61d605e  kernel/usb/scripts/h2_ufs_healthy.py
+d3a996bff0955cee62a7a55374c158b27d4af141770913010e11cd311e177a9f  device/scripts/fb-boot.sh
+0cd7acf3181db27c48ce3c1665af01521ba0a01d2e62420e1f2bece13c508d7c  device/scripts/lib-fastboot.sh
+f7a434f52f681a3a0e832b6607eaab6040adddad95e8e3e7a966ec229ddf1598  device/scripts/device-ctl
+6e10dfc89240a128058b53f5155646b0ac57fa5a1369aef6d4161c65473c633f  device/scripts/qemu-full-chain-smoke.sh
+0d62a2a8761a03c460975f0c9856c467be5e9b45734670e451359f43a6d8a547  device/out/h2-ufs-late-v2-k/arch/arm64/boot/Image
+f58982765aaa5447548f281edd8a32b8d6293bb8fad9239fb22767b541318865  device/out/h2-ufs-late-v2/bundle/SHA256SUMS
+00c7b1bcaef7af4d74f935b4a01a01a787e132290b476b8a1da38cef90b3bdf2  device/out/h2-ufs-late-v2/bundle/boot-h2-ufs2.img
+25a41d70aa219a8ed83f0fb3409d326691585a75ded0fbc80c55149fdf7ddca1  device/out/h2-ufs-late-v2/bundle/h2.sha256
+fea26487f9188a5df1e7ee0d7acaa6e257453e0523d44de5832797aecb7f9288  device/out/h2-ufs-late-v2/bundle/h2_blk_late.ko
+3282ae6c0c4dbf2de55ad1be3b04f9a4ec1db9478ce2b8c6b1c5b38cf9b0706e  device/out/h2-ufs-late-v2/bundle/readback/ramdisk
+602e14538d15291ddd59070e84c1925ef1d8b5cca81ee4f7d7cce3fdb3879c68  device/out/h2-ufs-late-v2/bundle/modules-h2-ufs2.tar.gz
+
+# host: v2 candidate byte audit / fresh full-chain
+cmdline_only  PASS  (87457792 B)
+OFFLINE ONLY: bundle 7/7, Image + IKCONFIG 8/8, 1513 modules + 3 indices, 11 depmod files, 1346 edges, witness 1
+v2 C1 sha256=3d9261e47ef82ff2449e152bb1e9c3f845237ce325d8e94d82d261cd21e04ed4; only 32 cmdline bytes differ; NO DEVICE AUTHORIZATION
+2027-01-01T12:51:56+08:00
+PASS: J1 Linux version（内核真跑起来）
+PASS: J2 EFI-stub 交接（非 -kernel 直装）
+PASS: J3 initramfs 执行到 /init
+PASS: J4 ramfb fbcon 有后端（simpledrm）
+== FULL-CHAIN PASS (4/4)
+2027-01-01T12:52:15+08:00
+
+# isolated tests, not device receipts
+hs-mux-h2-ufs-late-test:
+PASS 40 isolated cases
+hs-mux-h2-a4-preflight-test:
+Ran 8 tests in 0.037s
+OK
+h2_ufs_healthy_test:
+Ran 7 tests in 1.192s
+OK
+
+# production only; serial, host names, routes and UUID withheld
+free=1 2027-01-01T12:54:11+08:00
+critical bridge=held fd=9
+7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+Active slot: _b
+androidboot.slot_suffix=_b
+# serial + compatible matched; cdc_ncm 480 carrier=1; distinct host interfaces, wlan0 return, same boot_id
+pstore=0 h2_hold=absent h2_blk_late=absent port0=1 port1=0
+/sys/class/typec/port0/data_role:host [device]
+/sys/class/typec/port0/power_role:source [sink]
+/sys/class/udc/a600000.usb/state:configured
+/sys/class/udc/a600000.usb/current_speed:high-speed
+/sys/kernel/config/usb_gadget/g1/UDC:a600000.usb
+/sys/class/power_supply/qcom-battmgr-bat/capacity:97
+/sys/class/drm/card0-DSI-1/dpms:Off
+/sys/class/backlight/aw99706-backlight/bl_power:4
+ gpio29  : out low  func0 2mA pull down
+production_module_indices=present
+# pstoredump bytes, logical block bytes
+125829120
+4096
+/sys/class/drm/card0-DSI-1/dpms:Off
+/sys/class/backlight/aw99706-backlight/bl_power:4
+PRODUCTION READS COMPLETE; no staging or reboot
+critical_read_rc=0
+free=1 2027-01-01T12:54:14+08:00
+
+# static comparison (runner NOT invoked)
+A4.7 UFS2 pins: entries=7 historical exclusions=109
+UTS expected=7.4.0-rc7-h2-c1-ufs2+ runner=7.4.0-rc7-h2-c1-ufs1+ same=False
+BOOT expected=boot-h2-ufs2.img runner=boot-h2-ufs1.img same=False runner_file_in_v2=False
+VARIANT_KO expected=modules-h2-ufs2.tar.gz runner=modules-h2-ufs1.tar.gz same=False runner_file_in_v2=False
+runner literals: normal1=0 high1=0 go.txt=0 timing.txt=0 shutdown-sample=0 shutdown-trace=0 ram-cmdline=0 control.json=0
+
+# A4.1 offline preflight; default uses ufs1, v2-manifest uses --bundle device/out/h2-ufs-late-v2/bundle
+=== A4.1 default (host only)
+TEXT ONLY: UFS manifest 7; module list 1516; sources 11; guest ARM/GO 3, strict LINE 2, ARM unchanged 1; device controls 0
+VETO: no reviewed UFS C1 delta, healthy-control runner or recovery rehearsal
+rc=1
+=== A4.1 v2-manifest (host only)
+VETO: invalid or incomplete offline evidence (ValueError)
+rc=1
+STOP C0 preflight. No live UFS2 runner/independent observers + same-round GO, rollback rehearsal or confirmed independent rescue.
+Read-only production baseline only. No device staging, deployment, backup, write, bootloader, RAM boot, reboot, C1 round or faults.
+2027-01-01T12:54:37+08:00
