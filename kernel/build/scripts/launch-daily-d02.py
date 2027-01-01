@@ -14,7 +14,7 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[3]
-WINDOW_SHA = '5ab4514725382cb6b0c317c94fa0548b41d2ae08a67e13fcbe781623827f6de7'
+WINDOW_SHA = 'b7317ca5e7ce18a61010be5946af2ec784639e6b5de2b73edb92354d430d4c3f'
 
 
 class Stop(Exception):
@@ -54,7 +54,7 @@ def preflight():
     require(re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,63}', run) and target and
             re.fullmatch(r'root@[A-Za-z0-9][A-Za-z0-9.-]*', tab), 'bad RUN/TARGET/TAB')
     require(not any(k in os.environ for k in ('DEV_LEASE_MODE', 'DEVICE_LOCK_HELD', 'DEV_LEASE_DIR',
-                                              'DEV_LEASE_CONFIG', 'BASH_ENV', 'ENV')), 'not a clean outer window')
+                                              'DEV_LEASE_CONFIG', 'BASH_ENV', 'ENV', 'D02_RECOVER')), 'not a clean outer window')
     a = ROOT / 'kernel/build/reports/artifacts' / ('daily-' + run)
     o = ROOT / 'device/out' / ('daily-' + run)
     e, w = a / 'D02', o / 'D02'
@@ -81,10 +81,12 @@ def preflight():
     until, timeout = int(data.pop('UNTIL')), int(data.pop('PROBE_TIMEOUT'))
     now = time.time()
     require(len(rows) == len(expected) + 2 and data == expected and now + 3600 < until < now + 86400
-            and 2350 <= timeout < 2580, 'invalid review or budget')
+            and timeout == 1830, 'invalid review or budget')
     manifest(h09, {window, Path(__file__).resolve()})
     manifest(w / 'inputs.sha256', {w / f for f in ('probe.sh', 'hooks.sh', 'service', 'on-device.sh',
                                                    'boot-stage.sh', 'elden-dpu-trace.service',
+                                                   'identity.py', 'provision', 'ready', 'condition', 'runtime',
+                                                   'hapticd', 'trace.sh', 'd02-aux.sh',
                                                    'd02-dpms-window.sh', 'd02-dpms-guard.sh',
                                                    'd02-dpms-capture.sh', 'g1-22-dpms-test.sh',
                                                    'd02-dpms.py', 'd02-render-capture.sh', 'd02-render.py',

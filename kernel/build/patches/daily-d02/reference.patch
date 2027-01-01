@@ -1,0 +1,7 @@
+--- a/H09/run-mock.sh
++++ b/H09/run-mock.sh
+@@ -39,2 +39,3 @@
+-for exe in awk grep sed flock gzip cmp; do
++args+=(--ro-bind /usr/bin/gnuexpr /usr/bin/expr)
++for exe in awk grep sed flock gzip cmp zgrep; do
+     args+=(--ro-bind "$(readlink -f "/usr/bin/$exe")" "/usr/bin/$exe")

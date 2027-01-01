@@ -44,7 +44,9 @@ def install(directory):
 def device(case, argv, state, reply, uts, boot):
     assert Path('/mock/dev-lease').exists() and Path.cwd().parent == Path('/work')
     assert state['mode'] == 'candidate' and os.environ['BOOT_ID'] == boot
-    assert os.environ['DEVICE_LOCK_HELD'] == '1' and os.environ['DEV_LEASE_MODE'] == 'critical'
+    assert os.environ['DEVICE_LOCK_HELD'] == '1'
+    assert os.environ['DEV_LEASE_MODE'] == 'critical' or (os.environ['DEV_LEASE_MODE'] == 'recover' and
+            argv[0] == 'ssh' and ' restore ' in argv[1])
     if argv == ['ssh', 'mktemp -d /tmp/d02-dpms.XXXXXXXXXX']:
         assert 'dpms' not in state
         state['dpms'] = '/tmp/d02-dpms.' + secrets.token_hex(5)

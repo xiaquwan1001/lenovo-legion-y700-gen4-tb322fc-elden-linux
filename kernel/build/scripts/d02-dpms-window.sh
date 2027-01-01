@@ -4,7 +4,8 @@
 set -euo pipefail
 umask 077
 [[ $RUN == offline-fixture && $PWD == /work/* && -f /in/suite && ! -e /dev/bus && ! -e /run ]]
-[[ $TASK == D02 && $ROUND == 1 && $DEVICE_LOCK_HELD == 1 && $DEV_LEASE_MODE == critical ]]
+[[ $TASK == D02 && $ROUND == 1 && $DEVICE_LOCK_HELD == 1 ]]
+[[ $DEV_LEASE_MODE == critical || ( $DEV_LEASE_MODE == recover && $PHASE == candidate && $1 == restore ) ]]
 [[ $DEV_LEASE_SERIAL == "$SER" && $W == "$O/D02/round-1/$PHASE" && $E == "$A/D02/round-1/$PHASE" ]]
 [[ $UTS =~ ^[0-9][a-zA-Z0-9._+-]+$ && $BOOT_ID =~ ^[0-9a-f-]{36}$ ]]
 case "$PHASE:${1-}" in
@@ -27,10 +28,22 @@ read_panel() {
     (( original <= 4095 )) || return 65
 }
 
+# Sandbox handoffs only: no simulated observation can sign a physical result.
+operator() {
+    local reply
+    reply=$(timeout -k 1 "$2" python3 -IB /in/mock.py operator "$1" "$tmp" "$BOOT_ID") || return "$?"
+    [[ $reply == "OFFLINE_ONLY $tmp $BOOT_ID $3" ]] || return 65
+    printf '%s\n' "$reply" >> "$W/operator.log"
+}
+
 if [[ $1 == restore ]]; then
     [[ -f $W/remote ]] || exit 0 # quick or manifest failure before staging
     read -r boot tmp < "$W/remote"
     [[ $boot == "$BOOT_ID" && $tmp =~ ^/tmp/d02-dpms\.[a-zA-Z0-9]{10}$ ]] || exit 65
+    if [[ -e $W/surface.pending ]]; then
+        operator close 5 'surface-closed idle-restored' || exit "$?"
+        rm -- "$W/surface.pending"
+    fi
     if [[ ! -e $W/guard-ready ]]; then
         # Only the first put was possible. No probe or directory lock yet.
         short "rm -f -- $tmp/$guard.dctl-new $tmp/$guard && rmdir $tmp && test ! -e $tmp"
@@ -62,7 +75,7 @@ mkdir "$bundle" "$W/render" || exit 65
 tmp=$(short 'mktemp -d /tmp/d02-dpms.XXXXXXXXXX')
 [[ $tmp =~ ^/tmp/d02-dpms\.[a-zA-Z0-9]{10}$ ]] || exit 65
 printf '%s %s\n' "$BOOT_ID" "$tmp" > "$W/remote"
-put() { "$ctl" put "$D/$1" "$tmp/$1" --mode 600; }
+put() { timeout -k 1 24 "$ctl" put "$D/$1" "$tmp/$1" --mode 600; }
 put "$guard"
 : > "$W/guard-ready"
 short "cd $tmp && sh ./$guard inventory $UTS $BOOT_ID" > "$W/inventory"
@@ -74,8 +87,8 @@ put d02-touch-capture.sh
 remaining() {
     python3 -IB -c 'import os,time,sys; sys.exit(0 if float(os.environ["D02_RUN_END"]) - time.monotonic() > int(sys.argv[1]) else 124)' "$1"
 }
-# 500s render, 50s brightness, 200s touch (one 160+5 SSH), 800s DPMS.
-remaining 1550
+# 250 s preparation, 450 render, 50 brightness, 200 touch, 180 operator, 700 DPMS.
+remaining 1580
 : > "$W/started"
 rc=0
 S_TIMEOUT=360 "$ctl" ssh "cd $tmp && sh ./$guard render $UTS $BOOT_ID $dsi $bl $gpu" > "$W/render.receipt" || rc=$?
@@ -87,7 +100,7 @@ fetch_render() {
     [[ ${#lines[@]} == 1 && ${lines[0]} == "$prefix"* &&
        ${lines[0]#"$prefix"} =~ ^([1-9][0-9]{0,7})\ [a-f0-9]{64}$ ]] || return 74
     (( BASH_REMATCH[1] <= 33558528 )) || return 74
-    (ulimit -f 32772 && "$ctl" get "$tmp/render.pack" "$W/render.pack.download") || return "$?"
+    (ulimit -f 32772 && timeout -k 1 40 "$ctl" get "$tmp/render.pack" "$W/render.pack.download") || return "$?"
     check_inputs || return 65
     python3 -IB "$D/d02-render.py" "$W/render" --packet-from "$tmp" --uts "$UTS" --boot-id "$BOOT_ID" \
         --connector "$dsi" --backlight "$bl" --render "$gpu" --out "$E/renderer.txt" > "$W/render.verdict" 2>&1
@@ -97,7 +110,7 @@ fetch_render || post=$?
 printf '%s\n' "$post" > "$W/render.consume.rc"
 if (( rc || post )); then exit "$((rc ? rc : post))"; fi
 
-remaining 1050
+remaining 1130
 : > "$W/brightness-started"
 rc=0
 nodes="$UTS $BOOT_ID $dsi $bl $gpu $original $cookie"
@@ -110,7 +123,10 @@ verify=(python3 -IB "$D/d02-dpms.py" "$bundle" --uts "$UTS" --boot-id "$BOOT_ID"
         --brightness "$tmp" "$gpu" "$original" "$cookie")
 "${verify[@]}" --brightness-only --out "$E/brightness.tsv" > "$W/brightness.verdict" 2>&1
 
-remaining 1000
+remaining 1080
+: > "$W/surface.pending"
+operator surface 9 'blank-unlocked portrait idle-inhibited'
+remaining 1070
 : > "$W/touch-started"
 rc=0
 (ulimit -f 8193 && S_TIMEOUT=160 "$ctl" ssh "cd $tmp && sh ./$guard touch $nodes") > "$W/touch.log" || rc=$?
@@ -120,9 +136,11 @@ check_inputs || exit 65
 verify+=(--touch)
 "${verify[@]}" --touch-only --out "$E/touch.tsv" > "$W/touch.verdict" 2>&1
 
-# 360+5 for ssh, 4*(60+5+15+5) for the normal gets, 95 for local
-# verification and overhead. H09 separately caps the group and recovery.
-remaining 800
+remaining 870
+operator keyboard 150 'gestures-ended osk-shown echo cleared hidden surface-closed idle-restored'
+rm -- "$W/surface.pending"
+# No DPMS with the input surface open. A timeout cannot be a cleanup receipt.
+remaining 700
 : > "$W/dpms-started"
 rc=0
 S_TIMEOUT=360 "$ctl" ssh "cd $tmp && sh ./$guard capture $nodes" > "$W/receipt" || rc=$?
@@ -138,7 +156,7 @@ fetch() {
         hash=${BASH_REMATCH[1]} file=${BASH_REMATCH[2]}
         [[ ! ${seen[$file]+present} ]] || return 74
         seen[$file]=1
-        "$ctl" get "$tmp/dpms/$file" "$bundle/$file.download" </dev/null || return "$?"
+        timeout -k 1 40 "$ctl" get "$tmp/dpms/$file" "$bundle/$file.download" </dev/null || return "$?"
         [[ $(sha256sum "$bundle/$file.download") == "$hash  $bundle/$file.download" ]] || return 74
         mv "$bundle/$file.download" "$bundle/$file" || return 74
     done

@@ -1,6 +1,47 @@
 --- a/H09/window.sh
 +++ b/H09/window.sh
-@@ -279,3 +279,10 @@
+@@ -40,2 +40,6 @@
+ PARENT = os.getppid()
++RESUME = CARD == 'D02' and ENV.get('D02_RECOVER') == 'offline-only'
++MODE = 'recover' if RESUME else 'critical'
++# Hold back 900 s (25%) for D02. No load may consume recovery time.
++WORK = .75 if CARD == 'D02' else .85
+
+@@ -92,3 +96,3 @@
+     check(not any(k in ENV for k in ('DEV_LEASE_CONFIG', 'DEV_LEASE_DIR')), 'alternate scheduler')
+-    check(ENV.get('DEV_LEASE_MODE') == 'critical' and ENV.get('DEVICE_LOCK_HELD') == '1'
++    check(ENV.get('DEV_LEASE_MODE') == MODE and ENV.get('DEVICE_LOCK_HELD') == '1'
+           and all(ENV.get(k) == SER for k in ('DEV_LEASE_SERIAL', 'ELDEN_SERIAL', 'ANDROID_SERIAL', 'SERIAL')),
+@@ -100,5 +104,14 @@
+     rows = json.loads(host('dev-lease', 'status', '-s', SER, '--json'))['leases']
++    owner = f'elden:{RUN}-{CARD}'
++    if RESUME:
++        check(host('dev-lease', 'serial', TAB) == SER, 'recovery alias')
++        prior, = json.loads((W / 'lease-after.json').read_text())['leases']
++        dirty, = [r for r in rows if r['state'] == 'recovery']
++        check(dirty['owner'] == owner and dirty['mode'] == 'critical' and dirty['serial'] == SER and dirty['run']
++              and dirty['id'] == prior['id'] and prior['state'] == 'recovery', 'different quarantine')
++        rows.remove(dirty)
++        owner += '-recover'
+     check(len(rows) == 1, 'not sole holder')
+     row = rows[0]
+-    check(row['owner'] == f'elden:{RUN}-{CARD}' and row['mode'] == 'critical' and row['state'] == 'held'
++    check(row['owner'] == owner and row['mode'] == MODE and row['state'] == 'held'
+           and row['run'] is True and row['serial'] == SER and row['pid'] == str(PARENT)
+@@ -110,2 +123,12 @@
+     check(len(pins) == 1 and bridge == ENV['DEVICE_LOCK'] and locked(9, bridge), 'missing pin or TAB bridge')
++    if CARD == 'D02':
++        check(ROOT.parent == Path('/work') and RUN == 'offline-fixture' and Path('/in/suite').is_file()
++              and Path('/mock/dev-lease').is_file() and not Path('/run').exists() and not Path('/dev/bus').exists(),
++              'not a sandbox rehearsal')
++        record = W / 'critical.id'
++        if RESUME:
++            check(record.read_text() == dirty['id'], 'wrong original holder')
++        else:
++            with record.open('x') as f:
++                f.write(row['id'])
+     return (pins[0], 9)
+@@ -279,3 +302,9 @@
          keys.add('UI_SHA256')
 +    if CARD == 'D02':
 +        keys.update(('HOOKS_SHA256', 'INPUTS_SHA256'))
@@ -8,23 +49,57 @@
 +    if CARD == 'D02':
 +        check(approval['HOOKS_SHA256'] == sha(W / 'hooks.sh') and
 +              approval['INPUTS_SHA256'] == sha(W / 'inputs.sha256'), 'D02 fixture not reviewed')
-+        # Render + brightness + touch + DPMS: five puts, three long and three short SSH, five gets.
-+        check(2350 <= int(approval['PROBE_TIMEOUT']) < BUDGET * .85, 'D02 probe budget')
++        check(BUDGET == 3600 and approval['PROBE_TIMEOUT'] == '1830', 'D02 probe budget')
      if CARD == 'D01':
-@@ -335,2 +342,7 @@
+@@ -313,7 +342,13 @@
+         self.e = E / self.w.name
+-        self.w.mkdir(mode=0o700)
+-        self.e.mkdir(mode=0o700)
+-        self.trace = self.e / 'events.tsv'
+         self.script = self.w / 'inspect.sh'
+-        self.script.write_text(REMOTE)
++        if RESUME:
++            check(self.script.read_text() == REMOTE and self.w.resolve() == self.w and self.e.resolve() == self.e,
++                  'different inspection script or round')
++            self.trace = self.e / 'recovery.tsv'
++            self.trace.touch(exist_ok=False)
++        else:
++            self.w.mkdir(mode=0o700)
++            self.e.mkdir(mode=0o700)
++            self.trace = self.e / 'events.tsv'
++            self.script.write_text(REMOTE)
+         self.remote = None
+@@ -332,5 +367,22 @@
+     def run(self, tag, *argv, limit=45, env=None, accept=(0,)):
+-        # Monotonic wall budget, 15% held back from work for cleanup/restore.
+-        end = START + BUDGET * (1 if self.recovery else .85)
++        # The whole return loop shares 180 s, not 180 s per connection.
++        end = START + BUDGET * (1 if self.recovery else WORK)
++        if CARD == 'D02' and self.recovery:
++            end = min(end, self.return_end)
++            if tag.endswith('-who'):
++                limit = min(limit, 20)
++            elif tag.endswith('-identity') or tag in ('drop','tmpdir','power','failed','final-failed'):
++                limit = min(limit, 12)
++            elif tag == 'put':
++                limit = min(limit, 25)
++            elif tag.endswith('-restore'):
++                limit = min(limit, 35)
          left = min(limit, end - time.monotonic())
++        if CARD == 'D02' and tag in ('baseline-stage', 'candidate-health', 'baseline-unstage') and left < limit:
++            raise Stop('insufficient hook budget', 124)
 +        if CARD == 'D02' and tag == 'candidate-run':
 +            if left < limit:
 +                raise Stop('insufficient D02 run budget', 124)
 +            env['D02_RUN_END'] = str(min(end, time.monotonic() + left))
 +            env['D02_INPUTS_SHA256'] = REVIEWED['INPUTS_SHA256']
          check(left > 0, 'wall budget expired')
-@@ -494,3 +506,3 @@
+@@ -494,3 +546,3 @@
          if seconds == 180:
 -            if CARD == 'D01':
 +            if CARD in ('D01', 'D02'):
                  self.probe('health')
-@@ -521,3 +533,10 @@
+@@ -521,3 +573,10 @@
      def probe(self, action):
 -        check(PROBE.resolve() == PROBE and sha(PROBE) == REVIEWED['PROBE_SHA256'], 'probe changed')
 +        hook = CARD == 'D02' and action in ('stage', 'health', 'unstage')
@@ -36,23 +111,25 @@
 +            if action == 'stage':
 +                check(sha(PROBE) == REVIEWED['PROBE_SHA256'], 'probe changed before staging')
          ws, es = self.w / self.phase, self.e / self.phase
-@@ -527,3 +546,4 @@
+@@ -527,3 +586,6 @@
                     UTS=self.uts if self.phase == 'baseline' else ID['UTS'], BOOT_ID=self.curr)
 -        self.run(self.phase+'-'+action, 'bash', str(PROBE), action, limit=int(REVIEWED['PROBE_TIMEOUT']) if action=='run' else 120, env=env)
++        if hook:
++            env['D02_INPUTS_SHA256'] = REVIEWED['INPUTS_SHA256']
 +        self.run(self.phase+'-'+action, 'bash', str(script), action,
 +                 limit=int(REVIEWED['PROBE_TIMEOUT']) if action=='run' else 120, env=env)
 
-@@ -569,3 +589,8 @@
+@@ -569,3 +631,8 @@
          check(BUDGET * .85 - (time.monotonic()-START) > 480, 'insufficient time for another boot')
 -        if CARD == 'D01':
 +        if CARD == 'D02':
-+            check(BUDGET * .85 - (time.monotonic()-START) > 480 + int(REVIEWED['PROBE_TIMEOUT']),
++            check(BUDGET * WORK - (time.monotonic()-START) > 660 + int(REVIEWED['PROBE_TIMEOUT']),
 +                  'insufficient D02 handoff budget')
 +            check(time.time() + BUDGET - (time.monotonic()-START) < int(REVIEWED['UNTIL']),
 +                  'D02 approval expires during work')
 +        if CARD in ('D01', 'D02'):
              self.staged = True
-@@ -604,2 +629,8 @@
+@@ -604,2 +671,8 @@
                'no off readback')
 +        if CARD == 'D02':
 +            # compose_readback() writes the later SSH snapshot FIRST. Never
@@ -61,13 +138,108 @@
 +            check([x for x in snapshot if x.startswith(('drm_dpms=', 'bl_power='))] ==
 +                  ['drm_dpms=Off', 'bl_power=4'], 'incomplete D02 off readback')
 
-@@ -633,2 +664,6 @@
+@@ -608,2 +681,3 @@
+         self.recovery = True
++        self.return_end = time.monotonic() + 900
+         if not self.pre:
+@@ -633,4 +707,13 @@
                  attempt(self.cleanup)
-+                if CARD == 'D02' and errors and (self.w / self.phase / 'started').exists():
++                if CARD == 'D02' and (errors and (self.w / self.phase / 'started').exists()
++                                      or (self.w / 'hook.pending').exists()):
 +                    # A busy lock or unconfirmed cleanup is not a safe restart point.
 +                    log(self.trace, 'D02 cleanup unconfirmed; quarantine')
-+                    raise errors[0]
++                    if errors:
++                        raise errors[0]
++                    raise Stop('hook still pending')
                  self.identify('after-clean', expect, self.curr)
+                 attempt(self.drop)
++                if RESUME and errors:
++                    raise errors[0]
+                 if CARD == 'D07' and ok and not errors:
+@@ -658,2 +741,6 @@
+                 self.staged = False
++            if CARD == 'D02':
++                self.identify('final', self.uts, self.curr)
++                check(failed(self.ssh('final-failed', 'systemctl --failed --plain --no-legend --no-pager')) <=
++                      set(self.pre['FAILED'].split(',')), 'new failed units after unstage')
+             attempt(self.screen)
+@@ -665,2 +752,3 @@
+             if self.staged:
++                check(CARD != 'D02' or not (self.w / 'hook.pending').exists(), 'unconfirmed stage')
+                 attempt(lambda: self.probe('unstage'))
+@@ -678,2 +766,46 @@
+
++    def interrupted_inputs(self):
++        # Only a brightness disconnect after rendering can use this drill.
++        # Missing remote must NOT take the normal never-uploaded cleanup exit.
++        wd = self.w / 'candidate'
++        names = ('remote', 'inventory', 'guard-ready', 'started', 'brightness-started', 'brightness.rc')
++        check(wd.resolve() == wd and all((wd / s).is_file() and (wd / s).resolve() == wd / s for s in names)
++              and not any((wd / s).exists() for s in ('touch-started','surface.pending','dpms-started','restore.log'))
++              and (wd / 'brightness.rc').read_text() == '255\n', 'not a brightness handoff')
++        return {s: sha(wd / s) for s in names}
++
++    def resume(self):
++        # Only an interrupted candidate-run with NO attempted cleanup or reboot.
++        # Never infer state from an old PID, retry a probe or return a pass for D02.
++        prev = self.e / 'events.tsv'
++        rows = [s.split('\t')[1:] for s in prev.read_text().splitlines()]
++        saved = json.loads((self.w / 'interrupted.json').read_text())
++        check(saved['inputs'] == self.interrupted_inputs(), 'cleanup inputs changed')
++        for line in (W / 'inputs.sha256').read_text().splitlines():
++            digest, name = line.split('  ')
++            path = ROOT / name
++            check(path.resolve() == path and path.is_relative_to(ROOT) and sha(path) == digest, 'changed recovery payload')
++        check(saved['events'] == sha(prev) and saved['review'] == sha(W / 'review.tsv')
++              and saved['pre'] == sha(self.e / 'pre.tsv') and saved['seal'] == sha(self.w / 'seal')
++              and rows[-1] == ['exit','255','restore','1','last-mode','unknown'] and
++              rows[-3][0] == 'end' and rows[-3][1].endswith('-guard-who') and rows[-3][2] == '1',
++              'not an interrupted candidate')
++        check(not any(row[0] == 'start' and row[1].endswith(('-candidate-restore','-reboot','-baseline-unstage'))
++                      for row in rows) and not (self.w / 'hook.pending').exists(), 'already attempted recovery')
++        self.pre = tsv((self.e / 'pre.tsv').read_text())
++        self.uts = self.pre['UTS']
++        check(all(self.pre[k] == BASELINE[k] for k in ('UTS','ROOT','GRUB_SHA','BOOT_SHA','SLOT')) and
++              set(self.pre['FAILED'].split(',')) <= set(BASELINE['FAILED'].split(',')), 'baseline drift')
++        self.curr, self.remote = saved['candidate'], saved['inspect']
++        check(re.fullmatch(BOOT_RE, self.curr) and self.curr not in (BASELINE['BOOT_ID'], self.pre['BOOT_ID']) and
++              re.fullmatch('/tmp/daily[.][A-Za-z0-9]{10}', self.remote) and
++              [r[1:] for r in rows if r[0] == 'candidate'] == [[ID['UTS'], self.curr, 'b']]*2,
++              'candidate binding')
++        SEEN.update((self.curr, self.pre['BOOT_ID']))
++        self.phase = 'candidate'
++        self.transition = self.clean = self.staged = True
++        self.i = 900
++        self.restore(False)
++        log(self.trace, 'recovered\toriginal-rc\t255\tlast-mode\t' + self.mode)
++
+     def window(self):
+@@ -698,2 +830,12 @@
+                 log(self.trace, f'exit\t{primary}\trestore\t{restore}\tlast-mode\t{self.mode}')
++        if (CARD == 'D02' and primary == 255 and restore == 1 and self.mode == 'unknown'
++                and self.clean and self.phase == 'candidate' and self.remote and (self.w / 'seal').is_file()):
++            try:
++                saved = dict(candidate=self.curr, inspect=self.remote, events=sha(self.trace),
++                             pre=sha(self.e / 'pre.tsv'), review=sha(W / 'review.tsv'),
++                             seal=sha(self.w / 'seal'), start=START, inputs=self.interrupted_inputs())
++                with (self.w / 'interrupted.json').open('x') as f:
++                    json.dump(saved, f)
++            except Exception as exc:
++                print('no automatic handoff:', reason(exc), file=sys.stderr)
+         return primary or restore
+@@ -713,2 +855,6 @@
+     FDS = lease(BUDGET)
++    if RESUME:
++        first = json.loads((W / 'round-1/interrupted.json').read_text())['start']
++        check(0 <= START - first < BUDGET - 900, 'outside original recovery window')
++        START = first
+     REVIEWED = approved()
+@@ -727,2 +873,5 @@
+         signal.signal(sig, trap)
++    if RESUME:
++        Round(1).resume()
++        sys.exit(0)
+     for number in range(1, 4 if CARD == 'D01' else 2):
 --- a/D02/hooks.sh
 +++ b/D02/hooks.sh
 @@ -3,6 +3,6 @@
