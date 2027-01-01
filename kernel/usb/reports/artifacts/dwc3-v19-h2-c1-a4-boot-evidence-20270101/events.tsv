@@ -1,0 +1,168 @@
+boot8	json_row	seq	journal_us	source_us	transport	event_redacted
+df67ec67	2	4632012	8513891	0	kernel	Linux version: UFS2
+df67ec67	116	4632126	8515443	0	kernel	kernel args: _b; ignore=1; panic=15
+df67ec67	272	4632282	8518241	122717	kernel	ramoops registered
+df67ec67	532	4632542	8526158	790989	kernel	hard watchdog permanently disabled
+df67ec67	1498	4633508	8596848	6092366	kernel	Run /init
+df67ec67	1514	4633524	8597017	6726586	kernel	switch root sda17
+df67ec67	1608	4633618	8598774	7937622	kernel	ttyGS0 console enabled
+df67ec67	1611	4633621	8599704	7969494	kernel	handoff to /sbin/init
+df67ec67	1612	4633622	8599714	7982726	kernel	gadget bound
+df67ec67	1615	4633625	8599748	7998930	kernel	systemd 263-1
+df67ec67	1683	4633693	8600541	8581088	kernel	FUSE connections mounted
+df67ec67	1684	4633694	8600552	8586554	kernel	sysctl finished
+df67ec67	1685	4633695	8600562	8596830	kernel	tmpfiles-setup-dev-early finished
+df67ec67	1686	4633696	8600575	8597721	kernel	sda17 re-mounted
+df67ec67	1687	4633697	8600591	-	driver	Journal started
+df67ec67	1694	4633704	8604055	8604951	kernel	journald started
+df67ec67	1697	4633707	8618768	-	journal	journal-flush starting
+df67ec67	1698	4633708	8622164	-	journal	pstore starting
+df67ec67	1699	4633709	8624345	-	syslog	udhcpd: sending ACK
+df67ec67	1700	4633710	8625856	-	journal	random-seed starting
+df67ec67	1701	4633711	8627839	-	journal	sysusers skipped
+df67ec67	1702	4633712	8628183	-	driver	journald flush timing 87.615ms for 1701 entries
+bcf466a1	2	4665617	8366558	0	kernel	Linux version: UFS2
+bcf466a1	116	4665731	8368192	0	kernel	kernel args: _b; ignore=1; panic=15
+bcf466a1	272	4665887	8370944	116273	kernel	ramoops registered
+bcf466a1	532	4666147	8378374	669208	kernel	hard watchdog permanently disabled
+bcf466a1	1500	4667115	8451731	5937690	kernel	Run /init
+bcf466a1	1516	4667131	8451905	6575361	kernel	switch root sda17
+bcf466a1	1585	4667200	8453288	7770417	kernel	ttyGS0 console enabled
+bcf466a1	1614	4667229	8455196	7809149	kernel	handoff to /sbin/init
+bcf466a1	1615	4667230	8455206	7816522	kernel	gadget bound
+bcf466a1	1618	4667233	8455241	7839583	kernel	systemd 263-1
+bcf466a1	1686	4667301	8456099	-	driver	Journal started
+bcf466a1	1692	4667307	8464052	8466134	kernel	journald started
+bcf466a1	1693	4667308	8466765	-	journal	FUSE connections mounted
+bcf466a1	1694	4667309	8469626	-	journal	sysctl finished
+bcf466a1	1695	4667310	8474349	-	journal	tmpfiles-setup-dev-early finished
+bcf466a1	1696	4667311	8484169	8485676	kernel	sda17 re-mounted
+bcf466a1	1699	4667314	8489281	-	journal	journal-flush starting
+bcf466a1	1701	4667316	8512559	-	journal	pstore starting
+bcf466a1	1702	4667317	8515910	-	journal	random-seed starting
+bcf466a1	1703	4667318	8517946	-	journal	sysusers skipped
+bcf466a1	1704	4667319	8518821	-	driver	journald flush timing 99.535ms for 1703 entries
+bcf466a1	1705	4667320	8518821	-	driver	System Journal size
+bcf466a1	1706	4667321	8642016	-	syslog	udhcpd: sending ACK
+bcf466a1	1707	4667322	8642097	8523759	kernel	journald: client flush request
+bcf466a1	1708	4667323	8642214	-	journal	journalctl.socket starting
+bcf466a1	1709	4667324	8642434	8538237	kernel	journald: system.journal realtime jumped backwards, rotating
+bcf466a1	1714	4667329	8646381	-	journal	pstore finished
+bcf466a1	1715	4667330	8646505	-	journal	random-seed finished
+bcf466a1	1728	4667343	8647293	-	journal	plymouth-read-write finished
+bcf466a1	1732	4667347	8647795	-	journal	journal-flush finished
+bcf466a1	1734	4667349	8673176	-	journal	udevd started
+bcf466a1	1859	4667474	10715889	-	journal	sysinit.target
+bcf466a1	2643	4668260	19945587	-	journal	ssh.service started
+bcf466a1	2712	4668329	20656979	-	syslog	sshd: first accepted public key
+bcf466a1	2841	4668538	21739802	-	journal	logind: reboot requested by systemctl
+bcf466a1	3508	4669246	31184476	-	journal	plymouth-reboot started
+bcf466a1	4132	4669870	46415029	-	journal	powerlog finished
+bcf466a1	4144	4669882	46468937	-	journal	PID1: final.target
+bcf466a1	4147	4669885	46475777	-	journal	PID1: reboot.target
+bcf466a1	4148	4669886	46478997	-	journal	PID1: Shutting down.
+bcf466a1	4149	4669887	46572067	46573144	kernel	systemd-shutdown: syncing
+bcf466a1	4152	4669890	46598150	46601134	kernel	journald received SIGTERM
+bcf466a1	4153	4669891	46598296	-	driver	Journal stopped
+4a860e6c	2	4618416	8676979	0	kernel	Linux version: UFS2
+4a860e6c	116	4618530	8678516	0	kernel	kernel args: _b; ignore=0; panic=15
+4a860e6c	272	4618686	8681238	118784	kernel	ramoops registered
+4a860e6c	532	4618946	8688691	678115	kernel	hard watchdog permanently disabled
+4a860e6c	1497	4619911	8744138	5860329	kernel	Run /init
+4a860e6c	1513	4619927	8744241	6460476	kernel	switch root sda17
+4a860e6c	1607	4620021	8745245	7942044	kernel	ttyGS0 console enabled
+4a860e6c	1610	4620024	8745578	7987506	kernel	gadget bound
+4a860e6c	1612	4620026	8745593	8011294	kernel	handoff to /sbin/init
+4a860e6c	1614	4620028	8745608	8079417	kernel	systemd 263-1
+4a860e6c	1680	4620094	8746088	-	driver	Journal started
+4a860e6c	1685	4620099	8746682	-	syslog	udhcpd: sending ACK
+4a860e6c	1690	4620104	8764179	8765740	kernel	journald started
+4a860e6c	1691	4620105	8767030	-	journal	FUSE connections mounted
+4a860e6c	1692	4620106	8769890	-	journal	sysctl finished
+4a860e6c	1693	4620107	8774158	-	journal	tmpfiles-setup-dev-early finished
+4a860e6c	1694	4620108	8784015	8784140	kernel	sda17 re-mounted
+4a860e6c	1697	4620111	8789059	-	journal	journal-flush starting
+4a860e6c	1698	4620112	8808565	-	journal	pstore starting
+4a860e6c	1699	4620113	8811997	-	journal	random-seed starting
+4a860e6c	1700	4620114	8814304	-	journal	sysusers skipped
+4a860e6c	1701	4620115	8814511	-	driver	journald flush timing 94.925ms for 1700 entries
+4a860e6c	1702	4620116	8814511	-	driver	System Journal size
+4a860e6c	1703	4620117	8934652	8818115	kernel	journald: client flush request
+4a860e6c	1704	4620118	8934690	-	journal	journalctl.socket starting
+4a860e6c	1712	4620126	8939160	-	journal	pstore finished
+4a860e6c	1713	4620127	8939194	8837385	kernel	journald: system.journal realtime jumped backwards, rotating
+4a860e6c	1714	4620128	8939220	-	journal	random-seed finished
+4a860e6c	1761	4620175	8972069	-	journal	journal-flush finished
+4a860e6c	1763	4620177	8977854	-	journal	plymouth-read-write finished
+4a860e6c	1782	4620196	9058265	-	journal	udevd started
+4a860e6c	1895	4620309	11007843	-	journal	sysinit.target
+4a860e6c	2628	4621044	20378560	-	journal	ssh.service started
+4a860e6c	2737	4621153	20939183	-	syslog	sshd: first accepted public key
+4a860e6c	6159	4624931	72849722	-	journal	logind: reboot requested by systemctl
+4a860e6c	6683	4625527	77137422	-	journal	plymouth-reboot started
+4a860e6c	7021	4625865	83851803	-	journal	powerlog finished
+4a860e6c	7029	4625873	83907378	-	journal	PID1: final.target
+4a860e6c	7032	4625876	83907714	-	journal	PID1: reboot.target
+4a860e6c	7033	4625877	83907811	-	journal	PID1: Shutting down.
+4a860e6c	7034	4625878	83972126	83973634	kernel	systemd-shutdown: syncing
+4a860e6c	7037	4625881	84006146	84007617	kernel	journald received SIGTERM
+4a860e6c	7038	4625882	84006222	-	driver	Journal stopped
+363323d8	2	4625884	9046491	0	kernel	Linux version: vk189
+363323d8	115	4625997	9047135	0	kernel	kernel args: _b; ignore=0; panic=15
+363323d8	477	4626359	9049848	184160	kernel	PON reason1-3/warm_reset/fault1-2=0; poff:unknown
+363323d8	505	4626387	9050713	221732	kernel	hard watchdog permanently disabled
+363323d8	801	4626683	9062958	7988279	kernel	sda17 mounted rw
+363323d8	916	4626798	9073512	-	journal	pstore skipped: ConditionDirectoryNotEmpty unmet (first)
+363323d8	929	4626811	9139868	9088799	kernel	journald: system.journal realtime jumped backwards, rotating
+363323d8	1032	4626914	9657577	-	stdout	abl-dump: wrote boot8 .img (8 MiB) and reported .meta
+363323d8	1060	4626942	9672042	-	stdout	pstore-catch: archived console-pstore_blk-0
+363323d8	4650	4631107	85891898	-	journal	logind: reboot requested by systemctl
+363323d8	5264	4632004	107192647	-	journal	PID1: reboot.target
+363323d8	5265	4632005	107192680	-	journal	PID1: Shutting down.
+363323d8	5266	4632006	107244014	107246763	kernel	systemd-shutdown: syncing
+363323d8	5270	4632010	107265114	-	driver	Journal stopped
+95498e7a	2	4633714	9113137	0	kernel	Linux version: vk189
+95498e7a	115	4633827	9113925	0	kernel	kernel args: _b; ignore=0; panic=15
+95498e7a	477	4634189	9116996	203746	kernel	PON reason1-3/warm_reset/fault1-2=0; poff:unknown
+95498e7a	505	4634217	9118062	257950	kernel	hard watchdog permanently disabled
+95498e7a	802	4634514	9130777	8088250	kernel	sda17 recovery complete
+95498e7a	803	4634515	9130782	8088386	kernel	sda17 mounted rw
+95498e7a	918	4634630	9145527	-	journal	pstore skipped: ConditionDirectoryNotEmpty unmet (first)
+95498e7a	930	4634642	9204301	9156332	kernel	journald: system.journal corrupted or uncleanly shut down; renaming and replacing: Device or resource busy
+95498e7a	1030	4634742	9948542	9932575	kernel	journald: time jumped backwards, rotating
+95498e7a	1170	4634882	10079834	-	stdout	abl-dump: wrote boot8 .img (8 MiB) and reported .meta
+95498e7a	1172	4634884	10084386	-	stdout	pstore-catch: archived console-pstore_blk-0
+95498e7a	6116	4640411	485747338	-	journal	logind: reboot requested by systemctl
+95498e7a	6730	4641322	501688535	-	journal	PID1: reboot.target
+95498e7a	6731	4641323	501688638	-	journal	PID1: Shutting down.
+95498e7a	6732	4641324	501716053	501722982	kernel	systemd-shutdown: syncing
+95498e7a	6735	4641327	501732560	-	driver	Journal stopped
+7bd24d50	2	4660311	9118129	0	kernel	Linux version: vk189
+7bd24d50	115	4660424	9118795	0	kernel	kernel args: _b; ignore=0; panic=15
+7bd24d50	477	4660786	9121542	211012	kernel	PON reason1-3/warm_reset/fault1-2=0; poff:unknown
+7bd24d50	505	4660814	9122419	266102	kernel	hard watchdog permanently disabled
+7bd24d50	802	4661111	9135355	8041874	kernel	sda17 mounted rw
+7bd24d50	916	4661225	9139572	-	journal	pstore skipped: ConditionDirectoryNotEmpty unmet (first)
+7bd24d50	929	4661238	9214335	9168310	kernel	journald: system.journal realtime jumped backwards, rotating
+7bd24d50	1084	4661393	10011079	-	stdout	abl-dump: wrote boot8 .img (8 MiB) and reported .meta
+7bd24d50	1086	4661395	10018772	-	stdout	pstore-catch: archived console-pstore_blk-0
+7bd24d50	3787	4664684	47311957	-	journal	logind: reboot requested by systemctl
+7bd24d50	4390	4665609	63259054	-	journal	PID1: reboot.target
+7bd24d50	4391	4665610	63259082	-	journal	PID1: Shutting down.
+7bd24d50	4392	4665611	63348080	63347724	kernel	systemd-shutdown: syncing
+7bd24d50	4396	4665615	63366049	-	driver	Journal stopped
+634a94c2	2	4669893	9130819	0	kernel	Linux version: vk189
+634a94c2	115	4670006	9131457	0	kernel	kernel args: _b; ignore=0; panic=15
+634a94c2	477	4670368	9134299	210310	kernel	PON reason1-3/warm_reset/fault1-2=0; poff:unknown
+634a94c2	505	4670396	9135164	265899	kernel	hard watchdog permanently disabled
+634a94c2	799	4670690	9148331	8062138	kernel	sda17 mounted rw
+634a94c2	915	4670806	9161779	-	journal	pstore skipped: ConditionDirectoryNotEmpty unmet (first)
+634a94c2	927	4670818	9249393	9199373	kernel	journald: system.journal realtime jumped backwards, rotating
+634a94c2	1046	4670937	10064907	10051221	kernel	journald: time jumped backwards, rotating
+634a94c2	1116	4671007	10155409	-	stdout	abl-dump: wrote boot8 .img (8 MiB) and reported .meta
+634a94c2	1184	4671075	10410566	-	stdout	pstore-catch: archived console-pstore_blk-0
+634a94c2	5435	4675970	507072422	-	journal	logind: reboot requested by systemctl
+634a94c2	6059	4676884	528259458	-	journal	PID1: reboot.target
+634a94c2	6060	4676885	528259489	-	journal	PID1: Shutting down.
+634a94c2	6061	4676886	528300058	528303921	kernel	systemd-shutdown: syncing
+634a94c2	6064	4676889	528312154	-	driver	Journal stopped

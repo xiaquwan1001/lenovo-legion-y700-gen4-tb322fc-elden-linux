@@ -1,0 +1,57 @@
+# B1 / t-20270101-ddc295 / 2027-01-01 UTC+08:00 / host times, redacted
+17:06:23  initial dev-lease: elden free=1
+17:06:23  first prepare: parent argument relative to kernel/usb, realpath failed after internal cd; no QEMU, no device
+17:06:42.139–17:06:59.800  absolute private parent, --prepare C1, rc=0
+bundle 7/7; Image + IKCONFIG 8/8; 1513 modules + 3 indices; witness 1; only 32 cmdline bytes differ
+15 s  J1 Linux version; J2 EFI-stub; J3 /init; J4 ramfb fbcon; FULL-CHAIN PASS (4/4)
+17:10:10.774  before: free=1 leased=0 queue=0 bridge exclusive probe free
+17:10:10.837  start elden:B1-ddc295 read
+17:10:10.956  held: read run, bridge fd9 FLOCK ADVISORY READ, repository path match
+17:10:10.972  cdc_ncm speed=480 carrier=1
+17:10:10.975  device-ctl who (before): Linux vk189 active=_b
+17:10:12.253  id (before): uid=0 model=Lenovo Legion Y700 Gen4 boot=298bffb2… serial=lease slot_suffix=_b
+17:10:12.257  boots-before: 96
+17:10:12.465–17:10:14.243  system journal JSON: df67ec67 bcf466a1 95498e7a 634a94c2 363323d8 7bd24d50 4a860e6c; rows=35358 bytes=19060998
+17:10:14.243  selected CLEAN-STOP markers=6; current /sys/fs/pstore entries=0 /var/lib/systemd/pstore entries=2
+17:10:14.381  system journal headers=164; .journal~ count=1; matching headers for 7 boots=9
+17:10:14.546  boots-after: 96; all UUIDs and order unchanged; only current last-entry time advanced
+17:10:14.914  id (after): identical to before
+17:10:14.919  device-ctl who (after): Linux vk189 active=_b
+17:10:15.595  same cdc_ncm interface and port speed=480 carrier=1
+17:10:15.671  same read lease and fd9 FLOCK ADVISORY READ
+17:10:15.687  dev-lease run rc=0
+17:10:15.818  after: free=1 leased=0 queue=0 bridge exclusive probe free
+
+# SHA-256 / QEMU inputs and regenerated C1 (byte-identical to failed-C1-boot-1/candidate.img)
+0d62a2a8761a03c460975f0c9856c467be5e9b45734670e451359f43a6d8a547  device/out/h2-ufs-late-v2-k/arch/arm64/boot/Image
+3282ae6c0c4dbf2de55ad1be3b04f9a4ec1db9478ce2b8c6b1c5b38cf9b0706e  device/out/h2-ufs-late-v2/bundle/readback/ramdisk
+3d9261e47ef82ff2449e152bb1e9c3f845237ce325d8e94d82d261cd21e04ed4  C1/candidate.img (temporary, removed after cmp)
+
+# SHA-256 / selected private originals; seven JSONL hashes are in coverage.tsv
+# device/logs/h2-a4-b1-20270101-ddc295/
+f5c160e86e8c665686924f02c2be9af1b5242513efc6b5eea43906b46759a63c  SHA256SUMS
+297b8fc626e7583726fef76c93fb65d1cf1d2692f16d42bd2a527268f4611406  prepare.log
+285ddc2ac029cff676edb7b7a09348c246d895133133a066552600d9e21b2e65  C1/input.txt
+93306b89ec6464a4f606b417d2b455535438574d502b0a01310a1f41eed577ff  C1/bundle-audit.txt
+6cc102f79e38806ce5d9be521fdc093c1da8bb4f99d380678dc6fe64381c3c74  C1/qemu.txt
+2828a18f8aca538c5b2e3eb9c0434d63f207c1f4055d32a719e262cf03fbe875  qemu.log
+4c2347bd935dffce44185b9f3cafcc0fdc500e2caaedbc99b9083b5798bd8d6a  status-before
+9f4528dc95ae78beda729da1dc500f35864fd87bb0d4b5e4a0cb860da5dc58b4  held-before
+f8815d14f3f934812b7f672acfcf7867a19e59423762ae6b9971de1f2c9e85e4  lock-before
+695d8c011d8c9a08dd99427150b6c05b293154174f63acdaea4c43ed2696c1e5  who-before
+fed750c45abad235ba35134dd975574dc3fa4d4f10782b06839f5a08be92aa9b  id-before
+71f9a162814ec60ad89b69158ae4952064b0947693db9a18cb256f0d91aa5325  boots-before
+03f2a024d7fef1a8272c411bd8bda6000bdb16bd2c411c222326b910364dec54  headers
+7b6fa833c5b83611c7bc47f9f93a981768d6c4e5890f8a548c0bbf1662ccb012  markers
+991399fea20f7042919fb59b090d2839c0404f1bfda8462a8486d4fa6356adce  boots-after
+fed750c45abad235ba35134dd975574dc3fa4d4f10782b06839f5a08be92aa9b  id-after
+695d8c011d8c9a08dd99427150b6c05b293154174f63acdaea4c43ed2696c1e5  who-after
+f8815d14f3f934812b7f672acfcf7867a19e59423762ae6b9971de1f2c9e85e4  lock-after
+0a59ce55571db7cd937555c2d6a43d2ed4e6ef2396ba9477dcaef26b5f90a12a  held-after
+43482b56d61b7998e561c3017f36b3d597fb27e46a86a2cac6942c75b7c35eb7  window.log
+a339e5a35e71f7ea5a1cf8cbeb884a5a608e8c8531fed3e682f7e9b931961211  release.log
+bd9370735d6a7199b08123256aea78a9558f1534c84c39b4bd5ee2ca7ec8c83b  status-after
+# device/logs/h2-a4-c-20270101-c0/
+a0ac0b4943e1eb0ecf6e6cc806fc2a275bfb4db10b3363e24604d96dc8627572  failed-C1-boot-1/window.txt
+5dca3e24f8a0c280ff985c76faa52fc650b73c4e61f790b922e05ca27fbe39c3  diag-c1-boot/diag.txt
+683fb644cd70a7e2e0a236a65138735ace8004b45ef1a3d7f57471fb118c0a91  parent2/C0/window.txt
