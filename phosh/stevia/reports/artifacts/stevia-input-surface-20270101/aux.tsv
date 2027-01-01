@@ -1,0 +1,9 @@
+arm	case	sample	run_rc	osk_rc	creation_count	weak_present	assert_present	assert_stage	remaining_outputs	remaining_transform	input_click_cmds	input_strings	phoc_timeouts	phoc_assertions	order	roles	second_enter	text_v3	server_unavailable_pre_stop	server_unavailable_total	failures
+A	withdraw-name	1	0	0	2	1	0	none	WL-2	normal	0	0	0	0	+NGRACWDNGRA-DT	2	WL-2	0	0	0	-
+A	withdraw-name	2	0	0	2	1	0	none	WL-2	normal	0	0	0	0	+NGRACWDNGRA-DT	2	WL-2	0	0	0	-
+A	withdraw-zero	1	0	0	2	2	0	none	none	-	0	0	0	0	+NGRACWDNGRACWD-+T	2	WL-2	0	0	0	-
+A	withdraw-zero	2	0	0	2	2	0	none	none	-	0	0	0	0	+NGRACWDNGRACWD-+T	2	WL-2	0	0	0	-
+C	withdraw-name	1	0	0	2	1	0	none	WL-2	normal	0	0	0	0	+NGRACWDNGRA-DT	2	WL-2	0	0	0	-
+C	withdraw-name	2	0	0	2	1	0	none	WL-2	normal	0	0	0	0	+NGRACWDNGRA-DT	2	WL-2	0	0	0	-
+C	withdraw-zero	1	0	0	2	2	0	none	none	-	0	0	0	0	+NGRACWDNGRACWD-+T	2	WL-2	0	0	0	-
+C	withdraw-zero	2	0	0	2	2	0	none	none	-	0	0	0	0	+NGRACWDNGRACWD-+T	2	WL-2	0	0	0	-

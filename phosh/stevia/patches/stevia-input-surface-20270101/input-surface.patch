@@ -1,0 +1,89 @@
+--- a/src/pos-app.c
++++ b/src/pos-app.c
+@@ -46,6 +46,7 @@
+   PosClipboardManager *clipboard_manager;
+   int exit_status;
+   guint wl_proto_timeout_id;
++  guint recreate_id;
+ } PosApp;
+ 
+ G_DEFINE_TYPE (PosApp, pos_app, G_TYPE_OBJECT)
+@@ -342,15 +343,20 @@
+ static void
+ maybe_create_input_surface (PosApp *self)
+ {
+-  if (self->input_surface)
++  PosWayland *wayland = pos_wayland_get_default ();
++
++  if (self->input_surface || self->recreate_id)
+     return;
+ 
+-  if (!pos_wayland_is_ready (pos_wayland_get_default ())) {
++  if (!pos_wayland_is_ready (wayland)) {
+     g_debug ("Wayland not yet ready, skipping input surface creation");
+     return;
+   }
+ 
+-  if (!self->osk_dbus) {
++  if (!pos_wayland_get_n_outputs (wayland))
++    return;
++
++  if (!self->osk_dbus || !pos_osk_dbus_has_name (self->osk_dbus)) {
+     g_debug ("Don't have DBus name yet, skipping input surface creation");
+     return;
+   }
+@@ -361,14 +367,26 @@
+ 
+ 
+ static void
++recreate_input_surface (gpointer data)
++{
++  PosApp *self = POS_APP (data);
++
++  self->recreate_id = 0;
++  maybe_create_input_surface (self);
++}
++
++
++static void
+ on_input_surface_gone (gpointer data, GObject *unused)
+ {
+   PosApp *self = POS_APP (data);
+ 
+   g_assert (POS_IS_APP (self));
+ 
++  self->input_surface = NULL;
+   g_debug ("Input surface gone, recreating");
+-  maybe_create_input_surface (self);
++  /* Let the old surface finalize and release its input method first. */
++  self->recreate_id = g_idle_add_once (recreate_input_surface, self);
+ }
+ 
+ 
+@@ -382,7 +400,8 @@
+   g_debug ("Has DBus name: %d", has_name);
+ 
+   if (has_name == FALSE) {
+-    dispose_input_surface (self);
++    if (self->input_surface)
++      dispose_input_surface (self);
+     self->input_surface = NULL;
+   } else {
+     maybe_create_input_surface (self);
+@@ -406,6 +425,8 @@
+                                pos_wayland_get_wl_seat (wayland));
+ 
+   g_clear_handle_id (&self->wl_proto_timeout_id, g_source_remove);
++  g_signal_connect_object (wayland, "notify::outputs",
++                           G_CALLBACK (maybe_create_input_surface), self, G_CONNECT_SWAPPED);
+   maybe_create_input_surface (self);
+ }
+ 
+@@ -466,6 +487,7 @@
+   PosApp *self = POS_APP (object);
+ 
+   g_clear_handle_id (&self->wl_proto_timeout_id, g_source_remove);
++  g_clear_handle_id (&self->recreate_id, g_source_remove);
+   g_clear_object (&self->osk_dbus);
+   g_clear_object (&self->activation_filter);
+   g_clear_object (&self->hw_tracker);

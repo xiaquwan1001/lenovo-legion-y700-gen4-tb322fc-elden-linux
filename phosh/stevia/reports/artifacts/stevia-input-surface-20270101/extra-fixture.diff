@@ -1,0 +1,40 @@
+--- a/run.py
++++ b/run.py
+@@ -185,7 +185,7 @@
+                                           LD_LIBRARY_PATH=str(w / 'foot/usr/lib/x86_64-linux-gnu')))
+         time.sleep(.5)
+         binary = Path(os.environ['STEVIA_OSK_BIN']) if os.environ.get('STEVIA_OSK_BIN') else build / 'src/phosh-osk-stevia'
+-        osk_extra = ['--allow-replacement'] if case in ('busname', 'withdraw-name') else []
++        osk_extra = ['--allow-replacement'] if case in ('busname', 'withdraw-name', 'withdraw-zero') else []
+         client = stack.enter_context(daemon('osk', [*qemu, binary, *osk_extra],
+                                             WAYLAND_DEBUG='client', GSETTINGS_SCHEMA_DIR=str(build / 'data'),
+                                             POS_DEBUG='force-show'))
+@@ -465,6 +465,9 @@
+                     wait_for(lambda: b'owned=1' in Path('busname.log').read_bytes(), helper, timeout=5)
+                     time.sleep(2)
+                     mark('after-name-loss')
++                    check()
++                    client.terminate()
++                    client.wait(timeout=4)
+                 elif case == 'withdraw-zero':
+                     check()
+                     mark('close-' + other)
+@@ -475,6 +478,18 @@
+                         raise RuntimeError('output remains: ' + geo)
+                     mark('zero-outputs')
+                     check()
++                    mark('name-stolen')
++                    helper = stack.enter_context(daemon('busname', [sys.executable, str(Path(__file__).with_name('busname-hold.py'))]))
++                    wait_for(lambda: b'owned=1' in Path('busname.log').read_bytes(), helper, timeout=5)
++                    wait_log(rb'Has DBus name: 0', client, 0)
++                    mark('release')
++                    pos = os.path.getsize('osk.log')
++                    helper.terminate()
++                    helper.wait(timeout=4)
++                    wait_log(rb'Has DBus name: 1', client, pos)
++                    mark('reowned')
++                    time.sleep(2)
++                    check()
+                 else:
+                     check()
+                     name = other

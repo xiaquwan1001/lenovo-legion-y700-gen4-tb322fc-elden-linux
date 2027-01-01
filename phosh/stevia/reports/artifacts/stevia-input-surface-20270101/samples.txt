@@ -1,0 +1,665 @@
+=== baseline/official/A-withdraw-1 ===
+-- steps.tsv
+1: start	0	7289
+2: close-WL-1	89555	91322
+3: other90	92031	100157
+4: input	92818	114120
+5: input-done	93712	127812
+6: stop	93712	127812
+-- exit.txt
+1: osk -6
+2: foot 230
+3: phoc -15
+4: parent -15
+-- control.txt
+3: wlr-randr WL-2 "Wayland output 2"
+8:   Transform: normal
+16:   Transform: normal
+24: wlrctl toplevel close app_id:wlroots title:wlroots - WL-1
+25: wlr-randr WL-2 "Wayland output 2"
+30:   Transform: normal
+34: wlr-randr --output WL-2 --transform 90
+35: wlr-randr WL-2 "Wayland output 2"
+40:   Transform: 90
+44: wlr-randr WL-2 "Wayland output 2"
+49:   Transform: 90
+53: $tmp/click 761 1176 1523 1216 1
+-- osk.log
+150: (phosh-osk-stevia:3649933): pos-app-DEBUG: 04:21:11.606: Has DBus name: 1
+225: (phosh-osk-stevia:3649933): pos-app-DEBUG: 04:21:11.613: Creating new input surface
+229: [04:21:11.618673] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#47)
+249: [04:21:13.699152] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+269: [04:21:13.700605] {Default Queue} wl_output#42.name("WL-1")
+282: [04:21:13.700922] {Default Queue} wl_output#44.name("WL-2")
+299: (phosh-osk-stevia:3649933): phosh-layer-surface-DEBUG: 04:21:13.755: Configured osk (0x734ce80da500) (952x200)
+311: [04:21:13.816634] {Default Queue} zwp_input_method_v2#47.activate()
+349: [04:21:14.330235] {Default Queue} wl_surface#48.enter(wl_output#42)
+350: [04:21:14.330299] {Default Queue} wl_surface#48.enter(wl_output#22)
+353: (phosh-osk-stevia:3649933): phosh-layer-surface-DEBUG: 04:21:14.330: Configured osk (0x734ce80da500) (952x242)
+1183: [04:21:17.858441] {Default Queue} zwlr_layer_surface_v1#52.closed()
+1190: (phosh-osk-stevia:3649933): pos-app-DEBUG: 04:21:17.912: Input surface gone, recreating
+1192: [04:21:17.917199] {Default Queue}  -> zwp_input_method_v2#47.destroy()
+1231: pos-app-INFO: 04:21:27.740: Caught signal, shutting down...
+1234: pos-app:ERROR:../old-A/src/pos-app.c:240:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+1235: Bail out! pos-app:ERROR:../old-A/src/pos-app.c:240:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+1236: qemu: uncaught target signal 6 (Aborted) - core dumped
+-- phoc.log
+560: [04:21:13.754982] zwp_text_input_v3#21.commit()
+575: [04:21:13.764592] zwp_text_input_v3#21.commit()
+650: [04:21:14.327525] zwp_text_input_v3#21.commit()
+1533: [04:21:17.925094] zwp_text_input_v3#21.commit()
+
+=== baseline/official/C-withdraw-name-1 ===
+-- steps.tsv
+1: start	0	7289
+2: close-WL-1	82674	86101
+3: name-stolen	85150	94936
+4: after-name-loss	85546	94999
+5: stop	85546	94999
+-- exit.txt
+1: busname -15
+2: osk -6
+3: foot 230
+4: phoc -15
+5: parent -15
+-- busname.log
+1: owned=1
+-- control.txt
+3: wlr-randr WL-2 "Wayland output 2"
+8:   Transform: normal
+16:   Transform: normal
+24: wlrctl toplevel close app_id:wlroots title:wlroots - WL-1
+25: wlr-randr WL-2 "Wayland output 2"
+30:   Transform: normal
+-- osk.log
+222: (phosh-osk-stevia:3656566): pos-app-DEBUG: 04:21:30.465: Has DBus name: 1
+225: (phosh-osk-stevia:3656566): pos-app-DEBUG: 04:21:30.467: Creating new input surface
+229: [04:21:30.470454] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#47)
+249: [04:21:32.418137] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+269: [04:21:32.420575] {Default Queue} wl_output#42.name("WL-1")
+282: [04:21:32.421189] {Default Queue} wl_output#44.name("WL-2")
+299: (phosh-osk-stevia:3656566): phosh-layer-surface-DEBUG: 04:21:32.460: Configured osk (0x7a1510096530) (952x200)
+311: [04:21:32.520148] {Default Queue} zwp_input_method_v2#47.activate()
+349: [04:21:33.056775] {Default Queue} wl_surface#48.enter(wl_output#42)
+350: [04:21:33.056840] {Default Queue} wl_surface#48.enter(wl_output#22)
+353: (phosh-osk-stevia:3656566): phosh-layer-surface-DEBUG: 04:21:33.057: Configured osk (0x7a1510096530) (952x242)
+1088: [04:21:36.561287] {Default Queue} zwlr_layer_surface_v1#52.closed()
+1095: (phosh-osk-stevia:3656566): pos-app-DEBUG: 04:21:36.605: Input surface gone, recreating
+1097: [04:21:36.609996] {Default Queue}  -> zwp_input_method_v2#47.destroy()
+1115: (phosh-osk-stevia:3656566): pos-app-DEBUG: 04:21:40.624: Has DBus name: 0
+1117: pos-app:ERROR:../old-C/src/pos-app.c:240:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+1118: Bail out! pos-app:ERROR:../old-C/src/pos-app.c:240:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+1119: qemu: uncaught target signal 6 (Aborted) - core dumped
+-- phoc.log
+560: [04:21:32.460457] zwp_text_input_v3#21.commit()
+575: [04:21:32.466689] zwp_text_input_v3#21.commit()
+650: [04:21:33.054596] zwp_text_input_v3#21.commit()
+1438: [04:21:36.617636] zwp_text_input_v3#21.commit()
+
+=== one/official/A-withdraw-1 ===
+-- steps.tsv
+1: start	0	7289
+2: close-WL-1	56740	66268
+3: other90	86585	95941
+4: input	112500	129523
+5: input-done	119642	148050
+6: stop	119642	148050
+-- exit.txt
+1: osk 0
+2: foot 230
+3: phoc -15
+4: parent -15
+-- control.txt
+3: wlr-randr WL-2 "Wayland output 2"
+8:   Transform: normal
+16:   Transform: normal
+24: wlrctl toplevel close app_id:wlroots title:wlroots - WL-1
+25: wlr-randr WL-2 "Wayland output 2"
+30:   Transform: normal
+34: wlr-randr --output WL-2 --transform 90
+35: wlr-randr WL-2 "Wayland output 2"
+40:   Transform: 90
+44: wlr-randr WL-2 "Wayland output 2"
+49:   Transform: 90
+53: $tmp/click 761 1176 1523 1216 1
+-- osk.log
+222: (phosh-osk-stevia:3524336): pos-app-DEBUG: 04:14:43.042: Has DBus name: 1
+225: (phosh-osk-stevia:3524336): pos-app-DEBUG: 04:14:43.043: Creating new input surface
+229: [04:14:43.047244] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#47)
+249: [04:14:45.425849] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+269: [04:14:45.428878] {Default Queue} wl_output#42.name("WL-1")
+282: [04:14:45.429543] {Default Queue} wl_output#44.name("WL-2")
+299: (phosh-osk-stevia:3524336): phosh-layer-surface-DEBUG: 04:14:45.593: Configured osk (0x71e274576650) (952x200)
+311: [04:14:45.731688] {Default Queue} zwp_input_method_v2#47.activate()
+349: [04:14:47.413600] {Default Queue} wl_surface#48.enter(wl_output#42)
+350: [04:14:47.413718] {Default Queue} wl_surface#48.enter(wl_output#22)
+353: (phosh-osk-stevia:3524336): phosh-layer-surface-DEBUG: 04:14:47.414: Configured osk (0x71e274576650) (952x242)
+739: [04:14:49.807261] {Default Queue} zwlr_layer_surface_v1#52.closed()
+746: (phosh-osk-stevia:3524336): pos-app-DEBUG: 04:14:49.845: Input surface gone, recreating
+747: (phosh-osk-stevia:3524336): pos-app-DEBUG: 04:14:49.845: Creating new input surface
+751: [04:14:49.845847] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#59)
+768: [04:14:50.143770] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#65, wl_surface#56, nil, 2, "osk")
+797: [04:14:50.203938] {Default Queue} zwp_input_method_v2#59.unavailable()
+803: (phosh-osk-stevia:3524336): phosh-layer-surface-DEBUG: 04:14:50.209: Configured osk (0x71e27452cd20) (1523x200)
+806: [04:14:50.220189] {Default Queue}  -> zwp_input_method_v2#47.destroy()
+830: [04:14:50.379457] {Default Queue} wl_surface#56.enter(wl_output#44)
+831: [04:14:50.379485] {Default Queue} wl_surface#56.enter(wl_output#25)
+1139: (phosh-osk-stevia:3524336): phosh-layer-surface-DEBUG: 04:14:53.989: Configured osk (0x71e27452cd20) (1216x200)
+1489: [04:14:57.857499] {Default Queue} wl_pointer#46.enter(30, wl_surface#56, 607.60156250, 149.90234375)
+1494: [04:14:58.259601] {Default Queue} wl_pointer#46.button(31, 108892157, 272, 1)
+1529: [04:14:58.282559] {Default Queue} wl_surface#62.enter(wl_output#44)
+1530: [04:14:58.282578] {Default Queue} wl_surface#62.enter(wl_output#25)
+1535: [04:14:58.361465] {Default Queue} wl_pointer#46.button(32, 108892259, 272, 0)
+1578: pos-app-INFO: 04:14:59.712: Caught signal, shutting down...
+1586: [04:14:59.753249] {Default Queue}  -> zwp_input_method_v2#59.destroy()
+-- phoc.log
+560: [04:14:45.596727] zwp_text_input_v3#21.commit()
+575: [04:14:45.630370] zwp_text_input_v3#21.commit()
+651: [04:14:47.422003] zwp_text_input_v3#21.commit()
+1079: [04:14:50.168549]  -> zwp_input_method_v2#59.unavailable()
+1116: [04:14:50.236510] zwp_text_input_v3#21.commit()
+
+=== one/official/A-withdraw-zero-1 ===
+-- steps.tsv
+1: start	0	7289
+2: close-WL-1	55364	65224
+3: close-WL-2	82449	92801
+4: zero-outputs	89022	103119
+-- exit.txt
+1: osk -11
+2: foot 230
+3: phoc -15
+4: parent -15
+-- control.txt
+3: wlr-randr WL-2 "Wayland output 2"
+8:   Transform: normal
+16:   Transform: normal
+24: wlrctl toplevel close app_id:wlroots title:wlroots - WL-1
+25: wlr-randr WL-2 "Wayland output 2"
+30:   Transform: normal
+34: wlrctl toplevel close app_id:wlroots title:wlroots - WL-2
+35: wlr-randr
+-- osk.log
+150: (phosh-osk-stevia:3524332): pos-app-DEBUG: 04:14:43.007: Has DBus name: 1
+225: (phosh-osk-stevia:3524332): pos-app-DEBUG: 04:14:43.011: Creating new input surface
+229: [04:14:43.015384] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#47)
+249: [04:14:45.287661] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+269: [04:14:45.290978] {Default Queue} wl_output#42.name("WL-1")
+282: [04:14:45.291645] {Default Queue} wl_output#44.name("WL-2")
+299: (phosh-osk-stevia:3524332): phosh-layer-surface-DEBUG: 04:14:45.459: Configured osk (0x7d17ec0c6a80) (952x200)
+311: [04:14:45.605315] {Default Queue} zwp_input_method_v2#47.activate()
+349: [04:14:47.361218] {Default Queue} wl_surface#48.enter(wl_output#42)
+350: [04:14:47.361337] {Default Queue} wl_surface#48.enter(wl_output#22)
+353: (phosh-osk-stevia:3524332): phosh-layer-surface-DEBUG: 04:14:47.361: Configured osk (0x7d17ec0c6a80) (952x242)
+719: [04:14:49.735947] {Default Queue} zwlr_layer_surface_v1#52.closed()
+726: (phosh-osk-stevia:3524332): pos-app-DEBUG: 04:14:49.773: Input surface gone, recreating
+727: (phosh-osk-stevia:3524332): pos-app-DEBUG: 04:14:49.773: Creating new input surface
+731: [04:14:49.774486] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#57)
+748: [04:14:50.056334] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#66, wl_surface#62, nil, 2, "osk")
+776: [04:14:50.087355] {Default Queue} zwp_input_method_v2#57.unavailable()
+782: (phosh-osk-stevia:3524332): phosh-layer-surface-DEBUG: 04:14:50.092: Configured osk (0x7d17e61b5d70) (1523x200)
+785: [04:14:50.100206] {Default Queue}  -> zwp_input_method_v2#47.destroy()
+811: [04:14:50.225682] {Default Queue} wl_surface#62.enter(wl_output#44)
+812: [04:14:50.225708] {Default Queue} wl_surface#62.enter(wl_output#25)
+1082: [04:14:53.819151] {Default Queue} zwlr_layer_surface_v1#66.closed()
+1091: (phosh-osk-stevia:3524332): pos-app-DEBUG: 04:14:53.891: Input surface gone, recreating
+1092: (phosh-osk-stevia:3524332): pos-app-DEBUG: 04:14:53.891: Creating new input surface
+1096: [04:14:53.893734] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#67)
+1113: [04:14:55.288921] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#60, nil, 2, "osk")
+1140: [04:14:55.332315] {Default Queue} zwlr_layer_surface_v1#52.closed()
+1150: qemu: uncaught target signal 11 (Segmentation fault) - core dumped
+-- phoc.log
+560: [04:14:45.458262] zwp_text_input_v3#21.commit()
+575: [04:14:45.469289] zwp_text_input_v3#21.commit()
+650: [04:14:47.362833] zwp_text_input_v3#21.commit()
+1060: [04:14:50.069354]  -> zwp_input_method_v2#57.unavailable()
+1097: [04:14:50.108032] zwp_text_input_v3#21.commit()
+1545: [04:14:55.328658] zwp_text_input_v3#21.commit()
+1554: [04:14:55.457018]  -> zwp_input_method_v2#67.unavailable()
+1559: [04:14:55.467113] zwp_text_input_v3#21.commit()
+
+=== fix/official/A-normal-exit-1 ===
+-- steps.tsv
+1: start	0	6484
+2: stable	59867	68159
+3: stop	59867	68159
+-- exit.txt
+1: osk 0
+2: foot 230
+3: phoc -15
+-- control.txt
+3: wlr-randr HEADLESS-1 "Headless output 1"
+9:   Transform: normal
+-- osk.log
+135: (phosh-osk-stevia:3563619): pos-app-DEBUG: 04:17:34.565: Has DBus name: 1
+207: (phosh-osk-stevia:3563619): pos-app-DEBUG: 04:17:34.569: Creating new input surface
+211: [04:17:34.573345] {Default Queue}  -> zwp_input_method_manager_v2#35.get_input_method(wl_seat#38, new id zwp_input_method_v2#43)
+231: [04:17:36.791149] {Default Queue}  -> zwlr_layer_shell_v1#34.get_layer_surface(new id zwlr_layer_surface_v1#48, wl_surface#44, nil, 2, "osk")
+251: [04:17:36.792567] {Default Queue} wl_output#40.name("HEADLESS-1")
+270: (phosh-osk-stevia:3563619): phosh-layer-surface-DEBUG: 04:17:36.854: Configured osk (0x7b0c682c04f0) (595x200)
+282: [04:17:36.914943] {Default Queue} zwp_input_method_v2#43.activate()
+320: [04:17:37.450597] {Default Queue} wl_surface#44.enter(wl_output#40)
+321: [04:17:37.450664] {Default Queue} wl_surface#44.enter(wl_output#22)
+324: (phosh-osk-stevia:3563619): phosh-layer-surface-DEBUG: 04:17:37.450: Configured osk (0x7b0c682c04f0) (595x242)
+764: pos-app-INFO: 04:17:41.957: Caught signal, shutting down...
+771: [04:17:42.007493] {Default Queue}  -> zwp_input_method_v2#43.destroy()
+-- phoc.log
+527: [04:17:36.853584] zwp_text_input_v3#21.commit()
+542: [04:17:36.863019] zwp_text_input_v3#21.commit()
+617: [04:17:37.451897] zwp_text_input_v3#21.commit()
+1072: [04:17:42.036425]  -> zwp_input_method_v2#43.unavailable()
+1080: [04:17:42.045482] zwp_text_input_v3#21.commit()
+
+=== fix/official/C-busname-1 ===
+-- steps.tsv
+1: start	0	6484
+2: stable	59866	68159
+3: name-stolen	60261	68159
+4: stop	61332	71048
+5: stop	61838	71110
+-- exit.txt
+1: busname -15
+2: osk 0
+3: foot 230
+4: phoc -15
+-- busname.log
+1: owned=1
+-- control.txt
+3: wlr-randr HEADLESS-1 "Headless output 1"
+9:   Transform: normal
+-- osk.log
+135: (phosh-osk-stevia:3563615): pos-app-DEBUG: 04:17:34.566: Has DBus name: 1
+207: (phosh-osk-stevia:3563615): pos-app-DEBUG: 04:17:34.570: Creating new input surface
+211: [04:17:34.574056] {Default Queue}  -> zwp_input_method_manager_v2#35.get_input_method(wl_seat#38, new id zwp_input_method_v2#43)
+231: [04:17:36.752042] {Default Queue}  -> zwlr_layer_shell_v1#34.get_layer_surface(new id zwlr_layer_surface_v1#48, wl_surface#44, nil, 2, "osk")
+251: [04:17:36.753980] {Default Queue} wl_output#40.name("HEADLESS-1")
+270: (phosh-osk-stevia:3563615): phosh-layer-surface-DEBUG: 04:17:36.794: Configured osk (0x78ff84276200) (595x200)
+278: [04:17:36.857698] {Default Queue} zwp_input_method_v2#43.activate()
+320: [04:17:37.371865] {Default Queue} wl_surface#44.enter(wl_output#40)
+321: [04:17:37.371931] {Default Queue} wl_surface#44.enter(wl_output#22)
+324: (phosh-osk-stevia:3563615): phosh-layer-surface-DEBUG: 04:17:37.372: Configured osk (0x78ff84276200) (595x242)
+764: (phosh-osk-stevia:3563615): pos-app-DEBUG: 04:17:40.950: Has DBus name: 0
+771: [04:17:41.001424] {Default Queue}  -> zwp_input_method_v2#43.destroy()
+787: pos-app-INFO: 04:17:42.955: Caught signal, shutting down...
+-- phoc.log
+527: [04:17:36.794164] zwp_text_input_v3#21.commit()
+542: [04:17:36.806636] zwp_text_input_v3#21.commit()
+617: [04:17:37.373186] zwp_text_input_v3#21.commit()
+1100: [04:17:41.014956] zwp_text_input_v3#21.commit()
+
+=== fix/official/A-withdraw-1 ===
+-- steps.tsv
+1: start	0	7289
+2: close-WL-1	86803	89235
+3: other90	134245	134534
+4: input	137283	150630
+5: input-done	144333	169306
+6: stop	144333	169306
+-- exit.txt
+1: osk 0
+2: foot 230
+3: phoc -15
+4: parent -15
+-- control.txt
+3: wlr-randr WL-2 "Wayland output 2"
+8:   Transform: normal
+16:   Transform: normal
+24: wlrctl toplevel close app_id:wlroots title:wlroots - WL-1
+25: wlr-randr WL-2 "Wayland output 2"
+30:   Transform: normal
+34: wlr-randr --output WL-2 --transform 90
+35: wlr-randr WL-2 "Wayland output 2"
+40:   Transform: 90
+44: wlr-randr WL-2 "Wayland output 2"
+49:   Transform: 90
+53: $tmp/click 761 1176 1523 1216 1
+-- osk.log
+222: (phosh-osk-stevia:3570362): pos-app-DEBUG: 04:17:45.680: Has DBus name: 1
+225: (phosh-osk-stevia:3570362): pos-app-DEBUG: 04:17:45.681: Creating new input surface
+229: [04:17:45.685079] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#47)
+249: [04:17:47.706957] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+269: [04:17:47.708471] {Default Queue} wl_output#42.name("WL-1")
+282: [04:17:47.708791] {Default Queue} wl_output#44.name("WL-2")
+299: (phosh-osk-stevia:3570362): phosh-layer-surface-DEBUG: 04:17:47.752: Configured osk (0x7af7f8276a00) (952x200)
+307: [04:17:47.851169] {Default Queue} zwp_input_method_v2#47.activate()
+349: [04:17:48.312689] {Default Queue} wl_surface#48.enter(wl_output#42)
+350: [04:17:48.312813] {Default Queue} wl_surface#48.enter(wl_output#22)
+353: (phosh-osk-stevia:3570362): phosh-layer-surface-DEBUG: 04:17:48.313: Configured osk (0x7af7f8276a00) (952x242)
+1145: [04:17:51.922532] {Default Queue} zwlr_layer_surface_v1#52.closed()
+1152: (phosh-osk-stevia:3570362): pos-app-DEBUG: 04:17:51.985: Input surface gone, recreating
+1154: [04:17:51.990575] {Default Queue}  -> zwp_input_method_v2#47.destroy()
+1158: (phosh-osk-stevia:3570362): pos-app-DEBUG: 04:17:51.993: Creating new input surface
+1162: [04:17:51.993887] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#55)
+1179: [04:17:52.268033] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#62, wl_surface#59, nil, 2, "osk")
+1207: (phosh-osk-stevia:3570362): phosh-layer-surface-DEBUG: 04:17:52.288: Configured osk (0x7af7f8276a00) (1523x200)
+1214: [04:17:52.289890] {Default Queue} zwp_input_method_v2#55.activate()
+1248: [04:17:52.437878] {Default Queue} wl_surface#59.enter(wl_output#44)
+1249: [04:17:52.437890] {Default Queue} wl_surface#59.enter(wl_output#25)
+1252: (phosh-osk-stevia:3570362): phosh-layer-surface-DEBUG: 04:17:52.437: Configured osk (0x7af7f8276a00) (1523x242)
+1785: (phosh-osk-stevia:3570362): phosh-layer-surface-DEBUG: 04:17:55.969: Configured osk (0x7af7f8276a00) (1216x242)
+1826: [04:17:59.890699] {Default Queue} wl_pointer#57.enter(39, wl_surface#59, 607.60156250, 191.90234375)
+1831: [04:18:00.292692] {Default Queue} wl_pointer#57.button(40, 109074190, 272, 1)
+1866: [04:18:00.316301] {Default Queue} wl_surface#60.enter(wl_output#44)
+1867: [04:18:00.316335] {Default Queue} wl_surface#60.enter(wl_output#25)
+1872: [04:18:00.393793] {Default Queue} wl_pointer#57.button(41, 109074292, 272, 0)
+1876: [04:18:00.395058] {Default Queue}  -> zwp_input_method_v2#55.commit_string("v")
+1877: [04:18:00.395098] {Default Queue}  -> zwp_input_method_v2#55.commit(3)
+1916: pos-app-INFO: 04:18:01.744: Caught signal, shutting down...
+1922: [04:18:01.788734] {Default Queue}  -> zwp_input_method_v2#55.destroy()
+-- phoc.log
+560: [04:17:47.752149] zwp_text_input_v3#21.commit()
+575: [04:17:47.760771] zwp_text_input_v3#21.commit()
+651: [04:17:48.317987] zwp_text_input_v3#21.commit()
+1489: [04:17:51.999547] zwp_text_input_v3#21.commit()
+1540: [04:17:52.288698] zwp_text_input_v3#21.commit()
+1622: [04:17:52.636001] zwp_text_input_v3#21.commit()
+2360: [04:17:56.050473] zwp_text_input_v3#21.commit()
+2664: [04:18:00.395306] zwp_input_method_v2#55.commit_string("v")
+2665: [04:18:00.395395] zwp_input_method_v2#55.commit(3)
+2666: [04:18:00.395512]  -> zwp_text_input_v3#21.commit_string("v")
+2692: [04:18:00.404636] zwp_text_input_v3#21.commit()
+2734: [04:18:01.818627]  -> zwp_input_method_v2#55.unavailable()
+2741: [04:18:01.830854] zwp_text_input_v3#21.commit()
+
+=== fix/official/C-withdraw-zero-1 ===
+-- steps.tsv
+1: start	0	7289
+2: close-WL-1	85426	88190
+3: close-WL-2	128081	129846
+4: zero-outputs	130061	137043
+5: stop	130061	137043
+-- exit.txt
+1: osk 0
+2: foot 230
+3: phoc -15
+4: parent -15
+-- control.txt
+3: wlr-randr WL-2 "Wayland output 2"
+8:   Transform: normal
+16:   Transform: normal
+24: wlrctl toplevel close app_id:wlroots title:wlroots - WL-1
+25: wlr-randr WL-2 "Wayland output 2"
+30:   Transform: normal
+34: wlrctl toplevel close app_id:wlroots title:wlroots - WL-2
+35: wlr-randr
+-- osk.log
+150: (phosh-osk-stevia:3570364): pos-app-DEBUG: 04:17:45.705: Has DBus name: 1
+225: (phosh-osk-stevia:3570364): pos-app-DEBUG: 04:17:45.709: Creating new input surface
+229: [04:17:45.713363] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#47)
+249: [04:17:47.687925] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+269: [04:17:47.689400] {Default Queue} wl_output#42.name("WL-1")
+282: [04:17:47.689718] {Default Queue} wl_output#44.name("WL-2")
+299: (phosh-osk-stevia:3570364): phosh-layer-surface-DEBUG: 04:17:47.733: Configured osk (0x725c055f67b0) (952x200)
+307: [04:17:47.853292] {Default Queue} zwp_input_method_v2#47.activate()
+349: [04:17:48.314336] {Default Queue} wl_surface#48.enter(wl_output#42)
+350: [04:17:48.314439] {Default Queue} wl_surface#48.enter(wl_output#22)
+353: (phosh-osk-stevia:3570364): phosh-layer-surface-DEBUG: 04:17:48.314: Configured osk (0x725c055f67b0) (952x242)
+1126: [04:17:51.924280] {Default Queue} zwlr_layer_surface_v1#52.closed()
+1133: (phosh-osk-stevia:3570364): pos-app-DEBUG: 04:17:51.972: Input surface gone, recreating
+1135: [04:17:51.976952] {Default Queue}  -> zwp_input_method_v2#47.destroy()
+1139: (phosh-osk-stevia:3570364): pos-app-DEBUG: 04:17:51.979: Creating new input surface
+1143: [04:17:51.980102] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#61)
+1160: [04:17:52.254004] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#62, wl_surface#58, nil, 2, "osk")
+1188: (phosh-osk-stevia:3570364): phosh-layer-surface-DEBUG: 04:17:52.274: Configured osk (0x725c056b6240) (1523x200)
+1195: [04:17:52.275236] {Default Queue} zwp_input_method_v2#61.activate()
+1229: [04:17:52.423542] {Default Queue} wl_surface#58.enter(wl_output#44)
+1230: [04:17:52.423555] {Default Queue} wl_surface#58.enter(wl_output#25)
+1233: (phosh-osk-stevia:3570364): phosh-layer-surface-DEBUG: 04:17:52.423: Configured osk (0x725c056b6240) (1523x242)
+1700: [04:17:55.950982] {Default Queue} zwlr_layer_surface_v1#62.closed()
+1707: (phosh-osk-stevia:3570364): pos-app-DEBUG: 04:17:55.991: Input surface gone, recreating
+1709: [04:17:55.992378] {Default Queue}  -> zwp_input_method_v2#61.destroy()
+1724: pos-app-INFO: 04:17:59.968: Caught signal, shutting down...
+-- phoc.log
+560: [04:17:47.733092] zwp_text_input_v3#21.commit()
+575: [04:17:47.742481] zwp_text_input_v3#21.commit()
+650: [04:17:48.310340] zwp_text_input_v3#21.commit()
+1470: [04:17:51.984880] zwp_text_input_v3#21.commit()
+1521: [04:17:52.274209] zwp_text_input_v3#21.commit()
+1603: [04:17:52.631158] zwp_text_input_v3#21.commit()
+2178: [04:17:56.003777] zwp_text_input_v3#21.commit()
+
+=== fix/official/A-withdraw-name-1 ===
+-- steps.tsv
+1: start	0	7289
+2: close-WL-1	88179	90278
+3: name-stolen	136361	136133
+4: after-name-loss	137827	139029
+5: stop	137827	139029
+-- exit.txt
+1: busname -15
+2: osk 0
+3: foot 230
+4: phoc -15
+5: parent -15
+-- busname.log
+1: owned=1
+-- control.txt
+3: wlr-randr WL-2 "Wayland output 2"
+8:   Transform: normal
+16:   Transform: normal
+24: wlrctl toplevel close app_id:wlroots title:wlroots - WL-1
+25: wlr-randr WL-2 "Wayland output 2"
+30:   Transform: normal
+-- osk.log
+150: (phosh-osk-stevia:3576710): pos-app-DEBUG: 04:18:04.534: Has DBus name: 1
+225: (phosh-osk-stevia:3576710): pos-app-DEBUG: 04:18:04.538: Creating new input surface
+229: [04:18:04.542075] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#47)
+249: [04:18:06.401849] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+269: [04:18:06.403243] {Default Queue} wl_output#42.name("WL-1")
+282: [04:18:06.403562] {Default Queue} wl_output#44.name("WL-2")
+299: (phosh-osk-stevia:3576710): phosh-layer-surface-DEBUG: 04:18:06.443: Configured osk (0x77a50fe877c0) (952x200)
+307: [04:18:06.500467] {Default Queue} zwp_input_method_v2#47.activate()
+349: [04:18:06.928349] {Default Queue} wl_surface#48.enter(wl_output#42)
+350: [04:18:06.928409] {Default Queue} wl_surface#48.enter(wl_output#22)
+353: (phosh-osk-stevia:3576710): phosh-layer-surface-DEBUG: 04:18:06.928: Configured osk (0x77a50fe877c0) (952x242)
+1164: [04:18:10.531519] {Default Queue} zwlr_layer_surface_v1#52.closed()
+1171: (phosh-osk-stevia:3576710): pos-app-DEBUG: 04:18:10.575: Input surface gone, recreating
+1173: [04:18:10.580432] {Default Queue}  -> zwp_input_method_v2#47.destroy()
+1177: (phosh-osk-stevia:3576710): pos-app-DEBUG: 04:18:10.583: Creating new input surface
+1181: [04:18:10.583777] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#57)
+1198: [04:18:10.856238] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#62, wl_surface#61, nil, 2, "osk")
+1226: (phosh-osk-stevia:3576710): phosh-layer-surface-DEBUG: 04:18:10.876: Configured osk (0x77a50fe877c0) (1523x200)
+1233: [04:18:10.877624] {Default Queue} zwp_input_method_v2#57.activate()
+1267: [04:18:11.022556] {Default Queue} wl_surface#61.enter(wl_output#44)
+1268: [04:18:11.022569] {Default Queue} wl_surface#61.enter(wl_output#25)
+1271: (phosh-osk-stevia:3576710): phosh-layer-surface-DEBUG: 04:18:11.022: Configured osk (0x77a50fe877c0) (1523x242)
+1808: (phosh-osk-stevia:3576710): pos-app-DEBUG: 04:18:14.592: Has DBus name: 0
+1815: [04:18:14.632592] {Default Queue}  -> zwp_input_method_v2#57.destroy()
+1831: (phosh-osk-stevia:3576710): pos-app-DEBUG: 04:18:16.608: Has DBus name: 1
+1832: (phosh-osk-stevia:3576710): pos-app-DEBUG: 04:18:16.608: Creating new input surface
+1836: [04:18:16.609234] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#58)
+1853: [04:18:16.885440] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#62, wl_surface#61, nil, 2, "osk")
+1870: (phosh-osk-stevia:3576710): phosh-layer-surface-DEBUG: 04:18:16.905: Configured osk (0x77a50fe877c0) (1523x200)
+1872: pos-app-INFO: 04:18:16.905: Caught signal, shutting down...
+1883: [04:18:16.930673] {Default Queue}  -> zwp_input_method_v2#58.destroy()
+-- phoc.log
+560: [04:18:06.443143] zwp_text_input_v3#21.commit()
+575: [04:18:06.449856] zwp_text_input_v3#21.commit()
+651: [04:18:06.930585] zwp_text_input_v3#21.commit()
+1508: [04:18:10.588911] zwp_text_input_v3#21.commit()
+1559: [04:18:10.876570] zwp_text_input_v3#21.commit()
+1641: [04:18:11.225809] zwp_text_input_v3#21.commit()
+2283: [04:18:14.652048] zwp_text_input_v3#21.commit()
+2339: [04:18:16.905355] zwp_text_input_v3#21.commit()
+2354: [04:18:16.916676] zwp_text_input_v3#21.commit()
+2364: [04:18:16.954825]  -> zwp_input_method_v2#58.unavailable()
+2369: [04:18:16.955218] zwp_text_input_v3#21.commit()
+
+=== fix/official/C-withdraw-name-3 ===
+-- steps.tsv
+1: start	0	7289
+2: close-WL-1	82674	86101
+3: name-stolen	131223	132231
+4: after-name-loss	132689	135127
+5: stop	132689	135127
+-- exit.txt
+1: busname -15
+2: osk 0
+3: foot 230
+4: phoc -15
+5: parent -15
+-- busname.log
+1: owned=1
+-- control.txt
+3: wlr-randr WL-2 "Wayland output 2"
+8:   Transform: normal
+16:   Transform: normal
+24: wlrctl toplevel close app_id:wlroots title:wlroots - WL-1
+25: wlr-randr WL-2 "Wayland output 2"
+30:   Transform: normal
+-- osk.log
+150: (phosh-osk-stevia:3631324): pos-app-DEBUG: 04:19:50.212: Has DBus name: 1
+225: (phosh-osk-stevia:3631324): pos-app-DEBUG: 04:19:50.216: Creating new input surface
+229: [04:19:50.220162] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#47)
+249: [04:19:52.183341] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+269: [04:19:52.184830] {Default Queue} wl_output#42.name("WL-1")
+282: [04:19:52.185147] {Default Queue} wl_output#44.name("WL-2")
+299: (phosh-osk-stevia:3631324): phosh-layer-surface-DEBUG: 04:19:52.225: Configured osk (0x7f09c0576620) (952x200)
+307: [04:19:52.285531] {Default Queue} zwp_input_method_v2#47.activate()
+349: [04:19:52.730255] {Default Queue} wl_surface#48.enter(wl_output#42)
+350: [04:19:52.730316] {Default Queue} wl_surface#48.enter(wl_output#22)
+353: (phosh-osk-stevia:3631324): phosh-layer-surface-DEBUG: 04:19:52.730: Configured osk (0x7f09c0576620) (952x242)
+1088: [04:19:56.315420] {Default Queue} zwlr_layer_surface_v1#52.closed()
+1095: (phosh-osk-stevia:3631324): pos-app-DEBUG: 04:19:56.360: Input surface gone, recreating
+1097: [04:19:56.364556] {Default Queue}  -> zwp_input_method_v2#47.destroy()
+1101: (phosh-osk-stevia:3631324): pos-app-DEBUG: 04:19:56.367: Creating new input surface
+1105: [04:19:56.367640] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#58)
+1122: [04:19:56.633673] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#62, wl_surface#60, nil, 2, "osk")
+1150: (phosh-osk-stevia:3631324): phosh-layer-surface-DEBUG: 04:19:56.653: Configured osk (0x7f09c0576620) (1523x200)
+1157: [04:19:56.654798] {Default Queue} zwp_input_method_v2#58.activate()
+1191: [04:19:56.800492] {Default Queue} wl_surface#60.enter(wl_output#44)
+1192: [04:19:56.800504] {Default Queue} wl_surface#60.enter(wl_output#25)
+1195: (phosh-osk-stevia:3631324): phosh-layer-surface-DEBUG: 04:19:56.800: Configured osk (0x7f09c0576620) (1523x242)
+1737: (phosh-osk-stevia:3631324): pos-app-DEBUG: 04:20:00.374: Has DBus name: 0
+1744: [04:20:00.415357] {Default Queue}  -> zwp_input_method_v2#58.destroy()
+1760: pos-app-INFO: 04:20:02.384: Caught signal, shutting down...
+-- phoc.log
+560: [04:19:52.225416] zwp_text_input_v3#21.commit()
+575: [04:19:52.231421] zwp_text_input_v3#21.commit()
+651: [04:19:52.735458] zwp_text_input_v3#21.commit()
+1432: [04:19:56.372242] zwp_text_input_v3#21.commit()
+1483: [04:19:56.653696] zwp_text_input_v3#21.commit()
+1565: [04:19:57.001745] zwp_text_input_v3#21.commit()
+2212: [04:20:00.430122] zwp_text_input_v3#21.commit()
+
+=== aux/official/A-withdraw-name-1 ===
+-- steps.tsv
+1: start	0	7289
+2: close-WL-1	88179	90278
+3: name-stolen	138112	137460
+4: after-name-loss	139578	140356
+5: stop	140084	140419
+-- exit.txt
+1: busname -15
+2: osk 0
+3: foot 230
+4: phoc -15
+5: parent -15
+-- busname.log
+1: owned=1
+-- control.txt
+3: wlr-randr WL-2 "Wayland output 2"
+8:   Transform: normal
+16:   Transform: normal
+24: wlrctl toplevel close app_id:wlroots title:wlroots - WL-1
+25: wlr-randr WL-2 "Wayland output 2"
+30:   Transform: normal
+-- osk.log
+150: (phosh-osk-stevia:3660549): pos-app-DEBUG: 04:21:58.877: Has DBus name: 1
+225: (phosh-osk-stevia:3660549): pos-app-DEBUG: 04:21:58.881: Creating new input surface
+229: [04:21:58.884871] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#47)
+249: [04:22:00.933630] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+269: [04:22:00.935110] {Default Queue} wl_output#42.name("WL-1")
+282: [04:22:00.935435] {Default Queue} wl_output#44.name("WL-2")
+299: (phosh-osk-stevia:3660549): phosh-layer-surface-DEBUG: 04:22:00.977: Configured osk (0x7fd335ff6890) (952x200)
+307: [04:22:01.038660] {Default Queue} zwp_input_method_v2#47.activate()
+349: [04:22:01.518041] {Default Queue} wl_surface#48.enter(wl_output#42)
+350: [04:22:01.518103] {Default Queue} wl_surface#48.enter(wl_output#22)
+353: (phosh-osk-stevia:3660549): phosh-layer-surface-DEBUG: 04:22:01.518: Configured osk (0x7fd335ff6890) (952x242)
+1164: [04:22:05.082011] {Default Queue} zwlr_layer_surface_v1#52.closed()
+1171: (phosh-osk-stevia:3660549): pos-app-DEBUG: 04:22:05.126: Input surface gone, recreating
+1173: [04:22:05.131402] {Default Queue}  -> zwp_input_method_v2#47.destroy()
+1177: (phosh-osk-stevia:3660549): pos-app-DEBUG: 04:22:05.134: Creating new input surface
+1181: [04:22:05.134500] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#57)
+1198: [04:22:05.402999] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#62, wl_surface#61, nil, 2, "osk")
+1226: (phosh-osk-stevia:3660549): phosh-layer-surface-DEBUG: 04:22:05.423: Configured osk (0x7fd335ff6890) (1523x200)
+1233: [04:22:05.424537] {Default Queue} zwp_input_method_v2#57.activate()
+1267: [04:22:05.571097] {Default Queue} wl_surface#61.enter(wl_output#44)
+1268: [04:22:05.571111] {Default Queue} wl_surface#61.enter(wl_output#25)
+1271: (phosh-osk-stevia:3660549): phosh-layer-surface-DEBUG: 04:22:05.571: Configured osk (0x7fd335ff6890) (1523x242)
+1832: (phosh-osk-stevia:3660549): pos-app-DEBUG: 04:22:09.146: Has DBus name: 0
+1839: [04:22:09.185844] {Default Queue}  -> zwp_input_method_v2#57.destroy()
+1855: pos-app-INFO: 04:22:11.153: Caught signal, shutting down...
+-- phoc.log
+560: [04:22:00.977656] zwp_text_input_v3#21.commit()
+575: [04:22:00.983422] zwp_text_input_v3#21.commit()
+650: [04:22:01.514056] zwp_text_input_v3#21.commit()
+1508: [04:22:05.139175] zwp_text_input_v3#21.commit()
+1559: [04:22:05.423413] zwp_text_input_v3#21.commit()
+1641: [04:22:05.775587] zwp_text_input_v3#21.commit()
+2307: [04:22:09.199868] zwp_text_input_v3#21.commit()
+
+=== aux/official/C-withdraw-zero-1 ===
+-- steps.tsv
+1: start	0	7289
+2: close-WL-1	90930	92365
+3: close-WL-2	139479	138495
+4: zero-outputs	141459	145692
+5: name-stolen	141459	145692
+6: release	141533	145692
+7: reowned	141607	145692
+8: stop	141607	145692
+-- exit.txt
+1: busname -15
+2: osk 0
+3: foot 230
+4: phoc -15
+5: parent -15
+-- busname.log
+1: owned=1
+-- control.txt
+3: wlr-randr WL-2 "Wayland output 2"
+8:   Transform: normal
+16:   Transform: normal
+24: wlrctl toplevel close app_id:wlroots title:wlroots - WL-1
+25: wlr-randr WL-2 "Wayland output 2"
+30:   Transform: normal
+34: wlrctl toplevel close app_id:wlroots title:wlroots - WL-2
+35: wlr-randr
+-- osk.log
+150: (phosh-osk-stevia:3660547): pos-app-DEBUG: 04:21:58.826: Has DBus name: 1
+225: (phosh-osk-stevia:3660547): pos-app-DEBUG: 04:21:58.831: Creating new input surface
+229: [04:21:58.834439] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#47)
+249: [04:22:00.944068] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+269: [04:22:00.945553] {Default Queue} wl_output#42.name("WL-1")
+282: [04:22:00.945882] {Default Queue} wl_output#44.name("WL-2")
+299: (phosh-osk-stevia:3660547): phosh-layer-surface-DEBUG: 04:22:00.990: Configured osk (0x71ea00687dd0) (952x200)
+307: [04:22:01.050158] {Default Queue} zwp_input_method_v2#47.activate()
+349: [04:22:01.530854] {Default Queue} wl_surface#48.enter(wl_output#42)
+350: [04:22:01.530949] {Default Queue} wl_surface#48.enter(wl_output#22)
+353: (phosh-osk-stevia:3660547): phosh-layer-surface-DEBUG: 04:22:01.531: Configured osk (0x71ea00687dd0) (952x242)
+1202: [04:22:05.081987] {Default Queue} zwlr_layer_surface_v1#52.closed()
+1209: (phosh-osk-stevia:3660547): pos-app-DEBUG: 04:22:05.128: Input surface gone, recreating
+1211: [04:22:05.133076] {Default Queue}  -> zwp_input_method_v2#47.destroy()
+1215: (phosh-osk-stevia:3660547): pos-app-DEBUG: 04:22:05.135: Creating new input surface
+1219: [04:22:05.136285] {Default Queue}  -> zwp_input_method_manager_v2#37.get_input_method(wl_seat#40, new id zwp_input_method_v2#60)
+1236: [04:22:05.408799] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#62, wl_surface#57, nil, 2, "osk")
+1264: (phosh-osk-stevia:3660547): phosh-layer-surface-DEBUG: 04:22:05.429: Configured osk (0x71ea00687dd0) (1523x200)
+1271: [04:22:05.430223] {Default Queue} zwp_input_method_v2#60.activate()
+1305: [04:22:05.576169] {Default Queue} wl_surface#57.enter(wl_output#44)
+1306: [04:22:05.576182] {Default Queue} wl_surface#57.enter(wl_output#25)
+1309: (phosh-osk-stevia:3660547): phosh-layer-surface-DEBUG: 04:22:05.576: Configured osk (0x71ea00687dd0) (1523x242)
+1857: [04:22:09.105453] {Default Queue} zwlr_layer_surface_v1#62.closed()
+1864: (phosh-osk-stevia:3660547): pos-app-DEBUG: 04:22:09.144: Input surface gone, recreating
+1866: [04:22:09.145971] {Default Queue}  -> zwp_input_method_v2#60.destroy()
+1881: (phosh-osk-stevia:3660547): pos-app-DEBUG: 04:22:13.170: Has DBus name: 0
+1882: (phosh-osk-stevia:3660547): pos-app-DEBUG: 04:22:13.179: Has DBus name: 1
+1883: pos-app-INFO: 04:22:15.181: Caught signal, shutting down...
+-- phoc.log
+560: [04:22:00.989971] zwp_text_input_v3#21.commit()
+575: [04:22:00.995931] zwp_text_input_v3#21.commit()
+651: [04:22:01.534259] zwp_text_input_v3#21.commit()
+1546: [04:22:05.142031] zwp_text_input_v3#21.commit()
+1597: [04:22:05.429128] zwp_text_input_v3#21.commit()
+1679: [04:22:05.786308] zwp_text_input_v3#21.commit()
+2335: [04:22:09.156685] zwp_text_input_v3#21.commit()

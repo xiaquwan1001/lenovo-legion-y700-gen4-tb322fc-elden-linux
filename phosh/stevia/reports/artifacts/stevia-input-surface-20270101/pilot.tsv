@@ -1,0 +1,10 @@
+pilot	foot_rc	triggered	arm	case	sample	run_rc	osk_rc	creation_count	weak_present	assert_present	assert_stage	remaining_outputs	remaining_transform	input_click_cmds	input_strings	phoc_timeouts	phoc_assertions	order	roles	second_enter	text_v3	server_unavailable_pre_stop	server_unavailable_total	failures
+scratch	-25	0	A	withdraw	1	1	0	1	0	0	none	WL-1	normal	0	0	0	0	+NGRTD	1	-	0	1	1	exit,lifecycle,output,second,input,logs
+scratch	-25	0	A	withdraw-name	1	1	0	1	0	0	none	WL-1	normal	0	0	0	0	+NGRTD	1	-	0	1	1	exit,lifecycle,output,second,logs
+scratch	-25	0	A	withdraw-zero	1	1	0	1	0	0	none	WL-1	normal	0	0	0	0	+NGRTD	1	-	0	1	1	exit,lifecycle,output,second,logs
+one	230	1	A	withdraw	1	0	0	2	1	0	none	WL-2	90	1	0	0	0	+NGRACWNGRUDTD	2	WL-2	0	1	1	lifecycle,input,logs
+one	230	1	A	withdraw-name	1	0	0	3	1	0	none	WL-2	normal	0	0	0	0	+NGRACWNGRUD-D+NGRTD	3	WL-2	0	1	2	lifecycle,logs
+one	230	1	A	withdraw-zero	1	1	-11	3	2	0	none	none	-	0	0	0	0	+NGRACWNGRUDCWNGRC	3	WL-2	0	2	2	exit,lifecycle,logs
+defer	230	1	A	withdraw	1	0	0	2	1	0	none	WL-2	90	1	1	0	0	+NGRACWDNGRATD	2	WL-2	1	0	1	-
+defer	230	1	A	withdraw-name	1	0	0	3	1	0	none	WL-2	normal	0	0	0	0	+NGRACWDNGRA-D+NGRTD	3	WL-2	0	0	1	-
+defer	230	1	A	withdraw-zero	1	0	0	2	2	0	none	none	-	0	0	0	0	+NGRACWDNGRACWDT	2	WL-2	0	0	0	-
