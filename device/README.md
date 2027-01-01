@@ -11,7 +11,7 @@
   `docs/DEVICE/CAPABILITIES.md`、`docs/DEVICE/dev-terminal.md`、
   `docs/RESOURCES/README.md`（资源索引）、`docs/RUNBOOK-BRINGUP/`（解锁到起桌面与复现手册）。
 - `scripts/`：设备控制/串口/闪存写读/取证/回归/根镜像构建脚本（`device-ctl`、`device-lock.sh`、
-  `device-job.sh`、`trial.sh`、`iterate.sh`、`flash-b.sh`、`forensic-channel.sh`、
+  `device-job.sh`、`trial.sh`、`iterate.sh`、`flash-b.sh`、
   `slot-switch.sh`、`slot-attr.py`、`gpt-slot-*.py`、`linux-gpt-apply.sh`、`serial-*.sh`、
   `qemu-full-chain-smoke.sh`、`device-regression.sh`、`env-build.sh`、`build-boot.sh`…）。
   `fastboot boot` 统一入口 = `fb-boot.sh`（槽闸 `fb_boot_guard`，离线自检 `fb-boot-selftest.sh`）；
@@ -19,7 +19,7 @@
   共享库 `lib-*.sh`；子目录 `tools/`（avbtool、apk-install 等）、`probes/`、`ramoops-forensics/`。
 - `pitfalls/`：踩坑条目（`sessions/`，只追加历史档案）；查询 `device/scripts/pitfall query`，
   索引 `device/pitfalls/PITFALLS-INDEX.md`。`pitfalls.db` 为本地可重建索引，不入库。
-- `reports/`：现行设备专题报告（`README.md` 索引）+ `artifacts/` 证据 + `trials/` 2026-12 起上机记录。
+- [设备专题报告](reports/README.md)：[无人值守边界](reports/unattended-device-decision-20261231.md)、[工作树与分支整合](reports/repo-slim-audit-20261230.md)、设备实验和夹具；崩溃取证脚本见 [forensic-channel.sh](../forensic/scripts/forensic-channel.sh)。
 - `archive/`：历史归档（旧报告/旧轮次/迁移前文档/旧 ledger/旧 rootfs 快照），默认不检索。
 - `versions/`：设备级台账（`firmware-manifest.tsv`、`out-artifacts.tsv`、
   `backup-manifest.tsv`、`local-bins.tsv`、`retired-scripts.tsv` 等）。

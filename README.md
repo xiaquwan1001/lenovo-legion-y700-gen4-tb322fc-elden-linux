@@ -33,22 +33,22 @@
 
 | 路径 | 内容 |
 |---|---|
-| `device/` | 怎么和设备打交道：设备/分区/槽位口径（`device/docs/`）、刷机/构建/设备控制脚本（`device/scripts/`）、踩坑（`device/pitfalls/`）、报告（`device/reports/`）、镜像产物（`device/out/`，不入库） |
-| `distro/` | 设备上装什么：Linux 发行版根构建面（`distro/rootfs/`）、initramfs 真源（`distro/initramfs/`）、用户态固化包（`distro/packaging/elden-userland/`）、Mobian 下游打包与协作备料（`distro/mobian/`） |
-| `kernel/` | 内核各子系统：`display/` `dts/` `audio/` `wifi-bt/` `camera/` `usb/` `power/` `thermal/` `haptics/` `sensors/` `storage/` `interconnect/` `virtualization/` `general/`；构建与配置 `kernel/build/`；上游投递 `kernel/upstream/` |
-| `uefi/` | UEFI 固件与引导链（Project Mu/Silicium 补丁与配方、ABL 槽/GPT/BCB、ESP/GRUB、双系统菜单；入口 `uefi/README.md`） |
-| `Android/` | 原生 Android（ZUXOS / 原厂 a/b 槽 / ABL/GPT / super / 双系统重部署，入口 `Android/README.md`） |
-| `phosh/` | 桌面栈，按上游组件分 `shell/` `phoc/` `stevia/` `pms/` `gtk/` `ux/`，主题级构建/部署脚本在 `phosh/scripts/` |
-| `droidloom/` | droidloom 安卓容器（主路线） |
-| `waydroid/` | Waydroid 安卓容器（冷备）+ 网络/OTA 资源 |
-| `atl/` | Android Translation Layer（ATL）用户态 |
-| `ime/` | 中文输入法 / fcitx5 / rime / OSK 相关 |
-| `gaming/` | x86 模拟 / Steam / Limbus / 游戏相关 |
-| `upstream/` | 全仓上游修复跟进清单与下游退役棘轮（`upstream/README.md`、`upstream/scripts/upstream-watch*.py`）；投递礼仪/文风技能包在 `upstream/etiquette/` |
-| `forensic/` | 取证通道（pstore / kexec / kdump / forensic-channel 报告与脚本；入口 `forensic/README.md`） |
-| `hostnet/` | 主机侧网络/代理/时间基线脚本与证据（含 `hostnet/waydroid-proxy/`；入口 `hostnet/README.md`） |
-| `integrity/` | 安卓容器鉴权/完整性（Play Integrity / Widevine / AppSealing / KSU / ZUXOS 风控面；入口 `integrity/README.md`） |
-| `sensors-userspace/` | 传感器用户态（libssc / iio-sensor-proxy / sensorspd；内核态在 `kernel/sensors/`，入口 `sensors-userspace/README.md`） |
+| [device/](device/README.md) | 怎么和设备打交道：设备/分区/槽位口径（`device/docs/`）、刷机/构建/设备控制脚本（`device/scripts/`）、踩坑（`device/pitfalls/`）、[设备报告](device/reports/README.md)、[工作树整合记录](device/reports/repo-slim-audit-20261230.md)、镜像产物（`device/out/`，不入库） |
+| [distro/](distro/README.md) | 设备上装什么：Linux 发行版根构建面（`distro/rootfs/`）、initramfs 真源（`distro/initramfs/`）、用户态固化包（`distro/packaging/elden-userland/`）、Mobian 下游打包与协作备料（`distro/mobian/`） |
+| [kernel/](kernel/README.md) | 内核各子系统：`display/` `dts/` `audio/` `wifi-bt/` `camera/` `usb/` `power/` `thermal/` `haptics/` `sensors/` `storage/` `interconnect/` `virtualization/` `general/`；构建与配置 `kernel/build/`；上游投递 `kernel/upstream/` |
+| [uefi/](uefi/README.md) | UEFI 固件与引导链（Project Mu/Silicium 补丁与配方、ABL 槽/GPT/BCB、ESP/GRUB、双系统菜单） |
+| [Android/](Android/README.md) | 原生 Android（ZUXOS / 原厂 a/b 槽 / ABL/GPT / super / 双系统重部署） |
+| [phosh/](phosh/README.md) | 桌面栈（[Stevia 单屏旋转复核](phosh/stevia/reports/stevia-353-maskcap-20261231.md)），按上游组件分 `shell/` `phoc/` `stevia/` `pms/` `gtk/` `ux/`，主题级构建/部署脚本在 `phosh/scripts/` |
+| [droidloom/](droidloom/README.md) | droidloom 安卓容器（主路线） |
+| [waydroid/](waydroid/README.md) | Waydroid 安卓容器（冷备）+ 网络/OTA 资源 |
+| [atl/](atl/README.md) | Android Translation Layer（ATL）用户态 |
+| [ime/](ime/README.md) | 中文输入法 / fcitx5 / rime / OSK 相关 |
+| [gaming/](gaming/README.md) | x86 模拟 / Steam / Limbus / 游戏相关 |
+| [upstream/](upstream/README.md) | 全仓上游修复跟进清单与下游退役棘轮（`upstream/scripts/upstream-watch*.py`）；投递礼仪/文风技能包在 `upstream/etiquette/` |
+| [forensic/](forensic/README.md) | 取证通道（pstore / kexec / kdump / forensic-channel）、[QEMU 串口与 UFS 重启对照](forensic/reports/h2-c1-ufs-acm-20270101.md) |
+| [hostnet/](hostnet/README.md) | 主机侧网络/代理/时间基线脚本与证据（含 `hostnet/waydroid-proxy/`） |
+| [integrity/](integrity/README.md) | 安卓容器鉴权/完整性（Play Integrity / Widevine / AppSealing / KSU / ZUXOS 风控面） |
+| [sensors-userspace/](sensors-userspace/README.md) | 传感器用户态（libssc / iio-sensor-proxy / sensorspd；内核态在 `kernel/sensors/`） |
 
 主题目录内的归档约定与脚本落点见 `AGENTS.md`。
 

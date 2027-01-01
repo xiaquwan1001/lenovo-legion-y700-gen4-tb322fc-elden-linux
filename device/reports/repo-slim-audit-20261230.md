@@ -150,3 +150,11 @@
 - **仓根遗留**：删除未跟踪 `.config`（仅两行 PSTORE 片段，非构建入口）；root `reports/artifacts/`（368K 旧误放证据，原报告明示不作结论依据）内容未改，移入 `sensors-userspace/archive/2026-12-29-root-reports-misplaced/`，并更新 `sensors-userspace/reports/iio-442-20261229.md` 引用。
 - **分支清理**：删除 22 个本地分支。经 `git cherry` / 对应提交核对，migrate/*、pi-subagents/*、review/* 均已由等抄提交集成于 main（仅补丁/计数差异）；`wip/pc`、`wip/xuqianhui` 为重组前自动快照，内容已在 main 相应主题目录。无额外 worktree（`git worktree list` 仅主树）。
 - **验收**：`git status --short` 无输出；`git branch -vv` 仅 main；提交已推送 `github/main`（`ee63b8ec07..170de80a65`）。
+
+## 13. 近期实验与归档复核（2027-01-01 午间）
+
+**1 个本地分支、1 个工作树、0 个 stash。** 上轮整合后新增的 [H2-C1 串口断开与重绑先导](../../forensic/reports/h2-c1-ufs-acm-20270101.md)由原会话在 `904491d058` 收束。其余变更按主题归档，不删除运行目录、备份或远端分支。
+
+- **取证与 USB**：复核 5 份本地 QEMU 原始输出，4 轮取得严格 LINE 和复位事件，1 轮截止时仍为 ARM。每种条件仅一轮；[UFS2 健康配对](../../kernel/reliability-next/usb-recovery/reports/h2-c1-ufs-healthy-20270101.md)仍是合成数据，真机 0/2，根因未证实。
+- **桌面与音频**：核对 Stevia 两批共 7 个中止窗口的原行和摘要，补回 [12-30 排除样本](../../phosh/stevia/reports/artifacts/stevia-353-device-20261230/aborted/excerpts.txt)、[12-31 中止窗口](../../phosh/stevia/reports/artifacts/stevia-353-maskcap-20261231/aborted-windows.txt)和[正式窗口恢复摘要](../../phosh/stevia/reports/artifacts/stevia-353-maskcap-20261231/restore/invariants.sha256)。[HPH / TX3 机检](../../kernel/audio/reports/audio-headset-fixture-20261231.md)区分 Git 可校验的 94 项和仅本地留存的 87 项。未将原始日志、采集波形或设备镜像补入 Git。
+- **离线验收**：从 `904491d058` 的 Git 归档提取相关脚本与证据，不带本机产物，H2/UFS 单测 75/75、隔离用例 40/40、音频夹具自测 36/36。新增[索引与证据检查](../scripts/test-report-links.py)：仓根运行 `python3 -B device/scripts/test-report-links.py`，核对 16 个主题入口及设备 28、取证 8、USB 恢复 10、Stevia !353 12 篇正文的唯一直链，避免只在本机存在的附件被当成已归档。
