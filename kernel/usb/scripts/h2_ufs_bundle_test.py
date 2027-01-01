@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
-"""A4.2 synthetic offline regressions; no lab files, tools or hardware required."""
+"""A4.2/A4.4 synthetic offline regressions; no lab files, tools or hardware required."""
 import gzip
 import io
 from pathlib import Path
 import tarfile
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
 
 import h2_ufs_bundle as b
 
@@ -52,32 +51,36 @@ class Bundle(unittest.TestCase):
         self.base = boot(self.kernel)
         self.delta = boot(self.kernel, b.CMD + b.DELTA)
         self.candidate.write_bytes(self.delta)
+        self.pins = dict(b.VARIANTS['v1'])
+        vermagic = self.pins['uts'] + b' SMP preempt mod_unload aarch64'
         self.ko = (b'\x7fELF\x02\x01\x01' + bytes(9) + b'\x01\0\xb7\0' + bytes(44) +
-                   b'vermagic=' + b.VERMAGIC + b'\0')
+                   b'vermagic=' + vermagic + b'\0')
         self.mods = {'kernel/a.ko': self.ko, 'kernel/b.ko': self.ko + b'B',
                      'modules.order': b'kernel/a.ko\nkernel/b.ko\n',
                      'modules.builtin': b'foo', 'modules.builtin.modinfo': b'bar'}
         self.files = self.mods | dict.fromkeys(b.GENERATED, b'index')
         self.files['modules.dep'] = b'kernel/a.ko: kernel/b.ko\nkernel/b.ko:\n'
-        self.pack = {b.TAR: archive(self.files), b.WITNESS: self.ko + b'name=h2_blk_late\0',
-                     b.LIST: listing(self.mods),
-                     b.BOOT: self.base, 'readback/kernel': self.kernel, 'readback/ramdisk': b'R', 'readback/dtb': b'D'}
+        self.pack = {self.pins['tar']: archive(self.files), b.WITNESS: self.ko + b'name=h2_blk_late\0',
+                     b.LIST: listing(self.mods), self.pins['boot']: self.base,
+                     'readback/kernel': self.kernel, 'readback/ramdisk': b'R', 'readback/dtb': b'D'}
         (self.root / 'readback').mkdir()
         for name, data in self.pack.items():
             (self.root / name).write_bytes(data)
-        (self.root / 'SHA256SUMS').write_bytes(listing(self.pack))
-        fake = patch.multiple(b, MODULES=2, MANIFEST=b.sha(listing(self.pack)), IMAGE=b.sha(image),
-                              CONFIG=b.sha(self.config), CANDIDATE=b.sha(self.delta))
-        fake.start()
-        self.addCleanup(fake.stop)
+        self.manifest = listing(self.pack)
+        (self.root / 'SHA256SUMS').write_bytes(self.manifest)
+        self.pins.update(modules=2, manifest=b.sha(self.manifest), image=b.sha(image),
+                         config=b.sha(self.config), candidate=b.sha(self.delta))
 
-    @staticmethod
-    def make_image(config):
-        return (bytes(56) + b'ARMdLinux version ' + b.UTS + b' h2_late_commit\0h2_defer_ufs_shutdown\0'
+    def make_image(self, config):
+        return (bytes(56) + b'ARMdLinux version ' + self.pins_uts() + b' h2_late_commit\0h2_defer_ufs_shutdown\0'
                 b'IKCFG_ST' + gzip.compress(config) + b'IKCFG_ED')
 
+    @staticmethod
+    def pins_uts():
+        return b.VARIANTS['v1']['uts']
+
     def check(self):
-        return b.audit(self.root, self.image, self.candidate)
+        return b.audit(self.root, self.image, self.candidate, self.pins)
 
     def test_full_pair_and_input_pins(self):
         self.assertEqual(self.check(), 1)
@@ -99,14 +102,15 @@ class Bundle(unittest.TestCase):
         pack = self.pack | {b.WITNESS: self.ko}
         (self.root / b.WITNESS).write_bytes(self.ko)
         (self.root / 'SHA256SUMS').write_bytes(listing(pack))
-        with patch.object(b, 'MANIFEST', b.sha(listing(pack))), self.assertRaisesRegex(ValueError, 'witness'):
+        self.pins['manifest'] = b.sha(listing(pack))
+        with self.assertRaisesRegex(ValueError, 'witness'):
             self.check()
 
     def test_self_consistent_mixed_bundle(self):
         # Even a repacked tar with matching checksums must not redefine the manifest.
         mixed = self.files | {'modules.softdep': b'other'}
-        pack = self.pack | {b.TAR: archive(mixed)}
-        (self.root / b.TAR).write_bytes(pack[b.TAR])
+        pack = self.pack | {self.pins['tar']: archive(mixed)}
+        (self.root / self.pins['tar']).write_bytes(pack[self.pins['tar']])
         (self.root / 'SHA256SUMS').write_bytes(listing(pack))
         with self.assertRaisesRegex(ValueError, 'SHA256SUMS'):
             self.check()
@@ -115,7 +119,8 @@ class Bundle(unittest.TestCase):
         pack = self.pack | {'readback/dtb': b'old'}
         (self.root / 'readback/dtb').write_bytes(b'old')
         (self.root / 'SHA256SUMS').write_bytes(listing(pack))
-        with patch.object(b, 'MANIFEST', b.sha(listing(pack))), self.assertRaisesRegex(ValueError, 'readback'):
+        self.pins['manifest'] = b.sha(listing(pack))
+        with self.assertRaisesRegex(ValueError, 'readback'):
             self.check()
 
     def test_window_and_exact_token_even_if_candidate_hash_were_trusted(self):
@@ -127,55 +132,64 @@ class Bundle(unittest.TestCase):
             raw[pos] ^= 1
             cases.append(bytes(raw))
         for i, raw in enumerate(cases):
-            with self.subTest(i=i), patch.object(b, 'CANDIDATE', b.sha(raw)), self.assertRaises(ValueError):
-                b.boot_delta(self.base, raw)
-        with patch.object(b, 'CANDIDATE', b.sha(b'other')), self.assertRaisesRegex(ValueError, 'digest'):
-            b.boot_delta(self.base, self.delta)
+            with self.subTest(i=i):
+                self.pins['candidate'] = b.sha(raw)
+                with self.assertRaises(ValueError):
+                    b.boot_delta(self.base, raw, self.pins)
+        self.pins['candidate'] = b.sha(b'other')
+        with self.assertRaisesRegex(ValueError, 'digest'):
+            b.boot_delta(self.base, self.delta, self.pins)
 
     def test_config_and_image(self):
         with self.assertRaisesRegex(ValueError, 'differs'):
-            b.kernel_config(gzip.compress(b'old'), self.image)
+            b.kernel_config(gzip.compress(b'old'), self.image, self.pins)
         for symbol in b.REQUIRED:
             cfg = self.config.replace(f'CONFIG_{symbol}=y'.encode(), f'CONFIG_{symbol}=m'.encode())
             image = self.make_image(cfg)
             self.image.write_bytes(image)
-            with self.subTest(symbol=symbol), patch.multiple(b, IMAGE=b.sha(image), CONFIG=b.sha(cfg)), \
-                    self.assertRaisesRegex(ValueError, symbol):
-                b.kernel_config(gzip.compress(image), self.image)
+            self.pins.update(image=b.sha(image), config=b.sha(cfg))
+            with self.subTest(symbol=symbol), self.assertRaisesRegex(ValueError, symbol):
+                b.kernel_config(gzip.compress(image), self.image, self.pins)
+
+    def test_variant_pins_modulate_vermagic_and_symbols(self):
+        with self.assertRaisesRegex(ValueError, 'vermagic'):
+            b.module(self.ko, self.pins | {'uts': b.VARIANTS['v2']['uts']})
+        with self.assertRaisesRegex(ValueError, 'wrong kernel variant'):
+            b.kernel_config(self.kernel, self.image, self.pins | {'symbols': b.VARIANTS['v2']['symbols']})
 
     def test_archive_members(self):
         for name in ('./kernel/a.ko', './kernel/../kernel/a.ko', './other', '/escape'):
             with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'archive member'):
-                b.module_tree(archive(self.files, [tarfile.TarInfo(name)]), listing(self.mods))
+                b.module_tree(archive(self.files, [tarfile.TarInfo(name)]), listing(self.mods), self.pins)
         for name in ('modules.dep.bin', 'kernel/a.ko'):
             files = self.files.copy()
             del files[name]
             with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'incomplete'):
-                b.module_tree(archive(files), listing(self.mods))
+                b.module_tree(archive(files), listing(self.mods), self.pins)
             link = tarfile.TarInfo('./' + name)
             link.type = tarfile.SYMTYPE
             link.linkname = 'kernel/b.ko'
             with self.assertRaisesRegex(ValueError, 'archive member'):
-                b.module_tree(archive(files, [link]), listing(self.mods))
+                b.module_tree(archive(files, [link]), listing(self.mods), self.pins)
 
     def test_module_index_and_deps(self):
         for deps in (b'kernel/a.ko:\n', b'kernel/a.ko:\nkernel/a.ko:\n', b'kernel/a.ko: kernel/a.ko\nkernel/b.ko:\n',
                      b'kernel/a.ko: missing.ko\nkernel/b.ko:\n'):
             with self.subTest(deps=deps), self.assertRaisesRegex(ValueError, 'modules.dep'):
-                b.module_tree(archive(self.files | {'modules.dep': deps}), listing(self.mods))
+                b.module_tree(archive(self.files | {'modules.dep': deps}), listing(self.mods), self.pins)
         duplicate = {'modules.order': b'kernel/b.ko\nkernel/b.ko\n'}
         with self.assertRaisesRegex(ValueError, 'modules.order'):
-            b.module_tree(archive(self.files | duplicate), listing(self.mods | duplicate))
+            b.module_tree(archive(self.files | duplicate), listing(self.mods | duplicate), self.pins)
         with self.assertRaisesRegex(ValueError, 'duplicate'):
-            b.module_tree(archive(self.files), listing(self.mods) * 2)
+            b.module_tree(archive(self.files), listing(self.mods) * 2, self.pins)
         with self.assertRaisesRegex(ValueError, 'checksum mismatch'):
-            b.module_tree(archive(self.files | {'kernel/b.ko': self.ko}), listing(self.mods))
+            b.module_tree(archive(self.files | {'kernel/b.ko': self.ko}), listing(self.mods), self.pins)
 
     def test_vermagic_and_arch(self):
-        for bad in (self.ko.replace(b'preempt', b'other'), self.ko.replace(b.UTS, b'old'),
+        for bad in (self.ko.replace(b'preempt', b'other'), self.ko.replace(self.pins['uts'], b'old'),
                     self.ko * 2, self.ko.replace(b'\xb7', b'\x3e')):
             with self.subTest(ko=bad), self.assertRaises(ValueError):
-                b.module(bad)
+                b.module(bad, self.pins)
 
 
 if __name__ == '__main__':

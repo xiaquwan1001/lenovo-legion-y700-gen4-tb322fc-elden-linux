@@ -1,0 +1,10 @@
+FAIL: CONFIG_TOUCHSCREEN_NOVATEK_NVT36XXX_SPI != y
+FAIL: Image: no compatible string for qcom,wcn7861-bt (including fallbacks)
+FAIL: Image: no compatible string for awinic,aw86937 (including fallbacks)
+FAIL: CONFIG_SND_SOC_AW88461 != y
+FAIL: Image: no match for DT property qcom,battery-current-inverted
+FAIL: CONFIG_VIDEO_GC08A8 not enabled
+FAIL: CONFIG_VIDEO_GT9764 not enabled
+FAIL: CONFIG_VIDEO_S5KJNS not enabled
+FAIL: DTB: missing GPU zap-shader firmware-name
+c1.img: 9 static gap(s); runtime untested
