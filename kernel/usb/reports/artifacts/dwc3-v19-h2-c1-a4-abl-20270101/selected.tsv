@@ -1,0 +1,47 @@
+successor	line	file_offset_hex	text
+95498e7a	24	0x3b2	CPBL APPS Reset Start: 2726
+95498e7a	33	0x4d5	CPBL APPS Reset End: 3985
+95498e7a	102	0xeee	B -    352305 - PM: Reset by PSHOLD
+95498e7a	103	0xf13	B -    352305 - PM: Reset Type: Hard Reset
+95498e7a	117	0x1169	B -    578585 - UFS Spec Version: 4.10
+95498e7a	119	0x11cf	B -    583221 - UFS Boot LUN: 2
+95498e7a	121	0x1218	B -    597800 - UFS Speed: Gear 5 Lane 2 Rate B
+95498e7a	122	0x1249	D -    171349 - media_init:3
+95498e7a	123	0x1267	D -       305 - boot_wdog_disable_check
+95498e7a	139	0x151b	B -    711290 - PM: Loader dbc skipped. VBAT: 4399mV
+95498e7a	140	0x1551	B -    711290 - PM: CHG Init # SPMI Transn: 75
+95498e7a	143	0x15c9	D -     99217 - sbl1_hw_pre_ddr_init
+95498e7a	155	0x17e7	B -    749812 - ddr_init = 1 cold boot
+95498e7a	204	0x2034	D -         0 - boot_update_abnormal_reset_status
+95498e7a	209	0x211e	D -        91 - boot_smem_store_pon_status
+95498e7a	243	0x2725	D -         0 - boot_reset_cpucp
+95498e7a	267	0x2aeb	UEFI Start     [ 1581]
+95498e7a	296	0x2f52	HW Wdog Setting from PCD : Enabled
+95498e7a	357	0x37b5	Reset notification not located, Status:Not Found
+95498e7a	436	0x41ad	KeyPress:0, BootReason:0
+95498e7a	442	0x42ae	Booting from slot (_b)
+95498e7a	523	0x51ba	Shutting Down UEFI Boot Services: 13635 ms
+95498e7a	524	0x51e6	Start EBS        [13635]
+634a94c2	24	0x3b2	CPBL APPS Reset Start: 2726
+634a94c2	33	0x4d5	CPBL APPS Reset End: 3985
+634a94c2	102	0xeee	B -    351512 - PM: Reset by PSHOLD
+634a94c2	103	0xf13	B -    351512 - PM: Reset Type: Hard Reset
+634a94c2	117	0x1169	B -    435021 - UFS Spec Version: 4.10
+634a94c2	119	0x11cf	B -    439657 - UFS Boot LUN: 2
+634a94c2	121	0x1218	B -    454572 - UFS Speed: Gear 5 Lane 2 Rate B
+634a94c2	122	0x1249	D -     29463 - media_init:3
+634a94c2	123	0x1267	D -       305 - boot_wdog_disable_check
+634a94c2	139	0x151b	B -    714249 - PM: Loader dbc skipped. VBAT: 4406mV
+634a94c2	140	0x1551	B -    714249 - PM: CHG Init # SPMI Transn: 133
+634a94c2	143	0x15ca	D -    244915 - sbl1_hw_pre_ddr_init
+634a94c2	155	0x17e8	B -    752740 - ddr_init = 1 cold boot
+634a94c2	204	0x2035	D -         0 - boot_update_abnormal_reset_status
+634a94c2	209	0x211f	D -        92 - boot_smem_store_pon_status
+634a94c2	243	0x2726	D -         0 - boot_reset_cpucp
+634a94c2	267	0x2aec	UEFI Start     [ 1582]
+634a94c2	296	0x2f53	HW Wdog Setting from PCD : Enabled
+634a94c2	357	0x37b6	Reset notification not located, Status:Not Found
+634a94c2	436	0x41ae	KeyPress:0, BootReason:0
+634a94c2	442	0x42af	Booting from slot (_b)
+634a94c2	523	0x51bb	Shutting Down UEFI Boot Services: 13645 ms
+634a94c2	524	0x51e7	Start EBS        [13645]

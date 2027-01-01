@@ -1,0 +1,43 @@
+# B2 / t-20270101-2ad584 / 2027-01-01 UTC+08:00 / host clock, redacted
+17:32:45  dev-lease devices/status: elden free=1 leased=0 queue=0 (scheduler only)
+17:32:54.854–17:33:16.729  --prepare C1 rc=0; bundle 7/7, Image+IKCONFIG 8/8, 1513 modules, witness 1
+18 s  qemu-full-chain-smoke.sh: J1 Linux version, J2 EFI-stub, J3 /init, J4 ramfb fbcon; FULL-CHAIN PASS (4/4)
+17:36:47.958  dev-lease devices/status: elden free=1 leased=0 queue=0; flock -xn probe free
+17:36:48.057  dev-lease run elden:B2-2ad584 -s elden --mode read -- bash -c …; fd9 path + inode match, FLOCK ADVISORY READ
+17:36:48.072  cdc_ncm 480 carrier=1, interface and USB port match B1
+17:36:49.303  device-ctl who: Linux vk189 active=_b, B1 first four lines identical
+17:36:49.500  uid=0 Lenovo Legion Y700 Gen4 serial=lease cmdline slot_suffix=_b boot=298bffb2…; B1 identity byte match
+17:36:49.503–17:36:50.106  directory names only: 20 paired stems, btime 1798722218..1798793579, targets #12 and #18 ascending
+  O_RDONLY|O_NOFOLLOW|O_NOATIME, O_DIRECTORY at each directory, lstat + fstat, nlink=1; SHA-256 over device buffers and host files
+  1798791100-95498e7a: meta 788 B, img 8388608 B; 1798792840-634a94c2: meta 767 B, img 8388608 B; matches 4/4
+17:36:50.293  identical identity
+17:36:51.072  identical device-ctl who
+17:36:51.087  identical cdc_ncm interface/port, 480 carrier=1
+17:36:51.142–159  same lease id, pid, mode, fd9 lock
+17:36:51.168  run rc=0
+17:36:51.268  dev-lease devices/status: elden free=1 leased=0 queue=0; flock -xn probe free
+SSH: -T -n, one pinned ssh-ed25519 host key, StrictHostKeyChecking=yes, UpdateHostKeys=no, ControlPath=none, ConnectionAttempts=1
+who: FB_BIN=/bin/false; PATH excludes adb. No other device commands except identity and read-only archive query.
+
+# SHA-256 (host). First three also match B1; generated candidate removed after checksum verification.
+0d62a2a8761a03c460975f0c9856c467be5e9b45734670e451359f43a6d8a547  device/out/h2-ufs-late-v2-k/arch/arm64/boot/Image
+3282ae6c0c4dbf2de55ad1be3b04f9a4ec1db9478ce2b8c6b1c5b38cf9b0706e  device/out/h2-ufs-late-v2/bundle/readback/ramdisk
+3d9261e47ef82ff2449e152bb1e9c3f845237ce325d8e94d82d261cd21e04ed4  C1/candidate.img
+f5c160e86e8c665686924f02c2be9af1b5242513efc6b5eea43906b46759a63c  device/logs/h2-a4-b1-20270101-ddc295/SHA256SUMS
+# device/logs/h2-a4-b2-20270101-2ad584/ (0700, 47 entries in SHA256SUMS)
+557cb544f4e8478fa7db5a42e73e7d34cd6b1f68488c1ff35734928b09891aab  SHA256SUMS
+ba485ed0163bb5bf8cfe859358032fa06fc224e7053d77431efd90804607b42d  prepare.log
+285ddc2ac029cff676edb7b7a09348c246d895133133a066552600d9e21b2e65  C1/input.txt
+93306b89ec6464a4f606b417d2b455535438574d502b0a01310a1f41eed577ff  C1/bundle-audit.txt
+d8ccfa6e3de7e5b2514e0c08d6f5da330b25f2ed109744c0390047ea21593eb8  C1/qemu.txt
+2024afe742841a2b956719b418de25ae229384e88f89be7b72c2f4adcff1447f  window.log
+742a6caaeacaf0e64be6d2f7be53a1a5690c4bfbb2c2bf830134a2d204b5cee9  release.log
+322d1e461ce67e124e85d656e0621b3b66b357cc494532b01b5183913110b4d9  manifest
+# SHA-256 (device = host)
+f933f5fb8a7717a8207bb6991183a7418af2236676c6201369191f874c5c3782  1798791100-95498e7a.meta
+9fa83c219a2e831a0331bf63d568f8772da82438e706afb85b05228442d3aa16  1798791100-95498e7a.img
+b051bb7f2e467b2de7a87c3fc873b1b3f4ee320963239b25363e7eeccf712d7f  1798792840-634a94c2.meta
+aba143acdaa46ce412ecb0a5b9233124cb492d5adab3e0f63ce7e52a909bf52a  1798792840-634a94c2.img
+# Derived by mtype, not separate images
+319ea0e41a8a47747c71db5b21a312f1d256ace2c9abc4f4926d4b81b795aacf  1798791100-95498e7a.img::/UefiLog1.txt
+7c0f9ac558e29d6504940c83faec133c2c18784bc15e0963b45f146cf5d28ec3  1798792840-634a94c2.img::/UefiLog1.txt
