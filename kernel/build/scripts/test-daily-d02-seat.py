@@ -10,13 +10,14 @@ if (not __debug__ or not Path('/mock/dev-lease').is_file() or Path('/run').exist
         Path('/dev/input').exists() or Path('/in/suite').read_text().strip() != 'seat'):
     raise SystemExit('requires test-daily-d02.sh seat')
 
-SEAT = Path('/tmp/d02')
+SEAT = Path('/tmp/d02-control')
 # H09 exit, ordinary returns, number of actual GTK cues, consumer published, keyboard enabled
 CASES = {'ok': (0, 1, 12, True, True), 'bad-head': (17, 1, 0, False, False),
          'early': (17, 1, 1, False, False), 'lost': (255, 0, 1, False, False),
          'reject': (1, 1, 12, False, False), 'pin': (65, 1, 12, True, False),
          'ahead': (65, 1, 12, True, False), 'orphan': (255, 0, 12, False, False),
-         'cancel': (255, 1, 12, True, True), 'sticky': (255, 0, 12, True, True)}
+         'cancel': (255, 1, 12, True, True), 'sticky': (255, 0, 12, True, True),
+         'blind': (17, 0, 0, False, False)}
 
 
 def scenario():
@@ -46,7 +47,7 @@ def actions(folder):
 
 
 def handoff(case, argv, state, reply):
-    """Separate H09 processes. Only the session-side supervisor owns the GTK pipe."""
+    """Separate H09 processes. Only the capture-side supervisor owns the GTK pipe."""
     op, tmp, boot, pin = argv
     folder = SEAT / Path(tmp).name
     args = [tmp, os.environ['UTS'], boot, 'card1-DSI-1']
@@ -56,9 +57,10 @@ def handoff(case, argv, state, reply):
         assert state['lit'] and not state.get('touched')
         with (folder / 'diag').open('xb') as log:
             # Model a device-local controller, with no inherited H09 lock or SSH pipes.
-            child = sp.Popen(['python3', '-IB', '/test/d02-seat.py', *args], cwd=folder, stdin=sp.DEVNULL,
-                             stdout=log, stderr=sp.STDOUT, start_new_session=True,
-                             env=dict(os.environ, HOME='/tmp', LANG='C.UTF-8', LC_ALL='C.UTF-8'))
+            ids = [str(os.geteuid()), str(os.getegid())]
+            child = sp.Popen(['python3', '-IB', '/test/d02-seat.py', *ids, *args], cwd=folder,
+                             stdin=sp.DEVNULL, stdout=log, stderr=sp.STDOUT, start_new_session=True,
+                             env=dict(PATH='/usr/bin'))
         wait((folder / 'ready').exists, 8, child)
         tag, binding = (folder / 'ready').read_text().rstrip().split(' ', 1)
         assert re.fullmatch('[0-9a-f]{32}', tag) and binding == identity
@@ -105,7 +107,7 @@ timeout() {
     [ "$*" = "-k 5 120 evtest $here/dev/input/event19" ] && [ ! -e proc/ran ] || exit 90
     echo 1 >proc/ran
     case "$FAULT" in
-        seat-bad-head) cat proc/events; sleep 1; return 17 ;;
+        seat-bad-head|seat-blind) cat proc/events; sleep 1; return 17 ;;
         seat-early|seat-lost) duration=2 ;;
         *) duration=120 ;;
     esac
@@ -117,7 +119,7 @@ timeout() {
     return 124
 }
 '''
-    if case == 'seat-bad-head':
+    if case in ('seat-bad-head', 'seat-blind'):
         events = tmp / 'proc/events'
         events.write_text(events.read_text().split('Event: time')[0].replace('INPUT_PROP_DIRECT', 'INPUT_PROP_POINTER'))
     path.write_text(stub[:stub.index('date()')] + stub[stub.index('evtest()'):stub.index('timeout()')] + replacement + body)
@@ -134,7 +136,7 @@ def verify(key, env, calls, events, must):
     must(not any(' capture ' in a[-1] for _, a in calls), 'seat-no-blank')
     must((e / 'touch.tsv').exists() == published and not (e / 'dpms.tsv').exists(), 'seat-verdict')
     must((w / 'surface.pending').exists() == (not reboot), 'seat-cleanup')
-    must((w / 'touch.rc').read_text() == str(255 if offline else 17 if case in ('early','bad-head') else 0) + '\n',
+    must((w / 'touch.rc').read_text() == str(255 if offline else 17 if case in ('early','bad-head','blind') else 0) + '\n',
          'seat-transport')
     if case == 'orphan':
         root = Path((w / 'remote').read_text().split()[1])
@@ -142,7 +144,7 @@ def verify(key, env, calls, events, must):
              'seat-completed-reader-without-reply')
     if reboot:
         must(' On 0 renderD129 913 913\nremoved\n' in (w / 'restore.log').read_text(), 'seat-power')
-    post_rc = 1 if offline else 75 if case == 'sticky' else 0
+    post_rc = 1 if offline else 75 if case in ('sticky', 'blind') else 0
     must(f'exit\t{rc}\trestore\t{post_rc}\t' in events, 'seat-first-error')
     if case == 'reject':
         must('REJECT' in (w / 'touch.verdict').read_text(), 'seat-actual-reject')
@@ -188,19 +190,26 @@ def window(t):
                 wait(lambda: 'echo' in actions(folder), 6, mock)
                 t['click'](290, 192)
             assert mock.wait(timeout=50) == 0
-            if case != 'sticky':
+            expect_final = case not in ('sticky', 'blind')
+            if expect_final:
                 wait((folder / 'final').exists, 80 if case == 'orphan' else 4)
             actual = actions(folder)
             print(f'{name} elapsed={time.monotonic()-start:.2f}s', *actual, flush=True)
             assert actual[:1+count] == ['ready'] + ['cue-' + x for x in t['TARGETS'][:count]]
             assert sum(x.startswith('cue-') for x in actual) == count and ('entry' in actual) == enabled
             assert (folder / 'verified').exists() == published
-            assert [v for v in Path('session').read_text().splitlines() if v in ('hold','release')] == ['hold', 'release']
-            assert (folder / 'final').exists() == (case != 'sticky')
-            if case != 'sticky':
+            bus = [v for v in Path('session').read_text().splitlines()
+                   if v in ('hold', 'release') or v.startswith('readback ')]
+            assert bus == (['readback idle', 'hold', 'readback held'] + ['readback held'] * enabled +
+                           ['release'] + ['readback released'] * (case != 'sticky')), bus
+            print('observer:', ','.join(bus), flush=True)
+            assert (folder / 'final').exists() == expect_final
+            if expect_final:
                 assert (folder / 'final').read_text().endswith(' ok\n' if case == 'ok' else ' stopped\n')
-            else:
+            elif case == 'sticky':
                 assert 'release-failed' in actual
+            else:
+                assert actual[-1] == 'stop-eof' and 'release-failed' not in actual
             trace = Path('phoc').read_bytes()[source:].decode()
             assert len(re.findall(r'zwp_text_input_v3#\d+[.]enable\(', trace)) == int(enabled)
             if enabled:
@@ -213,7 +222,10 @@ def window(t):
                 assert 'closed' not in actual and 'empty-hidden' not in actual
             diag = (folder / 'diag').read_text()
             assert not any(x in diag for x in ('Gtk-WARNING', 'CRITICAL'))
-            reason = {'bad-head': 'evtest properties', 'early': 'reader failed', 'lost': 'reader failed',
+            if case == 'blind':
+                assert 'unconfirmed: observer reply' in diag, diag
+            reason = {'bad-head': 'evtest properties', 'blind': 'evtest properties',
+                      'early': 'reader failed', 'lost': 'reader failed',
                       'orphan': 'child or deadline', 'ahead': 'outside cue', 'pin': 'wrong consumer pin',
                       'cancel': 'keyboard cancelled', 'sticky': 'keyboard cancelled', 'reject': 'cancelled'}
             if case != 'ok':

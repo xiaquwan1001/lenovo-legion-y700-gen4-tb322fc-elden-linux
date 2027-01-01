@@ -39,23 +39,35 @@ TARGETS = TOUCH['TARGETS']
 
 def session():
     bus = Gio.bus_get_sync(Gio.BusType.SESSION)
-    holder = None
+    holder = observer = None
+    released = False
+    window = Path('/in/suite').is_file()
 
     def call(conn, sender, path, interface, method, params, inv):
-        nonlocal holder
+        nonlocal holder, observer, released
         fault = Path('fault').read_text()
         if method == 'Inhibit':
             assert params.unpack() == ('io.elden.D02', 0, 'D02 touch', 8) and not holder
+            if window:
+                assert observer and observer != sender
             holder = sender
             print('hold', flush=True)
             result = GLib.Variant('(u)', (156,))
         elif method == 'Uninhibit':
             assert params.unpack() == (156,) and holder == sender
             holder = None
+            released = True
             print('release', flush=True)
             result = GLib.Variant('()', ())
         elif method == 'IsInhibited':
             assert params.unpack() == (8,)
+            if window and observer is None:
+                observer = sender
+            if sender == observer:
+                print('readback', 'released' if released else 'held' if holder else 'idle', flush=True)
+                if released and os.environ.get('D02_SEAT_CASE') == 'blind':
+                    inv.return_dbus_error('io.elden.Test.NoReadback', 'injected observer fault')
+                    return
             result = GLib.Variant('(b)', (fault in ('busy', 'sticky') or bool(holder and fault != 'lost'),))
         else:
             assert method == 'GetActive'

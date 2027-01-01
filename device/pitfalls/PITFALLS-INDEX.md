@@ -780,3 +780,4 @@
 | 747 | **#967** `set -e` 下记录 trace 首错后继续运行，服务错误可抢先退出；用双错对照核返回码 | [967](../../kernel/build/pitfalls/sessions/967-d02-hook-first-error.md) |
 | 748 | **#968** 清空 GTK 输入框不等于键盘收起；先移焦再禁用，关窗前核空串和隐藏 | [968](../../kernel/display/pitfalls/sessions/968-d02-surface.md) |
 | 749 | **#969** evtest 动作顺序正确仍可能抢点；键盘开启前须核同一回执及逐事件提示区间 | [969](../../kernel/display/pitfalls/sessions/969-d02-cue.md) |
+| 750 | **#970** 中途换了桌面服务，末次读回正常也不能确认清理；观察进程异常不发关窗回执 | [970](../../kernel/display/pitfalls/sessions/970-d02-seat-owner.md) |

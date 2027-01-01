@@ -7,7 +7,8 @@ import signal
 import sys
 import time
 
-if (os.environ.get('XDG_RUNTIME_DIR') != '/tmp/d02' or os.environ.get('WAYLAND_DISPLAY') != 'inner'
+if (not os.geteuid() or not os.getegid() or os.environ.get('XDG_RUNTIME_DIR') != '/tmp/d02'
+        or os.environ.get('WAYLAND_DISPLAY') != 'inner'
         or not Path('/test/test-d02-surface.py').is_file() or Path('/run').exists()
         or not Path('/tmp/d02/inner').is_socket() or Path('/dev/input').exists()):
     raise SystemExit('only inside test-d02-surface.sh')
@@ -16,7 +17,8 @@ import gi
 
 gi.require_version('Gtk', '4.0')
 gi.require_version('GdkWayland', '4.0')
-from gi.repository import GdkWayland, Gio, GLib, Gtk
+gi.require_version('GLibUnix', '2.0')
+from gi.repository import GdkWayland, Gio, GLib, GLibUnix, Gtk
 
 SM = 'org.gnome.SessionManager'
 SS = 'org.gnome.ScreenSaver'
@@ -86,13 +88,31 @@ class Session:
                 time.sleep(.05)
 
 
+def owners(session):
+    return [session.owners[name] for name in (SM, SS, OSK)]
+
+
+def observe():
+    """A separate connection across the lifetime of the UI, never a root bus client."""
+    session = Session()
+    phases = {'initial': False, 'ready': True, 'keyboard': True, 'restored': False}
+    while request := os.read(0, 129):
+        match = re.fullmatch(rb'([0-9a-f]{32}) (initial|ready|keyboard|restored)\n', request)
+        require(match, 'observer command')
+        require(not session.check(phases[match[2].decode()]), 'busy')
+        print(match[1].decode(), *owners(session), flush=True)
+    return 0
+
+
 class Surface:
-    def __init__(self, tag, seconds=SECONDS):
+    def __init__(self, tag, seconds=SECONDS, expected=None):
         self.seconds = seconds
         require(re.fullmatch('[a-f0-9]{32}', tag), 'tag')
         self.tag = tag
         self.loop = GLib.MainLoop()
         self.session = Session()
+        if expected is not None:
+            require(owners(self.session) == expected, 'changed owners')
         self.window = Gtk.Window(title='D02 · OFFLINE ONLY', decorated=False, default_width=360, default_height=600)
         self.window.connect('close-request', lambda *_: self.stop('close'))
         self.grid = Gtk.Grid(column_homogeneous=True, row_homogeneous=True)
@@ -261,7 +281,7 @@ class Surface:
     def run(self):
         os.set_blocking(0, False)
         for sig in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
-            GLib.unix_signal_add(GLib.PRIORITY_HIGH, sig, self.stop, 'signal')
+            GLibUnix.signal_add(GLib.PRIORITY_HIGH, sig, self.stop, 'signal')
         try:
             self.session.acquire()
             self.window.fullscreen()
@@ -288,4 +308,6 @@ class Surface:
 
 
 if __name__ == '__main__':
-    sys.exit(Surface(sys.argv[1]).run())
+    if sys.argv[1:] == ['--observe']:
+        sys.exit(observe())
+    sys.exit(Surface(sys.argv[1], expected=sys.argv[2:] or None).run())

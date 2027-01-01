@@ -15,14 +15,14 @@
 +    print('sandbox: private D-Bus and Wayland, mock device, no hardware clients, unshared network',flush=True)
 --- a/H09/run-mock.sh
 +++ b/H09/run-mock.sh
-@@ -47,1 +47,20 @@
+@@ -47,1 +47,24 @@
 -exec bwrap "${args[@]}" /usr/bin/python3 -IB /in/mock.py
 +here=$PWD/kernel/display/scripts
 +arm=${D02_ARM:-A}
 +case "$arm" in A|B|C) ;; *) exit 64 ;; esac
 +# shellcheck source=kernel/display/scripts/test-d02-seat-env.sh
 +source "$here/test-d02-seat-env.sh"
-+for exe in bwrap dbus-run-session dbus-daemon qemu-aarch64 gdbus gsettings; do
++for exe in bwrap dbus-daemon qemu-aarch64 gdbus gsettings; do
 +    args+=(--ro-bind "/usr/bin/$exe" "/usr/bin/$exe")
 +done
 +for dir in /usr/lib/locale /usr/share /usr/libexec/glycin-loaders /usr/lib/girepository-1.0 /usr/lib/python3/dist-packages/{gi,cairo}; do
@@ -35,5 +35,9 @@
 +# input, display, HOME, network, SSH client or hardware control tools.
 +ulimit -c 0
 +exec "$timer" -k 5 240 bwrap "${args[@]}" "${seat_args[@]}" \
-+    bash -ec 'cd /tmp && mkdir -m 700 /tmp/d02
-+              exec dbus-run-session -- python3 -IB /test/test-d02-surface.py window "$1"' -- "$arm"
++    bash -ec 'cd /tmp && mkdir -m 700 /tmp/d02 /tmp/d02-control
++              export DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/d02/bus
++              coproc BUS { exec dbus-daemon --session --nofork --address="$DBUS_SESSION_BUS_ADDRESS" --print-address; }
++              read -rt 3 -u "${BUS[0]}" address
++              [[ $address == "$DBUS_SESSION_BUS_ADDRESS,"* ]]
++              exec python3 -IB /test/test-d02-surface.py window "$1"' -- "$arm"

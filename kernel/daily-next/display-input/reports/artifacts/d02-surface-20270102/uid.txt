@@ -1,0 +1,223 @@
+OFFLINE_ONLY   2027-01-01 UTC   No hardware sign-off. Separate processes.
+QEMU: synthetic UI/observer and data; full-chain: B01 Image + SLIM (separate boot).
+H09: private desktop, same uid, simulated SSH and inputs. check-* = arm B.
+observer: readback labels are requests seen by the stub, not successful replies.
+
+## qemu.4
+IMAGE 4934e4ee686f68e5f2fcccef744ef6edff4147090178670e7dc8bef5d39496cf
+SLIM 48d950591f75855ee8e735ee6d74811759a6024b1409143660132893466910c8
+python3.14 cdb6dd71e09827af4834983ac757549ed55616a70995ba244b9834bc6ade4984
+initrd 427db4fc9086500a388814453bc67a50453df1e4bbbc1b2cad401de1ae0c27b4
+[    0.625479][    T1] Failed to register ath12k Wi-Fi 8 driver: -22
+D02_UID 7.4.0-debug-vk218-suspend-rustbinder-g5cedc06ef711 uid=0 children=1001:1002 cases= 17
+D02_UID ok rc=0 denied=5 entry=1 final=1 ok
+D02_UID public rc=75 denied=0 entry=0 final=0 private directory
+D02_UID wrong-uid rc=75 denied=0 entry=0 final=0 private directory
+D02_UID wrong-socket rc=75 denied=0 entry=0 final=0 session socket
+D02_UID short rc=75 denied=4 entry=0 final=0 short ui event
+D02_UID long rc=75 denied=4 entry=0 final=0 long ui event
+D02_UID premature rc=75 denied=4 entry=0 final=0 ui order
+D02_UID pin rc=65 denied=5 entry=0 final=1 wrong consumer pin
+D02_UID no-ready rc=75 denied=4 entry=0 final=0 unconfirmed exit
+D02_UID replace rc=65 denied=5 entry=0 final=1 changed stream
+D02_UID cancel rc=65 denied=5 entry=0 final=1 cancelled
+D02_UID stuck rc=75 denied=5 entry=0 final=0 unconfirmed child exit
+D02_UID owners rc=75 denied=5 entry=0 final=0 changed owners
+D02_UID socket-drift rc=75 denied=5 entry=0 final=0 changed session
+D02_UID old-reply rc=75 denied=5 entry=0 final=0 observer reply
+D02_UID observer-lost rc=75 denied=5 entry=1 final=0 observer reply
+D02_UID post-error rc=75 denied=5 entry=1 final=0 observer exit
+OFFLINE_ONLY seat-uid complete
+D02_UID_GUEST_EXIT=0
+[   50.931022][  T132] reboot: Power down
+
+## qemu.5
+IMAGE 4934e4ee686f68e5f2fcccef744ef6edff4147090178670e7dc8bef5d39496cf
+SLIM 48d950591f75855ee8e735ee6d74811759a6024b1409143660132893466910c8
+python3.14 cdb6dd71e09827af4834983ac757549ed55616a70995ba244b9834bc6ade4984
+initrd 427db4fc9086500a388814453bc67a50453df1e4bbbc1b2cad401de1ae0c27b4
+[    0.587440][    T1] Failed to register ath12k Wi-Fi 8 driver: -22
+D02_UID 7.4.0-debug-vk218-suspend-rustbinder-g5cedc06ef711 uid=0 children=1001:1002 cases= 17
+D02_UID ok rc=0 denied=5 entry=1 final=1 ok
+D02_UID public rc=75 denied=0 entry=0 final=0 private directory
+D02_UID wrong-uid rc=75 denied=0 entry=0 final=0 private directory
+D02_UID wrong-socket rc=75 denied=0 entry=0 final=0 session socket
+D02_UID short rc=75 denied=4 entry=0 final=0 short ui event
+D02_UID long rc=75 denied=4 entry=0 final=0 long ui event
+D02_UID premature rc=75 denied=4 entry=0 final=0 ui order
+D02_UID pin rc=65 denied=5 entry=0 final=1 wrong consumer pin
+D02_UID no-ready rc=75 denied=4 entry=0 final=0 unconfirmed exit
+D02_UID replace rc=65 denied=5 entry=0 final=1 changed stream
+D02_UID cancel rc=65 denied=5 entry=0 final=1 cancelled
+D02_UID stuck rc=75 denied=5 entry=0 final=0 unconfirmed child exit
+D02_UID owners rc=75 denied=5 entry=0 final=0 changed owners
+D02_UID socket-drift rc=75 denied=5 entry=0 final=0 changed session
+D02_UID old-reply rc=75 denied=5 entry=0 final=0 observer reply
+D02_UID observer-lost rc=75 denied=5 entry=1 final=0 observer reply
+D02_UID post-error rc=75 denied=5 entry=1 final=0 observer exit
+OFFLINE_ONLY seat-uid complete
+D02_UID_GUEST_EXIT=0
+[   48.591820][  T132] reboot: Power down
+
+## full-chain
+PASS: J1 Linux version（内核真跑起来）
+PASS: J2 EFI-stub 交接（非 -kernel 直装）
+PASS: J3 initramfs 执行到 /init
+PASS: J4 ramfb fbcon 有后端（simpledrm）
+== FULL-CHAIN PASS (4/4)
+
+## surface
+BASELINE B serial=2 ack=1 commit=1 current=1 timeout=0
+evtest seconds=6.01 rest=3.09 lines=200 synthetic=12/12
+signal rc=65 open=0.30 idle=2 ready stop-signal
+post-startup layer_acks=4 xdg_acks=25
+OFFLINE_ONLY B quick surface=14/14 startup_timeout=0 new_timeout=0 current=4/4 no physical evidence
+
+## check-ok shell=0
+BASELINE B serial=2 ack=1 commit=1 current=1 timeout=0
+start 2027-01-01T19:24:44.653210+00:00 n= 1
+prompts until rest=94.21s
+D02-ok 0 ram 1 reboot 1 lease - run,restore,stage,health,run,restore,unstage
+end 2027-01-01T19:26:59.867514+00:00 failures= 0
+observer: readback idle,hold,readback held,readback held,release,readback released
+seat ok hold=1 release=1 final=1 consumed=1 enabled=1
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+suite=seat cases=1 D02=1 bad=0
+
+## check-bad-head shell=0
+BASELINE B serial=2 ack=1 commit=1 current=1 timeout=0
+start 2027-01-01T19:24:44.739290+00:00 n= 1
+D02-seat-bad-head 17 ram 1 reboot 1 lease recovery run,restore,stage,health,run,restore,unstage
+end 2027-01-01T19:24:54.374833+00:00 failures= 0
+observer: readback idle,hold,readback held,release,readback released
+seat bad-head hold=1 release=1 final=1 consumed=0 enabled=0
+stop: evtest properties
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+suite=seat cases=1 D02=1 bad=0
+
+## check-blind shell=0
+BASELINE B serial=2 ack=1 commit=1 current=1 timeout=0
+start 2027-01-01T19:24:21.199497+00:00 n= 1
+D02-seat-blind 17 ram 1 reboot 0 lease recovery run,restore,stage,health,run,restore
+end 2027-01-01T19:24:32.723932+00:00 failures= 0
+observer: readback idle,hold,readback held,release,readback released
+seat blind hold=1 release=1 final=0 consumed=0 enabled=0
+stop: evtest properties
+unconfirmed: observer reply
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+suite=seat cases=1 D02=1 bad=0
+
+## check-early shell=0
+BASELINE B serial=2 ack=1 commit=1 current=1 timeout=0
+start 2027-01-01T19:24:21.169622+00:00 n= 1
+D02-seat-early 17 ram 1 reboot 1 lease recovery run,restore,stage,health,run,restore,unstage
+end 2027-01-01T19:24:31.368639+00:00 failures= 0
+observer: readback idle,hold,readback held,release,readback released
+seat early hold=1 release=1 final=1 consumed=0 enabled=0
+stop: reader failed
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+suite=seat cases=1 D02=1 bad=0
+
+## check-lost shell=0
+BASELINE B serial=2 ack=1 commit=1 current=1 timeout=0
+start 2027-01-01T19:24:45.057112+00:00 n= 1
+D02-seat-lost 255 ram 1 reboot 0 lease recovery run,restore,stage,health,run
+end 2027-01-01T19:24:53.988185+00:00 failures= 0
+observer: readback idle,hold,readback held,release,readback released
+seat lost hold=1 release=1 final=1 consumed=0 enabled=0
+stop: reader failed
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+suite=seat cases=1 D02=1 bad=0
+
+## check-reject shell=0
+BASELINE B serial=2 ack=1 commit=1 current=1 timeout=0
+start 2027-01-01T19:24:44.900696+00:00 n= 1
+prompts until rest=94.19s
+D02-seat-reject 1 ram 1 reboot 1 lease recovery run,restore,stage,health,run,restore,unstage
+end 2027-01-01T19:26:53.813419+00:00 failures= 0
+observer: readback idle,hold,readback held,release,readback released
+seat reject hold=1 release=1 final=1 consumed=0 enabled=0
+stop: cancelled
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+suite=seat cases=1 D02=1 bad=0
+
+## check-pin shell=0
+BASELINE B serial=2 ack=1 commit=1 current=1 timeout=0
+start 2027-01-01T19:24:44.540618+00:00 n= 1
+prompts until rest=94.22s
+D02-seat-pin 65 ram 1 reboot 1 lease recovery run,restore,stage,health,run,restore,unstage
+end 2027-01-01T19:26:53.547506+00:00 failures= 0
+observer: readback idle,hold,readback held,release,readback released
+seat pin hold=1 release=1 final=1 consumed=1 enabled=0
+stop: wrong consumer pin
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+suite=seat cases=1 D02=1 bad=0
+
+## check-ahead shell=0
+BASELINE B serial=2 ack=1 commit=1 current=1 timeout=0
+start 2027-01-01T19:24:44.739290+00:00 n= 1
+prompts until rest=94.19s
+D02-seat-ahead 65 ram 1 reboot 1 lease recovery run,restore,stage,health,run,restore,unstage
+end 2027-01-01T19:26:53.970641+00:00 failures= 0
+observer: readback idle,hold,readback held,release,readback released
+seat ahead hold=1 release=1 final=1 consumed=1 enabled=0
+stop: outside cue
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+suite=seat cases=1 D02=1 bad=0
+
+## check-cancel shell=0
+BASELINE B serial=2 ack=1 commit=1 current=1 timeout=0
+start 2027-01-01T19:24:44.408908+00:00 n= 1
+prompts until rest=94.20s
+D02-seat-cancel 255 ram 1 reboot 1 lease recovery run,restore,stage,health,run,restore,unstage
+end 2027-01-01T19:26:53.847802+00:00 failures= 0
+observer: readback idle,hold,readback held,readback held,release,readback released
+seat cancel hold=1 release=1 final=1 consumed=1 enabled=1
+stop: keyboard cancelled
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+suite=seat cases=1 D02=1 bad=0
+
+## check-sticky shell=0
+BASELINE B serial=2 ack=1 commit=1 current=1 timeout=0
+start 2027-01-01T19:24:44.624415+00:00 n= 1
+prompts until rest=94.21s
+D02-seat-sticky 255 ram 1 reboot 0 lease recovery run,restore,stage,health,run,restore
+end 2027-01-01T19:26:56.234042+00:00 failures= 0
+observer: readback idle,hold,readback held,readback held,release
+seat sticky hold=1 release=1 final=0 consumed=1 enabled=1
+stop: keyboard cancelled
+unconfirmed release
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+suite=seat cases=1 D02=1 bad=0
+
+## check-orphan shell=0
+BASELINE B serial=2 ack=1 commit=1 current=1 timeout=0
+start 2027-01-01T19:24:44.624297+00:00 n= 1
+prompts until rest=94.21s
+D02-seat-orphan 255 ram 1 reboot 0 lease recovery run,restore,stage,health,run
+end 2027-01-01T19:26:51.533503+00:00 failures= 0
+observer: readback idle,hold,readback held,release,readback released
+seat orphan hold=1 release=1 final=1 consumed=0 enabled=0
+stop: child or deadline
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+suite=seat cases=1 D02=1 bad=0
+
+## arm-A shell=1
+BASELINE A serial=2 ack=1 commit=0 current=0 timeout=1
+start 2027-01-01T19:25:08.402918+00:00 n= 1
+prompts until rest=94.21s
+D02-ok 0 ram 1 reboot 1 lease - run,restore,stage,health,run,restore,unstage
+end 2027-01-01T19:27:23.438213+00:00 failures= 0
+observer: readback idle,hold,readback held,readback held,release,readback released
+seat ok hold=1 release=1 final=1 consumed=1 enabled=1
+OFFLINE_ONLY A window startup_timeout=1 new_timeout=0 no physical evidence
+
+## arm-C shell=1
+BASELINE C serial=2 ack=1 commit=0 current=0 timeout=1
+start 2027-01-01T19:25:08.427180+00:00 n= 1
+prompts until rest=94.18s
+D02-ok 0 ram 1 reboot 1 lease - run,restore,stage,health,run,restore,unstage
+end 2027-01-01T19:27:23.511316+00:00 failures= 0
+observer: readback idle,hold,readback held,readback held,release,readback released
+seat ok hold=1 release=1 final=1 consumed=1 enabled=1
+OFFLINE_ONLY C window startup_timeout=1 new_timeout=0 no physical evidence
