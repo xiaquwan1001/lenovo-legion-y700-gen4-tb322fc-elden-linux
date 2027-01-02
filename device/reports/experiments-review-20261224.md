@@ -1,16 +1,33 @@
 # 项目进度与派单顺序（2027-01-02）
 
-**第 8 批离线回报 2/2，验收通过 0/2，新增真机窗口 0。** D00 封闭草稿在编辑时中断，限定首读外层中断对照在准备阶段报错后未停，均不重派。第 7 批独立复核只证模拟对端在写入前和写完后都能取锁、限定首读补丁副本普通及优化各 32/32；冻结设备卡也占窗，派前回归各 9/9。
+**17:41（UTC+8）按用户要求关闭本仓 systemd 五分钟轮值。** 执行 `systemctl --user disable --now elden-workspace-keepalive.timer`，回读定时器 `disabled / inactive`、服务 `inactive`，无下次触发；过 17:45 未再运行。只停新轮值，不强杀在途工作，不影响 UX 抽检等其他定时器。以下是复盘，不是新派单或恢复轮值的指令。
 
-PMS 同摘要程序的控制中心注册函数直接返回，Wi-Fi 落页 0/1。机械调度首个生产只读窗口 0/1，未部署。ATL 宿主候选同实例后继关闭 0/1，否决；原 arm64 关闭恰好一次 1/3。H09 本机退场 5/5，远端恢复未证实。生产机按窗口实读 UTS，不套用旧 vk212 标签。[D00 参照](../../kernel/build/reports/artifacts/daily-elden-20261231T090126Z/D00/window-baseline.tsv)是 vk189，候选 vk218 旧批 15/22。新批 D00 **0/4**，D02 灭亮 **0/20**；USB A4.C 连续健康配对 **0 对**。派发、QEMU 与生产只读均不能签收候选。
+## 1 月 2 日复盘：哪些结果改变了判断
+
+截至关停，主线 `d166a5445e..87fb3b6e9d` 共 **70 次提交**（测试 34、文档 22、修正 11、功能 3，按标题）。按任务板 `finished_at` 北京时间统计（含归档）：**14 张完成、5 张失败、4 张旧卡取消**。完成包含交付反例，不代表 14 项功能通过；5 张失败卡的 `result_json.gate` 也都为 `pass`，不能单看这个字段。另有 **51 张需后续上机**（48 new、2 blocked、1 todo），不是今天新增的失败数。
+
+| 范围 | 今天证实了什么 | 限制与未解问题 |
+|---|---|---|
+| [Phoc 旋转真机对照](../../phosh/phoc/rotation/reports/phoc-438-budget-ab-20270102.md) | 4 档 × 3 场景 × 11 次。每档 33 次，基线与冻结、150 ms、200 ms 三档的提交黑帧为 **779 / 0 / 0 / 0**，另测时长预算 **20/20**。推荐 150 ms。[!838 转正式评审、流水线成功，#438 两次回帖已回读](../../phosh/phoc/phoc-838/reports/issue438-reply-and-mr838-ready-20270102.md)。 | 单内屏，不是物理扫描全程或双屏结论。150 ms 档同尺寸翻转比基线多 **128–148 ms**；终端前台四档各 **3/11** 次仍等约 3 秒。原件已恢复，动画未部署；!838 是前置 MR，不是动画已合入。 |
+| [ATL 弹窗](../../atl/reports/atl-dialog-dismiss-device-20270102.md#arm64-三臂实录) | arm64 的 OK、Cancel 都在首次原生关闭返回前再次请求关闭，两个请求各派发一次；无按钮仅一次。恰好一次 **1/3**。 | 不是同一请求派发两次，也未证实由 !383 引入。宿主候选首关 3/3，同一实例再显示后收到回调却仍可见，第二次关闭 **0/1**；不送上机。 |
+| [UFS 同根取证](../../forensic/reports/h2-c1-early-cache-device-20270102.md) | 生产只读 1 窗，缓存两读一致，只有 EUI，B17 要求的 NAA 为 **0**。实测否决路线，停止扩测。 | 不是读取失败，不能把实测值倒填为独立预期。三启动同根 0 组，USB A4.C 连续健康配对 0 对。 |
+| [日用内核](../../kernel/build/reports/daily-h09-review-20270102.md) | 夜间补背光、触控、关窗与失联演练；[生产桌面归属](../../kernel/daily-next/display-input/reports/d02-production-20270101.md#桌面会话与-python-gi)实读 2 个套接字和 3 项服务。D00 隔离 41/41（原 40 加[交接回执漂移](../../kernel/build/reports/daily-d00-window-20270102.md#写入回执必须逐字节确认)）、本机传输退出 5/5，另验封闭和写入先后 2/2。 | 本机两锁可取时，模拟对端仍从 1/3 写到 3/3。远端恢复未证实。旧批 vk218 的 15/22 不滚入新批：生产基线 **0/4**、独立 RAM 启动 **0/3**、灭亮 **0/20**；未上机，不是实测全败。 |
+| 桌面、输入与上游 | [PMS](../../phosh/pms/reports/pms-panel-prod-readonly-20270102.md) 现装件的注册函数直接返回，6 个占位页初始禁用；[Droidloom 74](../../ime/reports/droidloom74-ime-prod-readonly-20270102.md) 默认 HostInputMethod，可用项 2。[iio !415](../../sensors-userspace/reports/iio-415-20261230.md) 宿主移除回调在持名前 5/5，基线在持名后 5/5。[Outlook](../pitfalls/sessions/597-分页判据只认Next-page-page-N.md) 查询失败不再按空箱成功返回。 | 同一只读窗口不能算两次功能验收。Wi-Fi 落页、实际绑定和中文上屏未证实。iio 仅验证时序，回帖未投递。 |
+
+### 失败成本与改进顺序
+
+- **5 张失败卡分两类。** 技术上，ATL 候选被复用反例否决（`670085`），[独立 GTK4](../../atl/reports/atl-dialog-dismiss-device-20270102.md#独立-gtk4-首关与再显示中止) 再显示时中止（`1cb4d3`，缺原始诊断，不能据此归因）。执行上，Git 路径用错（`bc24b5`）、批量编辑重叠（`4dccd6`）、准备命令报错后漏停（`8fb433`）占 **3/5**。建议在准备阶段先校验路径和输入摘要，逐步检查退出码，编辑与实验失败分开记。第 8 批回报 2/2、验收 0/2，之后的独立复核不改写原卡。
+- **自动轮值的收益按新增判断算。** 当日同名服务日志有 163 次启动，24 次明确创建会话、138 次跳过，01:10 的 1 次仅见启停。11:50 换版后 71 次中创建 8 次、跳过 63 次。14:00 至关停的 26 次提交集中在设备工具与记录（11）、内核（10）和 ATL（5），未新增候选核上机样本。保留[单窗检查](../pitfalls/sessions/987-hw-window-conflict.md)，[机械调度](hw-scheduler-decision-20270102.md)首个生产窗 0/1、未部署；不以触发次数或模拟通过数决定重开。
+- **优先验证日用核能否安全恢复。** `d8eecf` 先核失联后谁还能写、谁能独立撤销及读回，再审同批模块和启动对照。关停后在途[第二次查槽对照](../../kernel/build/reports/daily-d00-window-20270102.md#进入写者后第二次查槽)（17:47，另计）证实输出正确但退出 37 时原件仍尝试建目录；仅补丁副本能提前拒收。没有恢复证据，不进 D01、D02。
+- **桌面优先查等待和复用。** 先分离布局等待与动画耗时；[Stevia S3](../../phosh/stevia/reports/stevia-s3-trace-20270102.md) 需同版 Phoc 0.59.0-1 源包，按层对齐请求、提交与销毁，不预设旋转和撤屏同因。ATL 应对照隐藏与销毁后再显示，同时核窗口可见性、回调次数和迟到事件；不再只测首关。
 
 ## 五分钟轮值与首轮派发
 
-- 用户级 [timer](../systemd-user/elden-workspace-keepalive.timer) 全天每五分钟调用一次 [oneshot](../systemd-user/elden-workspace-keepalive.service)，不补跑错过的时点。沿用 pi-auto 的用户单元模板，不把仓库加入全局开机清单：仅开 TUI 不能判定其它会话，也不能靠邮箱启动离线项目。[检查脚本](../scripts/pi-workspace-keepalive.mjs) 对本仓加锁，遇本地或 Hub 在线会话（包括空闲）、任务板预留或在途 worker 则跳过；任务板读取失败或 Hub 视图不完整不拉起。只有空窗才通过 pi-peer-agent 新建一个会话，投递[轮值简报](../../.agents/skills/elden-decision-review/references/workspace-round.md)并回查。定时器不直接操作设备，不回收租约，不启用自动补槽。
+- 用户级 [timer](../systemd-user/elden-workspace-keepalive.timer) 启用时全天每五分钟调用一次 [oneshot](../systemd-user/elden-workspace-keepalive.service)，不补跑错过的时点。沿用 pi-auto 的用户单元模板，不把仓库加入全局开机清单：仅开 TUI 不能判定其它会话，也不能靠邮箱启动离线项目。[检查脚本](../scripts/pi-workspace-keepalive.mjs) 对本仓加锁，遇本地或 Hub 在线会话（包括空闲）、任务板预留或在途 worker 则跳过；任务板读取失败或 Hub 视图不完整不拉起。只有空窗才通过 pi-peer-agent 新建一个会话，投递[轮值简报](../../.agents/skills/elden-decision-review/references/workspace-round.md)并回查。定时器不直接操作设备，不回收租约，不启用自动补槽。
 - 01-02 11:50 CST 部署，用户管理器 linger=yes。手动触发和 11:55、12:00 两次自动触发均识别本仓在线 1、未重复开会话。真实 CLI 干跑计划为 spawn；[隔离回归](../scripts/test-workspace-keepalive.mjs) 11/11 含空窗、单次投递、互斥、残留行与失败拒绝，未在有会话时强造空窗。
 - 前两单 `e34c9f / 8e9461` 各等 60 秒、0 获租、0 查询。收验 [Phoc #438](../../phosh/phoc/rotation/reports/phoc-438-budget-ab-20270102.md) 后不再排旋转：主样本 132 次，黑帧 779/0/0/0，含预算及首轮的归档数 251，非回执的 260。11:48 [B01](../../kernel/build/reports/artifacts/daily-elden-20261231T090126Z/B01/identity.tsv) IMAGE/SLIM 两件摘要吻合，[全链](../scripts/qemu-full-chain-smoke.sh) 4/4；11:51 设备、队列及板锁均空。11:52 两单按预览各派出一次，回读 `device`、`elden-h09-pack` 各 1/1；板锁不等于获租。
 
-仓根安装或更新（单元默认仓在 `%h/y700-elden`），暂停用 `systemctl --user disable --now elden-workspace-keepalive.timer`，不终止已派任务：
+以下为当时的安装记录，单元默认仓在 `%h/y700-elden`。定时器按用户要求保持关闭，不执行下列启用步骤：
 
 ```sh
 u=elden-workspace-keepalive
