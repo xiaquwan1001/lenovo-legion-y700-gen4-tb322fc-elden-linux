@@ -1,0 +1,34 @@
+t-20270102-8fb433 | offline guest | not accepted: missed preparation stop
+UTC 2027-01-02 09:02:56 | source lookup only, before any guest
+rg -n '^rrun(' -A12 device/scripts/device-ctl
+rg: regex parse error:
+    (?:^rrun()
+    ^
+error: unclosed group
+The final date in the compound command returned 0. The diagnostic still required a stop.
+The worker continued with a source read, guest preparation and one run. No repeat.
+The following observations are retained for review only. No deployment or hardware credit.
+
+env -i PATH=/usr/bin:/bin LC_ALL=C python3 -IBS device/scripts/test-who-supervisor.py </dev/null
+UTC 2027-01-02 09:16:38
+dc9b14fceb08379218c6e400d26c39c9413a029fd3cebc18b3c0cd37d8fc486e  device/scripts/test-who-supervisor.py
+namespaces=pid,net,user,mnt env=clean host_devices=0 real_clients=0
+device-ctl f7a434f52f681a3a0e832b6607eaab6040adddad95e8e3e7a966ec229ddf1598
+lib-ssh.sh 98fdf5f7d7ddd7d2570bcb0d598dfc8a796050860ba52a123c3379b642788960
+lib-device-lock.sh cb5f43152c4eae50a8aafff4be384ae49b2026028c397caabd418eaf7d20c39c
+0001-device-ctl-who-linux-only.patch 3f005c4c2b1a7c108c0a80d22f31401b7bdcaff2363b3de4699e18e487b8b19b
+applied aa7479e9573b5bfdc0ed3370f500366f4a47eadc8e2b3bcd9e2278aa9c34d051
+action_s=2 grace_s=0.25 reap_s=1.5 window_s=4 inner_s=8 target=TEST-NET-1
+normal frozen_first=0 at_ms=37.0
+normal live_ms=31.5 inherited=8,9 other_pgrp=1 busy=2 extra=0 exclusive=2 exit=0
+normal first=0 term_in=0 leader=0 adopted_ssh_kill_wait=0 local_cleanup=0 elapsed_ms=37.8
+normal ssh=1 other=0 reply=1 echild=1 continued=0
+timeout frozen_first=124 at_ms=2001.4
+timeout live_ms=31.3 inherited=8,9 other_pgrp=1 busy=2 extra=0 exclusive=2 exit=124
+timeout first=124 term_in=0 leader=-15 adopted_ssh_kill_wait=1 local_cleanup=0 elapsed_ms=2273.8
+timeout ssh=1 other=0 reply=0 echild=1 continued=0
+term frozen_first=143 at_ms=32.0
+term live_ms=31.2 inherited=8,9 other_pgrp=1 busy=2 extra=0 exclusive=2 exit=143
+term first=143 term_in=1 leader=-15 adopted_ssh_kill_wait=1 local_cleanup=0 elapsed_ms=299.3
+term ssh=1 other=0 reply=0 echild=1 continued=0
+guest_test_rc=0
