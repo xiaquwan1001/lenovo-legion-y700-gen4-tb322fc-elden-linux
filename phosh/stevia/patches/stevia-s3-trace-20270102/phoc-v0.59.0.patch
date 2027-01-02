@@ -1,0 +1,409 @@
+diff --git a/src/layer-surface.c b/src/layer-surface.c
+index 1398019..fe21aa3 100644
+--- a/src/layer-surface.c
++++ b/src/layer-surface.c
+@@ -15,6 +15,7 @@
+ #include "layer-surface.h"
+ #include "layer-shell.h"
+ #include "layout-transaction.h"
++#include "s3-trace.h"
+ #include "output.h"
+ #include "xdg-popup.h"
+ #include "server.h"
+@@ -57,6 +58,94 @@ G_DEFINE_TYPE_WITH_CODE (PhocLayerSurface, phoc_layer_surface, G_TYPE_OBJECT,
+                          G_IMPLEMENT_INTERFACE (PHOC_TYPE_ANIMATABLE,
+                                                 phoc_animatable_interface_init))
+ 
++/* Allocated lazily, tied to wl_client lifetime (not address or PID). */
++typedef struct {
++  struct wl_listener destroy;
++  guint id;
++} S3Client;
++
++static void
++s3_disconnect (struct wl_listener *listener, void *data)
++{
++  S3Client *client = wl_container_of (listener, client, destroy);
++
++  wl_list_remove (&listener->link);
++  g_free (client);
++}
++
++static guint
++s3_connection (struct wl_resource *resource)
++{
++  static guint next;
++  struct wl_client *peer = wl_resource_get_client (resource);
++  struct wl_listener *listener = wl_client_get_destroy_listener (peer, s3_disconnect);
++  S3Client *client;
++
++  if (listener) {
++    client = wl_container_of (listener, client, destroy);
++    return client->id;
++  }
++  client = g_new0 (S3Client, 1);
++  client->id = ++next;
++  client->destroy.notify = s3_disconnect;
++  wl_client_add_destroy_listener (peer, &client->destroy);
++  return client->id;
++}
++
++/* Incoming requests only; new_id is a number here. Don't infer an IM
++ * generation from a reusable role id or a commit from an ack. */
++void
++phoc_s3_request (void *data, enum wl_protocol_logger_type direction,
++                 const struct wl_protocol_logger_message *msg)
++{
++  struct wl_resource *res = msg->resource;
++  const char *type, *op;
++
++  if (direction != WL_PROTOCOL_LOGGER_REQUEST)
++    return;
++  type = wl_resource_get_class (res);
++  op = msg->message->name;
++  if (g_str_equal (type, "zwp_input_method_manager_v2") && g_str_equal (op, "get_input_method"))
++    phoc_s3_trace ("im %u %u", s3_connection (res), msg->arguments[1].n);
++  else if (g_str_equal (type, "zwp_input_method_v2") && g_str_equal (op, "destroy"))
++    phoc_s3_trace ("im-end %u %u", s3_connection (res), wl_resource_get_id (res));
++  else if (g_str_equal (type, "zwlr_layer_shell_v1") && g_str_equal (op, "get_layer_surface"))
++    phoc_s3_trace ("role %u %u %d", s3_connection (res), msg->arguments[0].n,
++                   g_strcmp0 (msg->arguments[4].s, "osk") == 0);
++  else if (g_str_equal (type, "zwlr_layer_surface_v1") && g_str_equal (op, "ack_configure"))
++    phoc_s3_trace ("ack %u %u %u", s3_connection (res), wl_resource_get_id (res),
++                   msg->arguments[0].u);
++  else if (g_str_equal (type, "wl_surface") && g_str_equal (op, "commit"))
++    phoc_s3_trace ("wire %u %u", s3_connection (res), wl_resource_get_id (res));
++}
++
++static void
++s3_layer (PhocLayerSurface *self, const char *op, guint next)
++{
++  struct wlr_layer_surface_v1 *ls = self->layer_surface;
++
++  phoc_s3_trace ("%s %u %u %d %u %u %u", op, self->s3_id,
++                 ls->output ? self->s3_output : 0, (int) self->mapped,
++                 self->pending_serial, ls->current.configure_serial, next);
++}
++
++static void
++s3_create (PhocLayerSurface *self, PhocOutput *output)
++{
++  static guint next_layer, next_output;
++  struct wlr_layer_surface_v1 *ls = self->layer_surface;
++
++  self->s3_id = ++next_layer;
++  self->s3_output = GPOINTER_TO_UINT (g_object_get_data (G_OBJECT (output), "s3-output"));
++  if (!self->s3_output) {
++    self->s3_output = ++next_output;
++    g_object_set_data (G_OBJECT (output), "s3-output", GUINT_TO_POINTER (self->s3_output));
++  }
++  phoc_s3_trace ("new %u %u %u %u %u", self->s3_id, s3_connection (ls->resource),
++                 wl_resource_get_id (ls->resource), wl_resource_get_id (ls->surface->resource),
++                 self->s3_output);
++}
++
+ /* {{{ PhocChildRoot interface */
+ 
+ static void phoc_layer_surface_apply_damage (PhocLayerSurface *self);
+@@ -224,6 +313,7 @@ handle_surface_commit (struct wl_listener *listener, void *data)
+   struct wlr_output *wlr_output = wlr_layer_surface->output;
+   gboolean exclusive_zone_changed;
+ 
++  s3_layer (self, "commit", 0);
+   if (!wlr_output)
+     return;
+ 
+@@ -284,8 +374,10 @@ handle_surface_commit (struct wl_listener *listener, void *data)
+   if (self->pending_serial &&
+       self->layer_surface->current.configure_serial >= self->pending_serial) {
+     g_debug ("layer-surface ack'ed serial %d", self->layer_surface->current.configure_serial);
+-    phoc_layout_transaction_notify_layer_configured (phoc_layout_transaction_get_default ());
++    s3_layer (self, "match", 0);
++    phoc_layout_transaction_notify_layer_configured (phoc_layout_transaction_get_default (), self->s3_id);
+     self->pending_serial = 0;
++    s3_layer (self, "clear", 0);
+   }
+ }
+ 
+@@ -335,6 +427,7 @@ handle_map (struct wl_listener *listener, void *data)
+     return;
+ 
+   self->mapped = true;
++  s3_layer (self, "map", 0);
+ 
+   phoc_layer_surface_init_subsurfaces (self);
+   self->new_subsurface.notify = handle_new_subsurface;
+@@ -379,6 +472,7 @@ handle_unmap (struct wl_listener *listener, void *data)
+   PhocOutput *output = phoc_layer_surface_get_output (self);
+ 
+   self->mapped = false;
++  s3_layer (self, "unmap", 0);
+ 
+   wl_list_remove (&self->new_subsurface.link);
+   phoc_layer_surface_drop_child_surfaces (self);
+@@ -399,6 +493,7 @@ handle_destroy (struct wl_listener *listener, void *data)
+ {
+   PhocLayerSurface *self = wl_container_of (listener, self, destroy);
+ 
++  s3_layer (self, "destroy", 0);
+   /* Emit this before dropping the last ref so reference holders can react
+    * while the object is still alive. */
+   g_signal_emit (self, signals[SIGNAL_DESTROY], 0);
+@@ -412,6 +507,7 @@ handle_output_destroy (struct wl_listener *listener, void *data)
+   PhocLayerSurface *self = wl_container_of (listener, self, output_destroy);
+ 
+   self->layer_surface->output = NULL;
++  s3_layer (self, "detach", 0);
+   wl_list_remove (&self->output_destroy.link);
+   wlr_layer_surface_v1_destroy (self->layer_surface);
+ }
+@@ -484,6 +580,7 @@ phoc_layer_surface_constructed (GObject *object)
+ 
+   /* Add to the list of layer surfaces on the output */
+   output = PHOC_OUTPUT (self->layer_surface->output->data);
++  s3_create (self, output);
+   wl_list_insert (&output->layer_surfaces, &self->link);
+ }
+ 
+@@ -739,7 +836,7 @@ phoc_layer_surface_send_configure (PhocLayerSurface *self)
+ 
+   /* We're not part of a transaction yet but need to */
+   if (!self->pending_serial)
+-    phoc_layout_transaction_add_layer_dirty (phoc_layout_transaction_get_default ());
++    phoc_layout_transaction_add_layer_dirty (phoc_layout_transaction_get_default (), self->s3_id);
+ 
+   pending_serial = wlr_layer_surface_v1_configure (self->layer_surface,
+                                                    self->geo.width,
+@@ -748,6 +845,7 @@ phoc_layer_surface_send_configure (PhocLayerSurface *self)
+            self,
+            self->pending_serial,
+            pending_serial);
++  s3_layer (self, "send", pending_serial);
+   self->pending_serial = pending_serial;
+ }
+ 
+diff --git a/src/layer-surface.h b/src/layer-surface.h
+index 1cb2c48..ae4716b 100644
+--- a/src/layer-surface.h
++++ b/src/layer-surface.h
+@@ -43,6 +43,8 @@ struct _PhocLayerSurface {
+   GSList            *child_surfaces;
+   /* Last not yet ACKed serial */
+   uint32_t           pending_serial;
++  guint              s3_id;
++  guint              s3_output;
+ };
+ 
+ PhocLayerSurface *phoc_layer_surface_new (struct wlr_layer_surface_v1 *layer_surface);
+diff --git a/src/layout-transaction.c b/src/layout-transaction.c
+index 2beea27..81d0465 100644
+--- a/src/layout-transaction.c
++++ b/src/layout-transaction.c
+@@ -11,6 +11,24 @@
+ #include "phoc-config.h"
+ 
+ #include "layout-transaction.h"
++#include "s3-trace.h"
++
++#include <stdarg.h>
++#include <stdio.h>
++
++/* Single compositor thread; one stream per process. Never log client text. */
++void
++phoc_s3_trace (const char *format, ...)
++{
++  static guint seq;
++  g_autofree char *body = NULL;
++  va_list args;
++
++  va_start (args, format);
++  body = g_strdup_vprintf (format, args);
++  va_end (args);
++  fprintf (stderr, "S3TRACE %u %" G_GINT64_FORMAT " %s\n", ++seq, g_get_monotonic_time (), body);
++}
+ 
+ /**
+  * PhocLayoutTransaction:
+@@ -34,10 +52,19 @@ struct _PhocLayoutTransaction {
+   gint64                starttime;
+   guint                 pending_layer_configures;
+   guint                 layer_timer_id;
++  guint                 s3_tx;
+ };
+ G_DEFINE_TYPE (PhocLayoutTransaction, phoc_layout_transaction, G_TYPE_OBJECT)
+ 
+ 
++static void
++trace_tx (PhocLayoutTransaction *self, const char *op, guint layer, guint before)
++{
++  phoc_s3_trace ("%s %u %u %u %u %u", op, self->s3_tx, layer, before,
++                 self->pending_layer_configures, self->layer_timer_id);
++}
++
++
+ static void
+ apply_transaction (PhocLayoutTransaction *self)
+ {
+@@ -52,7 +79,9 @@ abort_transaction (PhocLayoutTransaction *self)
+ 
+   apply_transaction (self);
+ 
++  guint before = self->pending_layer_configures;
+   self->pending_layer_configures = 0;
++  trace_tx (self, "abort", 0, before);
+   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_ACTIVE]);
+ }
+ 
+@@ -62,6 +91,7 @@ on_timeout_expired (gpointer user_data)
+ {
+   PhocLayoutTransaction *self = PHOC_LAYOUT_TRANSACTION (user_data);
+ 
++  trace_tx (self, "timeout", 0, self->pending_layer_configures);
+   self->layer_timer_id = 0;
+   g_warning ("Timeout (%dms) expired with %u configures pending",
+              TIMEOUT_LAYER_MS, self->pending_layer_configures);
+@@ -93,6 +123,8 @@ phoc_layout_transaction_dispose (GObject *object)
+ {
+   PhocLayoutTransaction *self = PHOC_LAYOUT_TRANSACTION (object);
+ 
++  if (self->layer_timer_id)
++    trace_tx (self, "dispose", 0, self->pending_layer_configures);
+   g_clear_handle_id (&self->layer_timer_id, g_source_remove);
+ 
+   G_OBJECT_CLASS (phoc_layout_transaction_parent_class)->dispose (object);
+@@ -165,17 +197,23 @@ phoc_layout_transaction_is_active (PhocLayoutTransaction *self)
+ /**
+  * phoc_layout_transaction_add_layer_dirty:
+  * @self: The transaction
++ * @layer_id: trace instance of the calling layer
+  *
+  * Invoked by layer surfaces when they want to become part of
+  * a layout transaction. If the number of outstanding configures isn't
+  * 0 we consider the transaction dirty (in progress).
+  */
+ void
+-phoc_layout_transaction_add_layer_dirty (PhocLayoutTransaction *self)
++phoc_layout_transaction_add_layer_dirty (PhocLayoutTransaction *self, guint layer_id)
+ {
+   g_assert (PHOC_IS_LAYOUT_TRANSACTION (self));
+ 
++  static guint next_tx;
++  guint before = self->pending_layer_configures;
++  if (!before)
++    self->s3_tx = ++next_tx;
+   self->pending_layer_configures++;
++  trace_tx (self, "add", layer_id, before);
+   if (self->pending_layer_configures > 1) {
+     g_debug ("Layout transaction, adding %dth pending configure", self->pending_layer_configures);
+     return;
+@@ -185,6 +223,7 @@ phoc_layout_transaction_add_layer_dirty (PhocLayoutTransaction *self)
+   g_debug ("Starting new layout transaction");
+   self->starttime = g_get_monotonic_time ();
+   self->layer_timer_id = g_timeout_add_once (TIMEOUT_LAYER_MS, on_timeout_expired, self);
++  trace_tx (self, "arm", 0, self->pending_layer_configures);
+   g_source_set_name_by_id (self->layer_timer_id, "[phoc] layout transaction timer");
+   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_ACTIVE]);
+ }
+@@ -192,21 +231,26 @@ phoc_layout_transaction_add_layer_dirty (PhocLayoutTransaction *self)
+ /**
+  * phoc_layout_transaction_notify_layer_configured:
+  * @self: The transaction
++ * @layer_id: trace instance of the calling layer
+  *
+  * Invoked by layer surfaces when they handle a commit and
+  * they were part of a transaction. If the number of outstanding
+  * configures drops to 0 we apply the transaction.
+  */
+ void
+-phoc_layout_transaction_notify_layer_configured (PhocLayoutTransaction *self)
++phoc_layout_transaction_notify_layer_configured (PhocLayoutTransaction *self, guint layer_id)
+ {
+   gint64 now;
+ 
+   g_assert (PHOC_IS_LAYOUT_TRANSACTION (self));
+ 
++  guint before = self->pending_layer_configures;
++  if (!before)
++    trace_tx (self, "refused", layer_id, before);
+   g_return_if_fail (self->pending_layer_configures > 0);
+ 
+   self->pending_layer_configures--;
++  trace_tx (self, "notify", layer_id, before);
+   if (self->pending_layer_configures) {
+     g_debug ("Layout transaction has %u configures pending", self->pending_layer_configures);
+     return;
+@@ -216,6 +260,7 @@ phoc_layout_transaction_notify_layer_configured (PhocLayoutTransaction *self)
+   now = g_get_monotonic_time ();
+   g_debug ("Layout transaction finished after %" G_GINT64_FORMAT "ms",
+            (now - self->starttime) / 1000);
++  trace_tx (self, "cancel", 0, self->pending_layer_configures);
+   g_clear_handle_id (&self->layer_timer_id, g_source_remove);
+   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_ACTIVE]);
+ 
+diff --git a/src/layout-transaction.h b/src/layout-transaction.h
+index ba63942..0369e7d 100644
+--- a/src/layout-transaction.h
++++ b/src/layout-transaction.h
+@@ -18,7 +18,7 @@ G_DECLARE_FINAL_TYPE (PhocLayoutTransaction, phoc_layout_transaction, PHOC, LAYO
+ PhocLayoutTransaction *
+                   phoc_layout_transaction_get_default (void);
+ gboolean          phoc_layout_transaction_is_active (PhocLayoutTransaction *self);
+-void              phoc_layout_transaction_notify_layer_configured (PhocLayoutTransaction *self);
+-void              phoc_layout_transaction_add_layer_dirty (PhocLayoutTransaction *self);
++void              phoc_layout_transaction_notify_layer_configured (PhocLayoutTransaction *self, guint layer_id);
++void              phoc_layout_transaction_add_layer_dirty (PhocLayoutTransaction *self, guint layer_id);
+ 
+ G_END_DECLS
+diff --git a/src/s3-trace.h b/src/s3-trace.h
+new file mode 100644
+index 0000000..3f143d8
+--- /dev/null
++++ b/src/s3-trace.h
+@@ -0,0 +1,9 @@
++/* SPDX-License-Identifier: GPL-3.0-or-later */
++#pragma once
++
++#include <glib.h>
++#include <wayland-server-core.h>
++
++void phoc_s3_trace (const char *format, ...) G_GNUC_PRINTF (1, 2);
++void phoc_s3_request (void *data, enum wl_protocol_logger_type direction,
++                      const struct wl_protocol_logger_message *msg);
+diff --git a/src/server.c b/src/server.c
+index 32319f8..8ce65fa 100644
+--- a/src/server.c
++++ b/src/server.c
+@@ -15,6 +15,7 @@
+ #include "render-private.h"
+ #include "seat.h"
+ #include "server-private.h"
++#include "s3-trace.h"
+ #include "surface.h"
+ #include "toplevel-identifier.h"
+ #include "utils.h"
+@@ -87,6 +88,7 @@ typedef struct _PhocServer {
+   struct rlimit                                 saved_nofile_rlimit;
+ 
+   struct wl_display                            *wl_display;
++  struct wl_protocol_logger                    *s3_logger;
+   guint                                         wl_source;
+ 
+   struct wlr_compositor                        *compositor;
+@@ -457,6 +459,9 @@ phoc_server_initable_init (GInitable    *initable,
+                  "Could not create wayland display");
+     return FALSE;
+   }
++  self->s3_logger = wl_display_add_protocol_logger (self->wl_display, phoc_s3_request, NULL);
++  if (self->s3_logger)
++    phoc_s3_trace ("begin");
+   wl_display_set_global_filter (self->wl_display, phoc_server_filter_globals, self);
+   wl_display_set_default_max_buffer_size (self->wl_display, 1024 * 1024);
+ 
+@@ -601,6 +606,7 @@ phoc_server_finalize (GObject *object)
+ 
+   g_clear_pointer (&self->config, phoc_config_destroy);
+ 
++  g_clear_pointer (&self->s3_logger, wl_protocol_logger_destroy);
+   wl_display_terminate (self->wl_display);
+   g_clear_pointer (&self->wl_display, wl_display_destroy);
+ 
