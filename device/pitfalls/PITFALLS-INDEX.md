@@ -789,7 +789,7 @@
 | 756 | **#976** 不同 LUN 跨启动可同为 259:0；父链和存储标识要独立核对，同位同标识的完整副本仍不可辨 | [976](../../forensic/pitfalls/sessions/976-lun-parent.md) |
 | 757 | **#977** 页 0x83 存在不等于有 LU 标识；端口变可带动整页变，UFS 序列显示串另发主动查询 | [977](../../forensic/pitfalls/sessions/977-vpd-lu.md) |
 | 758 | **#978** Bash 命令替换丢尾换行和 NUL，坏操作者回执可被误收；原始文件逐字节比对，非零状态优先 | [978](../../kernel/display/pitfalls/sessions/978-d02-operator-bytes.md) |
-| 759 | **#979** 裸 device 探针命中另一台设备；按 y700 绑定并另核板锁、租约、桥锁和身份 | [979](sessions/979-taskboard-device.md) |
+| 759 | **#979** 裸 device 探针命中另一台设备；按 y700 绑定并另核租约、桥锁和身份 | [979](sessions/979-taskboard-device.md) |
 | 760 | **#980** 先验能否决路线的实机前提：B17 要求 LU NAA，B18 生产根仅 EUI，停止原方案，不能用 QEMU 补票 | [980](../../forensic/pitfalls/sessions/980-b17-device-first.md) |
 | 761 | **#981** ATL 按钮重入，二次回调不等于关窗；GTK4 退出顶层登记不等于释放，清场异常不得盖过回执缺行 | [981](../../atl/pitfalls/sessions/981-dismiss-callback.md) |
 | 762 | **#982** D00 复核 Q01 不能只看矩阵摘要；逐臂核串口日志与文件身份 | [982](../../kernel/build/pitfalls/sessions/982-d00-q01-log.md) |
@@ -797,5 +797,5 @@
 | 764 | **#984** 预约未到不等于锁忙；按最近开窗和既有退让截止唤醒，避免空闲错过短窗 | [984](sessions/984-hw-scheduler-wakeup.md) |
 | 765 | **#985** 模拟队列中断建表后仍报空；整库初始化同一事务，缺事件表或控制行数异常拒读 | [985](sessions/985-hw-scheduler-init.md) |
 | 766 | **#986** D00 写操作返回 0 也要先验回执原始字节，再清 pending；否则可能误删上传或放行重启 | [986](../../kernel/build/pitfalls/sessions/986-d00-guard-receipt.md) |
-| 767 | **#987** 派前别只看待测标记；独立执行卡预留即占单窗，写者冻结待复核也占窗 | [987](sessions/987-hw-window-conflict.md) |
+| 767 | **#987** 旧单窗检查曾漏算独立执行卡与冻结写者；派前单窗限制已撤销 | [987](sessions/987-hw-window-conflict.md) |
 | 768 | **#988** 模拟锁改名后仍忙；新文件可锁不证明原件释放，三锁各留独立观察端核身份与退场 | [988](sessions/988-hw-scheduler-lock-object.md) |

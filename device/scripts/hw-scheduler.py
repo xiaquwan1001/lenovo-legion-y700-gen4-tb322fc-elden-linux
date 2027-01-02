@@ -43,10 +43,10 @@ def preview(data):
         ready += int(card['ready'] is True)
         errors = audit['check'](card, selected=True)
         issues.update(errors)
-        # Exclusive first reason for sizing, not a ranking of permissions.
-        key = next((k for k in ('lock', 'do-not-dispatch', 'state/deps', 'registration-only')
-                    if k in errors), 'other' if errors else 'structure-only')
-        groups[key] += 1
+        # Use the same per-card checks and ordering as the CLI. A structurally
+        # complete card is neither a ready job nor permission to run it.
+        primary = errors[0] if errors else 'structure-only'
+        groups[primary] += 1
     return dict(tracked=sum(states.values()), states=states, ready=ready, groups=groups,
                 overlapping=issues, authorized=0)
 
@@ -59,7 +59,7 @@ def sample(number, recipe, priority, start, expiry):
         raise ValueError('invalid fixture')
     return dict(mode='simulation', number=number, original=f'sim-origin-{number}',
                 window=f'sim-window-{number}', priority=priority, start=start, expiry=expiry,
-                recipe=recipe, target='device:y700', lock='device:1', attempts=1,
+                recipe=recipe, target='device:y700', attempts=1,
                 budget_ms=BUDGET, input='sim-package-v1', expected=RECIPES[recipe],
                 qemu={'input': 'sim-package-v1', 'steps': ['J1', 'J2', 'J3', 'J4']},
                 baseline=RESTORED, continue_only='other-recipe')

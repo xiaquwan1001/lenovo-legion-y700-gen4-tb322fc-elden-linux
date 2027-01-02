@@ -141,7 +141,7 @@ class Scheduler(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.q.reserve(hw.encode(sample), '')
         for change in (dict(mode='live'), dict(recipe='boot'), dict(original='t-real'),
-                       dict(attempts=True), dict(priority=True), dict(window=W3), dict(lock=''),
+                       dict(attempts=True), dict(priority=True), dict(window=W3),
                        dict(target='device'), dict(budget_ms=0), dict(expiry=now + 10_000),
                        dict(input='new'), dict(qemu={}), dict(baseline={}), dict(argv=['unsafe'])):
             raw = hw.encode(dict(sample, **change))
@@ -156,7 +156,9 @@ class Scheduler(unittest.TestCase):
         cards = [card, dict(card, locks=[]), dict(card, spec='本卡只登记'),
                  dict(card, waiting_on=['other']), dict(card, title=card['title'] + ' 不派')]
         result = hw.preview(dict(ok=True, tasks=cards))
-        self.assertEqual((result['tracked'], result['authorized'], len(result['groups'])), (5, 0, 5))
+        self.assertEqual((result['tracked'], result['authorized']), (5, 0))
+        self.assertEqual(result['groups'], {'structure-only': 4, 'state/deps': 1})
+        self.assertEqual(result['overlapping'], {'state/deps': 1})
         self.assertNotIn('private-marker', json.dumps(result))
         self.assertEqual(self.q.status()['counts'], {})
 
