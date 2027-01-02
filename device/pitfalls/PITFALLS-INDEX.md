@@ -791,5 +791,5 @@
 | 758 | **#978** Bash 命令替换丢尾换行和 NUL，坏操作者回执可被误收；原始文件逐字节比对，非零状态优先 | [978](../../kernel/display/pitfalls/sessions/978-d02-operator-bytes.md) |
 | 759 | **#979** 裸 device 探针命中另一台设备；按 y700 绑定并另核板锁、租约、桥锁和身份 | [979](sessions/979-taskboard-device.md) |
 | 760 | **#980** 先验能否决路线的实机前提：B17 要求 LU NAA，B18 生产根仅 EUI，停止原方案，不能用 QEMU 补票 | [980](../../forensic/pitfalls/sessions/980-b17-device-first.md) |
-| 761 | **#981** ATL 首次应答掩盖重复关闭；同实例分别计数，两个按钮各触发 1 次 onClick、2 次 onDismiss | [981](../../atl/pitfalls/sessions/981-dismiss-callback.md) |
+| 761 | **#981** ATL 首次应答掩盖重复关闭；arm64 两按钮各重入一次，两请求各派发一次，不能以恢复码代签 | [981](../../atl/pitfalls/sessions/981-dismiss-callback.md) |
 | 762 | **#982** D00 复核 Q01 不能只看矩阵摘要；逐臂核串口日志与文件身份 | [982](../../kernel/build/pitfalls/sessions/982-d00-q01-log.md) |

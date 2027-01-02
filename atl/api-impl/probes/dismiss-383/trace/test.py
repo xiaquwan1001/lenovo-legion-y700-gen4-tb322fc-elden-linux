@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Regression tests. Only host-x86.txt and the original events.txt are observations."""
+"""Regression tests using archived x86 and arm64 receipts plus synthetic controls."""
+from hashlib import sha256
 from pathlib import Path
 import runpy
 import subprocess
@@ -9,7 +10,9 @@ import unittest
 
 HERE = Path(__file__).resolve().parent
 ART = HERE.parents[3] / 'reports/artifacts'
-HOST = (ART / 'atl-dialog-dismiss-trace-20270102/host-x86.txt').read_bytes()
+TRACE = ART / 'atl-dialog-dismiss-trace-20270102'
+HOST = (TRACE / 'host-x86.txt').read_bytes()
+ARM = (TRACE / 'arm64.txt').read_bytes()
 OLD = (ART / 'atl-dialog-dismiss-device-20270102/events.txt').read_bytes()
 CHECK = HERE / 'check.py'
 check = runpy.run_path(str(CHECK))['check']
@@ -69,6 +72,16 @@ class Traces(unittest.TestCase):
         self.assertEqual(check(HOST), [('OK', 2, 2, '1->2'), ('Cancel', 2, 2, '1->2'),
                                        ('hide', 1, 1, '0->1')])
 
+    def test_arm64_window(self):
+        # A successful collection and restore are not a successful callback count.
+        ledger = (TRACE / 'arm64-window.txt').read_text().splitlines()
+        self.assertIn(f'arm64.txt sha256={sha256(ARM).hexdigest()} bytes={len(ARM)} lines=55', ledger)
+        self.assertIn('window_rc=0', ledger)
+        self.assertIn('check.py rc=10', ledger)
+        self.assertEqual(ARM, HOST.replace(b'diagnostics=14', b'diagnostics=9'))
+        self.cli(ARM, 10)
+        self.assertEqual(check(ARM), check(HOST))
+
     def test_same_counts_different_paths(self):
         self.cli(synthetic('single'), 0)
         for mode in ('direct-repeat', 'dispatch-repeat', 'callback-repeat'):
@@ -78,17 +91,18 @@ class Traces(unittest.TestCase):
                 self.assertEqual(check(data)[0][2:], (2, mode))
 
     def test_omissions_and_identity(self):
-        lines = HOST.splitlines(keepends=True)
-        for i, line in enumerate(lines):
-            with self.subTest(line=i + 1):
-                with self.assertRaises(ValueError):
-                    check(b''.join(lines[:i] + lines[i+1:]))
-                if line.startswith(b'T383 '):
+        for data, label in ((HOST, 'x86'), (ARM, 'arm64')):
+            lines = data.splitlines(keepends=True)
+            for i, line in enumerate(lines):
+                with self.subTest(receipt=label, line=i + 1):
                     with self.assertRaises(ValueError):
-                        check(HOST.replace(line, b'T383 9 ' + line.split(b' ', 2)[2]))
-                if b'same=true' in line:
-                    with self.assertRaises(ValueError):
-                        check(HOST.replace(line, line.replace(b'same=true', b'same=false')))
+                        check(b''.join(lines[:i] + lines[i+1:]))
+                    if line.startswith(b'T383 '):
+                        with self.assertRaises(ValueError):
+                            check(data.replace(line, b'T383 9 ' + line.split(b' ', 2)[2]))
+                    if b'same=true' in line:
+                        with self.assertRaises(ValueError):
+                            check(data.replace(line, line.replace(b'same=true', b'same=false')))
 
     def test_collect_after_end(self):
         # Stand in for the unrelated ATL output and its independent counters.
