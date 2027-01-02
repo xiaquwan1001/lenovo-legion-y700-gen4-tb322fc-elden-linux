@@ -10,6 +10,7 @@ from pathlib import Path as P
 import re
 import runpy
 import shutil
+import signal
 import subprocess as sp
 import sys
 import time
@@ -20,7 +21,8 @@ GUEST = HERE == P('/in/transport')
 D = SimpleNamespace(**runpy.run_path('/in/d00' if GUEST else str(HERE.with_name('test-daily-d00.py'))))
 check = D.check
 CLIENT = [P('device/scripts') / name for name in ('device-ctl', 'lib-device-lock.sh', 'lib-ssh.sh')]
-CASES = {'ok': 0, 'land-lost': 1, 'stage-lost': 255, 'stage-timeout': 124}
+DELAYED = ('stage-timeout', 'stage-term')
+CASES = {'stage-timeout': 124, 'stage-term': 143, 'stage-lost': 255, 'land-lost': 1, 'ok': 0}
 ATTEMPTS = P('/work/attempts')
 WIRE = P('/work/wire.jsonl')
 DELAY = P('/work/delayed')
@@ -125,9 +127,10 @@ def remote(case, cmd):
                 check(out == ('staged\n' if action == 'stage' else 'removed 22\n'), 'device receipt')
                 if case == 'stage-lost' and action == 'stage':
                     return '', 255, 'withheld ' + out.strip()
-                if case == 'stage-timeout' and action == 'stage':
+                if case in DELAYED and action == 'stage':
                     # Delay the reply, not the writer. Do not simulate a 124 exit.
-                    return '', None, 'delayed staged; no reply at deadline'
+                    return '', None, ('delayed staged; TERM before reply' if case == 'stage-term'
+                                      else 'delayed staged; no reply at deadline')
                 return out, 0, ''
         allowed.add('rm -f -- ' + ' '.join(paths) + f' && rmdir {root} && test ! -e {root}')
     check(cmd in allowed, 'not allowlisted: ' + cmd)
@@ -156,7 +159,9 @@ def adapter(tool, argv):
     with WIRE.open('a') as f:
         print(json.dumps([ctl, timer, out, code, observed]), file=f)
     if code is None:
-        D.put(DELAY, str(os.getpid()))
+        if case == 'stage-term':
+            signal.signal(signal.SIGTERM, signal.SIG_IGN)  # require escalation in this case only
+        D.put(DELAY.with_suffix('.new'), f'{os.getpid()} {time.monotonic()}').replace(DELAY)
         time.sleep(75)  # longer than Window.call (60), shorter than device-ctl ssh (90)
         sys.stdout.write('staged\n')
         return 0
@@ -164,33 +169,93 @@ def adapter(tool, argv):
     return code
 
 
-def busy(path):
-    # Only guest-local inodes; a status row is not proof of a live flock.
-    with path.open() as f:
-        try:
-            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
-            return True
-    return False
+def busy(f):
+    try:
+        fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        return True
+    return False  # retain both until the observer closes its own open descriptions
 
 
-def after_exit():
-    result = {'bridge_busy': busy(D.BRIDGE), 'pin_busy': any(busy(p) for p in D.BOARD.glob('*.lease'))}
-    if DELAY.exists():
-        child = P('/proc') / DELAY.read_text()
-        live = (child / 'fd/9').exists() and (child / 'fd/9').samefile(D.BRIDGE)
-        if live:
-            check(b'/in/transport\0ssh\0' in (child / 'cmdline').read_bytes(), 'wrong late child')
-            pid = int(child.name)
-            session = os.getsid(pid)
-            result.update(ssh_holds_fd9=True, separate_pgrp=os.getpgid(pid) != session,
-                          session_leader_gone=not (P('/proc') / str(session)).exists())
-    return result
+def processes():
+    return {int(p.name) for p in P('/proc').iterdir() if p.name.isdigit()}
 
 
-def verify(case, first, locks):
+def parent(pid):
+    status = P(f'/proc/{pid}/status').read_text()
+    return int(re.search(r'^PPid:\s+(\d+)$', status, re.M)[1])
+
+
+def observe_delay(entry, case, approval, pin, bridge):
+    # In the original controller, ssh is below timeout below Bash. Confirm both
+    # inherited files and target the *window*, not its group or the stuck client.
+    pid, start = DELAY.read_text().split()
+    ssh = int(pid)
+    timer = parent(ssh)
+    ctl = parent(timer)
+    held = parent(ctl)
+    fd = os.pidfd_open(held)
+    try:
+        scheduler = parent(held)
+        check(parent(scheduler) == entry.pid and parent(entry.pid) == os.getpid()
+              and str(scheduler) == json.loads(pin.read_text())['pid']
+              and P(f'/proc/{held}/cmdline').read_text().split('\0') == [*D.LAUNCH, '--held', 'D00', approval, '']
+              and P(f'/proc/{ctl}/exe').samefile('/bin/bash') and P(f'/proc/{timer}/exe').samefile('/usr/bin/timeout')
+              and b'/in/transport\0ssh\0' in P(f'/proc/{ssh}/cmdline').read_bytes(), 'wrong ancestry')
+        check(os.getsid(ssh) == ctl == os.getpgid(ctl) != os.getpgid(ssh), 'no separate transport group')
+        fds = P(f'/proc/{ssh}/fd')
+        check((fds / '9').samefile(bridge) and any(p.samefile(pin) for p in fds.iterdir()), 'wrong inherited files')
+        if case == 'stage-term':
+            signal.pidfd_send_signal(fd, signal.SIGTERM)
+        return float(start)
+    finally:
+        os.close(fd)
+
+
+def observe(approval, case):
+    # Independent of --held and scheduler status. The private PID namespace
+    # starts with just init and us. Count *all* extra tasks, including zombies,
+    # immediately after wait, before reading logs or tearing down the sandbox.
+    initial = processes()
+    check(initial == {1, os.getpid()} and os.getpid() != 1, 'not a fresh private PID namespace')
+    args, env = D.launch_args(approval, case)
+    out, err = P('/work/entry.out'), P('/work/entry.err')
+    with out.open('x') as stdout, err.open('x') as stderr:
+        deadline = time.monotonic() + 115
+        entry = sp.Popen(args, env=env, stdout=stdout, stderr=stderr, stdin=sp.DEVNULL)
+        ready = DELAY if case in DELAYED else WIRE
+        while not ready.exists():
+            check(entry.poll() is None and time.monotonic() < deadline, 'entry stopped before observation')
+            time.sleep(.01)
+        pin, = D.BOARD.glob('*.lease')
+        with pin.open() as p, D.BRIDGE.open() as b:
+            check(busy(p) and busy(b), 'original flock missing')
+            if case in DELAYED:
+                start = observe_delay(entry, case, approval, pin, D.BRIDGE)
+            code = entry.wait(timeout=deadline - time.monotonic())
+            extra = processes() - initial
+            locks = dict(extra_processes=len(extra), pin_busy=busy(p), bridge_busy=busy(b))
+            if case in DELAYED:
+                elapsed = time.monotonic() - start
+            check(os.path.samestat(D.BRIDGE.stat(), os.fstat(b.fileno())), 'bridge replaced')
+            if case == 'ok':  # scheduler unlinks on success; observer still has the original inode
+                check(os.fstat(p.fileno()).st_nlink == 0, 'unexpected successful pin')
+            else:
+                check(os.path.samestat(pin.stat(), os.fstat(p.fileno())), 'pin replaced')
+    observation = dict(busy_before=2, signal='TERM' if case == 'stage-term' else '-',
+                       original_pin_linked=case != 'ok', after_exit=locks)
+    if case in DELAYED:
+        observation.update(separate_pgrp=True, delay_to_check_s=round(elapsed, 3))
+    print('observer', case, json.dumps(observation), file=sys.stderr, flush=True)
+    check(not any(locks.values()), 'controller returned with live transport or lock')
+    if case in DELAYED:
+        check(elapsed < (70 if case == 'stage-timeout' else 10), 'late observation')
+    return (code, out.read_text(), err.read_text()), observation
+
+
+def verify(case, first, observation):
     rc = CASES[case]
-    ok, pending = not rc, case in ('stage-lost', 'stage-timeout')
+    ok, pending = not rc, case == 'stage-lost' or case in DELAYED
     check(first[:2] == (rc, f'D00 critical rc={rc} free={int(ok)}\n'), first)
     rows = [json.loads(line) for line in WIRE.read_text().splitlines()]
     check(ATTEMPTS.read_text().splitlines() == [r[1][4] for r in rows], 'missing or rejected transport call')
@@ -216,7 +281,8 @@ def verify(case, first, locks):
     check([p.name for p, _ in transfers] == names and [ts for _, ts in transfers] ==
           [['60', '15', '20', '15']] * len(receipts) + ([['60', '15', '20']] if case == 'land-lost' else []), 'put order')
     fault = {'ok': [], 'land-lost': [[255, 'dst 600; new absent']], 'stage-lost': [[255, 'withheld staged']],
-             'stage-timeout': [[None, 'delayed staged; no reply at deadline']]}
+             'stage-timeout': [[None, 'delayed staged; no reply at deadline']],
+             'stage-term': [[None, 'delayed staged; TERM before reply']]}
     check([r[3:] for r in rows if r[3] != 0] == fault[case], 'wrong fault')
     outputs = sorted(D.R.glob('*.out'))
     actual = [s for p in outputs for s in p.read_text().splitlines() if s.startswith('put: ')]
@@ -240,9 +306,9 @@ def verify(case, first, locks):
               and not (D.R / (key + '.out')).read_bytes(), 'first error')
         if pending:
             check(['cleanup-error', '65', 'no guard completion; retain private upload'] in events, 'no pending marker')
-            if case == 'stage-timeout':
+            if case in DELAYED:
                 start, end = [float(e[0]) for e in raw if e[2] == key and e[1] in ('start', 'end')]
-                check(60 <= end - start < 65, 'outer deadline')
+                check((60 <= end - start < 65) if case == 'stage-timeout' else (0 < end - start < 5), 'outer deadline')
                 diagnostic = f'stage wall={end-start:.3f}s'
         else:
             diagnostic, = [s for s in (D.R / (key + '.err')).read_text().splitlines() if '落位失败' in s]
@@ -272,7 +338,8 @@ def verify(case, first, locks):
     result = dict(case=case, calls=len(rows), who=len(reports), scp=len(transfers), receipts=len(receipts),
                   guard=actions, reboot=int(D.POSTED.exists()), errors=errors, exit=events[-1][1:], free=after['free'],
                   uploads=sorted(p.name for p in guard.iterdir()) if guard.exists() else [], installed=D.SENSOR.exists(),
-                  after_exit=locks, diagnostic=diagnostic)
+                  handoff=(D.R / 'handoff.json').exists(), baseline=(D.E / 'baseline.tsv').exists(),
+                  diagnostic=diagnostic, **observation)
     payload = json.dumps([result, rows, actual, reports[0]], ensure_ascii=False).replace(D.h(GUARD['seal']), '<SEAL_SHA>')
     for tag in ('probe', 'stage', 'remove'):
         p = P('/work') / tag
@@ -289,13 +356,12 @@ def guest(case):
     approval = D.fixture(case, CLIENT)
     for tool in ('ssh', 'scp'):
         D.put(P('/mock') / tool, f'#!/bin/sh\nexec python3 -IB /in/transport {tool} "$@"\n', True)
-    first = D.invoke(approval, case, harness_timeout=115)
-    locks = after_exit()
+    first, observation = observe(approval, case)
     if first[0] != CASES[case]:
         for path in [D.W / 'critical.err', D.R / 'events.tsv', *D.R.glob('*.err')]:
             if path.exists() and path.stat().st_size:
                 print(path.name, path.read_text()[-700:], file=sys.stderr)
-    verify(case, first, locks)
+    verify(case, first, observation)
 
 
 def host(cases):

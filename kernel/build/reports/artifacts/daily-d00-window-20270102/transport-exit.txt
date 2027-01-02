@@ -1,0 +1,24 @@
+# D00 / #983: private bwrap guests, no real device or client. SHA-256:
+16867eb2f5c676af59b6679bce9aa8649623d45a9a4cafd70d59a3a88844077d  kernel/build/scripts/launch-daily-d00.py
+e989afbbeff6ebbe6b61948da6965e172b7cca65a54c3ec7019cdd9c71624a50  kernel/build/scripts/test-daily-d00.py
+1141198019c7f0d8538b46b4c0db00f033a1790be108dbd8a7162ce47be1fcb3  kernel/build/scripts/test-daily-d00-transport.py
+22943f14cd22be3fa021f513b864eb2beba1efc0297ba6062513c69c43beb1d0  kernel/build/reports/artifacts/daily-d00-window-20270102/transport.txt
+ro f7a434f52f681a3a0e832b6607eaab6040adddad95e8e3e7a966ec229ddf1598 device/scripts/device-ctl
+ro cb5f43152c4eae50a8aafff4be384ae49b2026028c397caabd418eaf7d20c39c device/scripts/lib-device-lock.sh
+ro 98fdf5f7d7ddd7d2570bcb0d598dfc8a796050860ba52a123c3379b642788960 device/scripts/lib-ssh.sh
+# test-daily-d00-transport.py: summary lines from two invocations, both rc=0
+summary {"case": "stage-timeout", "calls": 63, "who": 4, "scp": 7, "receipts": 7, "guard": ["stage"], "reboot": 0, "errors": [["cleanup-error", "65", "no guard completion; retain private upload"], ["error", "124", "017-stage"]], "exit": ["124", "65", "-"], "free": 0, "uploads": ["condition", "ready", "seal", "sensor"], "installed": true, "handoff": false, "baseline": false, "diagnostic": "stage wall=60.011s", "busy_before": 2, "signal": "-", "original_pin_linked": true, "after_exit": {"extra_processes": 0, "pin_busy": false, "bridge_busy": false}, "separate_pgrp": true, "delay_to_check_s": 60.508}
+summary {"case": "stage-term", "calls": 63, "who": 4, "scp": 7, "receipts": 7, "guard": ["stage"], "reboot": 0, "errors": [["cleanup-error", "65", "no guard completion; retain private upload"], ["error", "143", "017-stage"]], "exit": ["143", "65", "-"], "free": 0, "uploads": ["condition", "ready", "seal", "sensor"], "installed": true, "handoff": false, "baseline": false, "diagnostic": "stage wall=0.625s", "busy_before": 2, "signal": "TERM", "original_pin_linked": true, "after_exit": {"extra_processes": 0, "pin_busy": false, "bridge_busy": false}, "separate_pgrp": true, "delay_to_check_s": 1.075}
+summary {"case": "stage-lost", "calls": 63, "who": 4, "scp": 7, "receipts": 7, "guard": ["stage"], "reboot": 0, "errors": [["cleanup-error", "65", "no guard completion; retain private upload"], ["error", "255", "017-stage"]], "exit": ["255", "65", "-"], "free": 0, "uploads": ["condition", "ready", "seal", "sensor"], "installed": true, "handoff": false, "baseline": false, "diagnostic": "", "busy_before": 2, "signal": "-", "original_pin_linked": true, "after_exit": {"extra_processes": 0, "pin_busy": false, "bridge_busy": false}}
+summary {"case": "land-lost", "calls": 67, "who": 5, "scp": 7, "receipts": 6, "guard": [], "reboot": 0, "errors": [["error", "1", "014-put"]], "exit": ["1", "0", "-"], "free": 0, "uploads": [], "installed": false, "handoff": false, "baseline": false, "diagnostic": "device-ctl: 落位失败（chmod/chown/mv）；/tmp/<stage>/condition.dctl-new 留在设备上待排查，/tmp/<stage>/condition 可能仍是旧内容", "busy_before": 2, "signal": "-", "original_pin_linked": true, "after_exit": {"extra_processes": 0, "pin_busy": false, "bridge_busy": false}}
+summary {"case": "ok", "calls": 147, "who": 14, "scp": 11, "receipts": 11, "guard": ["stage", "remove"], "reboot": 1, "errors": [], "exit": ["0", "0", "-"], "free": 1, "uploads": [], "installed": false, "handoff": false, "baseline": true, "diagnostic": "", "busy_before": 2, "signal": "-", "original_pin_linked": false, "after_exit": {"extra_processes": 0, "pin_busy": false, "bridge_busy": false}}
+# trace CASE CALLS PUT_RECEIPTS SHA256([expanded rows, ctl stdout, first who])
+trace stage-timeout 63 7 0f6f8d4a6b181bfa511c6354a3c251e085f149ce05c67ffb349c399803d0ec75
+trace stage-term 63 7 b17f064327e4d6505a375aeaa8fadb5c2adcedd2c7790794d77463b6132206ec
+trace stage-lost 63 7 d7de57f274e63b597df0338bd3e3954367b57e4ae980e30109cf50c63c228a36
+trace land-lost 67 6 a9c53ee00f84f0156007bf51df92c02d5edca2b572238d36a59aeb3c2f5563ae
+trace ok 147 11 8e7134cfaec2ed7467c5df7cd8a5ec300833cc68377048f954906156bb605849
+# test-daily-d00.py: matrix sorted without header; TRACE without prefix
+rc 0 rows 40 trace lines 80
+matrix 40 by name 67301f97ef847dd0570139cf1f4173401c7a13a958b3a12f68bf452fd15717a3
+argv 80 exact 971c72c82d6fad0ce79c8ba78c61a70ea655087538896f0d659c7630bcb8b714

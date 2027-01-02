@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """D00 production-only review candidate. No review generation or acceptance edits."""
 import csv
+import ctypes
 import datetime as dt
 import hashlib
 import json
@@ -32,6 +33,9 @@ BOOT = r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}'
 UTS = r'[0-9][a-zA-Z0-9._+-]{1,63}'
 BUDGET, RESERVE = 2700, 600
 SIGNALS = (signal.SIGINT, signal.SIGHUP, signal.SIGTERM)
+REAP_SECONDS = 1.0  # shared by TERM, escalation and wait; reserved inside the window
+PR_SET_CHILD_SUBREAPER = 36
+PEEK = os.WEXITED | os.WNOHANG | os.WNOWAIT
 
 
 class Stop(Exception):
@@ -295,38 +299,92 @@ def interrupt(sig, _):
     raise Stop('interrupted', 128 + sig)
 
 
-def timed(argv, env, fds, limit, out, err):
-    # Don't strand a probe if interrupted between fork and Popen returning.
+def no_children():
+    # None means a live child, not ECHILD. Never consume another waiter's status.
+    try:
+        os.waitid(os.P_ALL, 0, PEEK)
+    except ChildProcessError:
+        return True
+    return False
+
+
+def drain(proc, left):
+    # Only this call can have children. When a parent dies the kernel reparents
+    # its children here, even across process groups/sessions. Repeat until ECHILD:
+    # /proc/.../children is a discovery aid, not a complete or atomic snapshot.
+    end = boot_time() + REAP_SECONDS
+    sent = set()
+    while not no_children():
+        remaining = min(end - boot_time(), left())
+        if remaining <= 0:
+            return False
+        sig = signal.SIGTERM if remaining > REAP_SECONDS / 2 else signal.SIGKILL
+        for pid in map(int, Path('/proc/thread-self/children').read_text().split()):
+            fd = os.pidfd_open(pid)
+            try:
+                # Check parentage and signal the *same* process, never a numeric
+                # PID/PGID from a scan. Only the single-threaded window reaps.
+                if os.waitid(os.P_PIDFD, fd, PEEK) is not None:
+                    if pid == proc.pid and proc.returncode is None:
+                        proc.poll()
+                    else:
+                        os.waitid(os.P_PIDFD, fd, os.WEXITED | os.WNOHANG)
+                elif (pid, sig) not in sent:
+                    try:
+                        signal.pidfd_send_signal(fd, sig)
+                    except ProcessLookupError:
+                        pass  # still require a wait and ECHILD
+                    sent.add((pid, sig))
+            finally:
+                os.close(fd)
+        if not no_children():
+            time.sleep(min(.005, remaining))
+    return True
+
+
+def timed(argv, env, fds, limit, out, err, left, accept):
+    need(len(list(Path('/proc/self/task').iterdir())) == 1 and signal.getsignal(signal.SIGCHLD) == signal.SIG_DFL
+         and no_children(), 'not an exclusive child supervisor')
+    end = boot_time() + limit
     pending = []
     previous = {sig: signal.getsignal(sig) for sig in SIGNALS}
+    # No raising handler between spawn and the last wait. Leave the probe
+    # cleanup's own deferred-signal handlers alone.
     for sig in SIGNALS:
         if previous[sig] == interrupt:
             signal.signal(sig, lambda s, _: pending.append(s))
-    proc = None
+    code = 0
     try:
-        try:
-            proc = sp.Popen(argv, env=env, pass_fds=fds, stdin=sp.DEVNULL, stdout=out, stderr=err,
-                            start_new_session=True)
-        finally:
-            for sig, handler in previous.items():
-                signal.signal(sig, handler)
         if pending:
-            interrupt(pending[0], None)
-        code = proc.wait(timeout=limit)
-        return code if code >= 0 else 128 - code
-    except (Stop, sp.TimeoutExpired) as exc:
-        for sig in SIGNALS:
-            signal.signal(sig, signal.SIG_IGN)
-        if proc:
-            for sig in (signal.SIGTERM, signal.SIGKILL):
-                try:
-                    os.killpg(proc.pid, sig)
-                except ProcessLookupError:
+            return 128 + pending[0]
+        proc = sp.Popen(argv, env=env, pass_fds=fds, stdin=sp.DEVNULL, stdout=out, stderr=err,
+                        start_new_session=True)
+        try:
+            while not pending:
+                remaining = min(end - boot_time(), left() - REAP_SECONDS)
+                if remaining <= 0:
+                    code = 124
                     break
-                if sig == signal.SIGTERM:
-                    time.sleep(1)
-            proc.wait()
-        return rc(exc) if isinstance(exc, Stop) else 124
+                status = proc.poll()
+                if status is not None:
+                    code = status if status >= 0 else 128 - status
+                    break
+                time.sleep(min(.01, remaining))
+        finally:
+            if not no_children():
+                # An accepted leader status (also 1 for settle or 255 for
+                # return-id) must never mask an interrupt or a leftover worker.
+                if code in accept:
+                    code = 128 + pending[0] if pending else 65
+                try:
+                    if not drain(proc, left):
+                        raise Stop('transport exit unconfirmed', code)
+                except OSError as exc:
+                    raise Stop('transport wait failed', code) from exc
+    finally:
+        for sig, handler in previous.items():
+            signal.signal(sig, handler)
+    return 128 + pending[0] if pending and code in accept else code
 
 
 IDENTIFY = ('set -eu; uname -r; cat /proc/sys/kernel/random/boot_id; cat /proc/cmdline; '
@@ -347,6 +405,7 @@ class Window:
     def __init__(self, image, start, wall):
         self.fds, self.original = lease(300 if RECOVER else BUDGET)
         self.pending = False
+        self.quiet = True
         self.start, self.wall = start, wall
         self.budget = BUDGET if RECOVER else BUDGET - RESERVE
         self.handoff = None
@@ -374,22 +433,27 @@ class Window:
         return min(self.budget - elapsed, UNTIL - time.time())
 
     def check(self):
+        need(self.quiet, 'transport exit unconfirmed')
         verify()
         remaining = BUDGET - max(boot_time() - self.start, time.time() - self.wall)
         need(lease(remaining) == (self.fds, self.original), 'changed lock')
         need(self.left() > 0, 'budget expired')
 
     def call(self, tag, *argv, limit=60, accept=(0,)):
+        need(self.quiet, 'transport exit unconfirmed')
         need(os.getppid() == PARENT, 'lost scheduler')
         self.seq += 1
         key = f'{self.seq:03}-{tag}'
         out, err = [self.w / (key + ext) for ext in ('.out', '.err')]
         self.log('start', key)
         with out.open('xb') as stdout, err.open('xb') as stderr:
-            timeout = min(self.left(), limit)
+            timeout = min(self.left() - REAP_SECONDS, limit)
             if timeout <= 0:
                 raise Stop('budget expired', 124)
-            code = timed(argv, self.env, self.fds, timeout, stdout, stderr)
+            # Any unconfirmed exit bars cleanup calls and recovery tickets.
+            self.quiet = False
+            code = timed(argv, self.env, self.fds, timeout, stdout, stderr, self.left, accept)
+            self.quiet = True
         self.log('end', key, code, *(sha(f) if f.stat().st_size else digest('') for f in (out, err)))
         if code not in accept:
             raise Stop(key, code)
@@ -635,6 +699,10 @@ class Window:
         self.finish(state, True)
 
     def run(self):
+        # --held only: an exec'd, single-purpose process, never the scheduler.
+        need(hasattr(os, 'P_PIDFD') and hasattr(os, 'pidfd_open') and hasattr(signal, 'pidfd_send_signal')
+             and Path('/proc/thread-self/children').is_file()
+             and ctypes.CDLL(None).prctl(PR_SET_CHILD_SUBREAPER, 1, 0, 0, 0) == 0, 'cannot supervise descendants')
         for sig in SIGNALS:
             signal.signal(sig, interrupt)
         first = 0
@@ -655,7 +723,7 @@ class Window:
         return first or self.restore
 
     def record_exit(self, first):
-        stage = self.handoff if first and not self.restore and not RECOVER else None
+        stage = self.handoff if first and self.quiet and not self.restore and not RECOVER else None
         self.log('exit', first, self.restore, stage or '-')
         if stage:
             record = dict(approval=APPROVAL, lock=self.original, events=sha(self.events), first=first,

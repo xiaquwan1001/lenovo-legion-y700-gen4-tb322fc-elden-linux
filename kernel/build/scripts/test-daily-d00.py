@@ -389,7 +389,7 @@ CASES = ['normal', *EARLY, 'slot-a', 'first-error', 'signal-before', 'signal-aft
          'lost-remove', *RECOVER_CASES]
 
 
-def invoke(approval, case, ticket=None, *, harness_timeout=70):
+def launch_args(approval, case, ticket=None):
     args = [*LAUNCH, '--recover' if ticket else '--launch', 'D00', approval]
     if ticket:
         args.append(ticket)
@@ -398,7 +398,12 @@ def invoke(approval, case, ticket=None, *, harness_timeout=70):
     if case == 'offline-only':
         env['TARGET'] = 'not-fixture'
     trace(args)
-    result = sp.run(args, env=env, capture_output=True, text=True, timeout=harness_timeout)
+    return args, env
+
+
+def invoke(approval, case, ticket=None):
+    args, env = launch_args(approval, case, ticket)
+    result = sp.run(args, env=env, capture_output=True, text=True, timeout=70)
     return result.returncode, result.stdout, result.stderr
 
 
