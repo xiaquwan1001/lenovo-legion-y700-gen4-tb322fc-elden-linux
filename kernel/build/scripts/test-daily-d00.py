@@ -11,6 +11,7 @@ import shutil
 import signal
 import subprocess as sp
 import sys
+import sysconfig
 import tarfile
 import time
 
@@ -130,11 +131,8 @@ def scheduler(argv, case):
 
 def ctl(argv, case):
     trace(['device-ctl', *argv])
-    post = POSTED.exists()
-    recovery = os.environ['DEV_LEASE_MODE'] == 'recover'
-    bid = (OTHER if recovery and case == 'boot-drift' else POST if post else PRE)
-    slot = '_a' if case == 'slot-a' else '_b'
     if argv == ['who']:
+        slot = '_a' if case == 'slot-a' else '_b'
         print('  状态 : 在线（Linux）  内核=' + UTS + ' host=stub\n  active槽 : ' + slot)
         return 0
     if argv[0] == 'put':
@@ -143,10 +141,17 @@ def ctl(argv, case):
         shutil.copyfile(argv[1], argv[2])
         P(argv[2]).chmod(0o600)
         return 0
-    if argv == ['wait-ssh', '180'] and post:
+    if argv == ['wait-ssh', '180'] and POSTED.exists():
         return 0
     check(argv[0] == 'ssh' and len(argv) == 2, argv)
-    cmd = argv[1]
+    return remote(argv[1], case)
+
+
+def remote(cmd, case):
+    post = POSTED.exists()
+    recovery = os.environ['DEV_LEASE_MODE'] == 'recover'
+    bid = (OTHER if recovery and case == 'boot-drift' else POST if post else PRE)
+    slot = '_a' if case == 'slot-a' else '_b'
     if cmd.startswith('set -eu; uname -r;'):
         target = CMD.replace(SER, 'other') if case == 'wrong-device' and recovery else CMD
         grub = 'f' if case == 'hash-drift' and post else 'a'
@@ -222,9 +227,10 @@ def ctl(argv, case):
     return 0
 
 
-def doubles():
+def doubles(originals):
     for p in STUBS:
-        put(p, '#!/bin/sh\nexec python3 -IB /in/d00 ' + p.name + ' "$@"\n', True)
+        if p not in originals:
+            put(p, '#!/bin/sh\nexec python3 -IB /in/d00 ' + p.name + ' "$@"\n', True)
     put(P('/mock/lib/dev_lease.py'), P('/in/d00').read_text())
     # Keep the fake scheduler's argv[1:3] identical to the real wrapper's exec boundary.
     put(P('/mock/dev-lease'), '#!/bin/sh\nexec python3 /mock/lib/dev_lease.py "$@"\n', True)
@@ -284,9 +290,10 @@ def mock(tool, argv):
     return 0
 
 
-def fixture(case):
+def fixture(case, originals=()):
     for name in HOST_INPUTS + [S / ('d00-' + k + '.sh') for k in ('window', 'sensor', 'probe')]:
-        put(name, (P('/in') / name).read_text())
+        if name not in originals:
+            put(name, (P('/in') / name).read_text())
     for path in (START, UNIT):
         put(P('/') / path, (P('/in') / PKG / 'files' / path).read_text())
     for ref in re.findall(r'\]\(([^)#]+)(?:#[^)]*)?\)', PLAN.read_text()):
@@ -294,7 +301,7 @@ def fixture(case):
         check(dest.is_relative_to(P.cwd()), 'nonlocal plan reference')
         if not dest.exists():
             put(dest, 'link target')
-    doubles()
+    doubles(originals)
     E.mkdir(parents=True)
     window = put(O / 'H09/window.sh', (S / 'd00-window.sh').read_text())
     frame = put(W / 'frame.sh', (P('/in') / FRAME).read_text())
@@ -382,7 +389,7 @@ CASES = ['normal', *EARLY, 'slot-a', 'first-error', 'signal-before', 'signal-aft
          'lost-remove', *RECOVER_CASES]
 
 
-def invoke(approval, case, ticket=None):
+def invoke(approval, case, ticket=None, *, harness_timeout=70):
     args = [*LAUNCH, '--recover' if ticket else '--launch', 'D00', approval]
     if ticket:
         args.append(ticket)
@@ -391,7 +398,7 @@ def invoke(approval, case, ticket=None):
     if case == 'offline-only':
         env['TARGET'] = 'not-fixture'
     trace(args)
-    result = sp.run(args, env=env, capture_output=True, text=True, timeout=70)
+    result = sp.run(args, env=env, capture_output=True, text=True, timeout=harness_timeout)
     return result.returncode, result.stdout, result.stderr
 
 
@@ -503,22 +510,34 @@ def guest(case):
             print('TRACE', case, f, json.dumps((p / f).read_text()))
 
 
+def sandbox(root, *, binaries=(), originals=()):
+    cmd = ['/usr/bin/bwrap', '--unshare-all', '--uid', '0', '--gid', '0', '--die-with-parent', '--new-session',
+           '--clearenv', '--setenv', 'HOME', '/work/user', '--setenv', 'PATH', '/mock:/usr/bin',
+           '--setenv', 'LC_ALL', 'C.UTF-8', '--ro-bind', '/usr/lib64', '/usr/lib64',
+           '--symlink', 'usr/bin', '/bin', '--symlink', 'usr/lib', '/lib', '--symlink', 'usr/lib64', '/lib64',
+           '--proc', '/proc', '--dev', '/dev', '--tmpfs', '/tmp', '--dir', '/work/repo', '--dir', '/work/user',
+           '--chdir', '/work/repo', '--ro-bind', str(P(__file__).resolve()), '/in/d00']
+    # Do not expose /usr/lib/android-sdk/platform-tools or OpenSSH helpers.
+    for lib in (P('/usr/lib') / sysconfig.get_config_var('MULTIARCH'), P('/usr/lib') / P('/usr/bin/python3').resolve().name):
+        check(lib.is_dir(), str(lib))
+        cmd.extend(['--ro-bind', str(lib), str(lib)])
+    common = 'bash sh python3 mkdir rm rmdir grep install cmp sha256sum ls stat dirname tr mktemp cat'.split()
+    for name in [*common, *binaries]:
+        cmd.extend(['--ro-bind', '/usr/bin/'+name, '/usr/bin/'+name])
+    inputs = dict.fromkeys([*HOST_INPUTS, *originals])
+    for p in [*inputs, FRAME, PKG / 'files' / START, PKG / 'files' / UNIT,
+              *(S / ('d00-' + n + '.sh') for n in ('window', 'probe', 'sensor'))]:
+        check(p.resolve() == root / p and p.is_file(), str(p))
+        target = '/work/repo/' if p in originals else '/in/'
+        cmd.extend(['--ro-bind', str(root / p), target + str(p)])
+    return cmd
+
+
 def host(cases):
     root = P(__file__).resolve().parents[3]
     os.chdir(root)
     check(cases and all(c in CASES for c in cases), 'unknown case')
-    cmd = ['bwrap', '--unshare-all', '--uid', '0', '--gid', '0', '--die-with-parent', '--new-session',
-           '--clearenv', '--setenv', 'HOME', '/work/user', '--setenv', 'PATH', '/mock:/usr/bin',
-           '--setenv', 'LC_ALL', 'C.UTF-8', '--ro-bind', '/usr/lib', '/usr/lib', '--ro-bind', '/usr/lib64', '/usr/lib64',
-           '--symlink', 'usr/bin', '/bin', '--symlink', 'usr/lib', '/lib', '--symlink', 'usr/lib64', '/lib64',
-           '--proc', '/proc', '--dev', '/dev', '--tmpfs', '/tmp', '--dir', '/work/repo', '--dir', '/work/user',
-           '--chdir', '/work/repo', '--ro-bind', str(P(__file__).resolve()), '/in/d00']
-    for name in 'bash sh python3 mkdir rm rmdir grep install cmp sha256sum ls stat dirname tr mktemp cat'.split():
-        cmd.extend(['--ro-bind', '/usr/bin/'+name, '/usr/bin/'+name])
-    for p in [*HOST_INPUTS, FRAME, PKG / 'files' / START, PKG / 'files' / UNIT,
-              *(S / ('d00-' + n + '.sh') for n in ('window', 'probe', 'sensor'))]:
-        check(p.resolve() == root / p and p.is_file(), str(p))
-        cmd.extend(['--ro-bind', str(root / p), '/in/' + str(p)])
+    cmd = sandbox(root)
     print('case\tcritical\trecover\tordinary_reboot\tguard_argv\tresidue\tisolation\tbaseline', flush=True)
     for case in cases:
         code = sp.run(cmd + ['python3', '-IB', '/in/d00', 'guest', case], timeout=160).returncode
