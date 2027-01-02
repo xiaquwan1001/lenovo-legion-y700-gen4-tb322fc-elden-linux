@@ -8,7 +8,7 @@
 
 | 目标 | 链接 | 动作 | 回读结果 | 状态词 |
 |---|---|---|---|---|
-| `World/Phosh/phoc!838` | https://gitlab.gnome.org/World/Phosh/phoc/-/merge_requests/838 | `PUT` 标题去除 `Draft: ` 前缀 → `layout-transaction: Track transactions per output` | HTTP 200；`draft=false`，`state=opened`，`has_conflicts=false`，`head_sha=1f0e7515`，`pipeline=1174023/success`（非 `allow_failure` job 全绿；仅 `check-format` allow_failure 警告），`detailed_merge_status=need_rebase`（落后 `main` 1 笔 `0aea1d6d deco-test`） | 未解（等维护者评审；是否 server-side rebase 待定） |
+| `World/Phosh/phoc!838` | https://gitlab.gnome.org/World/Phosh/phoc/-/merge_requests/838 | `PUT` 标题去除 `Draft: ` → 获授权后 `PUT /rebase` 服务端 rebase 到 `main` `0aea1d6d` | `draft=false`，`state=opened`，`has_conflicts=false`，`head_sha=b964a1d3`（保留原 commit 信息与 trailers），新 `pipeline=1177721/success`（14/16 success，必填 job 全绿，仅 `check-format` allow_failure 警告 + `sanitizers:arm64` manual） | 未解（等维护者评审） |
 | `World/Phosh/phoc#438` | https://gitlab.gnome.org/World/Phosh/phoc/-/issues/438#note_2981682 | `POST` 回复 `kramer650` 与 `guidog` 2027-01-01 新评论 | HTTP 201；note `2981682`（`created_at=2027-01-02T02:22:44.069Z`）；回读 `body` 逐字符匹配 | 未解（等后续讨论；动画系列待 `!838` 落地与上机三臂对照后再提 MR） |
 
 ## 2. 触发背景（2027-01-01 新评论）
@@ -39,5 +39,5 @@ Assisted-by: pi coding agent (LLM)
 ## 4. 证据来源与未上机边界
 
 - SM8750 A/B 实测来源：[t136-latency-ab-r122-20261217.md](../../rotation/reports/t136-latency-ab-r122-20261217.md)（锁屏 + 65 Hz screencopy 探针，n=11/臂）。
-- 预算收敛补丁来源：[t136-anim-strategy-r122-20261217.md](../../rotation/reports/t136-anim-strategy-r122-20261217.md) 与 [0006 补丁](../../rotation/patches/phoc-anim-strategy-r122-20261217/0006-output-Keep-the-transition-within-the-shield-fade-budget.patch)（**未上机**：仅 chroot 构建验证，尚未与上游 150 ms 黑盾牌做真机三臂对照）。
-- `!838` 现态：仍为单 commit `1f0e7515`（per-output transaction），无冲突但 `detailed_merge_status=need_rebase`（落后 `main` 1 笔 `0aea1d6d`）；多输出与物理热插拔 HIL 仍 **未上机**。
+- 预算收敛补丁整理（2027-01-02 本地准备）：已将 `0001`–`0005`+`0006` 重基到当前 `main` `0aea1d6d` + `!838` (`b964a1d3`)，把 `0006` 并入 `0005`、修复多输出 `committed` 误清过渡、抽出 `phoc_output_transition_budget_ms()` 并新增 5 项 GLib 单元测试 `tests/test-output-transition.c`；补丁导出至 [phoc-anim-budget-20270102/](../../rotation/patches/phoc-anim-budget-20270102/README.md)。arm64 chroot 静态内嵌 wlroots 0.20.2 两件（基线黑盾牌 `bcf8fcfdf34f5839…` 与过渡预算件 `57e800705d066e11…`）均构建 PASS、`meson test` 4/4 PASS（`output-transition` 5/5），预置于 `device/out/phoc-438-ab-prep-20270102/`。真机三臂（四档）对照仍 **未上机**（已登记 taskboard 待测卡 `t-20270102-bbc6a5`）。
+- `!838` 现态：已服务端 rebase 到 `0aea1d6d`（新 head `b964a1d3`），`pipeline=1177721/success`，无冲突；多输出与物理热插拔 HIL 仍 **未上机**。
