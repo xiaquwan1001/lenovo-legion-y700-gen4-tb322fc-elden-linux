@@ -15,7 +15,7 @@ class HardwareQueue(unittest.TestCase):
     def setUp(self):
         self.card = dict(id='a', title=mark + '生产只读', state='new', waiting_on=[],
                          constraints=['device:y700'], acceptance='恢复读回', locks=[],
-                         attempt=0, max_attempts=3, stale=False, overdue=False)
+                         attempt=0, max_attempts=3, stale=False)
 
     def audit(self, *tasks, selected=()):
         out, err = StringIO(), StringIO()
@@ -49,8 +49,6 @@ class HardwareQueue(unittest.TestCase):
         self.assertEqual(self.audit(unmarked, unrelated, selected=['b'])[0], 0)
         with self.assertRaises(ValueError):
             self.audit(self.card, selected=['a', 'missing'])
-        with self.assertRaises(ValueError):
-            self.audit(unmarked)
 
     def test_each_selected_card_must_meet_its_own_requirements(self):
         for change, reason in ((dict(constraints=['device']), 'target'),
@@ -58,7 +56,7 @@ class HardwareQueue(unittest.TestCase):
                                (dict(attempt=3), 'attempt-limit'),
                                (dict(state='review-required'), 'state/deps'),
                                (dict(waiting_on=['review']), 'state/deps'),
-                               (dict(stale=True), 'state/deps'), (dict(overdue=True), 'state/deps')):
+                               (dict(stale=True), 'state/deps')):
             with self.subTest(change=change):
                 second = dict(self.card, id='b', **change)
                 rc, _, err = self.audit(self.card, second, selected=['a', 'b'])

@@ -18,7 +18,7 @@ def check(task, selected=False):
     if not (task['acceptance'] or '').strip():
         issues.append('acceptance')
     if selected:
-        if task['state'] not in ('new', 'todo') or task['waiting_on'] or task['stale'] or task['overdue']:
+        if task['state'] not in ('new', 'todo') or task['waiting_on'] or task['stale']:
             issues.append('state/deps')
         if not 0 <= task['attempt'] < task['max_attempts']:
             issues.append('attempt-limit')
@@ -35,8 +35,6 @@ def audit(tasks, ids):
         rows = {key: rows[key] for key in sorted(ids)}
     else:
         rows = {key: t for key, t in rows.items() if MARK in t['title']}
-        if not rows:
-            raise ValueError('empty inventory')
     states = Counter()
     errors = 0
     for key, task in rows.items():

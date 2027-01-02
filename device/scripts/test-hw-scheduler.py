@@ -152,7 +152,7 @@ class Scheduler(unittest.TestCase):
     def test_structural_preview_is_never_permission(self):
         card = dict(title='[需后续上机] 只读', state='new', waiting_on=[], ready=True,
                     constraints=['device:y700'], locks=[dict(resource='device', amount=1)],
-                    acceptance='private-marker', attempt=0, max_attempts=1, stale=False, overdue=False)
+                    acceptance='private-marker', attempt=0, max_attempts=1, stale=False)
         cards = [card, dict(card, locks=[]), dict(card, spec='本卡只登记'),
                  dict(card, waiting_on=['other']), dict(card, title=card['title'] + ' 不派')]
         result = hw.preview(dict(ok=True, tasks=cards))
