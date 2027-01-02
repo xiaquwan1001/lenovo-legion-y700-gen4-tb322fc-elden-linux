@@ -12,12 +12,12 @@
 
 1、2 可并行；释放一个名额后接 3。三单均为 `new`，单次、独立写锁、无设备动作。第一次检查就报告输入缺口，结束按报告、反例和恢复证据收验；不按退出码自动签字。**第一场候选相关窗口只做生产 D00**，须先审 H09 和恢复、核同批 B01/B02/Q01。若先有独立生产只读窗口，可合并核 PMS 版本/面板注册和已获准的 Droidloom 74 选中项；不启服务、不装包、不录音，不占用 D00 额度。
 
-## 队列口径（1 月 2 日 10:30，UTC+8）
+## 队列口径（1 月 2 日 10:40，UTC+8）
 
-- 本仓非终态 **65**：50 张上机登记、3 张离线准备、4 张历史草稿、8 张其它条件或边界记录。上机登记从早班 40 到 50：P8 原卡补标 1，漏项补登记 9；分为日用 10、USB/取证 12、其余原卡 18、下表 10。47 张 `new`、2 张 `blocked`、1 张 `todo` 等双依赖；29 张有设备锁，21 张旧草稿无锁。**可领取 0、在途 0。** 这不是 50 个待执行窗口。
+- 本仓非终态 **62**：51 张上机登记、3 张离线准备、8 张其它条件或边界记录。上机登记从早班 40 到 50：P8 原卡补标 1，漏项补登记 9；10:37 phoc #438 四档对照另加 1 张（`bbc6a5`）。48 张 `new`、2 张 `blocked`、1 张 `todo` 等双依赖；30 张有设备锁，21 张旧草稿无锁。**可领取 0、在途 0。** 这不是 51 个待执行窗口。终态旧卡按 `keep=10 / older-than=0` 轮回归档 214 张（只置 `archived_at`，原行和事件保留）；另有 3 张此前已归档。
 - [队列检查](../scripts/check-hw-queue.py)只读：`python3 -IB device/scripts/check-hw-queue.py` 盘点，末尾追加拟派卡号才检查选取资格。显式指定登记卡即拒绝，转执行须用无登记标记的单窗卡，核 `device:y700`、`device:1` 和单次预算；再查正文、`taskboard check`、派发预览及[设备准入](unattended-device-decision-20261231.md)。[裸探针会选错设备](../pitfalls/sessions/979-taskboard-device.md)，锁和探针均不是租约。每次只派一张，首错停，失联保全隔离不补发，核恢复读回及释放后再切窗。
 - 两份 12 月 26 日清单按正文去重 **64** 个编号：33 张 `done/pass`（仅原范围）、6 张取消、24 张草稿、1 个查无卡号。缺号 `t-20261226-d3a96f` 对应五条 E 门，草案与自测在 `6d7f60ab1f` 已退役，不重建。旧表见 `9ec0be0735`，已移除重复派单清单。取消不计通过：如 [0019 复验](../../kernel/dts/reports/dts-hardware-audit-20261222.md)有原件，[iio 单件](../../sensors-userspace/reports/iio-3.9-4elden-deploy-20261228.md)不能代签 [libssc 独立试验](../../sensors-userspace/reports/libssc-disable-device-20261228.md)或两件联合部署。
-- 四张历史草稿从计划剔除，原记录保留：`3b39a0` [p71 重叠复现](../../uefi/reports/pstore-mu-uefi-initrd-overlap-repro-20261231.md)、`7b3f9a` [iio 已报](../../sensors-userspace/reports/iio-421-integration-20261230.md)、`b5321d` [P10 清点 41 项](../../phosh/shell/reports/phosh-packages-device-20270101.md)、`383f8b` N5 设计。非创建者正常取消首张被拒，未强关。P10 的 29 个在机、9 个另有候选、3 个无 policy 不是补装指令；Stevia 无 divert/hold，覆盖风险未解。
+- 四张历史草稿按 01-02 用户清理要求强制取消，原行与事件保留：`3b39a0` [p71 重叠复现](../../uefi/reports/pstore-mu-uefi-initrd-overlap-repro-20261231.md)、`7b3f9a` [iio 已报](../../sensors-userspace/reports/iio-421-integration-20261230.md)、`b5321d` [P10 清点 41 项](../../phosh/shell/reports/phosh-packages-device-20270101.md)、`383f8b` N5 设计。P10 的 29 个在机、9 个另有候选、3 个无 policy 不是补装指令；Stevia 无 divert/hold，覆盖风险未解。
 - 其余 8 张：A4.F 专项门 `ad4e83`；[GTK 角色接口](../../upstream/versions/upstream-watch.tsv) `7ca443` 等接口变化或征测；[ATL 真 OpenXR](../../atl/reports/route-plan-20261220-atl.md#L152-L157) `164342` 只先评估空间，不能安装；原厂系统、布局与游戏专项 `47480d / 2d0aad / 117083 / d9b3d8 / 10a322` 不排入 Linux 测试，不解除停令、不改变引导。[开机向导](../../Android/archive/reports/zuxos-boot-scope-decision-20261231.md)不立项。
 
 ## 补齐的条件与现场项（10 张）
