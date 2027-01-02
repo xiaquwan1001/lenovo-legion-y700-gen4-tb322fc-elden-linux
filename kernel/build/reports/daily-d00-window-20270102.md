@@ -157,6 +157,12 @@ set -o pipefail
 python3 -IB kernel/build/scripts/test-d00-inflight.py | cmp - kernel/build/reports/artifacts/daily-d00-window-20270102/inflight.txt
 ```
 
+## 对端写者互斥预检
+
+**0 次 stage；原附件摘要 8/8，Git 逐件核对到 16/18。** 离线卡 `t-20270102-bc24b5` 仓根用 `python3 -IB -` 比对[旧附件首行](artifacts/daily-d00-window-20270102/inflight.txt#L1)后，另与 `e1f6959360` 比字节。[首错](artifacts/daily-d00-window-20270102/writer-fence-preflight.txt#L23)：一次性核对脚本把[绝对路径 TRANSPORT](../scripts/test-d00-inflight.py#L16-L18)直接传入 `git cat-file blob <提交>:<路径>`，Git 128、Python 1。第 17 件 transport 和第 18 件 inflight 未完成 Git 比对，不能判为源件缺失或漂移。按本卡停令未重试。未进入 bwrap，未生成互斥候选或测试，未改控制面。
+
+独立判据均**未证实**：[原 sensor](../scripts/d00-sensor.sh#L48-L62) 首次变更是建目录，锁须更早取得，并由写子进程继承。迟到写者尚未取锁时，即便另开本轮 seal 能独占、实装为空，也不能判退场；只落标记时须实测同一 inode 忙；写完后还须独立在锁内核身份、标记、上传和实装集合、权限、服务桩结果，拒收对象或轮次漂移。上节的父进程等待不是这三项证据。任何读数均不替代[原始回执](../pitfalls/sessions/986-d00-guard-receipt.md)，不给删除、补发、撤销或解隔离许可。新 D00 0/4，不派。
+
 ## 父审与缺项
 
 初版 `616b4c56eb` 的 36 例中抽跑 12 例，正常和独立恢复的 80 行调用与读回逐字一致。补入 [Q01 日志拒收](../scripts/launch-daily-d00.py#L168-L186) 后全跑 40 例，逐行核矩阵及上述 80 行，分片、抽样均不累加。只读对照 [旧 Q01](artifacts/daily-elden-20261231T090126Z/Q01/matrix.tsv) 10/10 日志是不同的普通文件且摘要一致；[旧 B02](artifacts/daily-elden-20261231T090126Z/B02/modules.txt) 1522/1522 个包内模块路径、清单与 vermagic 的 UTS 相符。未重跑 QEMU，未把历史件移作新批输入。

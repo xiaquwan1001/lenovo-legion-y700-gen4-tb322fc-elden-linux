@@ -1,0 +1,26 @@
+t-20270102-bc24b5 / preflight only / worktree HEAD cf72cb288a50
+Source: python3 -IB - (one-off, repository root); <repo> replaces the absolute root.
+First compare each working file SHA-256 to inflight.txt:1, then check the ordered inputs:
+    assert f.is_file() and f.resolve()==P.cwd()/f and f.read_bytes()==sp.check_output(['git','cat-file','blob',f'{ref}:{f}']),f
+    print(D.h(f),f)
+ref=e1f6959360; stdout before failure:
+fe365c082975225031633da08fd5b4ef4af4543b22f0f29b0e37c89da117799d kernel/build/scripts/launch-daily-d00.py
+4413938e3f44277df956bab0dbfe6641bcbe588e4a42a1346bc41ed93b6242d9 kernel/build/drafts/vk214-daily-acceptance.md
+fc44b4b85c1184398c660fb386d8e1246af541599fdcd21d4f9f6fff99251786 kernel/build/scripts/daily-acceptance.py
+444ad2c8ba18e1b9e560c0f8a74389f06aaecdffcae029147e2f4d37f6cac36d kernel/build/scripts/check-elden-daily-runtime.sh
+cb5f43152c4eae50a8aafff4be384ae49b2026028c397caabd418eaf7d20c39c device/scripts/lib-device-lock.sh
+f954f54d7fcc8f63f974c59fad3571dd30cc03d7d33e610528f7fd56abc45618 distro/packaging/elden-userland/extra/usr/local/sbin/elden-sensorspd-ready
+01601f8a1102d90bcb8e40826d052f18228a3e3443d3c62ea59fd10b21c41ab6 distro/packaging/elden-userland/extra/etc/systemd/system/elden-sensorspd.service.d/20-node-ready.conf
+f7a434f52f681a3a0e832b6607eaab6040adddad95e8e3e7a966ec229ddf1598 device/scripts/device-ctl
+98fdf5f7d7ddd7d2570bcb0d598dfc8a796050860ba52a123c3379b642788960 device/scripts/lib-ssh.sh
+4f5a2f71ded03de5337bb33ffdcad243e2e640a1dd0333a22fe5de0685da5ae8 kernel/build/reports/artifacts/daily-elden-20261231T080901Z/D00/diagnosis/frame.sh.txt
+f453885d8f4e5141839bc5efa3e898c3337be422126ac5b068f928ddf38d8860 distro/packaging/elden-userland/files/usr/local/sbin/elden-sensorspd-start
+9d7e4f6480e3fbd250345b51a18d2f9fd6602e2687aaf5d6f2c5fd88e9e84490 distro/packaging/elden-userland/files/etc/systemd/system/elden-sensorspd.service
+c447bb87a25e82d35725ba99d1039ef087674eadb248ccd83646ed01982cbc6a kernel/build/scripts/d00-window.sh
+874ca4d8d11240c9ca591aca2cd0fd5418bb7d6dd6c05bfa4ff29174e3c39d61 kernel/build/scripts/d00-probe.sh
+c1338f1f30a8e7efd6f74f25042b66e0132a112cdfd12faea274bd19c81a769d kernel/build/scripts/d00-sensor.sh
+8385e4d2a98347bbc614a8d681b60e359b6469646368e7a12e7881b454cac435 kernel/build/scripts/test-daily-d00.py
+stderr (excerpt):
+fatal: 路径 '<repo>/kernel/build/scripts/test-daily-d00-transport.py' 在磁盘上，但是不在 'e1f6959360' 中
+subprocess.CalledProcessError: Command '['git', 'cat-file', 'blob', 'e1f6959360:<repo>/kernel/build/scripts/test-daily-d00-transport.py']' returned non-zero exit status 128.
+Python rc=1; no retry, sandbox, writer or observer run.
