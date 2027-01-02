@@ -1,0 +1,121 @@
+1798860228.743516 elden phoc[1763977]: Adjusting output scale from 3.200000 to 3.200000
+1798860228.743526 elden phoc[1763977]: Head state (null) (null) (DSI-1): (0,0) (1904x3040@165.00), enabled: 1, scale: 3.200000, transform: 90, vrr: 0
+1798860228.743529 elden phoc[1763977]: Assigning configured mode to DSI-1
+1798860228.743531 elden phoc[1763977]: Adjusting output scale from 3.200000 to 3.200000
+1798860228.743554 elden phoc[1763977]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+1798860228.744444 elden phoc[1763977]: Starting new layout transaction
+1798860228.744470 elden phoc[1763977]: Layout transaction, adding 2th pending configure
+1798860228.744480 elden phoc[1763977]: Layout transaction, adding 3th pending configure
+1798860228.744483 elden phoc[1763977]: Layout transaction, adding 4th pending configure
+1798860228.744486 elden phoc[1763977]: Layout transaction, adding 5th pending configure
+1798860229.049017 elden phoc[1763977]: Layout transaction has 4 configures pending
+1798860229.072240 elden phoc[1763977]: Layout transaction has 3 configures pending
+1798860229.076684 elden phoc[1763977]: Layout transaction has 2 configures pending
+1798860229.079917 elden phoc[1763977]: Layout transaction has 1 configures pending
+1798860229.111076 elden phoc[1763977]: Layout transaction finished after 366ms
+1798860229.111097 elden phoc[1763977]: Would apply layout transaction
+1798860232.251929 elden phoc[1763977]: Adjusting output scale from 3.200000 to 3.200000
+1798860232.251941 elden phoc[1763977]: Head state (null) (null) (DSI-1): (0,0) (1904x3040@165.00), enabled: 1, scale: 3.200000, transform: 270, vrr: 0
+1798860232.251943 elden phoc[1763977]: Assigning configured mode to DSI-1
+1798860232.251945 elden phoc[1763977]: Adjusting output scale from 3.200000 to 3.200000
+1798860232.251977 elden phoc[1763977]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+1798860235.771717 elden phoc[1763977]: Adjusting output scale from 3.200000 to 3.200000
+1798860235.771725 elden phoc[1763977]: Head state (null) (null) (DSI-1): (0,0) (1904x3040@165.00), enabled: 1, scale: 3.200000, transform: normal, vrr: 0
+1798860235.771727 elden phoc[1763977]: Assigning configured mode to DSI-1
+1798860235.771729 elden phoc[1763977]: Adjusting output scale from 3.200000 to 3.200000
+1798860235.771750 elden phoc[1763977]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+1798860235.774827 elden phoc[1763977]: Starting new layout transaction
+1798860235.774846 elden phoc[1763977]: Layout transaction, adding 2th pending configure
+1798860235.774855 elden phoc[1763977]: Layout transaction, adding 3th pending configure
+1798860235.774858 elden phoc[1763977]: Layout transaction, adding 4th pending configure
+1798860235.774860 elden phoc[1763977]: Layout transaction, adding 5th pending configure
+1798860236.051071 elden phoc[1763977]: Layout transaction has 4 configures pending
+1798860236.082722 elden phoc[1763977]: Layout transaction has 3 configures pending
+1798860236.087678 elden phoc[1763977]: Layout transaction has 2 configures pending
+1798860236.091661 elden phoc[1763977]: Layout transaction has 1 configures pending
+1798860236.117160 elden phoc[1763977]: Layout transaction finished after 342ms
+1798860236.117183 elden phoc[1763977]: Would apply layout transaction
+1798860239.282808 elden phoc[1763977]: Adjusting output scale from 3.200000 to 3.200000
+1798860239.282819 elden phoc[1763977]: Head state (null) (null) (DSI-1): (0,0) (1904x3040@165.00), enabled: 1, scale: 3.200000, transform: 90, vrr: 0
+1798860239.282822 elden phoc[1763977]: Assigning configured mode to DSI-1
+1798860239.282825 elden phoc[1763977]: Adjusting output scale from 3.200000 to 3.200000
+1798860239.282850 elden phoc[1763977]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+1798860239.283901 elden phoc[1763977]: Starting new layout transaction
+1798860239.283924 elden phoc[1763977]: Layout transaction, adding 2th pending configure
+1798860239.283936 elden phoc[1763977]: Layout transaction, adding 3th pending configure
+1798860239.283940 elden phoc[1763977]: Layout transaction, adding 4th pending configure
+1798860239.283944 elden phoc[1763977]: Layout transaction, adding 5th pending configure
+1798860239.588541 elden phoc[1763977]: Layout transaction has 4 configures pending
+1798860239.611364 elden phoc[1763977]: Layout transaction has 3 configures pending
+1798860239.615391 elden phoc[1763977]: Layout transaction has 2 configures pending
+1798860239.618523 elden phoc[1763977]: Layout transaction has 1 configures pending
+1798860239.649956 elden phoc[1763977]: Layout transaction finished after 366ms
+1798860239.649977 elden phoc[1763977]: Would apply layout transaction
+1798860242.806643 elden phoc[1763977]: Adjusting output scale from 3.200000 to 3.200000
+1798860242.806652 elden phoc[1763977]: Head state (null) (null) (DSI-1): (0,0) (1904x3040@165.00), enabled: 1, scale: 3.200000, transform: normal, vrr: 0
+1798860242.806654 elden phoc[1763977]: Assigning configured mode to DSI-1
+1798860242.806657 elden phoc[1763977]: Adjusting output scale from 3.200000 to 3.200000
+1798860242.806678 elden phoc[1763977]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+1798860242.811223 elden phoc[1763977]: Starting new layout transaction
+1798860242.811244 elden phoc[1763977]: Layout transaction, adding 2th pending configure
+1798860242.811253 elden phoc[1763977]: Layout transaction, adding 3th pending configure
+1798860242.811256 elden phoc[1763977]: Layout transaction, adding 4th pending configure
+1798860242.811258 elden phoc[1763977]: Layout transaction, adding 5th pending configure
+1798860243.090747 elden phoc[1763977]: Layout transaction has 4 configures pending
+1798860243.125069 elden phoc[1763977]: Layout transaction has 3 configures pending
+1798860243.131070 elden phoc[1763977]: Layout transaction has 2 configures pending
+1798860243.136265 elden phoc[1763977]: Layout transaction has 1 configures pending
+1798860243.164272 elden phoc[1763977]: Layout transaction finished after 353ms
+1798860243.164300 elden phoc[1763977]: Would apply layout transaction
+1798860246.321989 elden phoc[1763977]: Adjusting output scale from 3.200000 to 3.200000
+1798860246.322003 elden phoc[1763977]: Head state (null) (null) (DSI-1): (0,0) (1904x3040@165.00), enabled: 1, scale: 3.200000, transform: 180, vrr: 0
+1798860246.322006 elden phoc[1763977]: Assigning configured mode to DSI-1
+1798860246.322009 elden phoc[1763977]: Adjusting output scale from 3.200000 to 3.200000
+1798860246.322035 elden phoc[1763977]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+1798860249.842294 elden phoc[1763977]: Adjusting output scale from 3.200000 to 3.200000
+1798860249.842302 elden phoc[1763977]: Head state (null) (null) (DSI-1): (0,0) (1904x3040@165.00), enabled: 1, scale: 3.200000, transform: normal, vrr: 0
+1798860249.842304 elden phoc[1763977]: Assigning configured mode to DSI-1
+1798860249.842305 elden phoc[1763977]: Adjusting output scale from 3.200000 to 3.200000
+1798860249.842325 elden phoc[1763977]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+1798860253.365795 elden phoc[1763977]: Adjusting output scale from 3.200000 to 3.200000
+1798860253.365802 elden phoc[1763977]: Head state (null) (null) (DSI-1): (0,0) (1904x3040@165.00), enabled: 1, scale: 3.200000, transform: 270, vrr: 0
+1798860253.365803 elden phoc[1763977]: Assigning configured mode to DSI-1
+1798860253.365804 elden phoc[1763977]: Adjusting output scale from 3.200000 to 3.200000
+1798860253.365822 elden phoc[1763977]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+1798860253.368839 elden phoc[1763977]: Starting new layout transaction
+1798860253.368854 elden phoc[1763977]: Layout transaction, adding 2th pending configure
+1798860253.368861 elden phoc[1763977]: Layout transaction, adding 3th pending configure
+1798860253.368863 elden phoc[1763977]: Layout transaction, adding 4th pending configure
+1798860253.368865 elden phoc[1763977]: Layout transaction, adding 5th pending configure
+1798860253.661814 elden phoc[1763977]: Layout transaction has 4 configures pending
+1798860253.680777 elden phoc[1763977]: Layout transaction has 3 configures pending
+1798860253.685897 elden phoc[1763977]: Layout transaction has 2 configures pending
+1798860253.688982 elden phoc[1763977]: Layout transaction has 1 configures pending
+1798860253.720415 elden phoc[1763977]: Layout transaction finished after 351ms
+1798860253.720438 elden phoc[1763977]: Would apply layout transaction
+1798860256.887134 elden phoc[1763977]: Adjusting output scale from 3.200000 to 3.200000
+1798860256.887142 elden phoc[1763977]: Head state (null) (null) (DSI-1): (0,0) (1904x3040@165.00), enabled: 1, scale: 3.200000, transform: 90, vrr: 0
+1798860256.887144 elden phoc[1763977]: Assigning configured mode to DSI-1
+1798860256.887145 elden phoc[1763977]: Adjusting output scale from 3.200000 to 3.200000
+1798860256.887164 elden phoc[1763977]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+1798860260.407002 elden phoc[1763977]: Adjusting output scale from 3.200000 to 3.200000
+1798860260.407012 elden phoc[1763977]: Head state (null) (null) (DSI-1): (0,0) (1904x3040@165.00), enabled: 1, scale: 3.200000, transform: 180, vrr: 0
+1798860260.407015 elden phoc[1763977]: Assigning configured mode to DSI-1
+1798860260.407017 elden phoc[1763977]: Adjusting output scale from 3.200000 to 3.200000
+1798860260.407040 elden phoc[1763977]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+1798860260.411329 elden phoc[1763977]: Starting new layout transaction
+1798860260.411353 elden phoc[1763977]: Layout transaction, adding 2th pending configure
+1798860260.411364 elden phoc[1763977]: Layout transaction, adding 3th pending configure
+1798860260.411367 elden phoc[1763977]: Layout transaction, adding 4th pending configure
+1798860260.411372 elden phoc[1763977]: Layout transaction, adding 5th pending configure
+1798860260.685282 elden phoc[1763977]: Layout transaction has 4 configures pending
+1798860260.718253 elden phoc[1763977]: Layout transaction has 3 configures pending
+1798860260.723210 elden phoc[1763977]: Layout transaction has 2 configures pending
+1798860260.727615 elden phoc[1763977]: Layout transaction has 1 configures pending
+1798860260.754243 elden phoc[1763977]: Layout transaction finished after 342ms
+1798860260.754270 elden phoc[1763977]: Would apply layout transaction
+1798860263.927879 elden phoc[1763977]: Adjusting output scale from 3.200000 to 3.200000
+1798860263.927887 elden phoc[1763977]: Head state (null) (null) (DSI-1): (0,0) (1904x3040@165.00), enabled: 1, scale: 3.200000, transform: normal, vrr: 0
+1798860263.927890 elden phoc[1763977]: Assigning configured mode to DSI-1
+1798860263.927892 elden phoc[1763977]: Adjusting output scale from 3.200000 to 3.200000
+1798860263.927913 elden phoc[1763977]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz

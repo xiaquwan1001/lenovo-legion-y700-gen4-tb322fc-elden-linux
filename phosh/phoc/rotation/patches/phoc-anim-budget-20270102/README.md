@@ -34,15 +34,21 @@
   - `phoc-transition-budget-arm64` (`57e800705d066e11…`)
   - `gschemas.compiled` (`8023a80f08aff5ac…`) + `mobi.phosh.phoc.gschema.xml` (`a6bc193cd7250a72…`)
 
-## 后续真机三臂（四档）对照设计（未上机，taskboard `t-20270102-bbc6a5`）
+## 真机三臂（四档）对照结果（2027-01-02 已完成，`t-20270102-bbc6a5`）
 
-仅需上面 2 个自包含 arm64 二进制 + schema，即可在同一次设备窗口完成四档对照（锁屏 + 解锁后终端/浏览器场景）：
+完整数据与日志见 [phoc-438-budget-ab-20270102.md](../../reports/phoc-438-budget-ab-20270102.md) 与 [phoc-438-ab-20270102-data/](../../reports/phoc-438-ab-20270102-data/)：
+
+- 四档（A/B/C1/C2）× 三场景（锁屏 + 解锁前台 `foot` + 解锁前台 `firefox`，各 11 次旋转）+ 5 组 `phoc-layer-stall`（`550/1200/never`）全部通过（260 次旋转 0 crash/assertion/GPU reset）：
+  - **黑帧**：A 录得 **779 帧纯黑**（`min mean=0.0`），B / C1 / C2 全部 **0 黑帧**。
+  - **竖↔横净增**：C1（150 ms）事务后尾段比 A 快 **18.3–65.9 ms**（Stevia 3 s 超时自动跳过快 **90.1 ms**）；C2（200 ms）在无封顶场景略慢（`firefox_fg +12.2 ms`）且锁屏 3/6 轮自然封顶到 150 ms。
+  - **预算路径**：`C2_stall550` 4/4 封顶 150 ms、`C1/C2_stall1200` 8/8 跳过、`C2_stallnever` 4/4 超时跳过 + `C1/C2_foot_fg` 6/6 真实 Stevia 超时跳过（均附 journal `g_debug` 读数）。
+- **默认值定稿**：推荐上游 MR 默认采用 **`150 ms`**（对齐上游 `PHOC_ANIM_DURATION_SHIELD_MS = 150`，保持 `≥400 ms` 封顶 150 ms 与 `≥1000 ms` 跳过逻辑以保护自定义大时长用户；待 `!838` 落地后提 MR 前将 `0005` schema 默认值与单测由 `200` 改为 `150` 并重跑 `meson test`）。
 
 | 档位 | 二进制 | `output-transition-duration` | 预期行为 |
 |---|---|---|---|
 | A（上游基线） | `phoc-baseline-shield-arm64` | N/A | 事务期黑盾牌 + 结束后 150 ms `lower_shield` 淡出（`T_txn + 150 ms`） |
 | B（纯冻结） | `phoc-transition-budget-arm64` | `0` | 事务期冻结上一帧 + 结束后 0 ms 直切新布局 |
-| C1（零增量淡出） | `phoc-transition-budget-arm64` | `150` | 事务期冻结 + 150 ms 交叉淡出（≥1000 ms 跳过） |
-| C2（默认预算淡出） | `phoc-transition-budget-arm64` | `200` | 事务期冻结 + <400 ms 用 200 ms、400–999 ms 封顶 150 ms、≥1000 ms 跳过 |
+| C1（零增量淡出，**定稿推荐**） | `phoc-transition-budget-arm64` | `150` | 事务期冻结 + 150 ms 交叉淡出（≥1000 ms 跳过） |
+| C2（原型预算淡出） | `phoc-transition-budget-arm64` | `200` | 事务期冻结 + <400 ms 用 200 ms、400–999 ms 封顶 150 ms、≥1000 ms 跳过 |
 
 部署与回滚约束：通过 `phosh/scripts/phoc-install.sh`（`dpkg-divert` + `apt-mark hold`）切换二进制；临时把 `mobi.phosh.phoc.gschema.xml` 装入 schema 目录并 `glib-compile-schemas`（或在 `GSETTINGS_SCHEMA_DIR` 下测完还原原 XML 并重编）；测试完毕恢复原 `/usr/bin/phoc` 与原 schema。

@@ -1,0 +1,15 @@
+phoc_sha=0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882
+phoc_sha_ok=yes
+schema_sha=5bbd6e52b3574ac208983accec050c636ba3bd84e737ef21b84d2116efeaae7b
+schema_sha_ok=yes
+compiled_sha=7dbf4e55f94d5ccb5bb346b6db7e102bb0a5cc497daf760ace2b06bbfff432b7
+divert=
+hold=
+greetd=active
+systemd_failed=0
+phoc_procs=1
+phosh_procs=1
+transform=normal
+bg='file:///usr/share/desktop-base/emerald-theme/wallpaper/gnome-background.xml'
+idle_delay=uint32 300
+lock_enabled=false

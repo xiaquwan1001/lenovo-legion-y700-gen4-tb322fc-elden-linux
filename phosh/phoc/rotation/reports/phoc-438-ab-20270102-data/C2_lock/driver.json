@@ -1,0 +1,162 @@
+{
+  "tag": "C2_lock",
+  "stall_delay": null,
+  "gap": 3.5,
+  "wall_start": 1798859283.97766,
+  "wall_end": 1798859326.2401469,
+  "pre_health": {
+    "phoc_sha": "57e800705d066e11db7c9a30d3c886d02c2cc5277fad6605facc79deb55e0daa",
+    "greetd": "active",
+    "systemd_failed": 0,
+    "phoc_procs": 1,
+    "phosh_procs": 1,
+    "dmesg_hangcheck": 0,
+    "dmesg_recover_worker": 0,
+    "dmesg_gpu_reset": 0,
+    "core_phoc": 17,
+    "transform": "normal",
+    "enabled": "yes",
+    "screensaver_active": "b false",
+    "toplevels": [],
+    "gsetting_duration": "uint32 200"
+  },
+  "post_health": {
+    "phoc_sha": "57e800705d066e11db7c9a30d3c886d02c2cc5277fad6605facc79deb55e0daa",
+    "greetd": "active",
+    "systemd_failed": 0,
+    "phoc_procs": 1,
+    "phosh_procs": 1,
+    "dmesg_hangcheck": 0,
+    "dmesg_recover_worker": 0,
+    "dmesg_gpu_reset": 0,
+    "core_phoc": 17,
+    "transform": "normal",
+    "enabled": "yes",
+    "screensaver_active": "b false",
+    "toplevels": [],
+    "gsetting_duration": "uint32 200"
+  },
+  "events": [
+    {
+      "idx": 0,
+      "from": "normal",
+      "to": "90",
+      "pre_mono": 65673.386405754,
+      "post_mono": 65673.423387899,
+      "pre_wall": 1798859284.9788666,
+      "post_wall": 1798859285.015849,
+      "rc": 0,
+      "out": ""
+    },
+    {
+      "idx": 1,
+      "from": "90",
+      "to": "270",
+      "pre_mono": 65676.923494329,
+      "post_mono": 65676.938678772,
+      "pre_wall": 1798859288.5159562,
+      "post_wall": 1798859288.5311399,
+      "rc": 0,
+      "out": ""
+    },
+    {
+      "idx": 2,
+      "from": "270",
+      "to": "normal",
+      "pre_mono": 65680.438772337,
+      "post_mono": 65680.45325959,
+      "pre_wall": 1798859292.031233,
+      "post_wall": 1798859292.0457206,
+      "rc": 0,
+      "out": ""
+    },
+    {
+      "idx": 3,
+      "from": "normal",
+      "to": "90",
+      "pre_mono": 65683.953328259,
+      "post_mono": 65683.974513354,
+      "pre_wall": 1798859295.5457892,
+      "post_wall": 1798859295.5669742,
+      "rc": 0,
+      "out": ""
+    },
+    {
+      "idx": 4,
+      "from": "90",
+      "to": "normal",
+      "pre_mono": 65687.474604784,
+      "post_mono": 65687.489838758,
+      "pre_wall": 1798859299.0670652,
+      "post_wall": 1798859299.0823,
+      "rc": 0,
+      "out": ""
+    },
+    {
+      "idx": 5,
+      "from": "normal",
+      "to": "180",
+      "pre_mono": 65690.989980865,
+      "post_mono": 65691.011325493,
+      "pre_wall": 1798859302.5824468,
+      "post_wall": 1798859302.6037865,
+      "rc": 0,
+      "out": ""
+    },
+    {
+      "idx": 6,
+      "from": "180",
+      "to": "normal",
+      "pre_mono": 65694.511392547,
+      "post_mono": 65694.532435246,
+      "pre_wall": 1798859306.1038535,
+      "post_wall": 1798859306.124896,
+      "rc": 0,
+      "out": ""
+    },
+    {
+      "idx": 7,
+      "from": "normal",
+      "to": "270",
+      "pre_mono": 65698.032501936,
+      "post_mono": 65698.053594114,
+      "pre_wall": 1798859309.6249628,
+      "post_wall": 1798859309.6460552,
+      "rc": 0,
+      "out": ""
+    },
+    {
+      "idx": 8,
+      "from": "270",
+      "to": "90",
+      "pre_mono": 65701.553687002,
+      "post_mono": 65701.564383143,
+      "pre_wall": 1798859313.1461477,
+      "post_wall": 1798859313.1568441,
+      "rc": 0,
+      "out": ""
+    },
+    {
+      "idx": 9,
+      "from": "90",
+      "to": "180",
+      "pre_mono": 65705.064458167,
+      "post_mono": 65705.077697601,
+      "pre_wall": 1798859316.6569192,
+      "post_wall": 1798859316.6701586,
+      "rc": 0,
+      "out": ""
+    },
+    {
+      "idx": 10,
+      "from": "180",
+      "to": "normal",
+      "pre_mono": 65708.577788197,
+      "post_mono": 65708.598889542,
+      "pre_wall": 1798859320.1702492,
+      "post_wall": 1798859320.1913502,
+      "rc": 0,
+      "out": ""
+    }
+  ]
+}

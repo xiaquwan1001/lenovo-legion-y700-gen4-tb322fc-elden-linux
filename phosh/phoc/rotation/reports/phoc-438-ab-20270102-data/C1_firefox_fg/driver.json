@@ -1,0 +1,166 @@
+{
+  "tag": "C1_firefox_fg",
+  "stall_delay": null,
+  "gap": 3.5,
+  "wall_start": 1798860394.4412155,
+  "wall_end": 1798860436.7360487,
+  "pre_health": {
+    "phoc_sha": "57e800705d066e11db7c9a30d3c886d02c2cc5277fad6605facc79deb55e0daa",
+    "greetd": "active",
+    "systemd_failed": 0,
+    "phoc_procs": 1,
+    "phosh_procs": 1,
+    "dmesg_hangcheck": 0,
+    "dmesg_recover_worker": 0,
+    "dmesg_gpu_reset": 0,
+    "core_phoc": 17,
+    "transform": "normal",
+    "enabled": "yes",
+    "screensaver_active": "b false",
+    "toplevels": [
+      "firefox: Phoc 438 Rotation Transition Test \u2014 Mozilla Firefox"
+    ],
+    "gsetting_duration": "uint32 150"
+  },
+  "post_health": {
+    "phoc_sha": "57e800705d066e11db7c9a30d3c886d02c2cc5277fad6605facc79deb55e0daa",
+    "greetd": "active",
+    "systemd_failed": 0,
+    "phoc_procs": 1,
+    "phosh_procs": 1,
+    "dmesg_hangcheck": 0,
+    "dmesg_recover_worker": 0,
+    "dmesg_gpu_reset": 0,
+    "core_phoc": 17,
+    "transform": "normal",
+    "enabled": "yes",
+    "screensaver_active": "b false",
+    "toplevels": [
+      "firefox: Phoc 438 Rotation Transition Test \u2014 Mozilla Firefox"
+    ],
+    "gsetting_duration": "uint32 150"
+  },
+  "events": [
+    {
+      "idx": 0,
+      "from": "normal",
+      "to": "90",
+      "pre_mono": 66783.850136462,
+      "post_mono": 66783.875477342,
+      "pre_wall": 1798860395.4425983,
+      "post_wall": 1798860395.4679384,
+      "rc": 0,
+      "out": ""
+    },
+    {
+      "idx": 1,
+      "from": "90",
+      "to": "270",
+      "pre_mono": 66787.375584155,
+      "post_mono": 66787.396825584,
+      "pre_wall": 1798860398.9680464,
+      "post_wall": 1798860398.9892867,
+      "rc": 0,
+      "out": ""
+    },
+    {
+      "idx": 2,
+      "from": "270",
+      "to": "normal",
+      "pre_mono": 66790.897007918,
+      "post_mono": 66790.9180257,
+      "pre_wall": 1798860402.4894698,
+      "post_wall": 1798860402.5104868,
+      "rc": 0,
+      "out": ""
+    },
+    {
+      "idx": 3,
+      "from": "normal",
+      "to": "90",
+      "pre_mono": 66794.418128763,
+      "post_mono": 66794.433104581,
+      "pre_wall": 1798860406.0105908,
+      "post_wall": 1798860406.0255651,
+      "rc": 0,
+      "out": ""
+    },
+    {
+      "idx": 4,
+      "from": "90",
+      "to": "normal",
+      "pre_mono": 66797.933221863,
+      "post_mono": 66797.948133358,
+      "pre_wall": 1798860409.5256827,
+      "post_wall": 1798860409.5405943,
+      "rc": 0,
+      "out": ""
+    },
+    {
+      "idx": 5,
+      "from": "normal",
+      "to": "180",
+      "pre_mono": 66801.448234442,
+      "post_mono": 66801.469804883,
+      "pre_wall": 1798860413.0406961,
+      "post_wall": 1798860413.0622659,
+      "rc": 0,
+      "out": ""
+    },
+    {
+      "idx": 6,
+      "from": "180",
+      "to": "normal",
+      "pre_mono": 66804.969986384,
+      "post_mono": 66804.984714857,
+      "pre_wall": 1798860416.562448,
+      "post_wall": 1798860416.5771759,
+      "rc": 0,
+      "out": ""
+    },
+    {
+      "idx": 7,
+      "from": "normal",
+      "to": "270",
+      "pre_mono": 66808.484815264,
+      "post_mono": 66808.507566806,
+      "pre_wall": 1798860420.0772762,
+      "post_wall": 1798860420.1000283,
+      "rc": 0,
+      "out": ""
+    },
+    {
+      "idx": 8,
+      "from": "270",
+      "to": "90",
+      "pre_mono": 66812.007751953,
+      "post_mono": 66812.027172537,
+      "pre_wall": 1798860423.6002138,
+      "post_wall": 1798860423.6196334,
+      "rc": 0,
+      "out": ""
+    },
+    {
+      "idx": 9,
+      "from": "90",
+      "to": "180",
+      "pre_mono": 66815.527305132,
+      "post_mono": 66815.54817786,
+      "pre_wall": 1798860427.1197665,
+      "post_wall": 1798860427.1406388,
+      "rc": 0,
+      "out": ""
+    },
+    {
+      "idx": 10,
+      "from": "180",
+      "to": "normal",
+      "pre_mono": 66819.048270194,
+      "post_mono": 66819.069875896,
+      "pre_wall": 1798860430.6407318,
+      "post_wall": 1798860430.6623368,
+      "rc": 0,
+      "out": ""
+    }
+  ]
+}

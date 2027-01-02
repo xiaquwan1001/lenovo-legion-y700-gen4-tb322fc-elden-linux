@@ -1,0 +1,104 @@
+1798859455.521519 elden phoc[1719427]: Stacking 'phosh top-panel background' below 'phosh top-panel'
+1798859455.521525 elden phoc[1719427]: Stacking 'phosh lockscreen background' below 'phosh lockscreen'
+1798859455.534916 elden phoc[1719427]: Stacking 'phosh top-panel background' below 'phosh top-panel'
+1798859455.534921 elden phoc[1719427]: Stacking 'phosh lockscreen background' below 'phosh lockscreen'
+1798859456.120188 elden phoc[1719427]: Adjusting output scale from 3.200000 to 3.200000
+1798859456.120197 elden phoc[1719427]: Head state (null) (null) (DSI-1): (0,0) (1904x3040@165.00), enabled: 1, scale: 3.200000, transform: 90, vrr: 0
+1798859456.120200 elden phoc[1719427]: Assigning configured mode to DSI-1
+1798859456.120202 elden phoc[1719427]: Adjusting output scale from 3.200000 to 3.200000
+1798859456.122860 elden phoc[1719427]: Starting output transition (flags: 0x1, duration: 200ms)
+1798859456.122865 elden phoc[1719427]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+1798859456.124304 elden phoc[1719427]: Starting new layout transaction
+1798859456.124326 elden phoc[1719427]: Layout transaction, adding 2th pending configure
+1798859456.124329 elden phoc[1719427]: Layout transaction, adding 3th pending configure
+1798859456.124332 elden phoc[1719427]: Layout transaction, adding 4th pending configure
+1798859456.124335 elden phoc[1719427]: Layout transaction, adding 5th pending configure
+1798859456.124338 elden phoc[1719427]: Layout transaction, adding 6th pending configure
+1798859456.124341 elden phoc[1719427]: Layout transaction, adding 7th pending configure
+1798859456.124343 elden phoc[1719427]: Layout transaction, adding 8th pending configure
+1798859456.469833 elden phoc[1719427]: Layout transaction has 7 configures pending
+1798859456.498116 elden phoc[1719427]: Layout transaction has 6 configures pending
+1798859456.502590 elden phoc[1719427]: Layout transaction has 5 configures pending
+1798859456.506496 elden phoc[1719427]: Layout transaction has 4 configures pending
+1798859456.510630 elden phoc[1719427]: Layout transaction has 3 configures pending
+1798859456.514313 elden phoc[1719427]: Layout transaction has 2 configures pending
+1798859456.538573 elden phoc[1719427]: Layout transaction has 1 configures pending
+1798859457.330053 elden phoc[1719427]: Layout transaction finished after 1205ms
+1798859457.330083 elden phoc[1719427]: Would apply layout transaction
+1798859457.330090 elden phoc[1719427]: Output transition: skipping, layout took 1207ms
+1798859460.636430 elden phoc[1719427]: Adjusting output scale from 3.200000 to 3.200000
+1798859460.636440 elden phoc[1719427]: Head state (null) (null) (DSI-1): (0,0) (1904x3040@165.00), enabled: 1, scale: 3.200000, transform: normal, vrr: 0
+1798859460.636443 elden phoc[1719427]: Assigning configured mode to DSI-1
+1798859460.636445 elden phoc[1719427]: Adjusting output scale from 3.200000 to 3.200000
+1798859460.639349 elden phoc[1719427]: Starting output transition (flags: 0x1, duration: 200ms)
+1798859460.639355 elden phoc[1719427]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+1798859460.645624 elden phoc[1719427]: Starting new layout transaction
+1798859460.645646 elden phoc[1719427]: Layout transaction, adding 2th pending configure
+1798859460.645650 elden phoc[1719427]: Layout transaction, adding 3th pending configure
+1798859460.645653 elden phoc[1719427]: Layout transaction, adding 4th pending configure
+1798859460.645656 elden phoc[1719427]: Layout transaction, adding 5th pending configure
+1798859460.645659 elden phoc[1719427]: Layout transaction, adding 6th pending configure
+1798859460.645662 elden phoc[1719427]: Layout transaction, adding 7th pending configure
+1798859460.645665 elden phoc[1719427]: Layout transaction, adding 8th pending configure
+1798859460.982773 elden phoc[1719427]: Layout transaction has 7 configures pending
+1798859461.014291 elden phoc[1719427]: Layout transaction has 6 configures pending
+1798859461.018399 elden phoc[1719427]: Layout transaction has 5 configures pending
+1798859461.022953 elden phoc[1719427]: Layout transaction has 4 configures pending
+1798859461.027582 elden phoc[1719427]: Layout transaction has 3 configures pending
+1798859461.032172 elden phoc[1719427]: Layout transaction has 2 configures pending
+1798859461.056595 elden phoc[1719427]: Layout transaction has 1 configures pending
+1798859461.855238 elden phoc[1719427]: Layout transaction finished after 1209ms
+1798859461.855273 elden phoc[1719427]: Would apply layout transaction
+1798859461.855283 elden phoc[1719427]: Output transition: skipping, layout took 1215ms
+1798859465.160445 elden phoc[1719427]: Adjusting output scale from 3.200000 to 3.200000
+1798859465.160452 elden phoc[1719427]: Head state (null) (null) (DSI-1): (0,0) (1904x3040@165.00), enabled: 1, scale: 3.200000, transform: 270, vrr: 0
+1798859465.160454 elden phoc[1719427]: Assigning configured mode to DSI-1
+1798859465.160455 elden phoc[1719427]: Adjusting output scale from 3.200000 to 3.200000
+1798859465.162813 elden phoc[1719427]: Starting output transition (flags: 0x1, duration: 200ms)
+1798859465.162819 elden phoc[1719427]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+1798859465.166846 elden phoc[1719427]: Starting new layout transaction
+1798859465.166863 elden phoc[1719427]: Layout transaction, adding 2th pending configure
+1798859465.166868 elden phoc[1719427]: Layout transaction, adding 3th pending configure
+1798859465.166870 elden phoc[1719427]: Layout transaction, adding 4th pending configure
+1798859465.166873 elden phoc[1719427]: Layout transaction, adding 5th pending configure
+1798859465.166875 elden phoc[1719427]: Layout transaction, adding 6th pending configure
+1798859465.166878 elden phoc[1719427]: Layout transaction, adding 7th pending configure
+1798859465.166880 elden phoc[1719427]: Layout transaction, adding 8th pending configure
+1798859465.538071 elden phoc[1719427]: Layout transaction has 7 configures pending
+1798859465.563610 elden phoc[1719427]: Layout transaction has 6 configures pending
+1798859465.568134 elden phoc[1719427]: Layout transaction has 5 configures pending
+1798859465.571894 elden phoc[1719427]: Layout transaction has 4 configures pending
+1798859465.575908 elden phoc[1719427]: Layout transaction has 3 configures pending
+1798859465.579459 elden phoc[1719427]: Layout transaction has 2 configures pending
+1798859465.603189 elden phoc[1719427]: Layout transaction has 1 configures pending
+1798859466.377357 elden phoc[1719427]: Layout transaction finished after 1210ms
+1798859466.377387 elden phoc[1719427]: Would apply layout transaction
+1798859466.377395 elden phoc[1719427]: Output transition: skipping, layout took 1214ms
+1798859469.675369 elden phoc[1719427]: Adjusting output scale from 3.200000 to 3.200000
+1798859469.675382 elden phoc[1719427]: Head state (null) (null) (DSI-1): (0,0) (1904x3040@165.00), enabled: 1, scale: 3.200000, transform: normal, vrr: 0
+1798859469.675385 elden phoc[1719427]: Assigning configured mode to DSI-1
+1798859469.675388 elden phoc[1719427]: Adjusting output scale from 3.200000 to 3.200000
+1798859469.679782 elden phoc[1719427]: Starting output transition (flags: 0x1, duration: 200ms)
+1798859469.679791 elden phoc[1719427]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+1798859469.682047 elden phoc[1719427]: Starting new layout transaction
+1798859469.682076 elden phoc[1719427]: Layout transaction, adding 2th pending configure
+1798859469.682083 elden phoc[1719427]: Layout transaction, adding 3th pending configure
+1798859469.682088 elden phoc[1719427]: Layout transaction, adding 4th pending configure
+1798859469.682093 elden phoc[1719427]: Layout transaction, adding 5th pending configure
+1798859469.682098 elden phoc[1719427]: Layout transaction, adding 6th pending configure
+1798859469.682102 elden phoc[1719427]: Layout transaction, adding 7th pending configure
+1798859469.682107 elden phoc[1719427]: Layout transaction, adding 8th pending configure
+1798859470.020617 elden phoc[1719427]: Layout transaction has 7 configures pending
+1798859470.050937 elden phoc[1719427]: Layout transaction has 6 configures pending
+1798859470.055581 elden phoc[1719427]: Layout transaction has 5 configures pending
+1798859470.059651 elden phoc[1719427]: Layout transaction has 4 configures pending
+1798859470.064029 elden phoc[1719427]: Layout transaction has 3 configures pending
+1798859470.068410 elden phoc[1719427]: Layout transaction has 2 configures pending
+1798859470.092013 elden phoc[1719427]: Layout transaction has 1 configures pending
+1798859470.889567 elden phoc[1719427]: Layout transaction finished after 1207ms
+1798859470.889601 elden phoc[1719427]: Would apply layout transaction
+1798859470.889611 elden phoc[1719427]: Output transition: skipping, layout took 1209ms
+1798859474.191004 elden phoc[1719427]: Stacking 'phosh top-panel background' below 'phosh top-panel'
+1798859474.191019 elden phoc[1719427]: Stacking 'phosh lockscreen background' below 'phosh lockscreen'
+1798859474.191859 elden phoc[1719427]: Stacking 'phosh top-panel background' below 'phosh top-panel'
+1798859474.191866 elden phoc[1719427]: Stacking 'phosh lockscreen background' below 'phosh lockscreen'

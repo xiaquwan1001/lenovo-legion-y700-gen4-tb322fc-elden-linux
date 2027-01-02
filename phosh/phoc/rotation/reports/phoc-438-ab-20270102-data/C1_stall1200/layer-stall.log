@@ -1,0 +1,19 @@
+OUTPUT name=DSI-1 t=65635.425
+OUTPUT_AVAILABLE index=0 name=DSI-1 t=65635.425
+MAPPED namespace=stall-C1_stall1200 output=DSI-1 ack_delay=delayed color=yes t=65635.425
+CONFIGURE serial=298 width=595 height=903 t=65635.425
+ACK serial=298 delay_ms=0 w=595 h=903 t=65635.427
+CONFIGURE serial=305 width=950 height=548 t=65636.034
+QUEUED serial=305 delay_ms=1200 t=65636.034
+ACK serial=305 delay_ms=1200 w=950 h=548 t=65637.237
+CONFIGURE serial=315 width=595 height=903 t=65640.549
+QUEUED serial=315 delay_ms=1200 t=65640.549
+ACK serial=315 delay_ms=1200 w=595 h=903 t=65641.755
+CONFIGURE serial=327 width=950 height=548 t=65645.058
+QUEUED serial=327 delay_ms=1200 t=65645.058
+ACK serial=327 delay_ms=1200 w=950 h=548 t=65646.265
+CONFIGURE serial=337 width=595 height=903 t=65649.574
+QUEUED serial=337 delay_ms=1200 t=65649.574
+ACK serial=337 delay_ms=1200 w=595 h=903 t=65650.777
+
+Session terminated, killing shell... ...killed.

@@ -1,0 +1,85 @@
+{
+  "tag": "C2_stall550",
+  "stall_delay": "550",
+  "gap": 4.5,
+  "wall_start": 1798859428.3263998,
+  "wall_end": 1798859452.5619082,
+  "pre_health": {
+    "phoc_sha": "57e800705d066e11db7c9a30d3c886d02c2cc5277fad6605facc79deb55e0daa",
+    "greetd": "active",
+    "systemd_failed": 0,
+    "phoc_procs": 1,
+    "phosh_procs": 1,
+    "dmesg_hangcheck": 0,
+    "dmesg_recover_worker": 0,
+    "dmesg_gpu_reset": 0,
+    "core_phoc": 17,
+    "transform": "normal",
+    "enabled": "yes",
+    "screensaver_active": "b false",
+    "toplevels": [],
+    "gsetting_duration": "uint32 200"
+  },
+  "post_health": {
+    "phoc_sha": "57e800705d066e11db7c9a30d3c886d02c2cc5277fad6605facc79deb55e0daa",
+    "greetd": "active",
+    "systemd_failed": 0,
+    "phoc_procs": 1,
+    "phosh_procs": 1,
+    "dmesg_hangcheck": 0,
+    "dmesg_recover_worker": 0,
+    "dmesg_gpu_reset": 0,
+    "core_phoc": 17,
+    "transform": "normal",
+    "enabled": "yes",
+    "screensaver_active": "b false",
+    "toplevels": [],
+    "gsetting_duration": "uint32 200"
+  },
+  "events": [
+    {
+      "idx": 0,
+      "from": "normal",
+      "to": "90",
+      "pre_mono": 65818.33625988,
+      "post_mono": 65818.357229975,
+      "pre_wall": 1798859429.928721,
+      "post_wall": 1798859429.9496908,
+      "rc": 0,
+      "out": ""
+    },
+    {
+      "idx": 1,
+      "from": "90",
+      "to": "normal",
+      "pre_mono": 65822.857419082,
+      "post_mono": 65822.884650819,
+      "pre_wall": 1798859434.4498813,
+      "post_wall": 1798859434.477112,
+      "rc": 0,
+      "out": ""
+    },
+    {
+      "idx": 2,
+      "from": "normal",
+      "to": "270",
+      "pre_mono": 65827.384749458,
+      "post_mono": 65827.405793511,
+      "pre_wall": 1798859438.9772112,
+      "post_wall": 1798859438.9982543,
+      "rc": 0,
+      "out": ""
+    },
+    {
+      "idx": 3,
+      "from": "270",
+      "to": "normal",
+      "pre_mono": 65831.905972826,
+      "post_mono": 65831.920710809,
+      "pre_wall": 1798859443.4984348,
+      "post_wall": 1798859443.5131717,
+      "rc": 0,
+      "out": ""
+    }
+  ]
+}
