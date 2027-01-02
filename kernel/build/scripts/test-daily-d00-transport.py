@@ -123,7 +123,7 @@ def remote(case, cmd):
                 args = ['sh', root + '/sensor', action, D.PRE if action == 'stage' else D.POST, D.UTS,
                         hashlib.sha256((D.CMD+'\n').encode()).hexdigest(), D.PROD, 'a'*64, '/dev/test', D.h(GUARD['seal'])]
                 check(cmd == ' '.join(args) and all(D.h(P(root) / n) == D.h(p) for n, p in files.items()), 'sensor')
-                out = sp.check_output(args, text=True, stdin=sp.DEVNULL)
+                out = sp.check_output(args, stdin=sp.DEVNULL).decode('ascii')  # preserve CR/LF
                 check(out == ('staged\n' if action == 'stage' else 'removed 22\n'), 'device receipt')
                 if case == 'stage-lost' and action == 'stage':
                     return '', 255, 'withheld ' + out.strip()
@@ -348,12 +348,16 @@ def verify(case, first, observation):
     print(payload)
 
 
-def guest(case):
+def prepare(case):
     check(all(os.statvfs(p).f_flag & os.ST_RDONLY for p in CLIENT) and not any(shutil.which(n) for n in
           ('ssh', 'scp', 'dev-lease', 'adb', 'fastboot', 'sudo')) and not P('/usr/lib/android-sdk').exists()
           and not P('/usr/lib/openssh').exists(), 'isolation')
     D.put(D.CASE, case)
-    approval = D.fixture(case, CLIENT)
+    return D.fixture(case, CLIENT)
+
+
+def guest(case):
+    approval = prepare(case)
     for tool in ('ssh', 'scp'):
         D.put(P('/mock') / tool, f'#!/bin/sh\nexec python3 -IB /in/transport {tool} "$@"\n', True)
     first, observation = observe(approval, case)

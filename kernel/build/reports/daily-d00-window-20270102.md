@@ -1,24 +1,24 @@
 # H09：新 D00 生产窗口和独立撤销候选（2027-01-02）
 
-**[原版控制器退场 5/5](#本机传输退场与双锁复核)，各例入口退出时额外进程 0、两锁重取 2/2；原隔离回归 40/40。** 独立撤销 3 次完整读回、14 次保留隔离。真实设备、真实租约、候选启动及部署均 0 次。 [D00](../drafts/vk214-daily-acceptance.md#d00-生产基线与恢复预演) 新批 **0/4，未上机、未部署**。父审只收离线实现，不是设备窗口、签收或启动许可。原卡 `t-20270102-d8eecf` 仍只登记，不据此派 D01/D02。
+**[写入回执 9/9](#写入回执必须逐字节确认)、[本机退场 5/5](#本机传输退场与双锁复核)、隔离回归 41/41，分别计数。** 独立撤销 3 次完整读回、15 次保留隔离。真实设备、真实租约、候选启动及部署均 0 次。 [D00](../drafts/vk214-daily-acceptance.md#d00-生产基线与恢复预演) 新批 **0/4，未上机、未部署**。父审只收离线实现，不是设备窗口、签收或启动许可。原卡 `t-20270102-d8eecf` 仍只登记，不据此派 D01/D02。
 
 ## 首要判据：failed 先拦截，如何认领本轮条件
 
-[原 guard](artifacts/daily-elden-20261231T090126Z/H09/guard.sh.txt#L5)只认 critical；重新执行旧 probe 或只比生产 UTS 都不能证明可以删除。[新窗口](../scripts/launch-daily-d00.py#L662)把**身份落盘**和**健康门**分开，只交出两种可核验状态：
+[原 guard](artifacts/daily-elden-20261231T090126Z/H09/guard.sh.txt#L5)只认 critical；重新执行旧 probe 或只比生产 UTS 都不能证明可以删除。[新窗口](../scripts/launch-daily-d00.py#L665)把**身份落盘**和**健康门**分开，只交出两种可核验状态：
 
 1. **pre**：生产清点完成，设备端肯定回答 staged，上传目录和 probe 已清理，仍是出发 boot，未开始重启。若这时信号或 failed 拦截，独立进程只能在这个 boot 撤销；不补发重启。
 2. **post**：普通重启只发一次。180 秒内看到新 boot_id，再由 who 和独立 SSH 核生产、且两次 boot_id 一致，先保存 post.tsv，再查 settle 和 failed。因此即使健康门拦截、没进入 guard，仍有明确的**返程** boot 可比。没拿到完整新身份、摘要漂移、已尝试 remove 或没有末尾回执，都不给自动重入路径。
 
-[独立入口](../scripts/launch-daily-d00.py#L735)不是原进程里的重试。新进程要显式提供原 review 与私有 handoff.json 摘要；它们是复核锚，**不是签名或自授权**。重新核前置、别名和 TAB 后，必须只有原 critical 的 recovery 记录；进入 recover 后只允许这条记录和新的前台持有者。[锁核验](../scripts/launch-daily-d00.py#L254)比调度器父进程、原 owner/id/pid、原记录的设备号/inode/摘要、序列摘要、主机 boot，以及从库解析的同一桥锁 inode；另核当前父进程的真实独占 pin 和 fd 9。原 40 例的独立撤销以原 critical 的 flock 已释放为前提；复用的是**同一隔离记录与桥锁对象**，不是假造原持锁标志。[原版控制器超时反例](#原版控制器的前台退出不等于传输退场)表明只看前台退出不能确认这一点。锁忙即退，不强解锁。
+[独立入口](../scripts/launch-daily-d00.py#L738)不是原进程里的重试。新进程要显式提供原 review 与私有 handoff.json 摘要；它们是复核锚，**不是签名或自授权**。重新核前置、别名和 TAB 后，必须只有原 critical 的 recovery 记录；进入 recover 后只允许这条记录和新的前台持有者。[锁核验](../scripts/launch-daily-d00.py#L254)比调度器父进程、原 owner/id/pid、原记录的设备号/inode/摘要、序列摘要、主机 boot，以及从库解析的同一桥锁 inode；另核当前父进程的真实独占 pin 和 fd 9。原 40 例的独立撤销以原 critical 的 flock 已释放为前提；复用的是**同一隔离记录与桥锁对象**，不是假造原持锁标志。[原版控制器超时反例](#原版控制器的前台退出不等于传输退场)表明只看前台退出不能确认这一点。锁忙即退，不强解锁。
 
-[交接读回](../scripts/launch-daily-d00.py#L620)核首错非零、清理码 0、事件摘要与末行、pre/本次身份摘要、stage 和 probe 撤销回执及本机 seal。原工作窗 2700 秒，常规工作最多 2100 秒，发普通重启前工作余量须大于 600 秒；恢复沿用原起点，取主机 CLOCK_BOOTTIME 与墙钟两者耗时的较大者，并受原 UNTIL 限制，独立进入须余 300 秒以上，调用 remove 前余 180 秒以上。60 分钟 TTL 不给恢复续时。
+[交接读回](../scripts/launch-daily-d00.py#L623)核首错非零、清理码 0、事件摘要与末行、pre/本次身份摘要、stage 和 probe 撤销回执及本机 seal。原工作窗 2700 秒，常规工作最多 2100 秒，发普通重启前工作余量须大于 600 秒；恢复沿用原起点，取主机 CLOCK_BOOTTIME 与墙钟两者耗时的较大者，并受原 UNTIL 限制，独立进入须余 300 秒以上，调用 remove 前余 180 秒以上。60 分钟 TTL 不给恢复续时。
 
 - 先核同机同 boot、生产后缀、active=b、cmdline 的唯一目标和槽、根设备、boot_b、GRUB、完整 cmdline 摘要，再读已装 .window 的摘要。**先比标记，后上传**。只有新建私有目录的四件上传；[设备端](../scripts/d00-sensor.sh)再次核身份、原服务与启动程序、ready 和 condition 字节、目录属主/模式、精确两项、单链接和标记逐字相等。无标记、外来文件、缺件不作“已清理”。只撤销这两件和 seal，daemon-reload，不启动或停止服务。
-- [撤销后](../scripts/launch-daily-d00.py#L563)核原 PID、监听 1、节点权限、重启 0、蓝牙上电、两个路径/DropInPaths/ExecCondition 消失；返程另核 journal 的单次等待 0–90 秒、无拒绝。夹具 PASS 外还要求所有屏态行只有 Off 和 4 且二者齐全，复核身份、供电、空闲、failed=0 和锁，退出再核 free=1。撤销成功不改原错、不出基线。没有完成回执时不把删文件当成功，保留隔离和私有现场，不猜测另一个 boot，不自动二次撤销。
+- [撤销后](../scripts/launch-daily-d00.py#L566)核原 PID、监听 1、节点权限、重启 0、蓝牙上电、两个路径/DropInPaths/ExecCondition 消失；返程另核 journal 的单次等待 0–90 秒、无拒绝。夹具 PASS 外还要求所有屏态行只有 Off 和 4 且二者齐全，复核身份、供电、空闲、failed=0 和锁，退出再核 free=1。撤销成功不改原错、不出基线。没有完成回执时不把删文件当成功，保留隔离和私有现场，不猜测另一个 boot，不自动二次撤销。
 
 ## 与旧入口的差异及备料接口
 
-- [外层](../scripts/launch-daily-d00.py#L790)只认 D00。宿主仅有本地检查；启动和恢复路径限定在测试命名空间、专用挂载、PATH 与合成目标，**没有实机开关**。不修改原有离线保护、旧 RUN 或历史签收；未做历史重建。新批按 [H09 与真机共约](../drafts/vk214-daily-acceptance.md#真机共约)在父会话复核时重新备料，不拿历史复核表、产物或本测试生成物启动。
+- [外层](../scripts/launch-daily-d00.py#L793)只认 D00。宿主仅有本地检查；启动和恢复路径限定在测试命名空间、专用挂载、PATH 与合成目标，**没有实机开关**。不修改原有离线保护、旧 RUN 或历史签收；未做历史重建。新批按 [H09 与真机共约](../drafts/vk214-daily-acceptance.md#真机共约)在父会话复核时重新备料，不拿历史复核表、产物或本测试生成物启动。
 - RUN 形如 elden-YYYYMMDDTHHMMSSZ，排除 2026 年旧批与未来名；约定 A=kernel/build/reports/artifacts/daily-$RUN，O=device/out/daily-$RUN，E=A/D00，W=O/D00。E 初始为空，W 只含下述五件。父会话另备 review.tsv，每行键 TAB 值，[精确字段](../scripts/launch-daily-d00.py#L201)包括 RUN、TASK、TARGET、TAB、IDLE、RECOVERY、SCOPE、FROM、UNTIL、PROBE_TIMEOUT、LEDGER/INPUTS/GUARDS/WINDOW 四个 SHA256。只读且命令行传入整表摘要，拒绝重复、漂移或已有尝试。外层和持锁子进程各核一次，关键动作前再核清单。
 - [窗壳](../scripts/d00-window.sh)逐字放 O/H09/window.sh，exec 保留调度器父子关系。[探针](../scripts/d00-probe.sh)和 [sensor](../scripts/d00-sensor.sh)逐字放 W/probe.sh、W/sensor.sh；W/frame.sh 只认 [frame 原文](artifacts/daily-elden-20261231T080901Z/D00/diagnosis/frame.sh.txt)的摘要。W/guards.sha256 精确 4 件：新 Python 入口（含主机 guard）、W/sensor.sh、发行版 ready 与 condition。A/H09/inputs.sha256 精确 23 件，含上述四件、guards 清单、窗壳、探针、frame、编排器/计划、runtime 与共享消费端；[路径集合](../scripts/launch-daily-d00.py#L105)以仓根相对名、摘要后两空格，不接受软链或多余项。测试清单含桩，不可复用；下文传输专项单独只读挂入控制器和两库。
 - [前置](../scripts/launch-daily-d00.py#L124)：用现行编排器复核签收 DAG 与 D00 ready。H00/H09/B01/B02/Q01 的 result.md 须有本批名、满分首行和明确摘要锚：依次是 source；window 与 inputs；identity；identity、modules、audit；identity 与 matrix。核 BASE、H00 两份 initrd、B01 七件摘要和 cmdline；遍历模块包，逐件核唯一安全路径、vermagic、数量和 B02 清单，复核零缺口镜像、10 行 Q01 的同包身份、主计数与逐臂独立串口日志摘要。这里不复做 B02 解包、依赖闭包或 QEMU，不靠计数证明 NEG 根因、bootconfig 尾部和 kdump，原始证据仍由父会话审。
@@ -35,7 +35,7 @@ bash -n kernel/build/scripts/d00-window.sh && bash -n kernel/build/scripts/d00-p
 dash -n kernel/build/scripts/d00-sensor.sh && shellcheck kernel/build/scripts/d00-*.sh
 ```
 
-[40 例结果](artifacts/daily-d00-window-20270102/cases.tsv)按用例名对账；首列后两个码分别是启动入口和独立入口，短横线表示没调用。residue 指仍装有临时条件，不含上传目录。正常 1、租约前拒绝 16、仅 critical 异常 6、独立恢复路径 17；最终 20 例保留隔离，只有正常一例生成基线。普通重启为模拟，18 次；禁用动作 0。重点反例：
+[原 40 例结果](artifacts/daily-d00-window-20270102/cases.tsv)按用例名对账，后增的交接回执漂移单列；首列后两个码分别是启动入口和独立入口，短横线表示没调用。residue 指仍装有临时条件，不含上传目录。正常 1、租约前拒绝 16、仅 critical 异常 6、独立恢复路径 17；最终 20 例保留隔离，只有正常一例生成基线。普通重启为模拟，18 次；禁用动作 0。重点反例：
 
 | 注入 | 实际结果 |
 |---|---|
@@ -68,7 +68,7 @@ dash -n kernel/build/scripts/d00-sensor.sh && shellcheck kernel/build/scripts/d0
 
 ### 历史核数
 
-[旧版脱敏 stdout](artifacts/daily-d00-window-20270102/transport.txt)取当时无参四例一次，末条 summary 后报 `controller returned with live transport or lock`。本机 bwrap 0.11.1、系统 Python 3.14、`timeout` 为 uutils 0.10.0；耗时不要求逐字相同。共用[非特权隔离](../scripts/test-daily-d00.py#L518-L538)，只挂系统多架构库、Python 标准库、加载器、必要命令和白名单材料，不挂整个 `/usr/lib`（内有 platform-tools）；无真实客户端、网络出口、设备、租约或宿主 HOME。原 40 例仍用 ctl 桩，抽核 9 例（正常、recover、首错、槽 a、离线门和 #982 四例）结果行吻合，80 行 argv 与读回不变，不累加。
+[旧版脱敏 stdout](artifacts/daily-d00-window-20270102/transport.txt)取当时无参四例一次，末条 summary 后报 `controller returned with live transport or lock`。本机 bwrap 0.11.1、系统 Python 3.14、`timeout` 为 uutils 0.10.0；耗时不要求逐字相同。共用[非特权隔离](../scripts/test-daily-d00.py#L526-L546)，只挂系统多架构库、Python 标准库、加载器、必要命令和白名单材料，不挂整个 `/usr/lib`（内有 platform-tools）；无真实客户端、网络出口、设备、租约或宿主 HOME。原 40 例仍用 ctl 桩，抽核 9 例（正常、recover、首错、槽 a、离线门和 #982 四例）结果行吻合，80 行 argv 与读回不变，不累加。
 
 - [三件 SHA 和 who](artifacts/daily-d00-window-20270102/transport.txt#L1-L11)：`device-ctl`、`lib-device-lock.sh`、`lib-ssh.sh` 原件直接只读挂在调用路径，未包装。底层逐次从隔离 `/proc` 读 Bash 和 timeout argv，核实后者的子命令、选项、合成 `root@fixture`、同一 serial、前台 pin 与桥锁 fd 9 的独占 flock；who 自身不取新锁，依赖继承。每次 who 四条 8 秒请求，另查生产身份。`order` 引用去重编号，`<OPTS>` 展开为实采核对过的选项，临时目录和随机 seal 摘要替换，`null` 是截止无回执，不是返回 0。
 - [一件上传的四步](artifacts/daily-d00-window-20270102/transport.txt#L16-L19)：实跑本机 ctl 的非空、尺寸、本地 SHA、[put 分支](../../../device/scripts/device-ctl#L1126-L1155)和回执；`scp -q` 至 `.dctl-new`、`ssh -n` 读临时 SHA、同次 `chmod 600 && mv -f`、再读终名 SHA，分别 60/15/20/15 秒，均 `-k 5`。**不是可用 110 秒**：[外层单次 guard put 和 stage](../scripts/launch-daily-d00.py#L442-L460)各最多 60 秒且受窗口余时限制；probe 内上传共用 wake 120 秒或 run 200 秒，read 命令内层 180 秒。未验证真实链路能在时限内完成。
@@ -90,7 +90,7 @@ dash -n kernel/build/scripts/d00-sensor.sh && shellcheck kernel/build/scripts/d0
 
 ### 限定到本次后代
 
-- 只在离线门后的 [--held 专用进程](../scripts/launch-daily-d00.py#L701-L707)设 Linux 子收割器，不在调度器、外层或宿主通用工具里设。[每次调用](../scripts/launch-daily-d00.py#L345-L387)前核单线程、SIGCHLD 默认、没有其他子进程，串行只起一条命令。INT/HUP/TERM 在创建和回收期间先记下，等待时每至多 10 ms 查一次；保留原 probe 清理时的延后处理。即使首进程返回 settle 可接受的 1 或 return-id 可接受的 255，也不能盖过中断或残留进程。
+- 只在离线门后的 [--held 专用进程](../scripts/launch-daily-d00.py#L704-L710)设 Linux 子收割器，不在调度器、外层或宿主通用工具里设。[每次调用](../scripts/launch-daily-d00.py#L345-L387)前核单线程、SIGCHLD 默认、没有其他子进程，串行只起一条命令。INT/HUP/TERM 在创建和回收期间先记下，等待时每至多 10 ms 查一次；保留原 probe 清理时的延后处理。即使首进程返回 settle 可接受的 1 或 return-id 可接受的 255，也不能盖过中断或残留进程。
 - [回收循环](../scripts/launch-daily-d00.py#L302-L342)只查自己的直接子进程，父进程退出后内核把各组的孤儿交给此窗口。按 pidfd 用 waitid 核亲子关系，再向同一 pidfd 发 TERM、必要时 KILL，逐层收割。子列表可能瞬时漏项，**只有 waitid 返回 ECHILD 才确认退场**；首进程成功但留后代也不放行。不能确认时阻断后续调用和交接，不按 PID、组号或命令名扫杀。
 - 仍取原起点、工作 2100 秒、总计 2700 秒和 UNTIL 较紧者。原超时分支 1 秒等待改为 TERM、升级和收割**共用最多 1 秒**，从窗口剩余时间里预留；单次工作取原上限与余时减 1 秒的较小者，按两种时钟复核，不给命令加时。实测仅覆盖本机这套 Linux /proc、子收割器、pidfd、信号和控制器；未覆盖不可中断内核等待、窗口遭 KILL、真实调度器转发或真实 SSH 中断。
 
@@ -106,6 +106,35 @@ python3 -IB kernel/build/scripts/test-daily-d00.py
 
 [新附件](artifacts/daily-d00-window-20270102/transport-exit.txt)保留输入摘要、5 行 summary 与核数，未覆盖旧件。按每次输出各自的 order 展开编号，四个原场景与 [95 行原件](artifacts/daily-d00-window-20270102/transport.txt)的逐次 argv、回复、控制器 put 回执和首份 who 一致；新增 TERM 例相对超时仅换迟发注记。trace 取 `json.dumps([展开的条目列表, put回执列表, 首份who字符串], separators=(',', ':'))` 的 SHA-256，沿用输出中的选项占位符。初版也通过两组对照；静审发现上述可接受的非零码可能掩盖信号，收紧判定后按末版摘要全测，不累加。原 40 例逐行按用例名对账；矩阵摘要去表头后按整行排序、每行含 LF；正常和独立撤销的 80 行去掉 `TRACE ` 前缀后与原件逐字一致。两套分母不合计。
 
+## 写入回执必须逐字节确认
+
+**[原版控制器专项](artifacts/daily-d00-window-20270102/receipts.txt) 9/9：正常 1、坏回执拒收 8。** 另验交接文件换行漂移 1/1。仅测试隔离根，未接真实 SSH 或设备。执行卡 `t-20270102-1d45a2` 在首报后中断（事件 9691）；核唯一写者退出、两份测试文件稳定后保留 blocked，不重派。父会话审查并接续这两件，以下均为父会话独立执行，不把未交付卡改判通过。
+
+**旧版反例。** 入口 `16867eb2…` 加[测试适配器](../scripts/test-d00-receipt.py#L45-L57)，实跑原 POSIX sensor，先读回实际文件和本轮标记、确认标准输出及命令码 0，只改变交给控制器的字节。三次检查器均返回 1（`receipt verdict`），窗口本身表现不同：
+
+| 注入 | 旧首错 / 清理 | 隔离销毁前观察 |
+|---|---|---|
+| stage-empty（0 B） | 65 / 0 | 已装条件仍在，却删除了 stage 四件并调用熄屏夹具；未重启，仍隔离。 |
+| stage-crlf（末尾 0d 0a） | 0 / 0 | 实收 8 B 被读为 7 个字符，误放行一次模拟重启、remove、熄屏和三件基线输出，free=1。 |
+| remove-cut（少末尾 0a） | 65 / 0 | 此前模拟重启一次，条件已撤销；删除 remove 四件并调屏，仍隔离。 |
+
+[入口](../scripts/launch-daily-d00.py#L537-L562)改为仅对这两次写读取原始字节，严格匹配 `staged\n` 或 `removed <正十进制 PID>\n` 后才清除 pending。正常 readback 仍另核 PID。命令失败保留原码；无确切回执不清本次 guard 目录、不调屏、不发交接票。不依据桩的旁路读数决定恢复。[踩坑 #986](../pitfalls/sessions/986-d00-guard-receipt.md)。
+
+- [stage 4/4](artifacts/daily-d00-window-20270102/receipts.txt#L2-L5)：空、缺末 LF、尾加 NUL、CRLF，首错和清理均 65。仅核身份、撤独立 probe；原四件及已装条件、.window 保留，0 重启。
+- [remove 4/4](artifacts/daily-d00-window-20270102/receipts.txt#L6-L9)：同四种，均 65/65。之前已核一次返程、一次标记，sensor 已删除条件和标记；本次上传四件仍在，之后设备命令 0 条。两组均保留隔离，未重发、未出基线。清理 65 表示拒绝清理，不是又执行了一次 sensor。
+- [正常 1/1](artifacts/daily-d00-window-20270102/receipts.txt#L1) 两次有效回执，清理、恢复、基线和释放均核对。另在[原隔离回归](../scripts/test-daily-d00.py#L455-L474)将已确认的 stage.txt 从 LF 改成 CRLF：独立入口以 `not a clean handoff` 拒收，65/65，恢复阶段未调用控制器，原隔离仍在。这里两个 65 是首次入口和独立入口，非首错与清理。
+
+仓根非特权运行，旧附件不变。末版入口 `fe365c08…`，逐行比较专项输出与附件；原矩阵新增 `receipt-drift` 后 41/41（原 40 行按名相同，80 行 TRACE 逐字一致）。原退场专项 5/5，展开后五份摘要均与 [transport-exit](artifacts/daily-d00-window-20270102/transport-exit.txt#L16-L20) 相同，超时与 TERM 分别 60.011、0.622 秒，原双锁均可取；信号交界普通、优化各 8/8。各组不相加。
+
+```bash
+set -eo pipefail
+s=kernel/build/scripts
+python3 -IB "$s/test-d00-receipt.py" | cmp - kernel/build/reports/artifacts/daily-d00-window-20270102/receipts.txt
+python3 -IB "$s/test-daily-d00.py"
+python3 -IB "$s/test-daily-d00-transport.py"
+for flag in -IB -IOB; do python3 "$flag" "$s/test-d00-interrupt.py"; done
+```
+
 ## 父审与缺项
 
 初版 `616b4c56eb` 的 36 例中抽跑 12 例，正常和独立恢复的 80 行调用与读回逐字一致。补入 [Q01 日志拒收](../scripts/launch-daily-d00.py#L168-L186) 后全跑 40 例，逐行核矩阵及上述 80 行，分片、抽样均不累加。只读对照 [旧 Q01](artifacts/daily-elden-20261231T090126Z/Q01/matrix.tsv) 10/10 日志是不同的普通文件且摘要一致；[旧 B02](artifacts/daily-elden-20261231T090126Z/B02/modules.txt) 1522/1522 个包内模块路径、清单与 vermagic 的 UTS 相符。未重跑 QEMU，未把历史件移作新批输入。
@@ -116,4 +145,4 @@ python3 -IB kernel/build/scripts/test-daily-d00.py
 
 [退出码与信号交界](../scripts/test-d00-interrupt.py)单列：中间版 `724e60ef…` 在 `wait` 取到 1 或 255 后同步发 TERM，两个允许该值的调用仍继续。改为 `poll` 后只挂 `wait` 的试验没有触发注入，不计；现用例要求实际捕获一次非空退出码，在返回前同步发信号。仓根 `python3 -IB kernel/build/scripts/test-d00-interrupt.py` 与 `-IOB` 各 8/8：无信号保留 0、1、255、37；有 TERM 时前三项为 143，已失败的 37 仍为 37。只测私有 bwrap 内的真实子进程和等待函数，不证明外部调度器能转发信号。
 
-本轮仅补本机退场证据，原卡 `t-20270102-d8eecf` **新批 0/4，仍不派**。新 RUN 仍缺实机入口、同批前置及独立恢复实证。须另审实际调度器与桥锁、设备传输和非桩探针，明确未收到 stage 或 remove 回执时如何保留隔离、核实残留；不得直接去掉离线门。回到[日用待测卡](../../../device/reports/experiments-review-20261224.md#日用核先审新执行器再测同一批10-张)核同批 B01 完整模块、B02、Q01 原始判据与单次窗口。
+本机退场和回执拒收均不证明远端已恢复。原卡 `t-20270102-d8eecf` **新批 0/4，仍不派**。新 RUN 仍缺实机入口、同批前置及独立恢复实证。须另审实际调度器与桥锁、设备传输和非桩探针，明确未收到 stage 或 remove 回执时如何保留隔离、核实残留；不得直接去掉离线门。回到[日用待测卡](../../../device/reports/experiments-review-20261224.md#日用核先审新执行器再测同一批10-张)核同批 B01 完整模块、B02、Q01 原始判据与单次窗口。

@@ -791,8 +791,9 @@
 | 758 | **#978** Bash 命令替换丢尾换行和 NUL，坏操作者回执可被误收；原始文件逐字节比对，非零状态优先 | [978](../../kernel/display/pitfalls/sessions/978-d02-operator-bytes.md) |
 | 759 | **#979** 裸 device 探针命中另一台设备；按 y700 绑定并另核板锁、租约、桥锁和身份 | [979](sessions/979-taskboard-device.md) |
 | 760 | **#980** 先验能否决路线的实机前提：B17 要求 LU NAA，B18 生产根仅 EUI，停止原方案，不能用 QEMU 补票 | [980](../../forensic/pitfalls/sessions/980-b17-device-first.md) |
-| 761 | **#981** ATL 首次应答掩盖重复关闭；arm64 按钮重入，宿主候选同实例二次回调后仍可见 | [981](../../atl/pitfalls/sessions/981-dismiss-callback.md) |
+| 761 | **#981** ATL 按钮重入，二次回调不等于关窗；独立 GTK4 退出顶层登记不等于释放对象 | [981](../../atl/pitfalls/sessions/981-dismiss-callback.md) |
 | 762 | **#982** D00 复核 Q01 不能只看矩阵摘要；逐臂核串口日志与文件身份 | [982](../../kernel/build/pitfalls/sessions/982-d00-q01-log.md) |
 | 763 | **#983** D00 超时要查全部传输后代和原两锁；后继隔离测试已退场，不能推断远端恢复 | [983](../../kernel/build/pitfalls/sessions/983-d00-transport-lock.md) |
 | 764 | **#984** 预约未到不等于锁忙；按最近开窗和既有退让截止唤醒，避免空闲错过短窗 | [984](sessions/984-hw-scheduler-wakeup.md) |
 | 765 | **#985** 模拟队列中断建表后仍报空；整库初始化同一事务，缺事件表或控制行数异常拒读 | [985](sessions/985-hw-scheduler-init.md) |
+| 766 | **#986** D00 写操作返回 0 也要先验回执原始字节，再清 pending；否则可能误删上传或放行重启 | [986](../../kernel/build/pitfalls/sessions/986-d00-guard-receipt.md) |

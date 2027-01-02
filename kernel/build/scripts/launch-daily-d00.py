@@ -439,7 +439,7 @@ class Window:
         need(lease(remaining) == (self.fds, self.original), 'changed lock')
         need(self.left() > 0, 'budget expired')
 
-    def call(self, tag, *argv, limit=60, accept=(0,)):
+    def call(self, tag, *argv, limit=60, accept=(0,), raw=False):
         need(self.quiet, 'transport exit unconfirmed')
         need(os.getppid() == PARENT, 'lost scheduler')
         self.seq += 1
@@ -457,7 +457,7 @@ class Window:
         self.log('end', key, code, *(sha(f) if f.stat().st_size else digest('') for f in (out, err)))
         if code not in accept:
             raise Stop(key, code)
-        return out.read_text()
+        return out.read_bytes() if raw else out.read_text()
 
     def ssh(self, tag, cmd, **kw):
         return self.call(tag, CTL, 'ssh', cmd, **kw)
@@ -536,12 +536,15 @@ class Window:
             # Bound cleanup must still have time for its own readbacks.
             need(self.left() > (180 if action == 'remove' else RESERVE), 'insufficient guard budget')
             self.pending = True
-            result = self.ssh(action, cmd)
-            self.pending = False
+            # A zero transport status is not a receipt. Keep the upload and
+            # suppress screen cleanup until the exact wire bytes are known.
+            receipt = self.ssh(action, cmd, raw=True)
             if action == 'stage':
-                need(result == 'staged\n', 'stage receipt')
+                need(receipt == b'staged\n', 'stage receipt')
             else:
-                need(re.fullmatch(r'removed [1-9][0-9]*\n', result), 'remove receipt')
+                need(re.fullmatch(rb'removed [1-9][0-9]*\n', receipt), 'remove receipt')
+            self.pending = False
+            result = receipt.decode('ascii')
         finally:
             primary = sys.exc_info()[1]
             try:
@@ -628,7 +631,7 @@ class Window:
              and (self.w / 'events.tsv').read_text().splitlines()[-1].split('\t')[1:] ==
              ['exit', str(data['first']), '0', stage] and data['seal'] == sha(self.w / 'seal')
              and data['identity'] == sha(self.e / (stage+'.tsv')) and data['pre'] == sha(self.e / 'pre.tsv')
-             and regular(self.e / 'stage.txt').read_text() == 'staged\n'
+             and regular(self.e / 'stage.txt').read_bytes() == b'staged\n'
              and fields(self.e / 'baseline/cleanup.tsv') == {'remote_tmp': 'absent'}
              and not (self.e / 'remove.txt').exists(), 'not a clean handoff')
         self.start, self.wall = data['start'], data['wall']

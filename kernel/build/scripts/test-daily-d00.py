@@ -384,7 +384,8 @@ def fixture(case, originals=()):
 EARLY = ('partial-report offline-only drift-approval old-run old-round boot-sha module-uts b02-drift q01-drift '
          'q01-log-missing q01-log-drift q01-log-symlink q01-log-alias changed-report changed-probe incomplete-guards').split()
 RECOVER_CASES = ('recover pre-recover boot-drift wrong-device changed-lock missing-fd marker-drift '
-                 'events-drift foreign-file expired failed-still busy screen-drift signal-staged changed-pin expired-ttl seal-drift').split()
+                 'events-drift receipt-drift foreign-file expired failed-still busy screen-drift signal-staged '
+                 'changed-pin expired-ttl seal-drift').split()
 CASES = ['normal', *EARLY, 'slot-a', 'first-error', 'signal-before', 'signal-after', 'hash-drift',
          'lost-remove', *RECOVER_CASES]
 
@@ -451,6 +452,10 @@ def guest(case):
             put(SENSOR.parent / 'foreign.conf', 'not owned')
         if case == 'events-drift':
             events.write_text(events.read_text() + 'changed\n')
+        if case == 'receipt-drift':
+            receipt = E / 'round-1/stage.txt'
+            check(receipt.read_bytes() == b'staged\n', 'original receipt')
+            receipt.write_bytes(b'staged\r\n')
         if case == 'expired':
             data = json.loads(ticket.read_text())
             data['wall'] -= 2550
@@ -461,8 +466,11 @@ def guest(case):
         check(recover == (0 if case in ('recover', 'pre-recover', 'signal-staged') else 3 if case == 'busy' else 65), (case, second))
         check(h(events) == old and bool(list(BOARD.glob('*.lease'))) == bool(recover), 'replayed or released')
         if case in ('marker-drift', 'seal-drift', 'wrong-device', 'boot-drift', 'expired', 'missing-fd',
-                    'events-drift', 'changed-lock', 'changed-pin', 'expired-ttl', 'busy'):
+                    'events-drift', 'receipt-drift', 'changed-lock', 'changed-pin', 'expired-ttl', 'busy'):
             after = TRACE.read_text().split('"--recover"')[-1]
+            if case == 'receipt-drift':
+                check('not a clean handoff' in (W / 'recover.err').read_text() and '"device-ctl"' not in after,
+                      'late receipt refusal')
             check('"put"' not in after and 'teardown' not in after and 'rm -f' not in after, 'unbound cleanup')
     check(hashes == list(map(h, frozen)), 'changed inputs')
     calls = [json.loads(s) for s in TRACE.read_text().splitlines()]

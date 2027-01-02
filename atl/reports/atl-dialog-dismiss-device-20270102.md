@@ -203,6 +203,8 @@ done
 - **隔离和退出**：[运行器](../api-impl/probes/dismiss-383/gtk-lifetime/run.py)仅在 Linux x86_64 宿主，`pkg-config` 2.5.1、GTK/gtk4-x11 4.22.4、cc 15.2.0，`-std=c11 -Wall -Wextra -Werror`。每次新建私有目录，清环境，独立 HOME、运行目录、Xauthority 和无 TCP 的 Xvfb，核显示锁 PID、socket 和 GDK 后端；两个总线地址均指向不配置服务激活目录的私有会话总线，`GTK_A11Y=none`、`NO_AT_BRIDGE=1`。服务就绪各限 5 s，探针限 12 s。无设备、安装或外发。
 - **失败证据**：[窗口摘录](artifacts/atl-gtk-lifetime-20270102/window.txt)只保留时刻、异常末行、摘要、判读和清场计数。07:28:37.393–39.861 UTC（含编译 2.468 s），子进程 `-6`、运行器 `1`，`G_DEBUG=fatal-warnings` 下 stderr **150 B**，运行器仅记长度，未保留正文，触发位置和原因未证实，不能说无警告。若另行审查，先解决异常时丢失诊断正文的问题；本窗不能补证。两个服务均经 `finally` 终止、等待及进程组检查，未报清场异常；失败路径未输出成功尾据。事后 `.run-*` 目录 0、选址范围内 X 锁和 socket 各 0；同 UID 可读 cwd 255 个，本轮目录前缀命中 0，另 10 个无权读。不推断全局无残留。
 
+父审 `b18bfe98e2`：对账默认臂 11 行、1076 B 和 SHA-256，探针源码用 `-Werror -fsyntax-only` 核过，未重启任一臂。普通和优化模式均在第 12 行拒收。只收首关读数与失败现场；两服务退出和目录消失不能替代 GTK 对象退场。新观测前须先能保留脱敏异常诊断，不从 150 B 长度猜内容。
+
 仓根仅回放 [严格判读](../api-impl/probes/dismiss-383/gtk-lifetime/check.py)：普通、优化均须以 **1** 拒收，第 12 行已缺失。检查器中的完整事件顺序和两臂状态是事前假设，**不是实测**。本次发令为 `env -i PATH=/usr/bin:/bin LC_ALL=C.UTF-8 python3 -IB "$p/run.py" default`，含编译与限时运行；不在本轮重发。
 
 ```sh
