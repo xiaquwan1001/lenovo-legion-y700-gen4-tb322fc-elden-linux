@@ -22,7 +22,7 @@ journalctl --user -u "$u.service" -n 6
 
 | 顺序与任务板编号 | 交付及停止条件 | 接回原卡 |
 |---|---|---|
-| 首轮 · 生产只读 `t-20270102-160702`，18 分钟 | 同一租约核 PMS 包与面板、Droidloom 74 宿主与现连 cell 的 IME。不启服务、不装包、不点屏、不录音。 | `77a282 / 435c54`；只读不代签 Wi-Fi 入口和中文上屏。 |
+| 首轮 · 生产只读 `t-20270102-160702`，18 分钟 | 11:59:55–58 CST，独占与桥锁同窗，前后同 boot、Linux `_b` vk189、Off/4；退出 `leased=0 free=1 queue=0`，板锁释放。两份证据只算 1 窗。 | `77a282 / 435c54`；只读不代签 Wi-Fi 入口和中文上屏。 |
 | 首轮 · 内核构建 `t-20270102-c1a424`，90 分钟 | 在[H09 缺口](../../kernel/build/reports/daily-h09-review-20270102.md)基础上交付新 D00 外层与独立撤销。先证明 guard 拦截后仍能按原锁、同机同 boot 和本轮标记安全撤销；证明不了就保留隔离。不是再跑一遍旧脚本。 | `d8eecf`；代码另审，不能凭离线卡结束直接起 D00。 |
 | 2 · ATL `t-20270102-8c69c6`，45 分钟 | 区分按钮路径、原生关闭重入与重复派发，保留 OK、Cancel、无按钮关闭对照。首查同版源码；不能分辨来源就不再原样点击。 | `c48902`；只收观测判据，非实机归因。 |
 | 3 · 桌面 `t-20270102-980a20`，60 分钟 | 核 Debian Phoc 0.59.0-1 源包与 S3 插桩差异。构建只走[指定入口](../../AGENTS.md)，先核同源与权限，缺一即停；各取一次 newim、mapped 完整事务账，不增加模拟流。 | `f125bd`；只换私有内层，不能抵扣实物撤插。 |
@@ -41,7 +41,7 @@ journalctl --user -u "$u.service" -n 6
 
 | 登记卡 | 为什么不能用现成记录结单 |
 |---|---|
-| P8 `t-20261226-77a282` | [#1378 维护者回复](../../phosh/drafts/external-drafts-20261220/SENT-20261220.md#L67-L69)明确启用 PMS 面板，反对 Phosh 回退。先查目标包补丁与构建选项，再验实际 Wi-Fi 入口 0/1；[旧 T138](../../phosh/pms/reports/t138-pms-gcc-panels-20261217.md)不能代替当前套件。不重发、不替用户选装。 |
+| P8 `t-20261226-77a282` | [#1378 维护者回复](../../phosh/drafts/external-drafts-20261220/SENT-20261220.md#L67-L69)明确启用 PMS 面板，反对 Phosh 回退。[现装 0.59.0-1](../../phosh/pms/reports/pms-panel-prod-readonly-20270102.md) 三主包校验无输出，面板类名 0/5，注册函数标记 1 不代表有页面。核同版打包选项后再测 Wi-Fi 入口 0/1；[旧 T138](../../phosh/pms/reports/t138-pms-gcc-panels-20261217.md)不能代替当前套件。不重发、不替用户选装。 |
 | Phoc `t-20270102-fdb2d3`、GRUB `t-20270102-103104` | [实物抽检](human-device-batches-20261226.md)分开：双输出/动态热插拔 H1/H2 0/2，菜单按键与看屏 0 窗。不是 Stevia 事务或 p71 复现。无实物和专项窗口不派；观感不单独开工单。 |
 | pstore `t-20270102-b30616` | [B2 纯 bootconfig](../../kernel/reliability-next/pstore/reports/pstore-b2-20270101.md)仅 QEMU。缺真实保留、裁尾与模块晚探测，须独立安全载具与专项窗口，不触发 D23。 |
 | APSS `t-20270102-fefbed`、SCMI `t-20270102-d6287c` | [reserved](../../kernel/reliability-next/watchdog/reports/apss-decision-20270101.md) 0/3，先排除板端覆盖，禁启动默认风险负例；[CPU](../../kernel/reliability-next/cpu-opp/reports/scmi-decision-20270101.md)另固定 disabled，缺有无表首错、两簇实频与带宽配对。 |
@@ -106,7 +106,7 @@ journalctl --user -u "$u.service" -n 6
 
 - 内核与平台：T124 压力复现 `t-20261226-8c761c`、[新拓扑开机加载](../../kernel/audio/reports/audioreach-topology-99-device-20261226.md) `t-20261226-4875f4`、D23 全链 `t-20261226-f4e11b`。分别不能用 D02 短跑、声卡重绑、[原 run9 转储](../../forensic/reports/kexec-warm-boot-panic-test-20261222.md#L83-L108)代签。不得据此写 boot 或触发崩溃。
 - 应用与输入法：ATL !373–376 `t-20261226-5ec399` 仅按需；[正式补全延迟](../../ime/stevia-formal-ime/reports/stevia-formal-ime-57-comment-20261222.md#L106) `t-20261226-0903c8` 待实现；[当前根触摸三项](../../ime/TRAJECTORY.md#L29) `t-20261226-36ef1d` 已辨在役件，尚缺交互及录音许可；[Steam/Proton](../../gaming/TRAJECTORY.md#L29) `t-20261226-850072` 需本人登录窗口。
-- [Droidloom 74](../../droidloom/reports/droidloom-74-upgrade-20261228.md)：[传感器](../../droidloom/sensors/reports/hal-delta-20261229.md) `t-20261226-8bd3a3` 未见约定投影或 socket，当前 -19 与注册未证实，启用仍需人在场；中文输入 `t-20261226-435c54` 已核宿主件，仍缺 cell 选中项和实输，不能沿用 67 清单。
+- [Droidloom 74](../../droidloom/reports/droidloom-74-upgrade-20261228.md)：[传感器](../../droidloom/sensors/reports/hal-delta-20261229.md) `t-20261226-8bd3a3` 未见约定投影或 socket，当前 -19 与注册未证实，启用仍需人在场；中文输入 `t-20261226-435c54` [现连只读](../../ime/reports/droidloom74-ime-prod-readonly-20270102.md)：74 宿主件 3/3、cell 2/3；默认 HostInputMethod、可用 2。先核同版字段格式，当前绑定和中文实输未证实。
 
 ## 旧回执与后继结果
 

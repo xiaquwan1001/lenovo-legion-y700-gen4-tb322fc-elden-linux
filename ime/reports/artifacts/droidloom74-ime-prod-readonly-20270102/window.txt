@@ -1,0 +1,37 @@
+2027-01-02 UTC; PMS + IME share one application per task
+retry t-20270102-8e9461
+03:25:33Z run elden:pms-ime-ro y700 exclusive wait=60 ttl=10m
+03:26:33Z run_rc=3 queued=1 foreground=0 device_queries=0
+03:26:33Z status leased=1 free=0 leases=1 queue=0 own=0
+
+prior t-20270102-e34c9f
+2027-01-02T03:04:32+00:00 run wait=60 ttl=10m owner=elden:pms-ime-ro
+2027-01-02T03:05:32+00:00 run_rc=3 queued=1
+2027-01-02T03:05:33+00:00 status leased=1 free=0 leases=1 queue=0 own=0
+Admission timeout; no lease acquired, no device commands. own counts this owner in leases and queue.
+
+shared t-20270102-160702 (one lease, topic excerpt)
+03:59:55Z run elden:pms-ime-ro y700 exclusive wait=60 ttl=10m
+03:59:55Z foreground=1
+03:59:55Z exclusive y700=elden=TAB=lease fd9=repo flock=WRITE
+03:59:56Z who TB322FC/elden host=elden Linux _b UTS=D00 workstation-adb=excluded
+03:59:56Z pre DT=lenovo,elden+qcom,sm8750 Linux host=elden _b root=D00 UTS=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb DSI-1=Off bl_power=4 bl_count=1
+03:59:57Z ime-begin
+release 74
+file /usr/bin/droidloomd sha256=e11034ddc0a4bcb361804845d642c15c7f4ce16f77d5be64ed21d1b66dd51c3c matches-74=1
+file /usr/bin/droidloom-wayland sha256=0227461ce972b9b6b24eae46b29f90ac427fbcb847a9449fd0f77bf110fa410b matches-74=1
+file /usr/bin/droidloom-supervisor sha256=9ea1173cc823f4c29bf969dd7ad196ea5efffc7c0e16e3288201a205892be9bc matches-74=1
+projection total=3 target=1 exact=1
+source /usr/lib/droidloom/current/ime drwxr-xr-x -
+source /usr/lib/droidloom/current/ime/droidloom-framework.rc -rw-r--r-- 3853
+adb comm=1 loopback5037_LISTEN=1
+adb listener-adb-owners=1
+adb cell-exact=1 ready-device=1
+default_input_method com.android.droidloom.ime/.HostInputMethod
+ime-list-a 2 org.fossify.keyboard/.services.SimpleKeyboardIME com.android.droidloom.ime/.HostInputMethod
+selected-field missing
+03:59:58Z ime-end
+03:59:58Z post DT=lenovo,elden+qcom,sm8750 Linux host=elden _b root=D00 UTS=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb DSI-1=Off bl_power=4 same_boot=1 bl_count=1
+03:59:58Z volatile-host-command-log-removed=1
+03:59:58Z run_rc=0 queued=0
+03:59:58Z status leased=0 free=1 leases=0 queue=0 own=0

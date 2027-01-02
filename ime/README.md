@@ -3,7 +3,7 @@
 > 2026-12-26 主题内细分：`zh-ime/`（fcitx5/Rime/中文栈）、`phoc-ime/`（phoc 输入法弹窗/版本门/T98）、`stevia-formal-ime/`（stevia 正式 IME 协议与 pipe 选词草稿）。
 > 归档 `archive/`、主题根 `reports/` `scripts/` 留主题根。不新增顶层、不动上游形状。
 
-[1 月 2 日生产只读前置](reports/input-preflight-device-20270102.md)：在役 Stevia 与本地 overlay 一致，不是 !350 试验件。Droidloom 74 的 IME 投影声明 1 条，传感器 0 条；四项功能均未签收。
+[1 月 2 日生产只读前置](reports/input-preflight-device-20270102.md)：在役 Stevia 与本地 overlay 一致，不是 !350 试验件。Droidloom 74 的 IME 投影声明 1 条，传感器 0 条；四项功能均未签收。[同日现连 cell 只读核查](reports/droidloom74-ime-prod-readonly-20270102.md)：默认 HostInputMethod，可用 2 项；当前选中字段和中文实输未证实。
 
 ## 目录
 

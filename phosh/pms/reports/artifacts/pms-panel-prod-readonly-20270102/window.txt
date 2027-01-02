@@ -1,0 +1,72 @@
+2027-01-02 UTC; PMS + IME share one application per task
+retry t-20270102-8e9461
+03:25:33Z run elden:pms-ime-ro y700 exclusive wait=60 ttl=10m
+03:26:33Z run_rc=3 queued=1 foreground=0 device_queries=0
+03:26:33Z status leased=1 free=0 leases=1 queue=0 own=0
+
+prior t-20270102-e34c9f
+2027-01-02T03:04:32+00:00 run wait=60 ttl=10m owner=elden:pms-ime-ro
+2027-01-02T03:05:32+00:00 run_rc=3 queued=1
+2027-01-02T03:05:33+00:00 status leased=1 free=0 leases=1 queue=0 own=0
+Admission timeout; no lease acquired, no device commands. own counts this owner in leases and queue.
+
+shared t-20270102-160702 (one lease, topic excerpt)
+03:59:55Z run elden:pms-ime-ro y700 exclusive wait=60 ttl=10m
+03:59:55Z foreground=1
+03:59:55Z exclusive y700=elden=TAB=lease fd9=repo flock=WRITE
+03:59:56Z who TB322FC/elden host=elden Linux _b UTS=D00 workstation-adb=excluded
+03:59:56Z pre DT=lenovo,elden+qcom,sm8750 Linux host=elden _b root=D00 UTS=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb DSI-1=Off bl_power=4 bl_count=1
+03:59:56Z pms-begin
+dpkg gsettings-desktop-schemas all ii 51.0-2
+dpkg libadwaita-1-0 arm64 ii 1.10.0-2
+dpkg libgtk-4-1 arm64 ii 4.24.1+ds-1
+dpkg mobian-phosh all ii 0.5.6
+dpkg phoc arm64 ii 0.59.0-1
+dpkg phosh arm64 ii 0.59.0-1+b1
+dpkg phosh-core arm64 ii 57.1
+dpkg phosh-full arm64 ii 57.1
+dpkg phosh-mobile-settings arm64 ii 0.59.0-1
+dpkg phosh-osk-stevia arm64 ii 0.59.0-1
+dpkg-V phosh rc=0 lines=0
+dpkg-V phoc rc=0 lines=0
+dpkg-V phosh-mobile-settings rc=0 lines=0
+protection /usr/libexec/phosh divert=0 to_dpkg-dist=0 hold=0
+protection /usr/bin/phoc divert=0 to_dpkg-dist=0 hold=0
+protection /usr/bin/phosh-mobile-settings divert=0 to_dpkg-dist=0 hold=0
+protection /usr/bin/phosh-osk-stevia divert=0 to_dpkg-dist=0 hold=0
+dpkg-L binary=1 entries=36
+package .desktop 1 mobi.phosh.MobileSettings.desktop
+package .service 1 mobi.phosh.MobileSettings.service
+package .gschema.xml 1 mobi.phosh.MobileSettings.gschema.xml
+package .gresource 0
+package .ui 0
+package .blp 0
+file /usr/bin/phosh-mobile-settings -rwxr-xr-x uid:gid=0:0 bytes=789608 realpath=/usr/bin/phosh-mobile-settings sha256=765a0acfe356be9d66ed6e93ae25fc46b2191ebe151bcab70c26ca499d2a7a77
+file /usr/bin/phosh-mobile-settings.dpkg-dist absent
+comm phosh 1
+comm phoc 1
+comm phosh-mobile-se 0
+comm phosh-osk-stevi 1
+binary-ascii CcWifiPanel 0
+binary-ascii CcNetworkPanel 0
+binary-ascii CcBluetoothPanel 0
+binary-ascii CcSoundPanel 0
+binary-ascii MsApplicationsPanel 0
+binary-ascii ms_cc_panels_add_all 1
+strings-a CcWifiPanel equal=0 contains=0
+strings-a CcNetworkPanel equal=0 contains=0
+strings-a CcBluetoothPanel equal=0 contains=0
+strings-a CcSoundPanel equal=0 contains=0
+strings-a MsApplicationsPanel equal=0 contains=0
+strings-a ms_cc_panels_add_all equal=1 contains=1
+gresource total=49
+resource-ui wifi 0
+resource-ui network 0
+resource-ui bluetooth 0
+resource-ui sound 1
+resource-ui applications 0
+03:59:57Z pms-end
+03:59:58Z post DT=lenovo,elden+qcom,sm8750 Linux host=elden _b root=D00 UTS=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb DSI-1=Off bl_power=4 same_boot=1 bl_count=1
+03:59:58Z volatile-host-command-log-removed=1
+03:59:58Z run_rc=0 queued=0
+03:59:58Z status leased=0 free=1 leases=0 queue=0 own=0

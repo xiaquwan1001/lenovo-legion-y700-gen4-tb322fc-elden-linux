@@ -11,7 +11,7 @@
 - `stevia/`：**stevia OSK**。[!353 路线](stevia/reports/stevia-353-history-20261229.md) · [上机清单与双屏对照](stevia/reports/stevia-353-device-plan-20261229.md) · [!350 双拇指键盘 MR 与流水线回读](stevia/stevia-350/reports/stevia-350-release-pipeline-20261231.md)；
   formal IME 协议在 `ime/stevia-formal-ime/`（不属 phosh 组件）；其余 0.59/127/keypad/swipe 补丁留组件根。
 - `pms/`：**phosh-mobile-settings**。主题内任务小节：`pms-418/`（MR !418 rework/a11y 复核）、`pms-26/`（#26 applications 面板）；
-  gcc-panels T138 等留组件根。
+  [PMS 0.59.0-1 生产只读核查](pms/reports/pms-panel-prod-readonly-20270102.md)：现装件不同于 T138，Wi-Fi 落页仍需交互实测。
 - `gtk/`：**GTK 工具包面**。主题内任务小节：`gtk-10837/`（entrycompletion 行高 MR !10837）、`gtk-10010/`（GTK4 迁移闸门 trace）、
   `wayland-nav/`（gdk nav patch + 玩具客户端 + outreach）。
 - `ux/`：**跨组件交互与验证**。主题内任务小节：`nav-343/`（wayland-protocols #343 navigation-intent 全套）、
