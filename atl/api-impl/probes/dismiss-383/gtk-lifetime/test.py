@@ -181,6 +181,14 @@ class Offline(unittest.TestCase):
         self.assertTrue(log.startswith('first=receipt rejected; probe rc=0 timeout=0 '))
         self.assertIn('dbus-daemon=bad-exit Xvfb=ok', log)
 
+    def test_incomplete_receipt_precedes_missing_service_counts(self):
+        # Unexpected output on SIGTERM leaves no bus_info count. The probe's
+        # (earlier) incomplete stream must still be checked before reporting it.
+        result, out, log = self.exercise(ORIGINAL, noisy_stop=True)
+        self.assertEqual((result, out), (1, ORIGINAL))
+        self.assertTrue(log.startswith('first=receipt rejected; probe rc=0 timeout=0 '), log)
+        self.assertIn('dbus-daemon=diagnostics Xvfb=ok', log)
+
     def test_no_success_by_filtering_or_forging(self):
         events = synthetic('default')
         for extra in (b'Bail out! ' + GTK, RAW, TAIL, b'\n'):

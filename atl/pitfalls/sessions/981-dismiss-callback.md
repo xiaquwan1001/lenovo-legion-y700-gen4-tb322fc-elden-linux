@@ -9,3 +9,5 @@
 **一次回调也不保证已关窗。** [宿主候选 B](../../reports/artifacts/atl-dialog-dismiss-candidate-20270102/B.txt#L7-L13)首关后复用同一实例，第二次收到通知但 1.5 秒后仍可见。原版也有该现象，不归因为候选。[生命周期回归](../../api-impl/probes/dismiss-383/candidate/test.py)同时核对原对象的累计次数和可见性，不能改用新实例或截断尾段来签收。
 
 [独立 GTK4 首关](../../reports/atl-dialog-dismiss-device-20270102.md#独立-gtk4-首关与再显示中止)后，强引用、子控件仍在，但窗口退出顶层登记。第二轮 `present` 日志在调用**之前**打印；其后进程异常退出，缺 `realize` 及第二次关闭读数。[检查器](../../api-impl/probes/dismiss-383/gtk-lifetime/check.py)在第 12 行拒收，不能从预设事件序列补齐实测，也不能把失去登记等同于对象释放。
+
+[离线诊断](../../reports/atl-dialog-dismiss-device-20270102.md#离线异常诊断和清场)将首错和清场分开。探针替身退出 0 但事件不全，叠加服务退出时的异常输出，曾因服务计数缺失而漏判先前的缺行。[组合回归](../../api-impl/probes/dismiss-383/gtk-lifetime/test.py#L184)要求保留事件拒收和服务诊断两项，禁止发布成功尾据。这不是对原中止的复现。

@@ -347,19 +347,22 @@ def execute(arm, observer, base):
             except Exception:
                 window.cleanup['directory'] = 'remove-error'
 
-    # Check the prospective receipt without publishing it. A malformed event
-    # stream is still the primary failure if teardown also failed.
+    # Always check the probe's events, even if later service diagnostics
+    # prevented count collection. A format-only suffix is never publishable.
     tail = None
-    if not first and window.counts.keys() == {'Xvfb', 'dbus-daemon'}:
-        info = window.counts['dbus-daemon']
-        clipped, missing = window.counts['Xvfb']
-        tail = (f'probe_rc=0 stderr=0 bus_info={info} xkb_clipped={clipped} xkb_missing={missing}'
-                ' servers_reaped=2 cleanup=1\n')
+    if not first:
+        info = window.counts.get('dbus-daemon', 0)
+        clipped, missing = window.counts.get('Xvfb', (0, 0))
+        suffix = (f'probe_rc=0 stderr=0 bus_info={info} xkb_clipped={clipped} xkb_missing={missing}'
+                  ' servers_reaped=2 cleanup=1\n')
         try:
             check = runpy.run_path(str(HERE / 'check.py'))['check']
-            check(window.events + tail.encode('ascii'), arm)
+            check(window.events + suffix.encode('ascii'), arm)
         except Exception:
             first = 'receipt rejected'
+        else:
+            if window.counts.keys() == {'Xvfb', 'dbus-daemon'}:
+                tail = suffix
     keys = ('probe', 'dbus-daemon', 'Xvfb', 'lock', 'socket', 'directory')
     for name in keys:
         if window.cleanup.get(name) != 'ok':

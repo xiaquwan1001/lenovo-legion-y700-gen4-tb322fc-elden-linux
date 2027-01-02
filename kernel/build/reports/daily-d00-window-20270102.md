@@ -167,4 +167,6 @@ python3 -IB kernel/build/scripts/test-d00-inflight.py | cmp - kernel/build/repor
 
 [退出码与信号交界](../scripts/test-d00-interrupt.py)单列：中间版 `724e60ef…` 在 `wait` 取到 1 或 255 后同步发 TERM，两个允许该值的调用仍继续。改为 `poll` 后只挂 `wait` 的试验没有触发注入，不计；现用例要求实际捕获一次非空退出码，在返回前同步发信号。仓根 `python3 -IB kernel/build/scripts/test-d00-interrupt.py` 与 `-IOB` 各 8/8：无信号保留 0、1、255、37；有 TERM 时前三项为 143，已失败的 37 仍为 37。只测私有 bwrap 内的真实子进程和等待函数，不证明外部调度器能转发信号。
 
+父审 `e1f6959360`：17 件原输入与 `9496dc8ece` 逐件相同，核[六行附件](artifacts/daily-d00-window-20270102/inflight.txt)列出的 8 个摘要。由旧版 77 条去重记录独立重排出 63 次调用，第 56 次为唯一非零，去观察注记后的摘要与新例一致。按上节命令另起隔离根复核，输出与附件逐字相同；不增加样本。
+
 本机退场和回执拒收均不证明远端已恢复。原卡 `t-20270102-d8eecf` **新批 0/4，仍不派**。新 RUN 仍缺实机入口、同批前置及独立恢复实证。须另审实际调度器与桥锁、设备传输和非桩探针，明确未收到 stage 或 remove 回执时如何保留隔离、核实残留；不得直接去掉离线门。回到[日用待测卡](../../../device/reports/experiments-review-20261224.md#日用核先审新执行器再测同一批10-张)核同批 B01 完整模块、B02、Q01 原始判据与单次窗口。

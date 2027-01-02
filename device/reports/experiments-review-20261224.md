@@ -1,6 +1,8 @@
 # 项目进度与派单顺序（2027-01-02）
 
-**第 5 批离线复核 2/2：H09 执行中断，父审补完回执检查 9/9；GTK4 再显示中止，第二次关闭 0 次。新增真机窗口 0。** PMS 同摘要程序的控制中心注册函数直接返回，Wi-Fi 落页 0/1。机械调度首个生产只读窗口 0/1，未部署。上批 ATL 宿主候选同实例后继关闭 0/1，否决；原 arm64 关闭恰好一次 1/3。H09 本机退场 5/5，远端恢复未证实。生产机按窗口实读 UTS，不套用旧 vk212 标签。[D00 参照](../../kernel/build/reports/artifacts/daily-elden-20261231T090126Z/D00/window-baseline.tsv)是 vk189，候选 vk218 旧批 15/22。新批 D00 **0/4**，D02 灭亮 **0/20**；USB A4.C 连续健康配对 **0 对**。派发、QEMU 与生产只读均不能签收候选。
+**第 6 批离线收验 2/2，新增真机窗口 0。** D00 模拟失联后，控制端双锁已空，独立写者仍从 1/3 写到 3/3；GTK4 诊断补齐组合首错后合成回归 14/14。派前检查纳入独立真机执行卡，宿主回归 7/7。
+
+PMS 同摘要程序的控制中心注册函数直接返回，Wi-Fi 落页 0/1。机械调度首个生产只读窗口 0/1，未部署。ATL 宿主候选同实例后继关闭 0/1，否决；原 arm64 关闭恰好一次 1/3。H09 本机退场 5/5，远端恢复未证实。生产机按窗口实读 UTS，不套用旧 vk212 标签。[D00 参照](../../kernel/build/reports/artifacts/daily-elden-20261231T090126Z/D00/window-baseline.tsv)是 vk189，候选 vk218 旧批 15/22。新批 D00 **0/4**，D02 灭亮 **0/20**；USB A4.C 连续健康配对 **0 对**。派发、QEMU 与生产只读均不能签收候选。
 
 ## 五分钟轮值与首轮派发
 
@@ -31,6 +33,8 @@ journalctl --user -u "$u.service" -n 6
 | 4 · ATL 离线 `t-20270102-670085`，60 分钟 | [同 APK 各一窗](../../atl/reports/atl-dialog-dismiss-device-20270102.md#宿主候选与后继关闭反例)，B 首关 3/3，但原对象再显示后直接关闭，回调到了，1.5 秒后仍可见，后继 0/1。A 也仍可见，末标后另有 105 次回调，`fatal=1`，不签完整来源。 | `c48902`；父审重建摘要相符，A/B 均拒收，保留失败，不重派。候选 arm64 0/3。 |
 | 5 · H09 离线 `t-20270102-1d45a2`，65 分钟 | 事件 9691 后保留 blocked。[父审实跑](../../kernel/build/reports/daily-d00-window-20270102.md#写入回执必须逐字节确认)：旧版空回执会误删上传、CRLF 会放行模拟重启。逐字节核后异常 8/8 保留四件和隔离，完整 1/1。 | `d8eecf`；[回执 #986](../../kernel/build/pitfalls/sessions/986-d00-guard-receipt.md)不签远端恢复。交接文件漂移拒收后原矩阵 41/41，退场 5/5，分列。 |
 | 5 · GTK4 离线 `t-20270102-1cb4d3`，50 分钟 | [默认臂 1 窗](../../atl/reports/atl-dialog-dismiss-device-20270102.md#独立-gtk4-首关与再显示中止)：首次关闭后窗口退出顶层列表；第二轮 `present` 前快照后 SIGABRT，第二次关闭、隐藏臂均 0，拒收。 | `c48902`；先补异常诊断的脱敏留存再审。保持失败，不重跑，不归因 !383。 |
+| 6 · H09 离线 `t-20270102-0472d5`，65 分钟 | [独立写者 1/1](../../kernel/build/reports/daily-d00-window-20270102.md#双锁可取时写者仍在)，首错 255、清理 65。原两锁可取时仅标记 1/3，写者随后写完 3/3，观察者收 7 B、控制端收 0 B。父审复跑 6 行逐字相同。 | `d8eecf`；写完不等于已撤销，回执不明保留隔离。 |
+| 6 · GTK4 离线 `t-20270102-5295f9`，50 分钟 | [异常诊断](../../atl/reports/atl-dialog-dismiss-device-20270102.md#离线异常诊断和清场)合成 13/13 后，父审发现服务计数缺失会掩盖原事件缺行。补组合回归后普通、优化各 14/14。 | `c48902`；不启动 GTK4 或 ATL，不推测原 150 B 内容。 |
 | 草稿 · 桌面 `t-20270102-980a20`，60 分钟 | [派前核包](../../phosh/stevia/reports/stevia-s3-trace-20270102.md#派前核对-debian-源包)确认 arm64 ELF 1/1 与 S1 一致，但本地 .dsc 只有 0.58.0-1 和 0.59~rc1-1，未派。先补 Debian Phoc 0.59.0-1 同版源包，再走[指定入口](../../AGENTS.md)。 | `f125bd`；插桩 newim、mapped 各 0/1，实体 0 窗，不以二进制或合成流替代。 |
 
 13:28 CST，同批 B01 IMAGE/SLIM 前后校验相符，全链 J1–4 4/4，只作 ATL 窗口安全对照。13:31:08 设备调度 `leased=0 free=1 queue=0`、设备板锁空闲；本仓 headless 预览仅 `cfa583 / f4e8e8`，两单执行者和板锁各回读 1/1，不代表已获租或有实测。`d8eecf` 保持不派，[选卡检查](../scripts/check-hw-queue.py)拒绝 `do-not-dispatch`；旧 B02 模块清单与 UTS 1522/1522、旧 Q01 日志 10/10 不抵新批。**第一场候选相关窗口只做生产 D00**，须另审非桩入口和实际传输、未收到回执时的隔离与恢复、同批 B01 完整模块、B02 和 Q01，再定单窗。生产只读不占用 D00 额度。
@@ -39,11 +43,13 @@ journalctl --user -u "$u.service" -n 6
 
 15:11:43 CST，第 5 批本仓 headless 预览与实际均仅 `1d45a2 / 1cb4d3`，两单各 1/1，分别持 `elden-h09-pack / elden-atl-dismiss`。15:13:09 首报：前者核 7/7 输入摘要及四类命名空间隔离，后者核两树 JNI 文件摘要一致和 GTK 4.22.4。15:19:53 H09 唯一写者消失，核退出和落盘后 15:23:16 复核解冻，未重派；父会话另验上述代码。15:32:31 GTK4 报失败，回放 11 行在第 12 行拒收。两把专用锁均已释放，原卡不派。[索引检查](../scripts/test-report-links.py)首跑发现设备索引漏列空窗调度正文，补直链后 2/2。
 
-## 队列口径（1 月 2 日 15:36，UTC+8）
+15:49:23 CST，第 6 批仅派 `0472d5 / 5295f9`。本仓 `headless --limit 2` 预览与实际一致，两名执行者各 1/1，回读 `elden-h09-pack / elden-atl-dismiss` 各占 1/1。15:50:35 GTK4 首报核原 11 行和第 12 行拒收；15:51:00 H09 首报核 17/17 输入、四种命名空间和三件只读控制器文件。16:12:15、16:15:47 两单分别回报，核提交 `e1f6959360 / 8ae8814c06` 各 4 个限定路径，专用锁均已释放。未提升任何待测卡，未开启自动补槽。
+
+## 队列口径（第 6 批收验后）
 
 - 本仓非终态 **63**：51 张上机登记、1 张中断的 H09 执行卡、1 张 S3 离线草稿、8 张其他条件或边界记录、2 张未获租的生产只读执行卡。上机登记 48 张 `new`、2 张 `blocked`、1 张 `todo` 等双依赖；30 张有设备锁，21 张旧草稿无锁。`bbc6a5` 已另结。终态旧卡按 `keep=10 / older-than=0` 轮回归档 214 张（只置 `archived_at`，原行和事件保留）；另有 3 张此前已归档。
 - [机械调度首窗](hw-scheduler-decision-20270102.md#首个实机小窗的上线清单非执行指令) `t-20270102-818f60` 不派。独立宿主模拟优先级、忙转空、串行消费、恢复与分批收验，补[短预约唤醒](../pitfalls/sessions/984-hw-scheduler-wakeup.md)及[中断初始化拒收](../pitfalls/sessions/985-hw-scheduler-init.md)后普通和优化各 36/36；[预览](../scripts/hw-scheduler.py) 51 张首因无锁 21、停派 6、状态或依赖 11、仅登记 13。先补独占原子领取、续持冻结与跨入口隔离、限定 `who` 范围及退场证明，再过同包 QEMU，首个只读单窗收验前不接第二窗。现行轮值未接入自动执行。
-- [队列检查](../scripts/check-hw-queue.py)只读：`python3 -IB device/scripts/check-hw-queue.py` 盘点，末尾追加拟派卡号才检查选取资格。登记卡本身是明确单窗且无停令时可持锁直接派，核 `device:y700`、`device:1` 和单次预算。无锁、合并或只测部分的另开单窗回填原卡；再查正文、`taskboard check`、派发预览及[设备准入](unattended-device-decision-20261231.md)。[裸探针会选错设备](../pitfalls/sessions/979-taskboard-device.md)，锁和探针均不是租约。每次只派一张，首错停，失联保全隔离不补发，核恢复读回及释放后再切窗。
+- [队列检查](../scripts/check-hw-queue.py)只读：`python3 -IB device/scripts/check-hw-queue.py` 盘点，末尾只传一张拟派真机卡。[单窗检查 #987](../pitfalls/sessions/987-hw-window-conflict.md)把没有待测标记的真机 `reserved/doing` 也计入，与拟选合计超过一张就拒绝；历史卡内存对照 4/4 拒绝，单选 1/1。快照不是原子领取。登记卡本身是明确单窗且无停令时可持锁直接派，核 `device:y700`、`device:1` 和单次预算。无锁、合并或只测部分的另开单窗回填原卡；再查正文、`taskboard check`、派发预览及[设备准入](unattended-device-decision-20261231.md)。[裸探针会选错设备](../pitfalls/sessions/979-taskboard-device.md)，锁和探针均不是租约。每次只派一张，首错停，失联保全隔离不补发，核恢复读回及释放后再切窗。
 - 两份 12 月 26 日清单按正文去重 **64** 个编号：33 张 `done/pass`（仅原范围）、6 张取消、24 张草稿、1 个查无卡号。缺号 `t-20261226-d3a96f` 对应五条 E 门，草案与自测在 `6d7f60ab1f` 已退役，不重建。旧表见 `9ec0be0735`，已移除重复派单清单。取消不计通过：如 [0019 复验](../../kernel/dts/reports/dts-hardware-audit-20261222.md)有原件，[iio 单件](../../sensors-userspace/reports/iio-3.9-4elden-deploy-20261228.md)不能代签 [libssc 独立试验](../../sensors-userspace/reports/libssc-disable-device-20261228.md)或两件联合部署。
 - 四张历史草稿按 01-02 用户清理要求强制取消，原行与事件保留：`3b39a0` [p71 重叠复现](../../uefi/reports/pstore-mu-uefi-initrd-overlap-repro-20261231.md)、`7b3f9a` [iio 已报](../../sensors-userspace/reports/iio-421-integration-20261230.md)、`b5321d` [P10 清点 41 项](../../phosh/shell/reports/phosh-packages-device-20270101.md)、`383f8b` N5 设计。P10 的 29 个在机、9 个另有候选、3 个无 policy 不是补装指令；Stevia 无 divert/hold，覆盖风险未解。
 - 其余 8 张：A4.F 专项门 `ad4e83`；[GTK 角色接口](../../upstream/versions/upstream-watch.tsv) `7ca443` 等接口变化或征测；[ATL 真 OpenXR 只读核查](../../atl/openxr/reports/openxr-runtime-preflight-20270102.md) `164342`：本地模拟新增 5 包、5,194 KiB；默认前缀含模拟返回标记，缺同批 ART、APK 和可用 runtime，0/2，未下载安装；原厂系统、布局与游戏专项 `47480d / 2d0aad / 117083 / d9b3d8 / 10a322` 不排入 Linux 测试，不解除停令、不改变引导。[开机向导](../../Android/archive/reports/zuxos-boot-scope-decision-20261231.md)不立项。
@@ -125,4 +131,4 @@ journalctl --user -u "$u.service" -n 6
 
 - 12 对回报属于[内核布局迁移](../../kernel/upstream/reports/kernel-layout-closeout-20261231.md)，[消费端规则已在主线](../../kernel/upstream/reports/kernel-layout-consumer-switch-20270101.md)，不重拣；另 9 份 B1–B3 备稿见[P0 复核](../../kernel/upstream/reports/vk216-p0-20261231.md)，pstore 以迁入后的路径为准，不等同于部署或外发。余下 11 条交付含上表相关前置、[单屏动画](../../phosh/stevia/reports/stevia-353-anim-20261230.md)、[旧 A4.0](../../kernel/usb/reports/dwc3-v19-h2-c1-a4-recovery-20261231.md)、[独立锁告警](../../kernel/usb/reports/dwc3-v19-h2-c1-lockdep-followup-20270101.md)与 [ATL 8 项回读](../../atl/open-mrs-rework-20261226/VERIFY-CLOSE-20261231.md)。不重复投递。
 - 两张失败卡保留。PMS !418 `efa116` 功能 6/6 但 Reset 触发一次 CRITICAL；[后继 b5930e](../../phosh/pms/pms-418/reports/pms-418-rework-device-20261226.md) 6/6、CRITICAL 0。Stevia `ae6c46` 的[原 T4](../../phosh/stevia/reports/stevia-350-fixture-device-20261227.md)有 12 项不符；后继 79/79 使用逐键契约，不改旧判定。另有 [GTK !10837](../../phosh/gtk/gtk-10837/reports/gtk-10837-arm64-device-runtime-20261226.md) 和 [Droidloom 74 相机](../../droidloom/reports/droidloom-74-camera-20261228.md)实测，不沿早期缺件清单再派。
-- 本轮离线复核：[布局](../../kernel/upstream/scripts/tests/test-kernel-layout.py) 9/9；[日用索引](../../kernel/upstream/scripts/tests/test-daily-next-links.py)首次因生产报告重复直链报错，合并生产和触摸重复条目后 8/8，5 叶 17 篇。H09 重建 8/8、S3 合成 12/拒绝 58、ATL 两臂各两次关闭（预期 rc=10），均非新增真机数据。[回归](../scripts/test-hw-queue.py) 4/4，区分可执行的有锁登记与正文只登记、明确停派的卡；D00、A4.N、B7.HW 选取仍被拒。脚本只识别已知措辞，不能代替逐卡审阅或调度器互斥。
+- 本轮离线复核：[布局](../../kernel/upstream/scripts/tests/test-kernel-layout.py) 9/9；[日用索引](../../kernel/upstream/scripts/tests/test-daily-next-links.py)首次因生产报告重复直链报错，合并生产和触摸重复条目后 8/8，5 叶 17 篇。H09 重建 8/8、S3 合成 12/拒绝 58、ATL 两臂各两次关闭（预期 rc=10），均非新增真机数据。[派前回归](../scripts/test-hw-queue.py)已由 4 组增至普通、优化各 7/7，区分可执行的有锁登记与正文只登记、明确停派的卡；D00、A4.N、B7.HW 选取仍被拒。脚本只识别已知措辞，不能代替逐卡审阅或调度器互斥。

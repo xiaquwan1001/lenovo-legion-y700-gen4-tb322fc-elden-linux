@@ -209,11 +209,13 @@ done
 
 ### 离线异常诊断和清场
 
-**普通、优化各 13/13 组，新增 GTK/ATL 样本 0。** `t-20270102-5295f9` 只在私有临时目录用 Python 子进程写合成数据、休眠和退出，不调用 `observe()`，不启显示服务、总线或任一臂。[原件](artifacts/atl-gtk-lifetime-20270102/default.txt)与 `b18bfe98e2` 同一 blob，两模式仍为 **1**，首错 `line 12: expected r2 realize same=1 requests=1`。原执行卡 `t-20270102-1cb4d3` 的失败不改判，150 B 内容及中止原因未证实；`t-20261226-c48902` 不派，候选 arm64 **0/3**。
+**普通、优化各 14/14 组，新增 GTK/ATL 样本 0。** `t-20270102-5295f9` 只在私有临时目录用 Python 子进程写合成数据、休眠和退出，不调用 `observe()`，不启显示服务、总线或任一臂。[原件](artifacts/atl-gtk-lifetime-20270102/default.txt)与 `b18bfe98e2` 同一 blob，两模式仍为 **1**，首错 `line 12: expected r2 realize same=1 requests=1`。原执行卡 `t-20270102-1cb4d3` 的失败不改判，150 B 内容及中止原因未证实；`t-20261226-c48902` 不派，候选 arm64 **0/3**。
 
 - [运行器](../api-impl/probes/dismiss-383/gtk-lifetime/run.py)对探针和两服务分别用管道计字节，每流只在内存留前 16 KiB。诊断只认 ≤512 B 的整行：`Gtk`、`GLib`、`GLib-GObject` 与源文件、函数须命中固定组合，只报每流首个匹配及类别 `assert`、`unreachable` 或 `precondition`（无源文件记 `-`）。其他格式记 `unknown`，探针任一流超过 16 KiB 另记 `clipped=1`，不复制路径、行号、地址、表达式、任意标识符或异常文本；分类不等于根因。
 - stdout 在退场后只发完整 C 记录前缀，遇外来行（含 `Bail out!`）、半行或伪尾据即截断并拒收。不改写可见性或补齐事件。成功须子进程退出 0、stderr 空、清场各项通过，且含拟发尾据的完整流经原检查器接受。失败返回 1，不发成功尾据。stderr 第一行保留首错、退出码、超时和分类，第二行分列探针、两服务、显示锁、socket 和私有目录；进程项检查回收、组消失和管道结束，服务另核退出及诊断。未执行的检查不记成功。
 - [合成回归](../api-impl/probes/dismiss-383/gtk-lifetime/test.py)：子进程退出 23，叠加服务退场码 17、模拟 socket 残留和目录删除异常，首错仍为 `probe-exit`。退出 0 但有 stderr、超时后强停、单独清场异常、退场时多诊断、双流超限和伪尾据均拒收。两种完整对照由检查器假设合成；不证明真实服务退出、GTK 对象释放或新运行器在实窗中的表现。
+
+父审 `8ae8814c06`：普通、优化各 13/13 后，另用只输出[原 11 行](artifacts/atl-gtk-lifetime-20270102/default.txt)并正常退出的替身，叠加总线替身在收到 TERM 时输出异常诊断。旧版缺少服务计数就跳过回执检查，错报 `first=cleanup:dbus-daemon`。现在缺计数也在内存中以格式占位尾行调用原检查器；占位不发布，真实计数不全仍拒收。[新增回归](../api-impl/probes/dismiss-383/gtk-lifetime/test.py#L184)首错为 `receipt rejected`，清场仍单列 `dbus-daemon=diagnostics`。同一清场异常叠加退出 23 或超时，首错分别保留 `probe-exit`、`probe-timeout`，三种均无成功尾据。探针、检查器和旧实录未改。
 
 仓根只回放离线回归和原件：
 
