@@ -36,6 +36,16 @@ python3 -IB kernel/build/scripts/prepare-daily-h09-review.py h09-review-local01
 
 [旧测试入口](../scripts/test-daily-d02.sh#L91)把改出的对照交 `reference`；[整窗夹具](../patches/daily-d02/mock.patch#L99)另读单包原文，在 `umask` 后注入日志或整件换桩，再对**当时的副本**算摘要。审阅包分列 `reference-only/hooks.sh` 与 `D02/hooks.sh`，不进行这一步。候选窗口保留 `/mock/dev-lease` **存在性门**，单包钩子也保留 `offline-fixture` 等门；未注桩不等于可以删门上机。
 
+## 同一批的窗口不能同时满足两个原型
+
+**D00 和 D02 各自能做隔离演练，但同一批冻结输入无法同时通过两者的前检。** 两端按同一 RUN 定位 `device/out/daily-<RUN>/H09/window.sh` 和 `kernel/build/reports/artifacts/daily-<RUN>/H09/inputs.sha256`。静态核对 D00 初版 `616b4c56eb`、后续三次入口修改 `1cf973c310 / f9276adfc6 / 9496dc8ece` 及复盘基点 `67f603116d`，五处均有窗口摘要、输入清单两项冲突。没有运行启动器。
+
+- [D00 路径](../scripts/launch-daily-d00.py#L818-L822)及[清单与摘要检查](../scripts/launch-daily-d00.py#L99-L120)：窗口必须等于[只接 D00 的壳](../scripts/d00-window.sh#L4)，SHA-256 前缀 `c447bb87a25e`。输入清单要求精确集合，不含 D02 启动器。
+- [D02 路径与摘要](../scripts/launch-daily-d02.py#L58-L69)要求[另一窗口](../scripts/launch-daily-d02.py#L17) `6e1d378f90a8`，并[要求清单含 D02 启动器](../scripts/launch-daily-d02.py#L85)。[原批 H09](artifacts/daily-elden-20261231T090126Z/H09/result.md)为 `fc3b9a03da27`，[D02 明确排除该旧窗口](../scripts/launch-daily-d02.py#L2-L5)。本次另核的是两个**新**原型之间的冲突。复核可对同一提交分别取 `git show <提交>:kernel/build/scripts/d00-window.sh | sha256sum` 和 `launch-daily-d02.py` 的 `WINDOW_SHA`，再比上列清单条件。
+- [原计划](../drafts/vk214-daily-acceptance.md#L19)要求换候选、配置、DTB、模块、关键用户态或标准时另开 RUN。01-01 21:04 的[窗口报告](../../daily-next/display-input/reports/d02-window-20270101.md#L27)（`e7c6b1c1f5`）另列换执行器锚点。22:03 `859a320a` 建卡 `t-20270101-acffe4`（事件 7946），正文写成“执行器变更须新 RUN 重验”；01-02 `3a1a92af` 加入新 D01 依赖（8246），`8ccce9fdaf` 将简写带入验收索引。这是本次输入确实不兼容时的工程判断，不是用户要求每改一处工具都清零。原批 15/22 不变；[编排器](../scripts/daily-acceptance.py#L52-L69)核依赖和报告摘要，旧批 ready 列出 D02–07 不证明上述文件相容。
+
+建议先在宿主用同一套冻结的 H09 输入依次核 D00、D01、D02，期间不覆盖窗口、清单或签收件。再分别评估[写入与恢复](daily-d00-window-20270102.md#进入写者后第二次查槽)、非桩探针及现场观察；仅换批名不能消除冲突。未改入口、签收或上机条件。
+
 ## 启动和恢复消费者
 
 | 路径 | 内层能做什么 | 新 RUN 尚缺什么 |

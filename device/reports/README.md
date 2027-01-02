@@ -6,7 +6,7 @@
 
 - [真机派发与无人值守上机边界](unattended-device-decision-20261231.md) · [六批机检与实物边界](human-device-batches-20261226.md)
 - [仓库精简、保留决策与工作树整合](repo-slim-audit-20261230.md) · [主题拆分依据](reorg-topic-split-coarse-20261226.md) · [重构后门禁与路径核对](local-gates-reorg-20261226.md)
-- [1 月 2 日复盘：轮值已关闭、真机结果、失败分析与待测顺序](experiments-review-20261224.md)
+- [1 月 2 日复盘：实测会话、夜间投递、交接限制与待测顺序（轮值已关闭）](experiments-review-20261224.md)
 - [空窗调度：预约、串行消费与批量收验](hw-scheduler-decision-20270102.md)（冻结占窗，模拟三锁核原件，限定首读仅验补丁副本，外层中断留证不签收，生产首窗 0/1）
 
 ## 夹具、上机与上游核对
