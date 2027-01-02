@@ -1,6 +1,6 @@
 # H09：新 D00 生产窗口和独立撤销候选（2027-01-02）
 
-**[写入回执 9/9](#写入回执必须逐字节确认)、[本机退场 5/5](#本机传输退场与双锁复核)、隔离回归 41/41，分别计数。** 独立撤销 3 次完整读回、15 次保留隔离。真实设备、真实租约、候选启动及部署均 0 次。 [D00](../drafts/vk214-daily-acceptance.md#d00-生产基线与恢复预演) 新批 **0/4，未上机、未部署**。父审只收离线实现，不是设备窗口、签收或启动许可。原卡 `t-20270102-d8eecf` 仍只登记，不据此派 D01/D02。
+**[失联时写者仍在 1/1](#双锁可取时写者仍在)、[写入回执 9/9](#写入回执必须逐字节确认)、[本机退场 5/5](#本机传输退场与双锁复核)、隔离回归 41/41，分别计数。** 独立撤销 3 次完整读回、15 次保留隔离。真实设备、真实租约、候选启动及部署均 0 次。 [D00](../drafts/vk214-daily-acceptance.md#d00-生产基线与恢复预演) 新批 **0/4，未上机、未部署**。父审只收离线实现，不是设备窗口、签收或启动许可。原卡 `t-20270102-d8eecf` 仍只登记，不据此派 D01/D02。
 
 ## 首要判据：failed 先拦截，如何认领本轮条件
 
@@ -133,6 +133,28 @@ python3 -IB "$s/test-d00-receipt.py" | cmp - kernel/build/reports/artifacts/dail
 python3 -IB "$s/test-daily-d00.py"
 python3 -IB "$s/test-daily-d00-transport.py"
 for flag in -IB -IOB; do python3 "$flag" "$s/test-d00-interrupt.py"; done
+```
+
+## 双锁可取时写者仍在
+
+**1 次 stage，入口退出时只落位 1/3 件，原双锁同时可取 2/2；同一写者随后写到 3/3。** [旧 stage-lost](artifacts/daily-d00-window-20270102/transport.txt#L88-L91) 在 sensor 写完后才丢回执。本次在写完本轮标记、尚未安装 helper 时断开桩。两者控制端都收到 0 B、首错 255、清理 65，不能据此分辨部分落位和写完，更不能认定恢复。
+
+[单窗测试](../scripts/test-d00-inflight.py#L215)仅用 Linux 非特权 bwrap。原输入 17/17 与 `9496dc8ece` 的 Git blob 逐字相同；[摘要](artifacts/daily-d00-window-20270102/inflight.txt#L1)列新测试及七件关键输入。沿用原白名单挂载，实核 PID、网络、用户和挂载命名空间与宿主不同，控制器三件只读。只用合成目标，未接真实客户端、租约或设备。观察者直接持有入口和另起会话的写者，后者不在窗口的子收割树内。观察者和 SSH 桩核命令、目标、控制器父链和持锁，通过私有 FIFO 交请求；观察者按合成身份和 seal 摘要重建固定 argv，不执行传来的命令串。实跑上传的[原样 POSIX sensor](../scripts/d00-sensor.sh)，核 pre 的 boot_id、UTS、槽 b、根、cmdline、boot_b 和 GRUB。只有写者的 PATH 前加[记录桩](../scripts/test-d00-inflight.py#L72)：实调原服务桩、ps 桩和系统 install，分别记录成功返回。
+
+| 同一轮的顺序 | 隔离销毁前的实读 |
+|---|---|
+| [断联前](artifacts/daily-d00-window-20270102/inflight.txt#L2) | seal 安装已返回，第二次 install 在执行 `-m 755 ready` 前握手，核 sh 与子进程 argv、父链、会话及等待 FIFO。双锁均忙，写者两进程持有这两锁的 fd 共 0。仅有同轮 `.window` 0600，无 helper 和 condition。服务桩依次查 User、enabled、DropInPaths、ExecCondition、active，另查一次 ps，尚未 reload。此时才让 SSH 桩退出 255。 |
+| [等待入口退出，仍不放行写者](artifacts/daily-d00-window-20270102/inflight.txt#L3-L4) | 私有 /proc 除 init 和观察者只余原 sh 和 install 桩，控制端残留 0。先前忙的两个原 inode 在同两份观察 fd 上可同时独占。写者仍无锁、无输出，文件和调用记录未变。窗口 `017-stage` 首错 255，清理 65 是拒清 guard。仅允许 who 四查、同机身份、probe 自查 boot 和清其临时目录，实核目录消失。 |
+| [放行原写者并等待](artifacts/daily-d00-window-20270102/inflight.txt#L5) | 写者退出 0，观察者独收 `staged\n` 七字节，额外进程 0。窗口没有收到这份输出。 |
+| [另读文件和调用记录](artifacts/daily-d00-window-20270102/inflight.txt#L6) | 标记原 inode、字节不变，多出 helper 0755 和 condition 0644。两次 install 后，服务桩 daemon-reload 一次，再查 DropInPaths 和 ExecCondition。此为写完，不是撤销，也不验证真实服务生效。 |
+
+三次取样均核 guard、drop-in 目录 0700，上传 seal、sensor、ready、condition 四件各 0600；逐件比字节、属主、模式、普通文件单链接及目录精确集合。放行前和写者退出后各核原 critical 隔离 1、free=0。失联后重发、remove、交接、调屏、重启、基线均 0；失联前的 wake 只是探针桩。[控制侧对账](../scripts/test-d00-inflight.py#L166)按旧附件 order 展开，逐条只取前四栏（去观察注记），沿用选项、临时名和 seal 摘要占位；与 7 份 put 回执及首份 who 按原紧凑 JSON 算 SHA-256，均为 `703b9c5f…`。63 条中仅第 56 条是 stage。旧件只读，不重跑、不并入分母。
+
+仓根执行（本次脚本 rc=0）。同步靠 FIFO、进程等待和读回，不按睡眠猜状态；超时只判失败。隔离或身份不符、边界不明、原锁或进程集合不符、回执或文件不符、调用越界均否决。此例只证明在给定握手下本机退场可以早于模拟对端写完，不代表真实掉线将继续写或写到哪一步。无回执保留四件和隔离，不补发、不自动撤销；沙箱销毁不计恢复。原卡新 D00 **0/4，不派**。
+
+```bash
+set -o pipefail
+python3 -IB kernel/build/scripts/test-d00-inflight.py | cmp - kernel/build/reports/artifacts/daily-d00-window-20270102/inflight.txt
 ```
 
 ## 父审与缺项
