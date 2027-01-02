@@ -1,0 +1,6 @@
+sha256 inputs 65a7049d05402850531ad1db31d55621538443f58fbee208ac683a690102a8e9 wrapper 94202814513ad39cf750247a05a6f35c9f2c6c81060093c96db0e4ffd77b405b test 9f5e06a52cbc32b6fe365accf512150b3e6dbacd6ceb947c7d920bed185147b8
+before-lock empty-unknown
+marker-only busy
+after-wait installed-not-restored
+same-bytes-new-inode object-drift
+stage=1 inherited=mkdir,sensor,install,systemctl reload=1 upload=4 installed=3 restored=0

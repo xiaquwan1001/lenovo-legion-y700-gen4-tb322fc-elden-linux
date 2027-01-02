@@ -161,7 +161,31 @@ python3 -IB kernel/build/scripts/test-d00-inflight.py | cmp - kernel/build/repor
 
 **0 次 stage；原附件摘要 8/8，Git 逐件核对到 16/18。** 离线卡 `t-20270102-bc24b5` 仓根用 `python3 -IB -` 比对[旧附件首行](artifacts/daily-d00-window-20270102/inflight.txt#L1)后，另与 `e1f6959360` 比字节。[首错](artifacts/daily-d00-window-20270102/writer-fence-preflight.txt#L23)：一次性核对脚本把[绝对路径 TRANSPORT](../scripts/test-d00-inflight.py#L16-L18)直接传入 `git cat-file blob <提交>:<路径>`，Git 128、Python 1。第 17 件 transport 和第 18 件 inflight 未完成 Git 比对，不能判为源件缺失或漂移。按本卡停令未重试。未进入 bwrap，未生成互斥候选或测试，未改控制面。
 
-独立判据均**未证实**：[原 sensor](../scripts/d00-sensor.sh#L48-L62) 首次变更是建目录，锁须更早取得，并由写子进程继承。迟到写者尚未取锁时，即便另开本轮 seal 能独占、实装为空，也不能判退场；只落标记时须实测同一 inode 忙；写完后还须独立在锁内核身份、标记、上传和实装集合、权限、服务桩结果，拒收对象或轮次漂移。上节的父进程等待不是这三项证据。任何读数均不替代[原始回执](../pitfalls/sessions/986-d00-guard-receipt.md)，不给删除、补发、撤销或解隔离许可。新 D00 0/4，不派。
+该卡截至首错时独立判据均**未证实**：[原 sensor](../scripts/d00-sensor.sh#L48-L62) 首次变更是建目录，锁须更早取得，并由写子进程继承。迟到写者尚未取锁时，即便另开本轮 seal 能独占、实装为空，也不能判退场；只落标记时须实测同一 inode 忙；写完后还须独立在锁内核身份、标记、上传和实装集合、权限、服务桩结果，拒收对象或轮次漂移。上节的父进程等待不是这三项证据。任何读数均不替代[原始回执](../pitfalls/sessions/986-d00-guard-receipt.md)，不给删除、补发、撤销或解隔离许可。新 D00 0/4，不派。
+
+## 同一标记上的写者互斥
+
+**父审单独验 1 次隔离 stage，写入中取锁被拒，未起和写完都能取锁。** 执行卡 `bc24b5` 的失败保留，未重派。核 `7688910807` 三个文件和专用锁释放后，按仓根相对路径对照 `e1f6959360`：上列 16 项加 transport、inflight 2 项，共 **18/18** 同字节。[新测试](../scripts/test-d00-writer-fence.py#L152-L170)从只读挂载参数提取原件，统一转仓根相对路径，按路径排序，每行写摘要、两个空格、路径和 LF，核总摘要 `65a7049d…`，漂移即停。用原非特权 bwrap 的私有 PID、网络、用户和挂载空间，控制器三件只读，不运行控制器、SSH、调度器或租约。四件上传为合成标记、原 sensor 和原两份载荷，只有测试根内的写入。
+
+[候选壳](../patches/d00-writer-fence/stage.sh)在调用原 sensor 前只读打开本轮 `seal`，fd 8 非阻塞独占，核设备号、inode、属主、模式、链接数和 sensor 摘要。原 sensor 核本轮标记摘要和模拟身份。夹具在首次 mkdir 和 8 次 systemctl 调用入口核 fd 8，另开同件试锁须得到指定忙码；在第二次 install 前的 FIFO 握手处实读 sensor 和 install 桩的 fd 8 均指向原对象。**不是**控制端的 pin 或 fd 9。每个[独立读者](../scripts/test-d00-writer-fence.py#L33-L69)都在新进程中重新打开 seal，不接收写者 PID、退出码、回执或夹具调用日志。
+
+| [同一轮四个时点](artifacts/daily-d00-window-20270102/writer-fence.txt) | 独立判读与夹具对照 |
+|---|---|
+| 写进程已启动，尚未获准打开 seal | 取锁成功，模拟身份、四件和属性相符，实装为空，`empty-unknown`。迟到写者仍可进入，不能判退场。 |
+| 夹具核只有 .window，尚未装 helper | 读者报 `busy`，不碰实装集合。夹具另核 1/3 及服务桩次序。 |
+| 夹具放行并 wait 0，独收 7 B，额外进程 0 | 读者在原锁内核 7 项身份、上传 4 件、标记及两件实装、权限和两项服务属性，`installed-not-restored`。夹具另核 reload 1 次。 |
+| 写者退出后，只换同字节、同模式的新 seal inode | 虽可取锁，读者报 `object-drift`；无额外服务操作。 |
+
+这里只证协作写者的互斥，服务属性是文件驱动的桩，不能证明真实 systemd 任务退场、对端断链行为或恢复。真实协议还缺可信的本轮对象锚、阻止迟到写者进入的机制、对端独立终态和恢复读回；不能以空闲或文件齐全替代控制端确切回执。不接入控制面，不做 remove、重发、解隔离或新 RUN。D00 **0/4，不派**。
+
+仓根 Linux、util-linux flock 2.41.3，本轮仅一次 stage；复跑时同样只比较脱敏结果，不并入上节分母：
+
+```bash
+set -eo pipefail
+dash -n kernel/build/patches/d00-writer-fence/stage.sh
+shellcheck -s sh kernel/build/patches/d00-writer-fence/stage.sh
+python3 -IB kernel/build/scripts/test-d00-writer-fence.py | cmp - kernel/build/reports/artifacts/daily-d00-window-20270102/writer-fence.txt
+```
 
 ## 父审与缺项
 
