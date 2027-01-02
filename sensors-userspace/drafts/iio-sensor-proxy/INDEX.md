@@ -1,8 +1,8 @@
 # iio-sensor-proxy（`hadess/iio-sensor-proxy`）
 
-## 2026-12-30 复核
+## 2027-01-02 复核
 
-[!415 的新评审与主机对照](../../reports/iio-415-20261230.md)：Guido rebase 后 diff 不变，CI 转绿，3 条新评论。保留不投重复补丁的决定。
+[!415 启动时序与讨论](../../reports/iio-415-20261230.md)：Sicelo [回复 Jan 并结束旧线程](https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/merge_requests/415#note_3885779)。不重开；Guido 3 条未解，仅为[启动超时和第二实例](https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/merge_requests/415#note_3882245)保留[未发备稿](../upstream/polish-pack-20261230/iio-415-3882245.md)。不投重复补丁。
 
 ## 历史快照（2026-12-21）
 

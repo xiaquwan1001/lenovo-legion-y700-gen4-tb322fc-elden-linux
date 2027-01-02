@@ -11,7 +11,7 @@
 
 ## iio-sensor-proxy !415 · 启动期竞态
 
-- [Guido 的评审、Dylan 与 Jan 的分工、CI 时间线和主机对照](reports/iio-415-20261230.md) · [私有总线复现](scripts/iio-415-startup.py)。单节点两个 SSC 类型串行探测，libssc v0.4.4 空 registry 时 198 s 才拿名；第二实例在失去名字竞争前可改模拟采样率。
+- [Sicelo 的回帖、Guido 的 3 条未解评审与主机对照](reports/iio-415-20261230.md) · [私有总线复现](scripts/iio-415-startup.py)。1 月 1 日 Sicelo 自行结束旧讨论，不追帖。!415 在持名前处理移除事件 5/5，master 0/5。另有 libssc v0.4.4 空 registry 等待 198 s、第二实例改模拟采样率的对照。
 
 ## iio-sensor-proxy #442 · 最后一个客户端释放时的挂起 Claim
 

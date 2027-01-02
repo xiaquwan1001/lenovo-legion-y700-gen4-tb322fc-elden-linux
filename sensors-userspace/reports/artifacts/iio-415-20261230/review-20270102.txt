@@ -1,0 +1,64 @@
+2027-01-02 UTC / GitLab API v4, project 5287, MR 415
+master 6715cb6c931d1d832a0194aaf9b37803207719ae (b-base)
+head   535456177409a97d920f6004ff8abff9ea02b71d (b-iio)
+state=opened, detailed_merge_status=discussions_not_resolved, head_pipeline=success
+GET merge_requests/415/discussions?per_page=100: 26 discussions, 25 non-system notes
+Open:
+3882244 agx discussion=03d3cbcc9eec2edb89352748bc0b32550d3b754c
+3882245 agx discussion=27e28595ad8ae9dbf163dee1660b37deda135f7d
+3882246 agx discussion=93d7f1c9165351b5c2dad74de65cc12fff6514a2
+GET merge_requests/415/discussions/f4a71736f03a60afcd71652b7b9aab7ccd19b95f
+3719661 sicelo -> 3719820 janbrummer -> 3720015 janbrummer -> 3739057 janbrummer -> 3777951 janbrummer -> 3885779 sicelo
+2027-01-01T22:50:49.668Z sicelo 3885779, new_line=1172
+resolved=true resolved_by=sicelo resolved_at=2027-01-01T22:50:49.941Z
+> Just to clarify, the flow would be `setup_sensors` -\> connect to `sensor_changes` and this could be called before d-bus is setup and thus sensor_startup_dbus_invocations_delayed would be NULL. So we need to initialize them here.
+
+Yes, that is a problem caused by what I pointed out earlier:
+
+> i would have suggested leaving that entire `for` loop in `bus_acquired_handler` and only move the following (from `name/bus_acquired_handler`) to `main` directly ....
+
+IOW, with the simpler solution in that suggestion, there is no `setup_sensors` in the first place, and no risk of triggering `sensor_changes` before dbus is started.
+
+Anyhow.
+
+Forky amd64, libssc cbc717593c6f7b8c3c1c8cf7530803e750ed3e65, GLib 2.90.3
+Podman 8d475ab4666d0e7c6d505d715931f193fb59e81afa21bcd27db23f482f568c63
+/probe.py = sensors-userspace/scripts/iio-415-startup.py
+Host QRTR (initially empty); each run on a fresh private D-Bus. Five paired runs,
+then two expected refusals (no wrapper / QRTR already occupied) and a normal run.
+2027-01-02T01:15:01Z
+87804387e8ed1bfa5ae1de04f43cd4fc2a19842dfc98bad4c1d1bd6903e975a0  /probe.py
+58a5052da430554611c880130adc4312a70015a2817383357150779a01dc8e18  b-base/src/iio-sensor-proxy
+20a154d4c0997377026f92b403e844df7e4143a3eb3fe8110665c8d55365f3de  b-iio/src/iio-sensor-proxy
+2a4987edc15790afcaa4bdf119e96a9cf2e1f89a428c86b580c0ff3023822cb7  pkg/lib/libssc.so.2
+	libssc.so.2 => /proj/pkg/lib/libssc.so.2
+⚠️  Sensor 4,4 not enabled yet
+b-base/src/iio-sensor-proxy remove_during_light_open=True owner_during_remove=True owner_after=True accel=False light=True
+⚠️  Sensor 4,4 not enabled yet
+b-iio/src/iio-sensor-proxy remove_during_light_open=True owner_during_remove=False owner_after=True accel=False light=True
+⚠️  Sensor 4,4 not enabled yet
+b-base/src/iio-sensor-proxy remove_during_light_open=True owner_during_remove=True owner_after=True accel=False light=True
+⚠️  Sensor 4,4 not enabled yet
+b-iio/src/iio-sensor-proxy remove_during_light_open=True owner_during_remove=False owner_after=True accel=False light=True
+⚠️  Sensor 4,4 not enabled yet
+b-base/src/iio-sensor-proxy remove_during_light_open=True owner_during_remove=True owner_after=True accel=False light=True
+⚠️  Sensor 4,4 not enabled yet
+b-iio/src/iio-sensor-proxy remove_during_light_open=True owner_during_remove=False owner_after=True accel=False light=True
+⚠️  Sensor 4,4 not enabled yet
+b-base/src/iio-sensor-proxy remove_during_light_open=True owner_during_remove=True owner_after=True accel=False light=True
+⚠️  Sensor 4,4 not enabled yet
+b-iio/src/iio-sensor-proxy remove_during_light_open=True owner_during_remove=False owner_after=True accel=False light=True
+⚠️  Sensor 4,4 not enabled yet
+b-base/src/iio-sensor-proxy remove_during_light_open=True owner_during_remove=True owner_after=True accel=False light=True
+⚠️  Sensor 4,4 not enabled yet
+b-iio/src/iio-sensor-proxy remove_during_light_open=True owner_during_remove=False owner_after=True accel=False light=True
+  Service Version Instance Node  Port
+RuntimeError: run the Python probe itself under umockdev-wrapper
+      400       1        0    1 16385 Snapdragon Sensor Core service
+RuntimeError: requires an idle QRTR bus
+b-iio/src/iio-sensor-proxy registry=ready owner_s=0.021 accel=True light=True retries=0 exhausted=0 timed_out=0
+  Service Version Instance Node  Port
+
+Second instance, --network=none, one more pair:
+/proj/b-base/src/iio-sensor-proxy second_exit=0 same_owner=True frequency_hz=5.2->5.2 second_found_accel=False
+/proj/b-iio/src/iio-sensor-proxy second_exit=0 same_owner=True frequency_hz=5.2->12 second_found_accel=True
