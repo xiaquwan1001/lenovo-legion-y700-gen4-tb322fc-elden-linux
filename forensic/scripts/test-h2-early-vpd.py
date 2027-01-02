@@ -145,6 +145,18 @@ class Attribution(unittest.TestCase):
         self.assertEqual(root.lu_naa(b'\0\x83\0\x14\x01\x03\0\x10' + extended,
                                     b'naa.' + extended.hex().encode() + b'\n'), extended)
 
+    def test_b18_eui_only_stops_b17(self):
+        # #980: reproduce the descriptor shape only, never a device identifier.
+        # Reuse a fixture NAA payload: even a matching value and two identical
+        # cache reads cannot turn a type-2 EUI designator into a type-3 NAA.
+        page = b'\x00\x83\x00\x0c\x01\x02\x00\x08' + LU
+        wwid = b'eui.' + LU.hex().encode() + b'\n'
+        row = {'serial': (f'vpd_pg83 {page.hex()}\nwwid {wwid.hex()}\n') * 2}
+        good = records(1)['usb-lu']
+        plan, stages = projection([row, good, good])
+        with self.assertRaisesRegex(root.Refused, 'unsupported identifier'):
+            root.check(plan, stages, profile='B17')
+
     def test_three_stage_projection(self):
         for index in (1, 2):
             rows, post = records(index), records(3-index)['usb-lu']

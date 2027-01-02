@@ -789,3 +789,5 @@
 | 756 | **#976** 不同 LUN 跨启动可同为 259:0；父链和存储标识要独立核对，同位同标识的完整副本仍不可辨 | [976](../../forensic/pitfalls/sessions/976-lun-parent.md) |
 | 757 | **#977** 页 0x83 存在不等于有 LU 标识；端口变可带动整页变，UFS 序列显示串另发主动查询 | [977](../../forensic/pitfalls/sessions/977-vpd-lu.md) |
 | 758 | **#978** Bash 命令替换丢尾换行和 NUL，坏操作者回执可被误收；原始文件逐字节比对，非零状态优先 | [978](../../kernel/display/pitfalls/sessions/978-d02-operator-bytes.md) |
+| 759 | **#979** 裸 device 探针命中另一台设备；按 y700 绑定并另核板锁、租约、桥锁和身份 | [979](sessions/979-taskboard-device.md) |
+| 760 | **#980** 先验能否决路线的实机前提：B17 要求 LU NAA，B18 生产根仅 EUI，停止原方案，不能用 QEMU 补票 | [980](../../forensic/pitfalls/sessions/980-b17-device-first.md) |

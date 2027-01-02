@@ -80,7 +80,7 @@
 
 [回放](../scripts/test-h2-early-vpd.py)仅把两笔缓存内容代入合成三阶段，路径、代次、根和挂载等仍为模拟。两组各 7 例，基准和换端口共 4 例相符，换 LU、USB 缺页及 3 种 UFS 无有效 NAA 共 10 例拒收。另核首组串口 159 行逐行删除及重复、改动控制器窗口后重算摘要、错误关联与全部 39 个短前缀。B17 普通和优化各 7/7。`check` 的一致结论不是运行许可。
 
-**历史与下一步**：[B1 的 7 份本地导出](../../kernel/usb/reports/artifacts/dwc3-v19-h2-c1-a4-boot-evidence-20270101/coverage.tsv)按摘要和行数核 35,358 行，7/7 有 ufshcd、相同 LUN 0 型号及 6 行 4 KiB 逻辑块；未检出 `vpd_pg80`、`vpd_pg83`、`/wwid`、`ID_WWN=` 或 `/dev/disk/by-id/scsi-` 等字样。这不是读了缓存。可归属仍为 **0 组**。先另审同机生产端现成缓存是否可用、独立外部预期从何取得、采样上限和失败退出；若没有合格标识就保留缺项，不改用同名、容量、主动查询或控制器序列。B7.HW 仍只立项。
+**历史与下一步**：[B1 的 7 份本地导出](../../kernel/usb/reports/artifacts/dwc3-v19-h2-c1-a4-boot-evidence-20270101/coverage.tsv)按摘要和行数核 35,358 行，7/7 有 ufshcd、相同 LUN 0 型号及 6 行 4 KiB 逻辑块；未检出 `vpd_pg80`、`vpd_pg83`、`/wwid`、`ID_WWN=` 或 `/dev/disk/by-id/scsi-` 等字样。这不是读了缓存。可归属仍为 **0 组**。[B18 同机只读](h2-c1-early-cache-device-20270102.md)已否决当前前提：仅 EUI，无合格 NAA。停止按 B17 扩测或排 B7.HW；不改用同名、容量、主动查询或控制器序列。[#980](../pitfalls/sessions/980-b17-device-first.md)记录重新评审条件。
 
 **首错**：先导替换虚拟盘 ID 时误改了文件名，QEMU 打不开文件，改为固定 `blk.raw`。先导矩阵前三臂后误将 USB 正常 `<0> reboot: Power down` 当探测异常，改为在首个标记前查探测错误、最后独立核关机；先导均不计。限制探测命令计数后另用优化模式复跑 7/7，不计入两组；[共用运行器](../scripts/h2-ufs-late-qemu.py#L169)默认参数的原 UFS2 restart、poweroff 各另跑 1 次，分别见 guest-reset 和 guest-shutdown。PCI、恢复、ACM 配对、PTY、晚期见证共 36 项普通和优化各 36/36。
 

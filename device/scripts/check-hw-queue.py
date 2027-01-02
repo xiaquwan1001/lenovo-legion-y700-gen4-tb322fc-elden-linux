@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""Audit this board only. No probe, claim, promotion or device access."""
+from collections import Counter
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+MARK = '[需后续上机]'
+
+
+def check(task, selected=False):
+    device = [c for c in task['constraints'] if c.split(':', 1)[0] == 'device']
+    locks = [lock['amount'] for lock in task['locks'] if lock['resource'] == 'device']
+    issues = []
+    if device != ['device:y700']:
+        issues.append('target')
+    if locks != [1]:
+        issues.append('lock')
+    if not (task['acceptance'] or '').strip():
+        issues.append('acceptance')
+    if selected:
+        if task['max_attempts'] != 1 or task['attempt'] != 0:
+            issues.append('attempt-limit')
+        if task['state'] not in ('new', 'todo') or task['waiting_on'] or task['stale']:
+            issues.append('state/deps')
+    return issues
+
+
+def audit(tasks, ids):
+    rows = {t['id']: t for t in tasks if MARK in t['title'] or t['id'] in ids}
+    if not rows or not ids.issubset(rows):
+        raise ValueError('empty board or missing live task')
+    states, legacy, errors = Counter(), [], 0
+    for key, task in rows.items():
+        states[task['state']] += 1
+        issues = check(task, key in ids)
+        if not issues:
+            continue
+        # Registration-only old drafts cannot be promoted with missing locks.
+        if task['state'] == 'new' and issues == ['lock'] and key not in ids:
+            legacy.append(key)
+        else:
+            print(key, *issues, file=sys.stderr)
+            errors += 1
+    print('checked', len(rows), dict(states), 'errors', errors)
+    if legacy:
+        print('registration only, no lock:', len(legacy), *legacy)
+    return int(bool(errors))
+
+
+if __name__ == '__main__':
+    try:
+        data = json.loads(subprocess.check_output(
+            ['taskboard', 'list', '--cwd', str(ROOT), '--json'], cwd=ROOT, timeout=15))
+        if data['ok'] is not True:
+            raise ValueError('taskboard list failed')
+        sys.exit(audit(data['tasks'], set(sys.argv[1:])))
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as err:
+        sys.exit(f'queue not verified: {err}')

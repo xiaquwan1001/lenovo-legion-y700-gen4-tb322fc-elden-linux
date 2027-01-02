@@ -24,6 +24,7 @@
 - **设备写入口优先**：能用 fastboot 的不进 EDL；先查 `device/scripts/` 既有入口（`slot-switch.sh`/`linux-gpt-apply.sh`/`gpt-slot-*.py`）。
 - **`fastboot boot` 必须走槽闸**：统一入口 `device-ctl fb-boot <img>` / `device/scripts/fb-boot.sh`。两系统共存下 active=a 时 `fastboot boot` 卡 Lenovo logo 可能因为dtbo合并；先 `slot-switch.sh b`。因果链见 #194/#600。
 - **上机先过 QEMU**：凡要烧设备/人肉看屏/`fastboot` 的验证，先写一条 QEMU 对照（`device/scripts/qemu-full-chain-smoke.sh`）；QEMU 判不了的面显式写"需上机"。
+- **先验真机前提再扩测**：最小 QEMU 对照后，先在准入范围内实测能否决路线的同机前提；缺证先补最小实测或记录具体阻塞，实机反证即停该路线，不再堆依赖它的模拟矩阵或派下游卡（[B17 反例](forensic/pitfalls/sessions/980-b17-device-first.md)）。
 - **未上机必须留卡**：每轮收尾或交接前，凡仍需真机验证的项（含仅离线、仅 QEMU、只读前置或部分实测），按[待测登记](.agents/skills/elden-decision-review/SKILL.md#待测登记)在 taskboard 新建或更新 `[需后续上机]` 卡，回读并汇报卡号；接续和前置变化时复查，不只看 `--ready`。
 - **停下前复核**：准备等授权/`ready=0`/报告写“待裁”时，先按[决策复核](.agents/skills/elden-decision-review/SKILL.md)倒查依赖与权限；只问确实需要人的动作，不因任务板无卡全局停工。
 - **能力缺口默认上游化**：默认查上游是否已有人在做 + 尝试提 PR/MR/issue 并登记。
