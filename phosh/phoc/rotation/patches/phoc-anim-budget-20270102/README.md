@@ -38,7 +38,7 @@
 
 完整数据与日志见 [phoc-438-budget-ab-20270102.md](../../reports/phoc-438-budget-ab-20270102.md) 与 [phoc-438-ab-20270102-data/](../../reports/phoc-438-ab-20270102-data/)：
 
-- 四档（A/B/C1/C2）× 三场景（锁屏 + 解锁前台 `foot` + 解锁前台 `firefox`，各 11 次旋转）+ 5 组 `phoc-layer-stall`（`550/1200/never`）全部通过（260 次旋转 0 crash/assertion/GPU reset）：
+- 四档（A/B/C1/C2）× 三场景（锁屏 + 解锁前台 `foot` + 解锁前台 `firefox`，各 11 次旋转）+ 5 组 `phoc-layer-stall`（`550/1200/never`）按[汇总](../../reports/phoc-438-ab-20270102-data/summary.csv)计主对照 132 次、预算 20 次，含另存的首轮共 251 次，0 crash/assertion/GPU reset：
   - **黑帧**：A 录得 **779 帧纯黑**（`min mean=0.0`），B / C1 / C2 全部 **0 黑帧**。
   - **竖↔横净增**：C1（150 ms）事务后尾段比 A 快 **18.3–65.9 ms**（Stevia 3 s 超时自动跳过快 **90.1 ms**）；C2（200 ms）在无封顶场景略慢（`firefox_fg +12.2 ms`）且锁屏 3/6 轮自然封顶到 150 ms。
   - **预算路径**：`C2_stall550` 4/4 封顶 150 ms、`C1/C2_stall1200` 8/8 跳过、`C2_stallnever` 4/4 超时跳过 + `C1/C2_foot_fg` 6/6 真实 Stevia 超时跳过（均附 journal `g_debug` 读数）。

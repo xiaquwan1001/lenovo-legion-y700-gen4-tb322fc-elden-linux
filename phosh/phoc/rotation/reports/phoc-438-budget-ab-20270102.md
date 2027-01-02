@@ -12,7 +12,7 @@
 
 ## §0 一页数字结论与定稿建议
 
-1. **总样本与稳定性**：四档（A/B/C1/C2）× 三真机场景（洁净锁屏 `lock` + 解锁可见前台终端 `foot_fg` + 解锁可见前台浏览器 `firefox_fg`，各 11 次旋转）+ 5 组 `phoc-layer-stall` 预算触发测试 + 首轮复核，总计 **260 次真机旋转全部 `rc=0`**，**0 crash、0 assertion、0 CRITICAL、0 GPU reset、0 hangcheck、0 recover_worker、`Δcore.phoc=0`**。
+1. **总样本与稳定性**：四档（A/B/C1/C2）× 三真机场景（洁净锁屏 `lock` + 解锁可见前台终端 `foot_fg` + 解锁可见前台浏览器 `firefox_fg`，各 11 次旋转）+ 5 组 `phoc-layer-stall` 预算触发测试 + 首轮复核。[CSV](phoc-438-ab-20270102-data/summary.csv) 与 [JSON](phoc-438-ab-20270102-data/summary.json) 均为 **251/251 次 `rc=0`**：主对照 132、预算 20，另有原 `C1_lock` 11 和前台未确认的 8 组各 11；后 99 次不并入主对照。原回执的 260 次多出 9 次，未证实。归档记录中，**0 crash、0 assertion、0 CRITICAL、0 GPU reset、0 hangcheck、0 recover_worker、`Δcore.phoc=0`**。
 2. **黑帧彻底消除（779 → 0）**：
    - **A（上游 150 ms 黑盾牌）**：三主场景 33 次旋转共录得 **779 帧纯黑**（`lock` 107 帧、`foot_fg` 599 帧、`firefox_fg` 73 帧；`min mean = 0.00`、`blackfrac = 1.0000`）。遇 Stevia OSK 已知 3 s 事务超时（`foot_fg` 中 3/11 次）时，A 整整黑屏 3 秒再叠加 150 ms 盾牌淡出。
    - **B / C1 / C2 及全部 5 组 stall 测试**：**0 黑帧**（`lock` `min mean ≥ 212.27`、`foot_fg` `≥ 148.23`、`firefox_fg` `≥ 161.16`）。
