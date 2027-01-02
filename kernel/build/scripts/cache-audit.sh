@@ -1,82 +1,99 @@
 #!/bin/bash
-# cache-audit.sh — 缓存/工作区台账核对（kernel/build/versions/cache-ledger.tsv ↔ 磁盘 ↔ 软链指向）
-#
-# 立此脚本的原因（2026-11-26 项目整理）：仓库 123 G 里约 44 G 是可再生/可共享缓存，已搬到
-# `kernel/cache/`，仓库只留软链。没有核对门时会出现两种静默漂移：
-#   ① 台账说「物理在 kernel/cache/…」而软链指到别处（或变成断链）⇒ 下个会话按台账找东西找不到；
-#   ② 台账登记了某条目而磁盘已不存在（或反之，新缓存没登记）⇒ 又回到「不知道能不能删」。
-#
-# 判据（--check，任一 FAIL 即 rc=1）：
-#   * 每个 `path` 在仓库里存在（`-e`，含软链）；
-#   * physical 以 `~/` 开头时，软链必须解析到该路径（`readlink -f` 比对；旧名 `~/elden-cache/*`、
-#     现名 `kernel/cache/*` 与仓库外盘如 `~/backup/.../.pi/sessions` 同一口径）；
-#   * physical = `仓库内` 的条目必须**不是**软链；
-#   * 台账里出现、但仓库顶层没有的 path ⇒ FAIL；仓库顶层的 `cache` zone 条目未登记 ⇒ FAIL。
-#
-# 用法：
-#   kernel/build/scripts/cache-audit.sh --check     # 门（doctor 外的独立脚本；rc=1 表示漂移）
-#   kernel/build/scripts/cache-audit.sh --sizes     # 现查各条目体积（du，慢；不参与门）
-#   kernel/build/scripts/cache-audit.sh --list      # 人读表
+# 核对登记目录本身，不递归核验内容。路径状态由 presence 声明，与体积无关。
+# --check（默认）核对磁盘和布局表；--list 看账；--sizes 用 du 现查（慢）。
 set -uo pipefail
-cd "$(dirname "$0")/../../.." || exit 1
+cd -P "$(dirname "$0")/../../.." || exit 1
 TSV=kernel/build/versions/cache-ledger.tsv
 LAYOUT=device/versions/layout.tsv
 MODE=${1:---check}
 
-[ -f "$TSV" ] || { echo "FAIL: $TSV 缺失"; exit 1; }
-
-rows() { awk -F'\t' '!/^#/ && NF>=7 && $1!="path"' "$TSV"; }
-
 case "$MODE" in
---list)
-	printf '%-20s %-34s %-12s %-6s %s\n' PATH PHYSICAL CLASS SIZE REGEN
-	rows | while IFS=$'\t' read -r p ph cl sz rg sh nt; do
-		printf '%-20s %-34s %-12s %-6s %s\n' "$p" "$ph" "$cl" "$sz" "$(printf '%s' "$rg" | cut -c1-60)"
-	done
-	exit 0 ;;
---sizes)
-	rows | while IFS=$'\t' read -r p ph cl sz rg sh nt; do
-		[ -e "$p" ] && printf '%-20s %-6s %s\n' "$p" "$sz" "$(du -sh "$p" 2>/dev/null | cut -f1)"
-	done
-	exit 0 ;;
---check) ;;
+--check|--list|--sizes) ;;
 *) echo "用法: $0 [--check|--sizes|--list]"; exit 2 ;;
 esac
 
+# 先验完整表，避免坏行被过滤、空表或读取失败误报 PASS。
+rows=$(awk -F'\t' '
+	/^#/ || !NF {next}
+	!header++ {
+		if ($0 != "path\tphysical\tclass\tsize\tregen\tshare\tnote\tpresence") exit 1
+		next
+	}
+	NF != 8 || /^\t|\t\t|\t$/ || seen[$1]++ || $1 ~ /(^|\/)[.][.]?(\/|$)|^\/|\/\// {exit 1}
+	$2 != "仓库内" && $2 !~ /^~\/.+/ {exit 1}
+	$8 !~ /^(required|on-demand|absent)$/ {exit 1}
+	{print; n++}
+	END {if (!n) exit 1}
+' "$TSV") || { echo "FAIL: $TSV 缺失、空表、重复路径或格式错误"; exit 1; }
+
 fail=0
-checked=0
-while IFS=$'\t' read -r p ph cl sz rg sh nt; do
-	checked=$((checked + 1))
-	pc=${p%/}          # 去掉尾斜杠：`[ -L "kernel/cache/build/" ]` 恒假（bash 会跟随后再看），软链判定必须用裸名
-	case "$sz" in *已删*)
-		# 历史行：件已按用户授权删除（体积列标「已删」），只核对「仓库内」形态不再是软链
-		[ -L "$pc" ] && { echo "FAIL: $p 台账标已删，但磁盘上是软链 → $(readlink "$pc")"; fail=1; }
-		continue ;;
-	esac
-	if [ ! -e "$pc" ]; then
-		echo "FAIL: 台账登记但磁盘不存在：$p"; fail=1; continue
+present=0
+absent=0
+pending=0
+declare -A presence
+if [[ $MODE == --list ]]; then
+	printf '%-42s %-12s %-12s %-8s %-10s %s\n' PATH PRESENCE CLASS SIZE PHYSICAL REGEN
+fi
+while IFS=$'\t' read -r p ph cl sz rg _ _ state; do
+	presence[$p]=$state
+	pc=${p%/}  # -L 必须用裸名，否则会跟随目录软链
+	if [[ $MODE == --list ]]; then
+		printf '%-42s %-12s %-12s %-8s %-10s %s\n' "$p" "$state" "$cl" "$sz" "$ph" "$rg"
+		continue
+	fi
+	if [[ $state == absent ]]; then
+		if [[ -e $pc || -L $pc ]]; then
+			echo "FAIL: 原路径重现，复核后更新台账：$p"; fail=1
+		fi
+		((absent++))
+		continue
+	fi
+	if [[ $state == on-demand && ! -e $pc && ! -L $pc ]]; then
+		((pending++))
+		continue
+	fi
+	if [[ ! -d $pc ]]; then
+		echo "FAIL: 登记目录不存在或不是目录：$p"; fail=1; continue
 	fi
 	case "$ph" in
-	'~/'*)
-		want="$HOME/${ph#\~/}"; want=${want%/}
-		got=$(readlink -f "$pc" 2>/dev/null)
-		if [ "$got" != "$want" ]; then
-			echo "FAIL: $p 软链指向 $( [ -L "$pc" ] && readlink "$pc" || echo "（不是软链）" ) ≠ 台账 $want"
-			fail=1
+	仓库内)
+		if [[ -L $pc || $(readlink -f "$pc") != "$PWD/$pc" ]]; then
+			echo "FAIL: $p 应为仓库内实目录，路径经过软链"; fail=1; continue
 		fi ;;
-	仓库内|*)
-		[ -L "$pc" ] && { echo "FAIL: $p 台账说在仓库内，实际是软链 → $(readlink "$pc")"; fail=1; } ;;
+	\~/*)
+		want="$HOME/${ph#\~/}"
+		if [[ ! -L $pc || $(readlink -f "$pc") != "${want%/}" ]]; then
+			echo "FAIL: $p 软链目标与台账 $ph 不符"; fail=1; continue
+		fi ;;
 	esac
-done < <(rows)
+	if [[ $cl == clone && ! -d $pc/.git ]]; then
+		echo "FAIL: 登记的克隆缺少 .git 目录：$p"; fail=1; continue
+	fi
+	((present++))
+	if [[ $MODE == --sizes ]]; then
+		size=$(du -sh -- "$p") || fail=1
+		printf '%-42s %-8s %s\n' "$p" "$sz" "${size%%$'\t'*}"
+	fi
+done <<< "$rows"
+[[ $MODE == --check ]] || exit "$fail"
 
-# 反向：layout.tsv 里 zone=cache 的条目必须都在本台账
+# layout 中声明为 cache 的必须是常驻目录，不能用历史行或按需行抵数。
+cache=$(awk -F'\t' '
+	/^#/ || !NF {next}
+	!header++ {if ($0 != "zone\tpath\tvcs\tnote") exit 1; next}
+	NF != 4 || !$2 || seen[$2]++ {exit 1}
+	$1=="cache" {print $2; n++}
+	END {if (!n) exit 1}
+' "$LAYOUT") || { echo "FAIL: $LAYOUT 缺失、cache 区为空或格式错误"; exit 1; }
+count=0
 while IFS= read -r q; do
-	[ -z "$q" ] && continue
-	awk -F'\t' -v q="$q" '$1==q{found=1} END{exit !found}' "$TSV" ||
-		{ echo "FAIL: layout.tsv zone=cache 的 $q 未登记进 cache-ledger.tsv"; fail=1; }
-done < <(awk -F'\t' '!/^#/ && $1=="cache"{print $2}' "$LAYOUT")
+	((count++))
+	if [[ ${presence[$q]-} != required ]]; then
+		echo "FAIL: layout.tsv zone=cache 的 $q 未登记为 required"; fail=1
+	fi
+done <<< "$cache"
 
-if [ $fail -eq 0 ]; then
-	echo "PASS: 缓存台账一致（$checked 条已核对；cache zone = $(awk -F'\t' '$1=="cache"' "$LAYOUT" | wc -l) 项）"
+if ((fail == 0)); then
+	echo "PASS: 缓存台账一致（在盘 $present，按需未建 $pending，确认缺位 $absent；cache zone = $count 项）"
 fi
-exit $fail
+exit "$fail"

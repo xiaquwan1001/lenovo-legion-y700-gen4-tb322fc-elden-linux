@@ -1,47 +1,30 @@
-# versions/cache-ledger.tsv — 缓存/工作区台账（2026-11-26 立项；回答「能不能删 / 能不能共享 / 怎么重建」）
-#
-# 为什么有这张表：仓库目录长期 123 G，其中约 44 G 是**可再生、且同机其它项目也能用**的缓存
-# （内核构建树、上游克隆、第三方构建工作区）。放在仓库目录里既撑大项目，又让新会话无法判断
-# 「这个 40 G 的目录能不能删」。2026-11-26 把这批搬到 `~/elden-cache/`，仓库只留软链，
-# 布局注册表（versions/layout.tsv）同步改为 zone=cache。
-#
-# 列：path <TAB> physical <TAB> class <TAB> size <TAB> regen（重建方式）<TAB> share（共享范围）<TAB> note
-# class 取值：
-#   cache-build  构建缓存/内核树（可再生，重建慢）
-#   clone        第三方/上游 git 克隆（可 fetch 重取，同机可共享）
-#   workdir      第三方构建工作区（sysroot/头文件/中间件）
-#   artifact     本仓造件（镜像/manifest，**不可再生**，有 sha 账）
-#   backup       不可再生备份（原厂 dump/固件）
-#   secret       含私钥/签名件（禁止外发）
-#   log          日志/回执工作区
-# 判据：`bash kernel/build/scripts/cache-audit.sh --check`（存在性 + 物理根 + 软链指向一致）；体积现查 `--sizes`。
-# 仓库外但属于本项目的缓存（不进本表行，故不受 cache-audit 检查；口径同源）：
-#   `~/.cache/ccache-elden`  编译缓存 20.7 G / 上限 60 G（`scripts/env-build.sh`；2026-11-26 上限 20→60 G，
-#                            依据 = 99.94% 占满 + 431 次 cleanup + 命中率 23.3%）；**跨内核树可复用**，删了只会慢。
-#                            **2026-11-26 实测缺陷**：`ccache.conf` 只有 max_size ⇒ `hash_dir` 默认 true，
-#                            O= 树绝对路径进 key ⇒ `g7a-tree`/`g7-tree`/`daily`/`wt/*` 之间互不命中；
-#                            修法 = `hash_dir = false` + `CCACHE_BASEDIR = $HOME/elden-cache/build`
-#                            （改后旧键全废、须一次性重填 ~30–60 min ⇒ **需用户批**，别顺手开）。
-#                            同轮否定项：跨树 `.o` 字节去重无效（27,039 个 `.o` 仅 79~89 个 sha 相同 = 0.3%，hardlink 无用）。
-#   `~/toolchains/`          aarch64 交叉工具链（musl 323 M）；全机共享，不属本仓
-path	physical	class	size	regen	share	note
-kernel/cache/build/	仓库内	cache-build	32G	`scripts/build-kernel.sh`（源码 + config 重编，~30–60 min）	项目私有（同机同线可复用；与 .config/UTS 绑定）	删前先 bundle + 导 diff（RESOURCES §3）；2026-11-26 复查：g7a 链接产物（11-25 16:01 `g7a2b` 重链后）3.36 G 复删 + B-2 `Module.symvers` 已归档 `out/g7-reset-20261123/`
-kernel/cache/src/geekidos-linux/	仓库内	clone	6.4G	`git fetch`；slim bundle 恢复配方 = `versions/layout.tsv` 表头注释	**同机可共享**	上游 GEEKiDoS/linux，供 vk 版本账/DTB 指纹反查
-kernel/cache/src/Y700-elden-linux/	仓库内	clone	28M	重新 clone	同机可共享 / 可删	旧迭代上游 clone
-kernel/cache/src/external/	仓库内	workdir	895M	按需重取（AOSP 头 / VNDK / ext-repos 克隆）	**同机跨项目可共享**	`$HOME` 七条软链（LTBox/alpine-sysroot/aosp-vndk33/ext-repos/lc-cross/mesa-out/phoc-work）指向其子目录
-kernel/camera/dl-cam/	仓库内	workdir	630M	AOSP/NDK 头 + 中间产物重取（配方见 `TASKS/sessions/`）	同机可共享（头/克隆）+ 可再生	仓库内 = 231 个纳管源件（tracked）+ 12 条软链指向 `~/elden-cache/src/dl-cam/{aosp,donor,gen,gen-aidl,gen-aidl-src,gen-aidl.sh,hw-interfaces,libhidl,out-cam,sysroot,vdump,vendor-cam-l1d.img}`
-device/out/android-slim-v3-20261119/	仓库内	cache-build	0（已删）	`scripts/android-slim-v3-build.sh`（分片重打包，~1–2 h，需 super/原厂件）	项目私有	**2026-11-26 用户授权删除**；清单 = `reports/artifacts/out-android-purge-20261126.sha256`
-device/out/android-min-20261118/	仓库内	cache-build	0（已删）	`scripts/android-min-build.sh`（~40–80 min）	项目私有	**2026-11-26 用户授权删除**
-device/out/min-restore-20261119/	仓库内	artifact	2.5G	**不可再生**（最小可恢复集：含已验候选件 `boot-nodp-linux.img` 等，见 doctor §29 账）	项目私有	删前先看 `versions/out-candidate-sha.tsv`
-device/out/android-slim-v2b-20261119/	仓库内	cache-build	0（已删）	`scripts/android-slim-v2-plan.sh` + `android-slim-v3-build.sh`	项目私有	**2026-11-26 用户授权删除**（v3 已取代）
-device/out/	仓库内	artifact	7.1G	**件不可再生**（造件 sha 账 = `versions/out-candidate-sha.tsv`，门 doctor §23/§25/§29）；其中 39 G 曾是 Android 镜像构建工作区（2026-11-26 已删，见下面三行）	项目私有	归档只走 `scripts/out-archive.py`（默认 dry-run；2026-11-26 dry-run = 8 件/572 MiB 待归档）；39 G 工作区删除**需用户批准**
-device/backup/	仓库内	backup	29G	**不可再生**（原厂 dump/固件/线刷包）	**禁止外发**	删前必须云盘或 bundle 兜底（RESOURCES §3）
-device/bootslot-b/	仓库内	secret	1.8G	可重签（需 `bootslot-b/avb.key`）	**含私钥，禁止外发**	见 doctor §26
-device/assets/	仓库内	asset	323M	`scripts/android-assets-extract-20261119.py` 可重建	**禁止外发**（专有固件）	见 archive/20261219-reports-old/android-assets-20261119.md
-device/reports/	仓库内	doc	2.0G	md 入库；`device/reports/artifacts/` 下大件按 .gitignore	项目私有	报告必须被引用（doctor §8f）
-.pi/sessions/	~/backup/y700-meta-20261221/.pi/sessions	artifact	0（已删）	**不可再生**（会话原文 = 结论溯源；`sessfind`/session-librarian 依赖）	个人私有（**禁止外发**：含对话与凭据片段）	2026-12-21 按用户指示删除回退休眠备份（y700-meta-20261221）与 .pi/sessions 软链
-device/reports/artifacts/	仓库内	artifact	2.0G	部分可重建（截图/串口日志；结论已入 `reports/*.md`）	项目私有	归档候选（顶部 8 个目录 ≈ 300M：`bl-stuck-20261116/17`、`uefi-edl-read-20261101`、`uefi-*p5x`），删除需用户批准
-.git/	仓库内	track	418M	**不可再生**（本地历史；`origin/main` 有意落后）	项目私有	不要动；瘦身只走 git bundle 备份后再 filter-repo
-device/logs/	仓库内	log	635M	可再生	项目私有	串口/构建/agent 日志
-device/runs/	仓库内	log	493M	可再生	项目私有	lane 实跑回执（runs/<lane>/REPORT.md + 原始日志）
-device/wt/	仓库内	workdir	17M	`scripts/lane.sh` 重建 worktree	项目私有	lane git worktree（git 链接，不能搬）
+# 缓存与工作区。path 相对仓根；physical 为仓库内实目录或 ~/ 开头的外部软链目标。
+# presence：required 必须在盘；on-demand 可未创建；absent 已核不在原路径，重现时须复查，不推定删除或异地有副本。
+# size 是 2027-01-02 的 du -sh 读数，含嵌套目录，不可累加；不作存在性或可用性判据。
+# 核对 kernel/build/scripts/cache-audit.sh --check；只查登记目录，不递归验证内容。工作树清理前先核租约、未提交改动和本地独有提交。
+path	physical	class	size	regen	share	note	presence
+kernel/cache/build/	仓库内	cache-build	4.6G	内核用 kernel/build/scripts/build-kernel.sh 按源码和配置重编	项目私有	混有其他构建树，不可整体视作中间产物	required
+kernel/cache/trees/	仓库内	workdir	39G	按原基点建工作树，改动不一定可重建	项目私有	用 kernel/build/scripts/tree-lease.sh 核租约；先核 git-common-dir	required
+kernel/cache/src/elden-75-window/	仓库内	clone	440M	按目标提交补取	项目私有	7.5 浅仓；关联 upstream-75 和 pstore-b2 工作树	required
+kernel/cache/src/mail-schedule-linux/	仓库内	clone	2.3G	按目标提交补取	项目私有	日用与 pstore 浅仓，关联多个工作树，不能当独立临时克隆清理	required
+kernel/cache/src/mail-schedule-dts/	仓库内	clone	45M	按基点和稀疏范围重取	项目私有	DTS 预检，基点 ca0eb21c2777	required
+kernel/cache/src/msm-next-probe/	仓库内	clone	47M	按基点重取，另核本地分支	项目私有	drm-msm-next 稀疏树	required
+kernel/cache/src/Y700-elden-linux/	仓库内	clone	28M	按需重取	同机只读	旧迭代克隆	required
+kernel/cache/src/external/	仓库内	workdir	1.5G	按组件重取	同机共享	AOSP 头、VNDK、第三方源码和构建目录	required
+kernel/camera/dl-cam/	仓库内	workdir	6.9M	Git 只恢复纳管源件	项目私有	12 条本地依赖软链目标未在盘，目录存在不代表可构建	required
+device/out/	仓库内	artifact	33G	历史镜像不保证可再生	项目私有	manifest 只证明构建身份	required
+device/backup/	仓库内	backup	14G	不可再生，另核备份指纹	禁止外发	原厂 dump、固件和线刷包	required
+device/bootslot-b/	仓库内	secret	421M	重签依赖原密钥	禁止外发	签名工作区，不能作为构建缓存清理	required
+device/assets/	仓库内	asset	320M	提取物依赖原厂件	禁止外发	含设备布局材料，按单元核对	required
+device/reports/	仓库内	doc	40M	Git 只恢复入库部分	项目私有	报告与证据	required
+device/reports/artifacts/	仓库内	artifact	40M	实测证据不保证可再生	项目私有	包含在 reports 读数中	required
+.git/	仓库内	track	1.9G	本地独有历史不可再生	项目私有	Git 对象与工作树元数据	required
+device/logs/	仓库内	log	823M	新运行生成新日志	项目私有	串口与构建日志	required
+device/wt/	仓库内	workdir	1.8M	用 git worktree 管理	项目私有	先核 git worktree list 与各树状态	required
+device/runs/	仓库内	log	-	device/scripts/autotest-cycle.sh 按需创建	项目私有	2026-12-30 清理；新运行不还原旧回执	on-demand
+kernel/cache/src/geekidos-linux/	仓库内	clone	-	历史基点需逐一核对	同机只读	旧 GEEKiDoS/linux 缺位，kernel/geekidos-linux 和 kernel/linux 是断链；当前浅仓非等价替代	absent
+device/out/min-restore-20261119/	仓库内	artifact	-	不可再生，未确认其他副本	项目私有	仅存 device/versions/out-candidate-sha.tsv 的四条历史指纹，不是可用恢复集	absent
+device/out/android-slim-v3-20261119/	仓库内	cache-build	-	依赖原厂件	项目私有	2026-11-26 清理	absent
+device/out/android-min-20261118/	仓库内	cache-build	-	依赖原厂件	项目私有	2026-11-26 清理	absent
+device/out/android-slim-v2b-20261119/	仓库内	cache-build	-	依赖原厂件	项目私有	2026-11-26 清理	absent
+.pi/sessions/	仓库内	artifact	-	不可再生	禁止外发	2026-12-21 撤下旧会话软链，仅核路径	absent

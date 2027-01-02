@@ -1,66 +1,40 @@
-# versions/layout.tsv — 顶层布局注册表（唯一真源，机器门 scripts/check-layout.sh 读它）
-#
-# 规则：仓库根目录的**每个**顶层条目都必须在此登记（`.git` 除外）；新增目录/文件先加行、再落盘。
-# 列：zone <TAB> path <TAB> vcs <TAB> 职责（一句话；详情指向领域层文档）
-# zone 取值：entry(入口) doc(角度文档) evidence(证据/备份) src(源码/补丁/工具) work(工作区,gitignore)
-#           cache(可再生缓存/可共享克隆：物理不在仓库目录内，仓库只留软链；账 = versions/cache-ledger.tsv) ai(AI 大脑)
-# vcs：track = 入 git；ignore = 按 .gitignore 排除（台账见 RESOURCES/README.md §3）。
-#      ignore 是「**默认不入库**」语义，不是「一个都不许入库」：小的文本证据、README、
-#      out/*.manifest 等带有意入库（2026-11-26 审计 A2 机器化为 check-layout.sh 第 4 步）。
+# 分仓布局：仓根条目（除 .git）及重点子目录。path 相对仓根；非递归清单，不跟随软链。
+# track = 入库；ignore = 本机；mixed = 纳管文本或源码与本地大件并存，边界以 .gitignore 为准。
+# cache 行必须在 kernel/build/versions/cache-ledger.tsv 登记为 required；历史缺件与按需目录只在账中列示。
 zone	path	vcs	note
-entry	AGENTS.md	track	项目身份：机型唯一性、G1–G3 目标与优先级、核心原则
-entry	INDEX.md	track	唯一入口：入口阶梯/布局/路由/§0 现状摘要/快速命令
-entry	REPOS.md	track	上游化面边界：内核/用户态/一次性三面、每棵树归属与可写性（机检 versions/repo-boundaries.tsv）
-entry	README.md	track	公开门面（面向 GitHub 读者）
-doc	docs/	track	决策日志（只追加；含历史踩坑档案 decisions/pitfalls/，旧 PITFALLS/ 为兼容软链）
-doc	DEVICE/	track	设备状态与描述（规格/固件/驱动矩阵/单元台账/存储策略）
-doc	TASKS/	track	唯一任务台账 + 进度权威（§0 总览 / §5 未解 / §7 上游化）
-doc	RESOURCES/	track	外部参考 + 本地资源 + 文件与资产台账（§3）
-doc	RUNBOOK-BRINGUP/	track	上机手册（Phase −1…9）
-doc	PITFALLS/	track	兼容软链 → docs/decisions/pitfalls/（历史踩坑档案，非日常入口）
-doc	SESSIONS/	track	逐会话档案（2026-10-15 起冻结，只读）
-doc	HISTORY/	track	逐提交史（scripts/gen-history.sh 机械生成，不手写）
-doc	archive/	track	过程证据（追加为主；不得作为当前结论引用）
-evidence	reports/	track	报告与活跃证据工作区（md 入库；大件按 .gitignore 排除）
-evidence	backup/	ignore	原厂固件/分区 dump/内核 bundle/官方线刷包（不可再生，见 RESOURCES §3）
-evidence	assets/	ignore	原厂安卓资产提取树（2026-11-19 起；专有固件资产仅本机使用，不入库；scripts/android-assets-extract-20261119.py 可重建，见 archive/20261219-reports-old/android-assets-20261119.md）
-src	scripts/	track	脚本全集（构建/刷机/诊断/门禁）
-src	tools/	track	第三方或自研小工具文本（avbtool/l2-extract/gunyah-modules 源码；2026-11-06 起从整目录忽略改为 `/*` + 白名单，构建产物仍挡；`mkbootimg` 已改住 `scripts/mkbootimg.py`）
-src	patches/	track	内核补丁与 config 快照（内核进度的权威文本）
-src	patches-userland/	track	用户态（Phosh/phoc）补丁与构建/安装脚本
-src	reference/	track	外部同机型/厂商资料快照与裁决
-src	versions/	track	机器对账派生表（vk 身份/registry/布局注册表）
-src	packaging/	track	用户态解耦真源（manifest/services/deps）
-src	initramfs/	track	initramfs 重建输入（init + busybox）
-src	rootfs/	track	rootfs 覆盖物与设备侧还原副本
-src	probes/	track	设备侧诊断探针源码
-src	net/	track	网络小资产
-src	waydroid-ota/	track	Waydroid OTA 小资产
-src	restore-259/	track	恢复说明（二进制不入库）
-src	.githooks/	track	提交钩子（core.hooksPath=.githooks）
+entry	AGENTS.md	track	项目约束
+entry	README.md	track	主题地图与入口
 src	.gitignore	track	版本控制边界
-# ---- 已移除条目（2026-11-19 磁盘清理；不在盘 ⇒ 不能留在表体，否则 check-layout 判「登记但磁盘不存在」）----
-# 删除：build/（37 G 内核树/worktree，删前导出脏改动 reports/build-m3v2-7.3rc7-dirty-20261119.patch，提交 0c98d793）
-#       geekidos-linux/（2.1 G 上游浅克隆）与软链 linux -> geekidos-linux（成死链，已 git rm）。
-# 影响：内核身份表 versions/vk-kernel-identity.tsv 的 src_ref/src_tag 不可核（逐行登记 versions/kernel-src-archive.tsv），
-#       §5d 降级为 WARN、新鲜度门 C=2；处置记录 reports/disk-cleanup-20261119-validation-impact.md。
-# 重新登记（恢复后把 geekidos-linux/ 与 linux 两行加回表体，并清空 kernel-src-archive.tsv）：
-#   ★2026-11-21 已按本配方恢复并加回表体；但 kernel-src-archive.tsv 暂未清空：
-#     bundle 缺 18 个祖先 commit ⇒ rev-list --all 不可用 ⇒ src_* 现判 src_unreachable（不是 src_missing）。
-#   git clone --filter=blob:none backup/git-slim-20261113/geekidos-all-20261113.bundle geekidos-linux
-#   git -C geekidos-linux remote add torvalds https://github.com/GEEKiDoS/linux   # pristine 历史按需取 blob
-#   ln -sfn geekidos-linux linux
-cache	kernel/cache/build/	ignore	内核构建树（物理 = `~/y700-elden/kernel/cache/build/`；可再生：源码+config 重编 ~30–60 min；2026-12-21 分仓后已落 kernel/cache，见 kernel/build/versions/cache-ledger.tsv）
-cache	kernel/cache/src/geekidos-linux/	ignore	上游 GEEKiDoS/linux 源树（物理 = `~/y700-elden/kernel/cache/src/geekidos-linux`；同机可共享的只读克隆；供 vk 版本账/DTB 指纹反查，构建用 kernel/cache/build/）
-work	linux	ignore	软链 linux -> geekidos-linux（git 化约定，勿入库）
-work	out/	ignore	构建产物（*.manifest 入库）
-work	logs/	ignore	串口/构建/agent 日志
-work	runs/	ignore	lane 实跑回执工作区（2026-11-20 起：runs/<lane>/ = REPORT.md + 原始日志/取证件；与 logs/ 同类工作区，大件不入库，需要入库的结论写进 reports/ 或 patches/ 同名 runs/）
-work	bootslot-b/	ignore	自签 b 槽包（含 avb 私钥，禁止入库）
-work	env-pass/	ignore	过环境里程碑件
-cache	kernel/camera/dl-cam/	ignore	相机 provider 交叉编译工作区（物理大件 = `~/elden-cache/src/dl-cam/`，仓库内只保留 231 个纳管源件 + 12 条软链；见 kernel/build/versions/cache-ledger.tsv）
-work	wt/	ignore	lane git worktree（scripts/lane.sh WT_ROOT）
-cache	kernel/cache/src/external/	ignore	外部构建工作区/第三方克隆（物理 = `~/y700-elden/kernel/cache/src/external`；跨项目可共享；$HOME 的 LTBox/alpine-sysroot/aosp-vndk33/ext-repos/lc-cross/mesa-out/phoc-work 七条软链指向此处的子目录）
-cache	kernel/cache/src/Y700-elden-linux/	ignore	旧迭代上游 clone（物理 = `~/y700-elden/kernel/cache/src/Y700-elden-linux`；可删，重取即可）
-ai	.pi/	track	AI 大脑：行为规范/并发/编排/技能/记忆/会话（规则见 AGENTS.md §6）
-src	kernel/	track	内核相关全集：patches/ = 内核补丁/config（原 patches/ 迁入，旧路径 symlink 兼容）；cache/、tmp/ 项目内忽略
+work	.pi/	ignore	本机运行状态
+src	Android/	track	原生 Android 与双系统
+src	atl/	track	Android Translation Layer
+src	device/	track	设备控制、分区、报告与资源账
+src	distro/	track	发行版、根文件系统和打包
+src	droidloom/	track	Android 容器
+src	forensic/	track	取证与恢复通道
+src	gaming/	track	游戏与模拟
+src	hostnet/	track	宿主网络
+src	ime/	track	输入法
+src	integrity/	track	完整性研究记录
+src	kernel/	track	内核、构建、投递与验证
+src	phosh/	track	移动桌面栈
+src	sensors-userspace/	track	传感器用户态
+src	uefi/	track	固件与引导
+src	upstream/	track	上游跟踪与下游退役
+src	waydroid/	track	Waydroid 备用路线
+evidence	device/reports/	mixed	报告与随附证据
+evidence	device/backup/	mixed	本机备份，部分说明和指纹入库
+evidence	device/assets/	mixed	设备资产，原厂提取树不入库
+work	device/out/	mixed	本机产物，保留纳管 manifest
+work	device/logs/	ignore	运行日志
+work	device/bootslot-b/	ignore	本机签名工作区
+work	device/wt/	ignore	Git 工作树
+cache	kernel/cache/build/	ignore	构建工作区
+cache	kernel/cache/trees/	ignore	租约与内核工作树
+cache	kernel/cache/src/elden-75-window/	ignore	7.5 工作树主仓
+cache	kernel/cache/src/mail-schedule-linux/	ignore	日用与 pstore 工作树主仓
+cache	kernel/cache/src/mail-schedule-dts/	ignore	DTS 稀疏树
+cache	kernel/cache/src/msm-next-probe/	ignore	drm-msm-next 稀疏树
+cache	kernel/cache/src/Y700-elden-linux/	ignore	旧迭代克隆
+cache	kernel/cache/src/external/	ignore	第三方构建工作区
+cache	kernel/camera/dl-cam/	mixed	纳管源件目录；不代表外部依赖齐全

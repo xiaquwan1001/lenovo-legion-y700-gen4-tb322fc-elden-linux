@@ -287,8 +287,7 @@ modules.order
 
 # 相机取证单帧（MIPI RAW10 打包，前 9.5 MB / 后 15 MB；体积大且是逐位原始数据 ⇒ 只在盘上留档，不入库）
 
-# 2026-11-26 缓存搬家：可再生的大件物理位置移到 ~/elden-cache/（见 versions/cache-ledger.tsv）
-# 仓库里只留软链；下面用「无尾斜杠」形式才能匹配软链（带 / 的 pattern 只匹配真目录）
+# 相机工作区的本机依赖（见 kernel/build/versions/cache-ledger.tsv）；无尾斜杠以兼容软链
 /kernel/camera/dl-cam/aosp
 /kernel/camera/dl-cam/donor
 /kernel/camera/dl-cam/gen
