@@ -201,17 +201,28 @@ done
 - **可判范围**：`hide-on-close` 实读 0。首显 `realize → map`，首关 `close-request` 一次后 `unmap → unrealize`，再到 `returned`。每条事件比较实参和原窗口弱指针；快照逐项取 `gtk_window_get_toplevels()` 的对象比较并释放临时引用，父窗仍登记且瞬态关系仍在。`child` 双向核 `get_child` 和 `get_parent`，三位同窗口口径。**失去顶层登记不等于对象已释放**：额外强引用仍在，最后一次快照还能读原对象和子控件。没有末段 `destroy`、弱指针清空或列表归零的证据；不以进程退出替代。可见性是 GTK 查询，不是看屏。
 - **与 JNI 的交集和差异**：只读对账 `mr383-merged/src/src` 与 `atlwork/tree/src` 两树，前后 `api-impl-jni/app/android_app_Dialog.c` 均为 `ad253db366647c91f876ca80b697d077eb2d15af4ef5e0e210941ca59e828750`，`api-impl/android/app/Dialog.java` 均为 `a3224bd35b69ad56610e9cfffb2a38f99ae7073fb2c17250702c14fd00bda066`。Java L41–43 构造写 `nativePtr` 并传给 `Window`，L126、139、152、214 复用。C L54–61 设瞬态父窗、挂 decor 的父控件，为信号持有 `_REF(this)`（Java 全局引用），另以 `g_object_ref(dialog)` 返回原生指针；`Window.set_native_window` 对应的 `jobject` 是另一份弱引用。C L80–97 对应 `present`、移除外触处理后 `close`、查 `gtk_widget_is_visible`。探针只挂一个 `GtkLabel`、显式持有窗口，信号处理只观测并返回 `FALSE`，**不**执行 JNI L11–16 的 Java `dismiss`、10 ms 延迟任务或 listener；没有触摸控制器、ATL、JVM、APK 或旧 A/B。不作 !383 归因或候选验收。
 - **隔离和退出**：[运行器](../api-impl/probes/dismiss-383/gtk-lifetime/run.py)仅在 Linux x86_64 宿主，`pkg-config` 2.5.1、GTK/gtk4-x11 4.22.4、cc 15.2.0，`-std=c11 -Wall -Wextra -Werror`。每次新建私有目录，清环境，独立 HOME、运行目录、Xauthority 和无 TCP 的 Xvfb，核显示锁 PID、socket 和 GDK 后端；两个总线地址均指向不配置服务激活目录的私有会话总线，`GTK_A11Y=none`、`NO_AT_BRIDGE=1`。服务就绪各限 5 s，探针限 12 s。无设备、安装或外发。
-- **失败证据**：[窗口摘录](artifacts/atl-gtk-lifetime-20270102/window.txt)只保留时刻、异常末行、摘要、判读和清场计数。07:28:37.393–39.861 UTC（含编译 2.468 s），子进程 `-6`、运行器 `1`，`G_DEBUG=fatal-warnings` 下 stderr **150 B**，运行器仅记长度，未保留正文，触发位置和原因未证实，不能说无警告。若另行审查，先解决异常时丢失诊断正文的问题；本窗不能补证。两个服务均经 `finally` 终止、等待及进程组检查，未报清场异常；失败路径未输出成功尾据。事后 `.run-*` 目录 0、选址范围内 X 锁和 socket 各 0；同 UID 可读 cwd 255 个，本轮目录前缀命中 0，另 10 个无权读。不推断全局无残留。
+- **失败证据**：[窗口摘录](artifacts/atl-gtk-lifetime-20270102/window.txt)只保留时刻、异常末行、摘要、判读和清场计数。07:28:37.393–39.861 UTC（含编译 2.468 s），子进程 `-6`、运行器 `1`，`G_DEBUG=fatal-warnings` 下 stderr **150 B**，运行器仅记长度，未保留正文，触发位置和原因未证实，不能说无警告。本窗不能补证；[后续离线回归](#离线异常诊断和清场)只验脱敏分类和失败退场。两个服务均经 `finally` 终止、等待及进程组检查，未报清场异常；失败路径未输出成功尾据。事后 `.run-*` 目录 0、选址范围内 X 锁和 socket 各 0；同 UID 可读 cwd 255 个，本轮目录前缀命中 0，另 10 个无权读。不推断全局无残留。
 
 父审 `b18bfe98e2`：对账默认臂 11 行、1076 B 和 SHA-256，探针源码用 `-Werror -fsyntax-only` 核过，未重启任一臂。普通和优化模式均在第 12 行拒收。只收首关读数与失败现场；两服务退出和目录消失不能替代 GTK 对象退场。新观测前须先能保留脱敏异常诊断，不从 150 B 长度猜内容。
 
-仓根仅回放 [严格判读](../api-impl/probes/dismiss-383/gtk-lifetime/check.py)：普通、优化均须以 **1** 拒收，第 12 行已缺失。检查器中的完整事件顺序和两臂状态是事前假设，**不是实测**。本次发令为 `env -i PATH=/usr/bin:/bin LC_ALL=C.UTF-8 python3 -IB "$p/run.py" default`，含编译与限时运行；不在本轮重发。
+[严格判读](../api-impl/probes/dismiss-383/gtk-lifetime/check.py)中的完整事件顺序和两臂状态是事前假设，**不是实测**。旧窗发令为 `env -i PATH=/usr/bin:/bin LC_ALL=C.UTF-8 python3 -IB "$p/run.py" default`，含编译与限时运行；不重发。
+
+### 离线异常诊断和清场
+
+**普通、优化各 13/13 组，新增 GTK/ATL 样本 0。** `t-20270102-5295f9` 只在私有临时目录用 Python 子进程写合成数据、休眠和退出，不调用 `observe()`，不启显示服务、总线或任一臂。[原件](artifacts/atl-gtk-lifetime-20270102/default.txt)与 `b18bfe98e2` 同一 blob，两模式仍为 **1**，首错 `line 12: expected r2 realize same=1 requests=1`。原执行卡 `t-20270102-1cb4d3` 的失败不改判，150 B 内容及中止原因未证实；`t-20261226-c48902` 不派，候选 arm64 **0/3**。
+
+- [运行器](../api-impl/probes/dismiss-383/gtk-lifetime/run.py)对探针和两服务分别用管道计字节，每流只在内存留前 16 KiB。诊断只认 ≤512 B 的整行：`Gtk`、`GLib`、`GLib-GObject` 与源文件、函数须命中固定组合，只报每流首个匹配及类别 `assert`、`unreachable` 或 `precondition`（无源文件记 `-`）。其他格式记 `unknown`，探针任一流超过 16 KiB 另记 `clipped=1`，不复制路径、行号、地址、表达式、任意标识符或异常文本；分类不等于根因。
+- stdout 在退场后只发完整 C 记录前缀，遇外来行（含 `Bail out!`）、半行或伪尾据即截断并拒收。不改写可见性或补齐事件。成功须子进程退出 0、stderr 空、清场各项通过，且含拟发尾据的完整流经原检查器接受。失败返回 1，不发成功尾据。stderr 第一行保留首错、退出码、超时和分类，第二行分列探针、两服务、显示锁、socket 和私有目录；进程项检查回收、组消失和管道结束，服务另核退出及诊断。未执行的检查不记成功。
+- [合成回归](../api-impl/probes/dismiss-383/gtk-lifetime/test.py)：子进程退出 23，叠加服务退场码 17、模拟 socket 残留和目录删除异常，首错仍为 `probe-exit`。退出 0 但有 stderr、超时后强停、单独清场异常、退场时多诊断、双流超限和伪尾据均拒收。两种完整对照由检查器假设合成；不证明真实服务退出、GTK 对象释放或新运行器在实窗中的表现。
+
+仓根只回放离线回归和原件：
 
 ```sh
 p=atl/api-impl/probes/dismiss-383/gtk-lifetime
 a=atl/reports/artifacts/atl-gtk-lifetime-20270102
 for mode in -IB -IOB; do
-    rc=0; python3 "$mode" "$p/check.py" default "$a/default.txt" || rc=$?
+    env -i PATH=/usr/bin:/bin LC_ALL=C.UTF-8 python3 "$mode" -W error::ResourceWarning "$p/test.py" -fv || exit 1
+    rc=0; env -i PATH=/usr/bin:/bin LC_ALL=C.UTF-8 python3 "$mode" "$p/check.py" default "$a/default.txt" || rc=$?
     test "$rc" = 1 || exit 1
 done
 ```
