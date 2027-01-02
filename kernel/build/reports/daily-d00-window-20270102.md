@@ -187,6 +187,14 @@ shellcheck -s sh kernel/build/patches/d00-writer-fence/stage.sh
 python3 -IB kernel/build/scripts/test-d00-writer-fence.py | cmp - kernel/build/reports/artifacts/daily-d00-window-20270102/writer-fence.txt
 ```
 
+## 同轮准入封闭草稿与首错
+
+**新时序 0/2，漂移拒收未证实，0 次 stage。** 离线卡 `t-20270102-4dccd6` 在编辑[隔离草稿](../patches/d00-stage-admission/admission.sh)时停止，不是上节旧时序复跑，也不是 `bc24b5` 重试。[首错与摘要](artifacts/daily-d00-window-20270102/stage-admission.txt)：一次批量整理同时替换了注释和包含该注释的块，编辑器拒绝重叠的第 4、2 项，未应用这批修改。按停令未重试。仅回读此前草稿 `e1eb4301…`；未做语法检查、未写新测试、未运行候选，无协议复跑结果。
+
+此前在仓根用 `python3 -IB -` 及 `git cat-file blob 017f98ed0d:<仓根相对路径>` 核 **21/21**：上节 18 件清单摘要、旧壳、旧测试与旧附件原字节相符。沿用原白名单加 flock，非特权 bwrap 只执行隔离探测，PID、网络、用户和挂载命名空间均不同于宿主，只有 init 和观察者，18 项只读，无真实客户端，rc=0。未运行旧 stage、控制器、调度器或租约。
+
+草稿假定四件外另有可信且不重置的私有目录，预置记录绑定原 seal 与目录的设备号、inode、本轮摘要和模拟身份。拟在同一 fd 8 独占内核验，首次创建 `closed` 或 `claimed` 子目录作为单向提交点；只有本次取得 `claimed` 的写者直接继承锁执行原 sensor。**不是已验证协议**。尚未通过握手验证先封闭且退出后迟到写者进不了 sensor，也未验证写者先持锁时封闭者判忙、写子进程继承锁与末态独立读回。忙、状态不明、轮次或对象漂移均须拒收；四件和隔离须保留。无恢复、重发、删除、解隔离或新 RUN 许可，D00 **0/4，不派**。
+
 ## 父审与缺项
 
 初版 `616b4c56eb` 的 36 例中抽跑 12 例，正常和独立恢复的 80 行调用与读回逐字一致。补入 [Q01 日志拒收](../scripts/launch-daily-d00.py#L168-L186) 后全跑 40 例，逐行核矩阵及上述 80 行，分片、抽样均不累加。只读对照 [旧 Q01](artifacts/daily-elden-20261231T090126Z/Q01/matrix.tsv) 10/10 日志是不同的普通文件且摘要一致；[旧 B02](artifacts/daily-elden-20261231T090126Z/B02/modules.txt) 1522/1522 个包内模块路径、清单与 vermagic 的 UTS 相符。未重跑 QEMU，未把历史件移作新批输入。

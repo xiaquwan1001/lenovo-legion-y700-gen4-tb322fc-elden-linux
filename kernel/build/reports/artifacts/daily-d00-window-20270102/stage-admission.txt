@@ -1,0 +1,13 @@
+t-20270102-4dccd6 2027-01-02 UTC | first error; no admission trial
+preflight rc=0: python3 -IB - (repository root; in-memory check, no old guest test)
+Git: git cat-file blob 017f98ed0d:<repo-relative path> = worktree bytes, 21/21
+sha256 inputs 65a7049d05402850531ad1db31d55621538443f58fbee208ac683a690102a8e9 wrapper 94202814513ad39cf750247a05a6f35c9f2c6c81060093c96db0e4ffd77b405b test 9f5e06a52cbc32b6fe365accf512150b3e6dbacd6ceb947c7d920bed185147b8
+sha256 writer-fence.txt 62f08d3a78bf2fb438efe559c26e0d120af7fd9f8a6463e61d196e7933288a40
+18 sorted repository input paths from D.sandbox(root, originals=T.CLIENT, binaries=['flock']) + /in/transport + /in/inflight, matched against explicit list; SHA256 of lines '<sha256>  <path>\n' equals inputs above.
+Linux unprivileged host; bwrap 0.11.1 --unshare-all --uid 0 --gid 0 --die-with-parent --new-session --clearenv; Python 3.14.4, util-linux flock 2.41.3
+probe: python3 -IB -c <namespace and mount checks> <host namespace inodes>; stdout:
+bwrap private pid/net/user/mnt, init+observer, 18/18 read-only, no real clients, no stage
+first error (editor validation, no child exit code):
+edits[3] and edits[1] overlap in kernel/build/patches/d00-stage-admission/admission.sh. Merge them into one edit or target disjoint regions.
+Path shortened to repository-relative. Batch rejected; readback SHA256 e1eb4301022ba4a2322df841990495fefc5957ddc7750a1175030a33ae7f9c14  kernel/build/patches/d00-stage-admission/admission.sh
+No retry. Candidate not executed or linted. No test-d00-stage-admission.py. New orderings 0/2; drift not tested. No sensor, controller, service, device or scheduler calls. Not a busy/closed/readback verdict.
