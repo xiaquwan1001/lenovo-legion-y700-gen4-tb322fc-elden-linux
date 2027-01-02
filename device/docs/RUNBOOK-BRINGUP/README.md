@@ -1,22 +1,8 @@
-> 会话进度见本目录 `sessions/`；本文件为该角度策展 SSOT。
-# 上机手册（RUNBOOK-BRINGUP）— 任一单元从原厂状态到 mainline 持久直启
+# 上机入口与早期安装记录
 
-> **⚠ 设备状态被改过（刷回安卓 / 卡 BL / 半刷坏）要重建 Linux 时，先读** **`LINUX-STATE-REPRO.md`**（8 项状态清单 + S0–S9 + 卡 BL 误判防护 + 反向回 Android），再回本文件查细节。
-> 本文件 = **首次上机全流程**（Phase −1…6，假设未动过的新机）；两者不重复：本文件讲「怎么装」，那篇讲「怎么把装好的状态复现回来」。
-> **要精简分区表 / 只要最小 Debian（无桌面）时**，另读 **`GPT-MINIMAL-DESIGN.md`**（LUN0 18→10 项、单 `linux` 472 GiB、刷机件清单、P0–P5 实验计划）。
-> **要从 EDL/fastboot 一路到「可用桌面」并逐环溯源时，读 `ZERO-TO-DESKTOP.md`**（2026-11-19 实测版：S1–S12 每步命令/判据/失败形态/回退 + 一页速查；驱动脚本 `phosh/scripts/deploy-desktop-shell.sh`）。
-> 该链路的**静态回归门** = `scripts/doctor/22-desktop-chain.py`（check-doctor §22：链件语法 / 坑号锚点 / 手册步连续 / 删包必拒自检），交付与负向验证见 `../archive/20261219-reports-old/desktop-chain-gate-20261119.md`。
+先核[单元与槽位](../DEVICE/README.md)、[资产与回退件](../RESOURCES/README.md)、[双系统重部署实测](../../../Android/android-aslot-redeploy-20261225.md)。[槽闸](../../scripts/fb-boot.sh)和[切槽工具](../../scripts/slot-switch.sh)按本次读回操作。写前备份本机双表和覆盖分区，记下回滚路径；写后读回校验。
 
-> 本角度文件夹的策展 SSOT（`README.md`）；`sessions/` 存以会话为单位的进度。标准见 `INDEX.md` §2。
-> **适用 = 任一 TB322FC / elden / SM8750(P) 单元**（台账 `../DEVICE/README.md` §2.2）。它们**物理等价**，
-> 唯一差异 = 容量 → GPT 数值；所有容量相关值**运行时读实际 GPT**。
-> （文件历史：原 `BRINGUP-NEW-TABLET-2026-10-02.md`——**件已删，仓内不存在**；“新机接力/旧机留 Android”的角色划分已作废。）
->
-> 目标：把一个单元做到 **b 槽直启 mainline + 持久根**（G1 地基）。
-> **默认策略（v3）**：Phase 0–3 **不动 a 槽**（零风险拿数据）；a 槽与 Android 专属分区**可事后回收**给 Linux
-> （Phase B，见 §9）——用户已定 “**a 槽 Android 可以不要**”，回退靠 `backup/stock-259/` + EDL 全量包而不是槽位常驻。
-
----
+以下是早期单元的过程记录，**不是当前刷写步骤**。旧地址、固定容量、裸命令、旧镜像及未验证的回退路线均不能直接复用。历史步骤号保留供脚本注释溯源。
 
 ## 0.0 开工前必填的单元参数（全文唯一随设备变化的部分）
 
@@ -74,7 +60,7 @@ nmcli connection add type ethernet ifname enx021e5eede102 con-name elden-usb-gad
 
 ## 0.5 Phase −1 — BL 解锁（**仅未解锁单元**，先于 Phase 0）
 
-### ★ 权威顺序
+### 当时的操作顺序
 
 **解锁不是目标，是 fastboot 迭代便利**：写分区/写 GPT/自签 boot 走 EDL（`qdl`）**不需要解锁**；
 只有 `fastboot boot`（零写盘 RAM 验收）/ 切槽 / 高频迭代 boot_b 才需要解锁（**备份不靠解锁**：本 ABL 无 `fastboot fetch`，见 §2.1）。
@@ -468,8 +454,3 @@ bash device/scripts/iterate.sh kernel --boot       # 全量重编一次；此后
 ```
 
 ---
-
-## 11. 待你拍板（仅两项，均为容量/目标参数）
-
-1. **`LINUX_GIB` 具体值**：上机后用 `du` 实测各组成回填 `../DEVICE/README.md` §3.1（GAPS Q7），再定；默认按上界一次给足。
-2. **本次目标**：只到 Phase 2（RAM 零写盘验收）还是走到 Phase 5（持久 Linux + Waydroid）？

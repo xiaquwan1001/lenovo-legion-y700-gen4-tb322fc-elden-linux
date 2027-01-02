@@ -1,3 +1,0 @@
-attempt1 verdict=PASS
-attempt2 verdict=PASS
-attempt3 verdict=PASS

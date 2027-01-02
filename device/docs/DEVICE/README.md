@@ -1,10 +1,6 @@
 # DEVICE — 平板口径（设备 / 分区 / 槽位 / 双系统）
 
-> 本页是设备主题的一页总入口（2026-12-25 重整后重写；旧版全文存
-> `device/archive/2026-12-25-docs-older/DEVICE-README-20261221.md`，只作历史追溯）。
-> 单一真源分工：踩坑判据看 `device/pitfalls/`；运行记录看 `device/reports/`；
-> 原生 Android 侧看 `Android/docs/android-device-layout.md`；UEFI/引导链看 `uefi/`；
-> 现行硬断言以仓根 `AGENTS.md` 为准。
+这里记录设备访问入口。槽位、分区和在役版本以目标单元本轮读回为准。
 
 ## 设备与访问
 
@@ -49,15 +45,6 @@
 - 取证通道：`forensic/scripts/forensic-channel.sh`、`kernel/power/scripts/kexec-boot.sh`、
   `kernel/power/scripts/make-kdump-initrd.sh`、`device/scripts/serial-tap.py`。
 
-## 硬件能力与开发环境
+## 硬件、环境与资产
 
-- 硬件能力空表/已确认项：`device/docs/DEVICE/CAPABILITIES.md`。
-- 平板开发环境（SSH/工具链/凭据）：`device/docs/DEVICE/dev-terminal.md` 与
-  `device/scripts/deploy-tablet-devenv.sh`。
-
-## 资源与台账
-
-- 资源索引：`device/docs/RESOURCES/README.md`。
-- 固件/分区/out 台账：`device/versions/*.tsv`；out manifest 在 `device/out/*.manifest`。
-- 解锁前基线证据：`device/backup/HA2EXB0E-16+512/`（其余 30 G 为本机未跟踪大件）。
-- 上游修复跟进与退役闭环：`upstream/README.md`。
+[按内核查能力](CAPABILITIES.md) · [开发环境恢复记录](../../reports/tablet-devenv-restore-20261219.md) · [资产核对](../RESOURCES/README.md) · [上游跟进](../../../upstream/README.md)

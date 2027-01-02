@@ -1,12 +1,6 @@
-# Android/scripts — 原生 Android 操作脚本/工具索引
+# 原生 Android 工具
 
-本目录是**只读归档 + 入口索引**：把仓库内与原生 Android（ZUXOS TB322FC / 动态分区 super / A/B 槽位 /
-GPT / EDL / fastboot）操作有关的脚本从 `device/scripts/` 与 `device/reports/artifacts/` **逐字节复制**过来，
-附用途与来源说明。**原件仍在原路径，且仍是唯一改动源**；本目录不改源、不新写逻辑。
-所有副本与源文件 `cmp` 一致（`aslot-invest-20261218/SHA256SUMS.txt` 亦对副本校验通过）。
-
-> 跨脚本依赖说明：副本内部仍按仓库布局写 `$(dirname $0)/../..`（= 仓库根，与本目录深度相同，仍可解析）
-> 与 `$ROOT/device/scripts/<x>`（调用的是**原件**）。所以副本可直接跑，但行为以 `device/scripts/` 原件为准。
+本目录是分仓后的工具源码，通用设备操作另见[设备脚本](../../device/scripts/)。历史路径仅记来源。
 
 ## 0. 必须遵守的 AGENTS 纪律（先看）
 
@@ -70,27 +64,7 @@ GPT / EDL / fastboot）操作有关的脚本从 `device/scripts/` 与 `device/re
 | `to-fastboot.sh` | Linux → fastboot 软路径入口（调用 lib-soft-bootloader；`--boot` 组合不推荐） | `device/scripts/to-fastboot.sh` | 推荐入口 |
 | `lib-fastboot.sh` | fastboot/ssh 安全封装（不同时 ssh+fastboot、`timeout -k 2`、输出不进管道、sshc BatchMode） | `device/scripts/lib-fastboot.sh` | 推荐入口（库） |
 
-### 1.3 现场取证/恢复流水线脚本（历史工具，按原调查目录分组）
-
-副本保持在 `aslot-invest-20261218/`、`restore-20261218/` 子目录，**全部是 2026-11-21 ~ 12-18 当时现场的一次性脚本**：
-内部硬编码旧仓库布局（`out/`、`backup/`、`scripts/` 在仓根，2026-12-21 分仓后已迁至 `device/`）与固定序列号 `HA2EXB0E`，
-**不能原样重跑**，仅作流程/口径参考。`aslot-invest-20261218/SHA256SUMS.txt` 为原目录校验和清单（对副本已校验通过）。
-
-| 脚本名 | 用途 | 来源路径 | 分类 |
-|---|---|---|---|
-| `aslot-invest-20261218/01-fix-attempt.sh` | 查安卓 a 槽：写回原厂 metadata + 自签 flags=1 vbmeta_a，再 `fastboot --set-active=a` 观测启动 | `device/reports/artifacts/android-aslot-invest-20261218/scripts/01-fix-attempt.sh` | 历史工具 |
-| `aslot-invest-20261218/02-stock-super-attempt.sh` | 备份在机 v1 super 后写原厂 super（14.54 GiB）+ 清 BCB，观察首启 | `device/reports/artifacts/android-aslot-invest-20261218/scripts/02-stock-super-attempt.sh` | 历史工具 |
-| `aslot-invest-20261218/03-patch-debug-images.py` | 造 a 槽 debug 补丁（只改 `build.prop`/`init.qcom.usb.rc` 字节不改正 ext4 元数据），产出 qdl 块命令 | `device/reports/artifacts/android-aslot-invest-20261218/scripts/03-patch-debug-images.py` | 历史工具 |
-| `aslot-invest-20261218/04-debug-adb-attempt.sh` | EDL 写 5 个 4K debug 块后 reset 抢 adb 抓 logcat/dmesg | `device/reports/artifacts/android-aslot-invest-20261218/scripts/04-debug-adb-attempt.sh` | 历史工具 |
-| `aslot-invest-20261218/05-restore-b-and-log-linux.sh` | 收尾：EDL 写回 pre LUN4 GPT 双表回 Linux `_b` 并核对健康/sha | `device/reports/artifacts/android-aslot-invest-20261218/scripts/05-restore-b-and-log-linux.sh` | 历史工具 |
-| `aslot-invest-20261218/06-ei-odp-capex.sh` | E-I：把 GSI 完好 `com.android.ondevicepersonalization.capex` 换入 `system_a` 的 5 段写回（**后被证实段映射写错，见 Android/android-aslot-redeploy-20261225.md §0.2**） | `device/reports/artifacts/android-aslot-invest-20261218/scripts/06-ei-odp-capex.sh` | 历史工具（已知缺陷，勿复用） |
-| `aslot-invest-20261218/07-reset-ei.sh` | E-I 完全复位：`--set-active=b` + EDL 写回 5 段 pre 备份 + 写回 pre LUN4 GPT | `device/reports/artifacts/android-aslot-invest-20261218/scripts/07-reset-ei.sh` | 历史工具 |
-| `aslot-invest-20261218/07b-reset-gpt.sh` | E-I 复位续：设备已在 EDL，写回 pre LUN4 GPT 双表并 reset 回 Linux | `device/reports/artifacts/android-aslot-invest-20261218/scripts/07b-reset-gpt.sh` | 历史工具 |
-| `restore-20261218/apply-ei-and-observe.sh` | 原厂全量线刷 + `fastboot -w` 后写入完好 capex 5 段补丁并观测 a 槽启动 | `device/reports/artifacts/android-restore-20261218/apply-ei-and-observe.sh` | 历史工具 |
-| `restore-20261218/fix-bootlun-and-observe.sh` | `Boot lun: 2 and BootableSlot: _a do not match` 定因后，同槽 `--set-active=a` 触发 boot LUN 2→1 + reboot 观测 | `device/reports/artifacts/android-restore-20261218/fix-bootlun-and-observe.sh` | 历史工具 |
-| `restore-20261218/phase2-stagea.sh` | `set-active=a` → EDL 校验 GPT/LUN → 重打 debug-adb 5 块 → 写 BCB `--wipe_data` 进 recovery 双清 | `device/reports/artifacts/android-restore-20261218/phase2-stagea.sh` | 历史工具 |
-| `restore-20261218/phase2-observe.sh` | 双清后观察 recovery → Android 启动，抓 adb 判据 | `device/reports/artifacts/android-restore-20261218/phase2-observe.sh` | 历史工具 |
-| `references/android-a-slot-forensics-20261121-README.md` | a 槽取证归档目录说明（只读判据件清单与「`dump.f2fs` 会改镜像、先复制」纪律） | `device/reports/artifacts/android-a-slot-forensics-20261121/README.md` | 参考文档 |
+12 月 18 日的一次性写盘脚本含错误的段映射，已从工具入口退役。见[重部署复盘](../android-aslot-redeploy-20261225.md)。
 
 ## 2. 硬编码危险点（写前必读，逐条风险提示）
 
@@ -106,7 +80,7 @@ GPT / EDL / fastboot）操作有关的脚本从 `device/scripts/` 与 `device/re
 - **`android-ksu-flash.sh`**：默认 dry-run；`--apply` 前必须先 `--backup-only`（EDL 只读备份）；只写 `vbmeta_a`/`init_boot_a`（结构上不碰 b 槽与 super/GPT），但**仍要求设备在 fastboot 且 `current-slot=a`**。
 - **`dev-super-relabel.sh`**：改 GPT 类型码/名字（零数据搬移）；`--apply` 必须显式 `SN=<序列号>`，否则拒绝。**这是改分区表语义，属写 GPT 类操作，先 dump 双表**。
 - **`fix-ab-mark-successful.sh`**：`--alpine-install` 是 Alpine/OpenRC 历史分支，**Debian 根勿跑**（用 `--install` + systemd 单元）。
-- **`aslot-invest-20261218/*` 与 `restore-20261218/*`**：全部写死 `S=HA2EXB0E`、`QDL=/home/xuqianhui/edl/qdl/build/qdl` 与旧仓根路径（`out/`、`backup/`、`scripts/`），且含裸 EDL 写 super/GPT 逻辑（含已证伪的 `06-ei-odp-capex.sh` 段映射）；**仅作历史参考，勿在当前仓库布局下直接执行**。
+
 
 ## 3. 推荐入口速查（现行流程）
 

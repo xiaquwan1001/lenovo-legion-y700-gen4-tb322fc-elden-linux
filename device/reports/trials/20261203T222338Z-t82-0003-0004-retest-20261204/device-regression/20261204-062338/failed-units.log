@@ -1,3 +1,0 @@
-[lock] acquired（1 pid=890068）
-0
---> [PASS] systemctl --failed = 0

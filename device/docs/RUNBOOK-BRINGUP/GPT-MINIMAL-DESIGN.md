@@ -1,5 +1,7 @@
 # GPT 最小化设计（TB322FC / `elden`）：分区表「少而可控」+ 逐分区理由 + 最小 Debian 刷机清单
 
+> **历史对照，不是当前操作单。** 以下布局、地址、镜像与命令只描述旧单元或设计假设；重新核对[实际设备](../DEVICE/README.md)与[可用资产](../RESOURCES/README.md)，不可照抄写盘。
+
 > 目标：**精简掉不必要分区，降低调试负担**；只要 **Debian 派系最小系统**（无 Phosh 等桌面用户态）；
 > 从 **EDL/fastboot 冷启**能复现到「持久化 Linux」。
 > 工具：`Android/scripts/gpt-minimal-build.py`（生成表，`--lun 0|4`）+ `Android/scripts/gpt-audit-tb322fc.py`（逐字节对账）+ `device/scripts/linux-state-audit.sh`（体检）。

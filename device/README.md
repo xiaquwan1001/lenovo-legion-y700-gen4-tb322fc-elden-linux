@@ -7,9 +7,7 @@
 
 ## 目录
 
-- `docs/`：设备口径与手册 —— `docs/DEVICE/README.md`（设备/分区/槽位总入口）、
-  `docs/DEVICE/CAPABILITIES.md`、`docs/DEVICE/dev-terminal.md`、
-  `docs/RESOURCES/README.md`（资源索引）、`docs/RUNBOOK-BRINGUP/`（解锁到起桌面与复现手册）。
+- [设备与槽位](docs/DEVICE/README.md) · [能力核对](docs/DEVICE/CAPABILITIES.md) · [资源](docs/RESOURCES/README.md) · [上机入口](docs/RUNBOOK-BRINGUP/README.md)。
 - `scripts/`：设备控制/串口/闪存写读/取证/回归/根镜像构建脚本（`device-ctl`、`device-lock.sh`、
   `device-job.sh`、`trial.sh`、`iterate.sh`、`flash-b.sh`、
   `slot-switch.sh`、`slot-attr.py`、`gpt-slot-*.py`、`linux-gpt-apply.sh`、`serial-*.sh`、
@@ -17,18 +15,16 @@
   `fastboot boot` 统一入口 = `fb-boot.sh`（槽闸 `fb_boot_guard`，离线自检 `fb-boot-selftest.sh`）；
   `device-ctl who` 会打印 active 槽与 fastboot boot 风险。
   共享库 `lib-*.sh`；子目录 `tools/`（avbtool、apk-install 等）、`probes/`、`ramoops-forensics/`。
-- `pitfalls/`：踩坑条目（`sessions/`，只追加历史档案）；查询 `device/scripts/pitfall query`，
+- `pitfalls/`：踩坑条目（`sessions/`，只追加历史档案）；查询 `device/scripts/pitfall query <关键词>` 默认查近 14 天，`--all` 含历史，
   索引 `device/pitfalls/PITFALLS-INDEX.md`。`pitfalls.db` 为本地可重建索引，不入库。
 - [设备专题报告](reports/README.md)：[无人值守边界](reports/unattended-device-decision-20261231.md)、[工作树与分支整合](reports/repo-slim-audit-20261230.md)、设备实验和夹具；崩溃取证脚本见 [forensic-channel.sh](../forensic/scripts/forensic-channel.sh)。
-- `archive/`：历史归档（旧报告/旧轮次/迁移前文档/旧 ledger/旧 rootfs 快照），默认不检索。
-- `versions/`：设备级台账（`firmware-manifest.tsv`、`out-artifacts.tsv`、
-  `backup-manifest.tsv`、`local-bins.tsv`、`retired-scripts.tsv` 等）。
-- `backup/`：解锁前基线证据（18 件文本，见 `backup/README.md`；其余为本机未跟踪大件）。
+- [版本记录](versions/)与保留的归档供对照和恢复；[轮换与取回](reports/rotation-decision-20270102.md)。
+- [备份记录](backup/)：解锁前文本证据；镜像大件不入库。
 - `out/`：`*.manifest` 构建身份账（其余内容不入库）。
 - `assets/`：`gpt-denial-limbus64/` canonical GPT 双表（原厂 ROM 资产目录本地 ignore）。
 - `reference/`：设备侧上游/厂商对照快照。
 - `drafts/`：跨项目上游跟踪面 `freedesktop-upstream-20261221/`。
-- `out/ backup/ wt/ logs/ runs/ external/`：本地产物/备份/工作树/日志/外部软链（**不入库**）。
+- 其余本地产物、备份、工作树、日志和外部软链不入库。
 
 ## 边界
 

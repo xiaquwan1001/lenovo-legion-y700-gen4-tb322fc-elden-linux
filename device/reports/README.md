@@ -1,6 +1,6 @@
 # 设备专题报告
 
-这里收录本目录的顶层报告。实验附件见[证据目录](artifacts/)，上机流水见[试验记录](trials/)。历史读数不代表设备现态。提交前可运行[索引与附件检查](../scripts/test-report-links.py)。
+[14 天轮换与历史取回](rotation-decision-20270102.md)。实验附件见[证据目录](artifacts/)，上机流水见[试验记录](trials/)。历史读数不代表设备现态。提交前可运行[索引与附件检查](../scripts/test-report-links.py)。
 
 ## 操作边界与工作树
 
@@ -19,5 +19,4 @@
 ## 恢复与故障调查
 
 - [状态检查与恢复尝试](device-state-check-restore-20261219.md) · [平板开发环境恢复](tablet-devenv-restore-20261219.md) · [VPU 固件恢复](fw-vpu35-p4-restore-20261220.md)
-- [Linux 根重建方案](linux-rebuild-plan-20261218.md) · [Mobian 根重建事故](incident-20261219-mobian-rootfs-mistake.md) · [网络自测间歇失败](selftest-flake-investigation-20261219.md)
-- 硬复位：[初查](reboot-investigation-20261215.md) · [增量调查](reboot-investigation-20261215-b.md) · [平板侧 hub 线索](reboot-investigation-hub-20261215.md) · [供电时序对账](reboot-r108-correlation-20261215.md) · [现场取证](reboot-r108-instrument-20261215.md) · [fstrim 对照](t134-fstrim-20261216.md)
+- [Mobian 根重建事故](incident-20261219-mobian-rootfs-mistake.md) · [网络自测间歇失败](selftest-flake-investigation-20261219.md)

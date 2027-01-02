@@ -1,4 +1,0 @@
-# 已代次归档（2026-12-03）
-
-→ 本系列历史代次件已整体迁移：`archive/topics/patches-upstream/m6-b5-p4-20261026`（sha 不变，`git mv` 可逆）。
-当前件 = `patches/upstream/m6-b5-p4-rfc-20261027`。判据与引用面 = `patches/upstream/README.md`。

@@ -1,12 +1,1 @@
-2026-12-03T03:48:04Z	t92-p8	vk199	warm	none	PASS		
-2026-12-03T04:13:04Z	t82-dtsfix-12		cold	fastboot-boot	FAIL		
-2026-12-03T04:13:04Z	t82-dtsfix-123		cold	fastboot-boot	FAIL		
-2026-12-03T04:58:21Z	t82-0001-coldboot-20261203		cold	fastboot-boot	GOOD		out/t82-coldboot-20261203-124301
-2026-12-03T05:09:50Z	t67-lts72-fastboot-20261203		cold	fastboot-boot	BAD		out/t67-lts-device-20261203
-2026-12-03T09:00:06Z	t101-dsc-lts72-20261203		por	fastboot-boot	PASS		
-2026-12-03T10:35:34Z	t102-cellnet-persist-20261203		por	none	PASS		
-2026-12-03T22:23:43Z	t82-0003-0004-retest-20261204		warm	none	RAW		/home/xuqianhui/y700-elden/reports/trials/20261203T222338Z-t82-0003-0004-retest-20261204
-2026-12-03T22:23:46Z	t82-0003-0004-retest-20261204		warm	fastboot-boot	PASS		reports/trials/20261203T222338Z-t82-0003-0004-retest-20261204
-2026-12-03T22:48:51Z	t82-preserve-mask-20261204		warm	fastboot-boot	PASS		reports/trials/20261203T224847Z-t82-preserve-mask-20261204
-2026-12-12T07:15:23Z	t130-rust-binder-vk206	vk206	cold	none	Rust binder 上线：/dev/binderfs 五节点、binderfs unavailable=0、droidloom cell ready（And		out/t130-r4
 2026-12-19T14:32:26Z	devenv-restore-tierA-20261219		warm	scripts/deploy-tablet-devenv.sh --apply-creds（tier A：ssh id_rsa+config+known_hos	PASS：deploy-tablet-devenv.sh --check 32/32 PASS（阴性对照动手前 MISS 23/32）；SSH 出站（Welco		

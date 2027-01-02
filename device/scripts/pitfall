@@ -7,7 +7,7 @@
                            （自动回填 kind/tags/status/source_commit/verified_at/review_after/evidence）
   query <kw> [--limit N] [--all] [--stale]
                            纯查 DB（不扫盘）：纯数字 = 精确 #NNN；其它 = 标题/正文检索
-                           默认只返回 status=active 且未过 review_after 的条目；--all/--stale 看全部
+                           默认只看近 14 天核对且仍有效的条目；--all/--stale 看全部/历史
   add --title T --topic TOPIC --body-file F
       [--seq N] [--tags a,b] [--evidence E] [--source-commit SHA]
       [--verified-at YYYY-MM-DD] [--review-after YYYY-MM-DD]
@@ -40,7 +40,21 @@ PRUNE = {".git", "out", "cache", "node_modules", "wt", "external"}
 HEAD_RE = re.compile(r"(?m)^#{1,6}\s*(?:PITFALLS\s*)?#(\d+)\b[ \t]*(.*)$")
 DATE_RE = re.compile(r"\b(20\d\d-\d\d-\d\d)\b")
 HEX40_RE = re.compile(r"^[0-9a-f]{40}$")
-REVIEW_DAYS = 90
+REVIEW_DAYS = 14
+
+
+def effective_window(verified, review, today):
+    """旧库的 90 天期限也要截断；边界日仍可查，缺核对日不算现行。"""
+    if not DATE_RE.fullmatch(verified or '') or (review and not DATE_RE.fullmatch(review)):
+        return None, False
+    try:
+        start = _dt.date.fromisoformat(verified)
+        end = start + _dt.timedelta(days=REVIEW_DAYS)
+        if review is not None:
+            end = min(end, _dt.date.fromisoformat(review))
+    except (TypeError, ValueError, OverflowError):
+        return None, False
+    return end.isoformat(), start <= today <= end
 
 
 def rel(p: Path) -> str:
@@ -208,14 +222,6 @@ def tags_of(path, topic):
     return ",".join(out)
 
 
-def add_days(date_s, days):
-    try:
-        d = _dt.date.fromisoformat(date_s)
-    except (TypeError, ValueError):
-        return None
-    return (d + _dt.timedelta(days=days)).isoformat()
-
-
 def git_source_commit_and_date(path):
     """返回 (first_add_commit, commit_date)。--follow 兼顾历史迁移/改名。"""
     try:
@@ -245,12 +251,13 @@ def compute_source_commits(paths):
 
 def derive_fields(meta, src_commit, src_date):
     """回填规则（可推导；不可推导保持 NULL 并在 migrate 汇报）。"""
-    verified_at = meta.get("date") or src_date
-    review_after = add_days(verified_at, REVIEW_DAYS) if verified_at else None
+    stamp = re.search(r"(?m)^<!-- pitfall verified=(\S+) review=(\S+) status=(\S+) -->$", meta["body"])
+    verified_at = stamp[1] if stamp else meta.get("date") or src_date
+    review_after, _ = effective_window(verified_at, stamp[2] if stamp else None, _dt.date.today())
     return dict(
-        date=meta.get("date") or src_date,
+        date=verified_at,
         tags=tags_of(meta["path"], meta["topic"]),
-        status="active",
+        status=stamp[3] if stamp else "active",
         source_commit=src_commit,
         kind="pitfall",
         verified_at=verified_at,
@@ -392,30 +399,23 @@ def cmd_query(args):
         return 2
     con = sqlite3.connect(str(DB))
     ensure_schema(con)
-    today = _dt.date.today().isoformat()
-    where = []
-    params = []
-    if not args.all and not args.stale:
-        where.append("status='active' AND (review_after IS NULL OR review_after >= ?)")
-        params.append(today)
-    elif args.stale:
-        where.append("(status!='active' OR (review_after IS NOT NULL AND review_after < ?))")
-        params.append(today)
-    extra = (" AND " + " AND ".join(where)) if where else ""
+    today = _dt.date.today()
+    con.create_function('in_window', 2, lambda va, ra: effective_window(va, ra, today)[1])
+    active = "(status='active' AND in_window(verified_at,review_after))"
+    extra = '' if args.all else ' AND ' + ('NOT ' if args.stale else '') + active
     rows = []
     if re.fullmatch(r"\d+", kw):
         rows = con.execute(
             "SELECT seq,title,body_path FROM pitfalls WHERE seq=?" + extra + " LIMIT ?",
-            (kw, *params, args.limit)).fetchall()
-    if not rows:
+            (kw, args.limit)).fetchall()
+    else:
         try:
             q = '"' + kw.replace('"', '""') + '"'
             rows = con.execute(
                 "SELECT p.seq,p.title,p.body_path FROM pitfalls_fts f JOIN pitfalls p ON p.id=f.rowid "
-                "WHERE pitfalls_fts MATCH ?" + extra.replace("status", "p.status")
-                .replace("review_after", "p.review_after") +
+                "WHERE pitfalls_fts MATCH ?" + extra +
                 " ORDER BY bm25(pitfalls_fts) LIMIT ?",
-                (q, *params, args.limit)).fetchall()
+                (q, args.limit)).fetchall()
         except sqlite3.OperationalError:
             rows = []
         if not rows:
@@ -424,7 +424,7 @@ def cmd_query(args):
             rows = con.execute(
                 "SELECT seq,title,body_path FROM pitfalls " + w +
                 " ORDER BY CAST(seq AS INTEGER) LIMIT ?",
-                (like, like, *params, args.limit)).fetchall()
+                (like, like, args.limit)).fetchall()
     con.close()
     for seq, title, path in rows:
         print("#%s\t%s\t%s" % (seq, path, title.replace("\n", " ")[:120]))
@@ -478,7 +478,7 @@ def cmd_add(args):
         return 2
     today = _dt.date.today().isoformat()
     verified_at = args.verified_at or today
-    review_after = args.review_after or add_days(verified_at, REVIEW_DAYS)
+    review_after, _ = effective_window(verified_at, args.review_after, _dt.date.today())
     source_commit = args.source_commit or git_head()
     evidence = args.evidence or ""
     topic = args.topic or "device"
@@ -490,8 +490,8 @@ def cmd_add(args):
     if not evidence:
         print("FAIL --evidence 必填（可复现证据/文件指针）", file=sys.stderr)
         return 2
-    if not verified_at or not review_after:
-        print("FAIL --verified-at/--review-after 必填", file=sys.stderr)
+    if not review_after or review_after < verified_at or verified_at > today:
+        print("FAIL 核对日期或复核期限无效（YYYY-MM-DD）", file=sys.stderr)
         return 2
 
     fname = "%s-%s.md" % (seq, slugify(args.title))
@@ -505,6 +505,9 @@ def cmd_add(args):
         body = heading + body
     elif not heading_defs(body).get(seq):
         body = heading + body
+    # Preserve a shorter review deadline and the status across migrate.
+    body = body.rstrip() + "\n\n<!-- pitfall verified=%s review=%s status=%s -->\n" % (
+        verified_at, review_after, status)
     if evidence and "证据" not in body:
         body = body.rstrip() + "\n\n- 证据：%s\n" % evidence
     fpath.write_text(body, encoding="utf-8")
@@ -568,8 +571,13 @@ def cmd_export_kb(args):
     cols = ["seq", "title", "date", "topic", "tags", "status", "supersedes",
             "source_commit", "kind", "verified_at", "review_after", "evidence", "body_path"]
     out = []
+    today = _dt.date.today()
     for row in con.execute("SELECT %s FROM pitfalls ORDER BY CAST(seq AS INTEGER)" % ",".join(cols)):
         d = dict(zip(cols, row))
+        deadline, current = effective_window(d['verified_at'], d['review_after'], today)
+        status = d['status'] or 'unverified'
+        if status == 'active' and not current:
+            status = 'expired' if deadline and deadline < today.isoformat() else 'unverified'
         out.append(dict(
             repo="y700-elden",
             kind="pitfall",
@@ -577,11 +585,11 @@ def cmd_export_kb(args):
             rationale="pitfall #%s topic=%s path=%s" % (
                 d["seq"], d["topic"], d["body_path"]),
             evidence=d["evidence"] or d["body_path"],
-            status=d["status"] or "active",
+            status=status,
             created_at=d["date"],
             verified_at=d["verified_at"],
-            review_after=d["review_after"],
-            expires_at=None,
+            review_after=deadline,
+            expires_at=deadline,
             supersedes=d["supersedes"],
             tags=d["tags"] or "",
             source_commit=d["source_commit"],
@@ -709,8 +717,9 @@ def main():
     q = sub.add_parser("query")
     q.add_argument("kw")
     q.add_argument("--limit", type=int, default=20)
-    q.add_argument("--all", action="store_true", help="含过期/非 active")
-    q.add_argument("--stale", action="store_true", help="只看过期/非 active")
+    scope = q.add_mutually_exclusive_group()
+    scope.add_argument("--all", action="store_true", help="含过期/非 active")
+    scope.add_argument("--stale", action="store_true", help="只看过期/非 active")
     q.set_defaults(func=cmd_query)
     a = sub.add_parser("add")
     a.add_argument("--title", required=True)
@@ -723,7 +732,7 @@ def main():
     a.add_argument("--source-commit", default="")
     a.add_argument("--verified-at", default="")
     a.add_argument("--review-after", default="")
-    a.add_argument("--status", default="active")
+    a.add_argument("--status", choices=('active', 'superseded', 'expired', 'unverified'), default="active")
     a.add_argument("--no-kb", action="store_true")
     a.set_defaults(func=cmd_add)
     xk = sub.add_parser("export-kb")
