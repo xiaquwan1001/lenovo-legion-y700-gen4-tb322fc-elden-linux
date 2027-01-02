@@ -164,6 +164,7 @@ def build():
         rows = list(csv.DictReader(f, delimiter='\t'))
     need([r['case'] for r in rows] == arms.split(), 'Q01 arms')
     guard_arms = {'root', 'reserved', 'retain', 'boundary', 'bootconfig-tail'}
+    logs = set()
     for row in rows:
         arm = row['case']
         neg = arm == 'negative'
@@ -172,6 +173,12 @@ def build():
              and re.fullmatch(HEX, row['sha256']) and re.fullmatch(HEX, row['initrd_sha'])
              and row['log'].startswith('device/out/daily-' + RUN + '/Q01/') and '..' not in Path(row['log']).parts,
              'Q01 package')
+        # The matrix pins expected bytes, not the presence of independent logs.
+        log = ROOT / row['log']
+        need(sha(log) == row['sha256'], 'Q01 log digest')
+        key = tuple(inode(log))
+        need(key not in logs, 'Q01 arms share a log')
+        logs.add(key)
         if not arm.endswith('crashkernel') and arm != 'bootconfig-tail':
             need(row['initrd_sha'] == d['SLIM_SHA256'], 'Q01 slim')
         if neg:

@@ -331,8 +331,12 @@ def fixture(case):
         image = d['NEG_SHA256' if i == 7 else 'IMAGE_SHA256']
         if case == 'q01-drift' and not i:
             image = '0'*64
+        log = put(O / 'Q01' / arm / 'serial.log', f'fixture {arm}\n')
+        if case == 'q01-log-alias' and arm == 'reserved':
+            log.unlink()
+            log.hardlink_to(O / 'Q01/root/serial.log')
         content += '\t'.join(map(str, [arm, uts, int(i in (1, 2, 4, 5, 6)), int(i == 3), int(i == 3),
-                                      int(i != 7), int(i == 7), 0, 'a'*64, O / 'Q01' / arm, image,
+                                      int(i != 7), int(i == 7), 0, h(log), log, image,
                                       d['SLIM_SHA256'], 'fixture', 'fixture']))+'\n'
     matrix = put(A / 'Q01/matrix.tsv', content)
     anchors = dict(H00=[source], H09=[window, inputs], B01=[ident], B02=[ident, modules, audit], Q01=[ident, matrix])
@@ -348,6 +352,15 @@ def fixture(case):
                   IDLE='confirmed', RECOVERY='confirmed', INPUTS_SHA256=h(inputs), LEDGER_SHA256=h(ledger),
                   GUARDS_SHA256=h(guards), WINDOW_SHA256=h(window), FROM=now-60, UNTIL=now+3600, PROBE_TIMEOUT=200)
     approval = h(put(W / 'review.tsv', ''.join(f'{k}\t{v}\n' for k, v in review.items())))
+    # Keep the pinned matrix intact while its underlying evidence changes.
+    log = O / 'Q01/negative/serial.log'
+    if case == 'q01-log-missing':
+        log.unlink()
+    if case == 'q01-log-drift':
+        log.write_text('different run\n')
+    if case == 'q01-log-symlink':
+        log.rename(log.with_suffix('.other'))
+        log.symlink_to('serial.other')
     if case == 'changed-report':
         put(A / 'Q01/result.md', 'edited')
     if case == 'changed-probe':
@@ -361,7 +374,8 @@ def fixture(case):
     return approval
 
 
-EARLY = 'partial-report offline-only drift-approval old-run old-round boot-sha module-uts b02-drift q01-drift changed-report changed-probe incomplete-guards'.split()
+EARLY = ('partial-report offline-only drift-approval old-run old-round boot-sha module-uts b02-drift q01-drift '
+         'q01-log-missing q01-log-drift q01-log-symlink q01-log-alias changed-report changed-probe incomplete-guards').split()
 RECOVER_CASES = ('recover pre-recover boot-drift wrong-device changed-lock missing-fd marker-drift '
                  'events-drift foreign-file expired failed-still busy screen-drift signal-staged changed-pin expired-ttl seal-drift').split()
 CASES = ['normal', *EARLY, 'slot-a', 'first-error', 'signal-before', 'signal-after', 'hash-drift',

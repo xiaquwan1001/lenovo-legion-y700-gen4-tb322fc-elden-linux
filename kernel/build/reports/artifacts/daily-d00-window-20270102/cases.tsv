@@ -12,6 +12,10 @@ boot-sha	65	-	0	-	0	0	0
 module-uts	65	-	0	-	0	0	0
 b02-drift	65	-	0	-	0	0	0
 q01-drift	65	-	0	-	0	0	0
+q01-log-missing	65	-	0	-	0	0	0
+q01-log-drift	65	-	0	-	0	0	0
+q01-log-symlink	65	-	0	-	0	0	0
+q01-log-alias	65	-	0	-	0	0	0
 changed-report	65	-	0	-	0	0	0
 changed-probe	65	-	0	-	0	0	0
 incomplete-guards	65	-	0	-	0	0	0
