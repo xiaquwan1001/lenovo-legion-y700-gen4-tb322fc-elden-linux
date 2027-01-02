@@ -1,0 +1,33 @@
+From d9f865b36a53063f8acc73665c3ca61ca2d261b0 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sat, 2 Jan 2027 20:23:41 +0800
+Subject: [PATCH v20 1/4] dt-bindings: usb: usb-drd: add boolean type to
+ usb-role-switch
+
+The usb-role-switch property in usb-drd.yaml currently provides only a
+description without declaring a schema type, unlike the adjacent boolean
+flags in the same file. Add type: boolean so schemas referencing this
+property enforce a boolean flag even when validated standalone.
+---
+ Documentation/devicetree/bindings/usb/usb-drd.yaml | 1 +
+ 1 file changed, 1 insertion(+)
+
+An AI coding assistant helped draft this patch and commit message.
+
+diff --git a/Documentation/devicetree/bindings/usb/usb-drd.yaml b/Documentation/devicetree/bindings/usb/usb-drd.yaml
+index 114fb5dc04..a64cbcbea7 100644
+--- a/Documentation/devicetree/bindings/usb/usb-drd.yaml
++++ b/Documentation/devicetree/bindings/usb/usb-drd.yaml
+@@ -53,6 +53,7 @@ properties:
+       Indicates that the device is capable of assigning the USB data role
+       (USB host or USB device) for a given USB connector, such as Type-C,
+       Type-B(micro). See connector/usb-connector.yaml.
++    type: boolean
+ 
+   role-switch-default-mode:
+     description:
+
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+-- 
+2.53.0
+

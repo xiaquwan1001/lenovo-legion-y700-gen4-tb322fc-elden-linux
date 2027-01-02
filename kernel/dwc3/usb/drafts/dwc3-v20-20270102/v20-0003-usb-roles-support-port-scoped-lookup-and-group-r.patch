@@ -1,0 +1,250 @@
+From 617701f8b907e87871743da315e5d006e5a2e4a8 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sat, 2 Jan 2027 20:33:00 +0800
+Subject: [PATCH v20 3/4] usb: roles: support port-scoped lookup and group
+ registration
+
+A connector mux registers one role switch per connector graph port.
+Check the remote port before its parent at the first available marked
+graph peer so graph order, probe deferral, USB-B parent, and non-graph
+fallbacks stay intact.
+
+Add a private group-registration helper that hides pending switches from
+lookups until every port in the group succeeds, preventing a probe
+failure from leaking the first switch.
+---
+ MAINTAINERS                    |   1 +
+ drivers/usb/roles/class.c      | 102 +++++++++++++++++++++++++++++++--
+ drivers/usb/roles/usb-hs-mux.h |  12 ++++
+ 3 files changed, 111 insertions(+), 4 deletions(-)
+ create mode 100644 drivers/usb/roles/usb-hs-mux.h
+
+An AI coding assistant helped draft this patch and commit message.
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 3589726088..4402f41745 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -29708,6 +29708,7 @@ M:	Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+ L:	linux-usb@vger.kernel.org
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/usb/usb-hs-mux.yaml
++F:	drivers/usb/roles/usb-hs-mux.h
+ 
+ USB INTEL XHCI ROLE MUX DRIVER
+ M:	Hans de Goede <hansg@kernel.org>
+diff --git a/drivers/usb/roles/class.c b/drivers/usb/roles/class.c
+index 31b30539ee..fe3285b0da 100644
+--- a/drivers/usb/roles/class.c
++++ b/drivers/usb/roles/class.c
+@@ -16,6 +16,8 @@
+ #include <linux/mutex.h>
+ #include <linux/slab.h>
+ 
++#include "usb-hs-mux.h"
++
+ static const struct class role_class = {
+ 	.name = "usb_role",
+ };
+@@ -27,6 +29,7 @@ struct usb_role_switch {
+ 	struct module *module; /* the module this device depends on */
+ 	enum usb_role role;
+ 	bool registered;
++	bool pending; /* Not yet available to role switch consumers */
+ 
+ 	/* From descriptor */
+ 	struct device *usb2_port;
+@@ -130,6 +133,19 @@ enum usb_role usb_role_switch_get_role(struct usb_role_switch *sw)
+ }
+ EXPORT_SYMBOL_GPL(usb_role_switch_get_role);
+ 
++static struct device *usb_role_switch_lookup(const struct fwnode_handle *fwnode)
++{
++	struct device *dev = class_find_device_by_fwnode(&role_class, fwnode);
++
++	/* Pairs with publication after the last successful registration. */
++	if (dev && smp_load_acquire(&to_role_switch(dev)->pending)) {
++		put_device(dev);
++		return NULL;
++	}
++
++	return dev;
++}
++
+ static void *usb_role_switch_match(const struct fwnode_handle *fwnode, const char *id,
+ 				   void *data)
+ {
+@@ -138,7 +154,7 @@ static void *usb_role_switch_match(const struct fwnode_handle *fwnode, const cha
+ 	if (id && !fwnode_property_present(fwnode, id))
+ 		return NULL;
+ 
+-	dev = class_find_device_by_fwnode(&role_class, fwnode);
++	dev = usb_role_switch_lookup(fwnode);
+ 
+ 	return dev ? to_role_switch(dev) : ERR_PTR(-EPROBE_DEFER);
+ }
+@@ -159,11 +175,39 @@ usb_role_switch_is_parent(struct fwnode_handle *fwnode)
+ 		return NULL;
+ 	}
+ 
+-	dev = class_find_device_by_fwnode(&role_class, parent);
++	dev = usb_role_switch_lookup(parent);
+ 	fwnode_handle_put(parent);
+ 	return dev ? to_role_switch(dev) : ERR_PTR(-EPROBE_DEFER);
+ }
+ 
++/* Resolve the first marked, available graph peer, including probe deferral. */
++static struct usb_role_switch *
++usb_role_switch_at_endpoint(struct fwnode_handle *fwnode)
++{
++	struct fwnode_handle *ep, *port, *parent;
++	struct usb_role_switch *sw;
++
++	fwnode_graph_for_each_endpoint(fwnode, ep) {
++		parent = fwnode_graph_get_remote_port_parent(ep);
++		if (!fwnode_device_is_available(parent) ||
++		    !fwnode_property_present(parent, "usb-role-switch")) {
++			fwnode_handle_put(parent);
++			continue;
++		}
++
++		port = fwnode_graph_get_remote_port(ep);
++		fwnode_handle_put(ep);
++		sw = port ? usb_role_switch_match(port, NULL, NULL) : NULL;
++		fwnode_handle_put(port);
++		if (IS_ERR_OR_NULL(sw))
++			sw = usb_role_switch_match(parent, NULL, NULL);
++		fwnode_handle_put(parent);
++		return sw;
++	}
++
++	return NULL;
++}
++
+ /**
+  * usb_role_switch_get - Find USB role switch linked with the caller
+  * @dev: The caller device
+@@ -176,6 +220,8 @@ struct usb_role_switch *usb_role_switch_get(struct device *dev)
+ 	struct usb_role_switch *sw;
+ 
+ 	sw = usb_role_switch_is_parent(dev_fwnode(dev));
++	if (!sw)
++		sw = usb_role_switch_at_endpoint(dev_fwnode(dev));
+ 	if (!sw)
+ 		sw = device_connection_find_match(dev, "usb-role-switch", NULL,
+ 						  usb_role_switch_match);
+@@ -199,6 +245,8 @@ struct usb_role_switch *fwnode_usb_role_switch_get(struct fwnode_handle *fwnode)
+ 	struct usb_role_switch *sw;
+ 
+ 	sw = usb_role_switch_is_parent(fwnode);
++	if (!sw)
++		sw = usb_role_switch_at_endpoint(fwnode);
+ 	if (!sw)
+ 		sw = fwnode_connection_find_match(fwnode, "usb-role-switch",
+ 						  NULL, usb_role_switch_match);
+@@ -240,7 +288,7 @@ usb_role_switch_find_by_fwnode(const struct fwnode_handle *fwnode)
+ 	if (!fwnode)
+ 		return NULL;
+ 
+-	dev = class_find_device_by_fwnode(&role_class, fwnode);
++	dev = usb_role_switch_lookup(fwnode);
+ 	if (dev) {
+ 		sw = to_role_switch(dev);
+ 		WARN_ON(!try_module_get(sw->module));
+@@ -352,6 +400,11 @@ static const struct device_type usb_role_dev_type = {
+ 	.release = usb_role_switch_release,
+ };
+ 
++static struct usb_role_switch *
++__usb_role_switch_register(struct device *parent,
++			   const struct usb_role_switch_desc *desc,
++			   bool pending);
++
+ /**
+  * usb_role_switch_register - Register USB Role Switch
+  * @parent: Parent device for the switch
+@@ -369,6 +422,14 @@ static const struct device_type usb_role_dev_type = {
+ struct usb_role_switch *
+ usb_role_switch_register(struct device *parent,
+ 			 const struct usb_role_switch_desc *desc)
++{
++	return __usb_role_switch_register(parent, desc, false);
++}
++EXPORT_SYMBOL_GPL(usb_role_switch_register);
++
++static struct usb_role_switch *
++__usb_role_switch_register(struct device *parent,
++			   const struct usb_role_switch_desc *desc, bool pending)
+ {
+ 	struct usb_role_switch *sw;
+ 	int ret;
+@@ -399,6 +460,7 @@ usb_role_switch_register(struct device *parent,
+ 	dev_set_name(&sw->dev, "%s-role-switch",
+ 		     desc->name ? desc->name : dev_name(parent));
+ 
++	sw->pending = pending;
+ 	sw->registered = true;
+ 
+ 	ret = device_register(&sw->dev);
+@@ -418,7 +480,39 @@ usb_role_switch_register(struct device *parent,
+ 
+ 	return sw;
+ }
+-EXPORT_SYMBOL_GPL(usb_role_switch_register);
++
++/* Keep all ports out of role switch lookups until the last one succeeds. */
++int usb_role_switch_register_group(struct device *parent,
++				   const struct usb_role_switch_desc *desc,
++				   struct usb_role_switch **switches,
++				   unsigned int count)
++{
++	struct usb_role_switch *sw;
++	unsigned int i;
++
++	for (i = 0; i < count; i++) {
++		sw = __usb_role_switch_register(parent, &desc[i], true);
++		if (IS_ERR(sw))
++			goto unregister;
++		switches[i] = sw;
++	}
++
++	for (i = 0; i < count; i++) {
++		/* Publish all group state before lookup can return this switch. */
++		smp_store_release(&switches[i]->pending, false);
++	}
++
++	return 0;
++
++unregister:
++	while (i) {
++		i--;
++		usb_role_switch_unregister(switches[i]);
++		switches[i] = NULL;
++	}
++	return PTR_ERR(sw);
++}
++EXPORT_SYMBOL_FOR_MODULES(usb_role_switch_register_group, "usb-hs-mux");
+ 
+ /**
+  * usb_role_switch_unregister - Unregister USB Role Switch
+diff --git a/drivers/usb/roles/usb-hs-mux.h b/drivers/usb/roles/usb-hs-mux.h
+new file mode 100644
+index 0000000000..0ccfe48677
+--- /dev/null
++++ b/drivers/usb/roles/usb-hs-mux.h
+@@ -0,0 +1,12 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++#ifndef __USB_HS_MUX_H
++#define __USB_HS_MUX_H
++
++#include <linux/usb/role.h>
++
++int usb_role_switch_register_group(struct device *parent,
++				   const struct usb_role_switch_desc *desc,
++				   struct usb_role_switch **switches,
++				   unsigned int count);
++
++#endif
+-- 
+2.53.0
+

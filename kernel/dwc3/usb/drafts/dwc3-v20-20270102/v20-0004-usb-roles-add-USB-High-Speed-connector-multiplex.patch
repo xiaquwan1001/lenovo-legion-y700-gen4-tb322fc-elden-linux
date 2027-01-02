@@ -1,0 +1,353 @@
+From 19f039d139f335b48a5d6a2a536c6251d7dd17d6 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sat, 2 Jan 2027 20:33:00 +0800
+Subject: [PATCH v20 4/4] usb: roles: add USB High Speed connector multiplexer
+ driver
+
+Add a platform driver for a 2:1 USB High Speed D+/D- connector mux. It
+registers one role switch per connector port via the group helper and
+forwards role requests from the active connector to the controller after
+selecting the mux path.
+
+Because USB_ROLE_NONE does not guarantee synchronous controller quiesce,
+overlapping requests on the other port return -EBUSY until that port
+detaches and reattaches, with no live handover. Rapid sequential swaps
+remain bounded by the controller's asynchronous role teardown.
+---
+ MAINTAINERS                    |   2 +-
+ drivers/usb/roles/Kconfig      |   9 ++
+ drivers/usb/roles/Makefile     |   1 +
+ drivers/usb/roles/usb-hs-mux.c | 279 +++++++++++++++++++++++++++++++++
+ 4 files changed, 290 insertions(+), 1 deletion(-)
+ create mode 100644 drivers/usb/roles/usb-hs-mux.c
+
+An AI coding assistant helped draft this patch and commit message.
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 4402f41745..9df4ade2ab 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -29708,7 +29708,7 @@ M:	Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+ L:	linux-usb@vger.kernel.org
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/usb/usb-hs-mux.yaml
+-F:	drivers/usb/roles/usb-hs-mux.h
++F:	drivers/usb/roles/usb-hs-mux.[ch]
+ 
+ USB INTEL XHCI ROLE MUX DRIVER
+ M:	Hans de Goede <hansg@kernel.org>
+diff --git a/drivers/usb/roles/Kconfig b/drivers/usb/roles/Kconfig
+index f8b31aa675..6db4369d98 100644
+--- a/drivers/usb/roles/Kconfig
++++ b/drivers/usb/roles/Kconfig
+@@ -26,4 +26,13 @@ config USB_ROLES_INTEL_XHCI
+ 	  To compile the driver as a module, choose M here: the module will
+ 	  be called intel-xhci-usb-role-switch.
+ 
++config USB_HS_MUX
++	tristate "USB High Speed connector multiplexer"
++	select MULTIPLEXER
++	help
++	  Driver for a USB High Speed data-line multiplexer that selects which
++	  of two USB connectors is connected to one controller.  It exposes one
++	  role switch per connector and forwards the selected role to the USB
++	  controller's role switch.
++
+ endif # USB_ROLE_SWITCH
+diff --git a/drivers/usb/roles/Makefile b/drivers/usb/roles/Makefile
+index 757a7d2797..b504c827a0 100644
+--- a/drivers/usb/roles/Makefile
++++ b/drivers/usb/roles/Makefile
+@@ -3,3 +3,4 @@
+ obj-$(CONFIG_USB_ROLE_SWITCH)		+= roles.o
+ roles-y					:= class.o
+ obj-$(CONFIG_USB_ROLES_INTEL_XHCI)	+= intel-xhci-usb-role-switch.o
++obj-$(CONFIG_USB_HS_MUX)		+= usb-hs-mux.o
+diff --git a/drivers/usb/roles/usb-hs-mux.c b/drivers/usb/roles/usb-hs-mux.c
+new file mode 100644
+index 0000000000..0603c5bf7d
+--- /dev/null
++++ b/drivers/usb/roles/usb-hs-mux.c
+@@ -0,0 +1,279 @@
++// SPDX-License-Identifier: GPL-2.0
++/* USB High Speed connector multiplexer: one role switch per connector port. */
++
++#include <linux/device.h>
++#include <linux/err.h>
++#include <linux/mutex.h>
++#include <linux/mux/consumer.h>
++#include <linux/platform_device.h>
++#include <linux/property.h>
++#include <linux/slab.h>
++#include <linux/usb/role.h>
++
++#include "usb-hs-mux.h"
++
++#define USB_HS_MUX_PORTS	2
++#define USB_HS_MUX_CTRL_PORT	2
++
++struct usb_hs_mux;
++
++struct usb_hs_mux_port {
++	struct usb_hs_mux	*parent;
++	struct fwnode_handle	*fwnode;
++	unsigned int		state;
++	enum usb_role		role;
++	bool			blocked;
++};
++
++struct usb_hs_mux {
++	struct mux_control	*mux;
++	struct usb_role_switch	*ctrl_sw;
++
++	/* Serialises role requests and mux operations. */
++	struct mutex		lock;
++	struct usb_hs_mux_port	ports[USB_HS_MUX_PORTS];
++	struct usb_role_switch	*switches[USB_HS_MUX_PORTS];
++	struct usb_hs_mux_port	*owner;
++	struct usb_hs_mux_port	*selected;
++	bool			reset_failed;
++};
++
++static int usb_hs_mux_select(struct usb_hs_mux *mux, struct usb_hs_mux_port *port)
++{
++	int ret;
++
++	if (mux->selected == port)
++		return 0;
++
++	if (mux->selected) {
++		ret = mux_control_deselect(mux->mux);
++		mux->selected = NULL;
++		if (ret)
++			return ret;
++	}
++
++	ret = mux_control_select(mux->mux, port->state);
++	if (!ret)
++		mux->selected = port;
++
++	return ret;
++}
++
++static int usb_hs_mux_update(struct usb_hs_mux_port *port, enum usb_role role)
++{
++	struct usb_hs_mux *mux = port->parent;
++	int ret;
++
++	if (role == USB_ROLE_NONE) {
++		port->blocked = false;
++		port->role = USB_ROLE_NONE;
++		if (mux->owner && mux->owner != port)
++			return 0;
++
++		/* A disconnect cannot be rolled back, even on a bus error. */
++		mux->owner = NULL;
++		ret = usb_role_switch_set_role(mux->ctrl_sw, USB_ROLE_NONE);
++		mux->reset_failed = ret != 0;
++		return ret;
++	}
++
++	/*
++	 * NONE need not quiesce the controller synchronously; reject
++	 * overlapping peers until they detach and reattach separately.
++	 */
++	if (mux->owner && mux->owner != port)
++		port->blocked = true;
++	if (port->blocked || mux->reset_failed)
++		return -EBUSY;
++
++	ret = usb_hs_mux_select(mux, port);
++	if (ret)
++		return ret;
++
++	/* Reserve this route even if the controller fails part-way through. */
++	mux->owner = port;
++	/* A controller's default mode is not an attach notification. */
++	ret = usb_role_switch_set_role(mux->ctrl_sw, role);
++	if (!ret)
++		port->role = role;
++
++	return ret;
++}
++
++static int usb_hs_mux_set_role(struct usb_role_switch *sw, enum usb_role role)
++{
++	struct usb_hs_mux_port *port = usb_role_switch_get_drvdata(sw);
++	struct usb_hs_mux *mux = port->parent;
++	int ret;
++
++	if (role > USB_ROLE_DEVICE)
++		return -EINVAL;
++
++	mutex_lock(&mux->lock);
++	ret = usb_hs_mux_update(port, role);
++	mutex_unlock(&mux->lock);
++
++	return ret;
++}
++
++static enum usb_role usb_hs_mux_get_role(struct usb_role_switch *sw)
++{
++	struct usb_hs_mux_port *port = usb_role_switch_get_drvdata(sw);
++
++	/* The role switch core serialises callbacks for this port. */
++	return port->role;
++}
++
++static void usb_hs_mux_cleanup(void *data)
++{
++	struct usb_hs_mux *mux = data;
++	int i;
++
++	for (i = 0; i < USB_HS_MUX_PORTS; i++)
++		usb_role_switch_unregister(mux->switches[i]);
++
++	if (mux->owner || mux->reset_failed)
++		usb_role_switch_set_role(mux->ctrl_sw, USB_ROLE_NONE);
++	usb_role_switch_put(mux->ctrl_sw);
++
++	if (mux->selected)
++		mux_control_deselect(mux->mux);
++
++	for (i = 0; i < USB_HS_MUX_PORTS; i++) {
++		fwnode_handle_put(mux->ports[i].fwnode);
++		mux->ports[i].fwnode = NULL;
++	}
++}
++
++static int usb_hs_mux_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct usb_hs_mux *mux;
++	struct fwnode_handle *ctrl = NULL, *ep, *port;
++	struct usb_role_switch_desc desc[USB_HS_MUX_PORTS] = {};
++	u32 state;
++	int ret, i;
++
++	mux = devm_kzalloc(dev, sizeof(*mux), GFP_KERNEL);
++	if (!mux)
++		return -ENOMEM;
++
++	mutex_init(&mux->lock);
++
++	mux->mux = devm_mux_control_get(dev, NULL);
++	if (IS_ERR(mux->mux))
++		return dev_err_probe(dev, PTR_ERR(mux->mux),
++				     "failed to get mux controller\n");
++
++	if (mux_control_states(mux->mux) < USB_HS_MUX_PORTS)
++		return dev_err_probe(dev, -EINVAL,
++				     "mux controller has %u states, need %d\n",
++				     mux_control_states(mux->mux),
++				     USB_HS_MUX_PORTS);
++
++	ret = devm_add_action_or_reset(dev, usb_hs_mux_cleanup, mux);
++	if (ret)
++		return ret;
++
++	ret = 0;
++	fwnode_graph_for_each_endpoint(dev_fwnode(dev), ep) {
++		port = fwnode_get_parent(ep);
++		if (!port || fwnode_property_read_u32(port, "reg", &state)) {
++			fwnode_handle_put(port);
++			ret = -EINVAL;
++			break;
++		}
++
++		if (state == USB_HS_MUX_CTRL_PORT) {
++			fwnode_handle_put(port);
++			if (ctrl) {
++				ret = -EINVAL;
++				break;
++			}
++			ctrl = fwnode_graph_get_remote_port_parent(ep);
++			if (!ctrl)
++				ret = -EINVAL;
++			if (ret)
++				break;
++		} else if (state < USB_HS_MUX_PORTS) {
++			if (mux->ports[state].fwnode) {
++				fwnode_handle_put(port);
++				ret = -EINVAL;
++				break;
++			}
++			mux->ports[state].fwnode = port;
++			mux->ports[state].state = state;
++			mux->ports[state].parent = mux;
++			mux->ports[state].role = USB_ROLE_NONE;
++		} else {
++			fwnode_handle_put(port);
++			ret = -EINVAL;
++			break;
++		}
++	}
++	if (ret) {
++		fwnode_handle_put(ep);
++		goto err;
++	}
++
++	if (!ctrl) {
++		ret = -EINVAL;
++		goto err;
++	}
++
++	for (i = 0; i < USB_HS_MUX_PORTS; i++) {
++		if (!mux->ports[i].fwnode) {
++			ret = -EINVAL;
++			goto err;
++		}
++	}
++
++	if (!fwnode_device_is_available(ctrl)) {
++		fwnode_handle_put(ctrl);
++		return dev_err_probe(dev, -ENODEV, "USB controller is disabled\n");
++	}
++
++	mux->ctrl_sw = usb_role_switch_find_by_fwnode(ctrl);
++	fwnode_handle_put(ctrl);
++	ctrl = NULL;
++	if (!mux->ctrl_sw)
++		return dev_err_probe(dev, -EPROBE_DEFER,
++				     "USB controller role switch not registered yet\n");
++
++	/* Do not disturb an existing route before the first attach. */
++	for (i = 0; i < USB_HS_MUX_PORTS; i++) {
++		desc[i].name = devm_kasprintf(dev, GFP_KERNEL, "%s-port%d",
++					      dev_name(dev), i);
++		if (!desc[i].name)
++			return -ENOMEM;
++		desc[i].fwnode = mux->ports[i].fwnode;
++		desc[i].set = usb_hs_mux_set_role;
++		desc[i].get = usb_hs_mux_get_role;
++		desc[i].driver_data = &mux->ports[i];
++	}
++
++	return usb_role_switch_register_group(dev, desc, mux->switches,
++					      USB_HS_MUX_PORTS);
++
++err:
++	fwnode_handle_put(ctrl);
++	return ret;
++}
++
++static const struct of_device_id usb_hs_mux_of_match[] = {
++	{ .compatible = "usb-hs-mux" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, usb_hs_mux_of_match);
++
++static struct platform_driver usb_hs_mux_driver = {
++	.probe = usb_hs_mux_probe,
++	.driver = {
++		.name = "usb-hs-mux",
++		.of_match_table = usb_hs_mux_of_match,
++	},
++};
++module_platform_driver(usb_hs_mux_driver);
++
++MODULE_DESCRIPTION("USB High Speed connector multiplexer driver");
++MODULE_LICENSE("GPL");
+-- 
+2.53.0
+

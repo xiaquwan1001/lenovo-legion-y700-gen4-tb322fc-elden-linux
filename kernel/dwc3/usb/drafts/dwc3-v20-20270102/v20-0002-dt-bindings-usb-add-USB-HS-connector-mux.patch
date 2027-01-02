@@ -1,0 +1,212 @@
+From cbe5feb41a25f37aae98ad84e5256bbe5322804f Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sat, 2 Jan 2027 20:23:41 +0800
+Subject: [PATCH v20 2/4] dt-bindings: usb: add USB HS connector mux
+
+Describe a board-level multiplexer that routes a USB controller's High
+Speed D+/D- pair to one of two USB connectors. It sits in the middle of
+the OF graph between the controller (port@2) and the two connectors
+(port@0 and port@1), with each connector port's reg matching the mux
+controller state that selects it.
+
+Control pins and any controllable power supply belong to the referenced
+mux controller (for example, gpio-mux and its mux-supply), following the
+same separation as video-mux and i2c-mux.
+---
+ .../devicetree/bindings/usb/usb-hs-mux.yaml   | 164 ++++++++++++++++++
+ MAINTAINERS                                   |   6 +
+ 2 files changed, 170 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/usb/usb-hs-mux.yaml
+
+An AI coding assistant helped draft this patch and commit message.
+
+diff --git a/Documentation/devicetree/bindings/usb/usb-hs-mux.yaml b/Documentation/devicetree/bindings/usb/usb-hs-mux.yaml
+new file mode 100644
+index 0000000000..969f5bad7f
+--- /dev/null
++++ b/Documentation/devicetree/bindings/usb/usb-hs-mux.yaml
+@@ -0,0 +1,164 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/usb/usb-hs-mux.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: USB High Speed connector multiplexer
++
++maintainers:
++  - Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
++
++description:
++  A High Speed (D+/D-) data-line multiplexer routing one USB controller to one
++  of two USB connectors.  It sits in the middle of the OF graph link between
++  the controller and the connectors so both keep their usual graph shape.
++  This describes the board-level signal routing topology, following the same
++  separation as video-mux and i2c-mux.  The switch control interface and any
++  controllable power supply belong to the referenced mux controller (for
++  example, gpio-mux and its optional mux-supply).
++
++properties:
++  compatible:
++    const: usb-hs-mux
++
++  mux-controls:
++    $ref: /schemas/mux/mux-consumer.yaml#/properties/mux-controls
++    maxItems: 1
++    description:
++      Phandle to the multiplexer controller.  State N (0 or 1) connects the
++      controller port (port@2) to the connector wired to port@N.
++
++  usb-role-switch:
++    $ref: /schemas/usb/usb-drd.yaml#/properties/usb-role-switch
++    description:
++      Indicates that the multiplexer participates in USB data-role assignment
++      for each of its connected USB ports.
++
++  ports:
++    $ref: /schemas/graph.yaml#/properties/ports
++    additionalProperties: false
++
++    properties:
++      '#address-cells': true
++      '#size-cells': true
++
++      port@0:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: High Speed D+/D- to the connector selected by mux state 0.
++        properties:
++          reg:
++            const: 0
++        required:
++          - endpoint
++
++      port@1:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: High Speed D+/D- to the connector selected by mux state 1.
++        properties:
++          reg:
++            const: 1
++        required:
++          - endpoint
++
++      port@2:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Shared High Speed D+/D- to the USB controller.
++        properties:
++          reg:
++            const: 2
++        required:
++          - endpoint
++
++    required:
++      - port@0
++      - port@1
++      - port@2
++
++required:
++  - compatible
++  - mux-controls
++  - usb-role-switch
++  - ports
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++
++    usb-hs-mux {
++        compatible = "usb-hs-mux";
++        mux-controls = <&usb_hs_mux_ctrl>;
++        usb-role-switch;
++
++        ports {
++            #address-cells = <1>;
++            #size-cells = <0>;
++
++            /* reg is the multiplexer state that selects this connector */
++            port@0 {
++                reg = <0>;
++                usb_hs_mux_conn0: endpoint {
++                    remote-endpoint = <&connector0_hs>;
++                };
++            };
++
++            port@1 {
++                reg = <1>;
++                usb_hs_mux_conn1: endpoint {
++                    remote-endpoint = <&connector1_hs>;
++                };
++            };
++
++            port@2 {
++                reg = <2>;
++                usb_hs_mux_ctrl_hs: endpoint {
++                    remote-endpoint = <&usb_hs>;
++                };
++            };
++        };
++    };
++
++    usb_hs_mux_ctrl: mux-controller {
++        compatible = "gpio-mux";
++        #mux-control-cells = <0>;
++        mux-gpios = <&gpio1 15 GPIO_ACTIVE_HIGH>;
++    };
++
++    usb@4a030000 {
++        compatible = "snps,dwc3";
++        reg = <0x4a030000 0xcfff>;
++        interrupts = <0 92 4>;
++        dr_mode = "otg";
++        usb-role-switch;
++
++        port {
++            usb_hs: endpoint {
++                remote-endpoint = <&usb_hs_mux_ctrl_hs>;
++            };
++        };
++    };
++
++    connector0: connector-0 {
++        compatible = "usb-c-connector";
++        data-role = "dual";
++
++        port {
++            connector0_hs: endpoint {
++                remote-endpoint = <&usb_hs_mux_conn0>;
++            };
++        };
++    };
++
++    connector1: connector-1 {
++        compatible = "usb-c-connector";
++        data-role = "dual";
++
++        port {
++            connector1_hs: endpoint {
++                remote-endpoint = <&usb_hs_mux_conn1>;
++            };
++        };
++    };
++...
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 263f186ebe..3589726088 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -29703,6 +29703,12 @@ B:	https://github.com/JacKeTUs/universal-pidff/issues
+ F:	drivers/hid/usbhid/hid-pidff*
+ F:	drivers/hid/hid-universal-pidff.c
+ 
++USB HIGH SPEED CONNECTOR MULTIPLEXER
++M:	Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
++L:	linux-usb@vger.kernel.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/usb/usb-hs-mux.yaml
++
+ USB INTEL XHCI ROLE MUX DRIVER
+ M:	Hans de Goede <hansg@kernel.org>
+ L:	linux-usb@vger.kernel.org
+-- 
+2.53.0
+

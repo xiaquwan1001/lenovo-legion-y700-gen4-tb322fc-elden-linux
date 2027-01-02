@@ -1,0 +1,7 @@
+# dwc3-v20-20270102 的 pre-image 基线（gregkh/usb usb-testing = 4282ca8931bb8199f569bb2bb46752b22b6b31f4）。
+# 跑 preflight 时显式给 --tree /tmp/dwc3-v20-base --base 4282ca8931bb8199f569bb2bb46752b22b6b31f4。
+Documentation/devicetree/bindings/usb/usb-drd.yaml	gregkh/usb@usb-testing	114fb5dc0498a63ef13a8546db7d823fea77ac7c
+MAINTAINERS	gregkh/usb@usb-testing	263f186ebe606b5ceccd5006fea80252dcf9556c
+drivers/usb/roles/Kconfig	gregkh/usb@usb-testing	f8b31aa67526b4bfc7a1ee220227f7f23b5ff859
+drivers/usb/roles/Makefile	gregkh/usb@usb-testing	757a7d2797eb6a416d27a5d51ee481ddf37c9619
+drivers/usb/roles/class.c	gregkh/usb@usb-testing	31b30539eefbc9dd2c4d41dac15670d4bba49089

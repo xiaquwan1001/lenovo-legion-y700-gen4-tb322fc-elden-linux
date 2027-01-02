@@ -1,0 +1,70 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sat, 2 Jan 2027 20:30:41 +0800
+Subject: [PATCH v20 0/4] usb: roles: support two connectors sharing one HS data bus
+
+On an SM8750 board, TLMM GPIO 29 controls a board-level 2:1 analog
+switch sharing the DWC3 High Speed D+/D- pair between two USB Type-C
+connectors (no schematic/IC part number is available, and the stock DT
+exposes no switch regulator or OE pin).
+
+The mux binding follows the existing generic mux-controls consumer
+model (video-mux, i2c-mux, spi-mux), where the mux controller describes
+the control pins and any mux-supply. The driver enforces single-active-
+port mutual exclusion (-EBUSY on overlapping requests, no automatic live
+handover) because usb_role_switch_set_role(USB_ROLE_NONE) is not a
+synchronous controller quiesce barrier.
+
+@@V20_HWTEST_PENDING@@
+
+Qianhui Xu (4):
+  dt-bindings: usb: usb-drd: add boolean type to usb-role-switch
+  dt-bindings: usb: add USB HS connector mux
+  usb: roles: support port-scoped lookup and group registration
+  usb: roles: add USB High Speed connector multiplexer driver
+
+ .../devicetree/bindings/usb/usb-drd.yaml      |   1 +
+ .../devicetree/bindings/usb/usb-hs-mux.yaml   | 164 ++++++++++
+ MAINTAINERS                                   |   7 +
+ drivers/usb/roles/Kconfig                     |   9 +
+ drivers/usb/roles/Makefile                    |   1 +
+ drivers/usb/roles/class.c                     | 102 ++++++-
+ drivers/usb/roles/usb-hs-mux.c                | 279 ++++++++++++++++++
+ drivers/usb/roles/usb-hs-mux.h                |  12 +
+ 8 files changed, 571 insertions(+), 4 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/usb/usb-hs-mux.yaml
+ create mode 100644 drivers/usb/roles/usb-hs-mux.c
+ create mode 100644 drivers/usb/roles/usb-hs-mux.h
+
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+
+---
+Changes in v20:
+- Rebase on gregkh/usb usb-testing (4282ca8931bb).
+- Add patch 1/4 adding type: boolean to usb-role-switch in usb-drd.yaml
+  so usb-hs-mux.yaml does not redefine its type yet enforces boolean
+  validation standalone (Rob Herring, Sashiko).
+- Constrain usb-hs-mux.yaml to explicit port@0/1/2 with fixed reg 0/1/2
+  and ports additionalProperties: false; remove all Linux driver and
+  lookup prose; clarify that control pins and any mux-supply belong to
+  the mux-controls provider (Rob Herring, Sashiko, Krzysztof Kozlowski).
+- Note on v18 reply vs v19/v20: use mux-controls + port reg (as in
+  video-mux.yaml and per mux-consumer.yaml for multi-state selection)
+  rather than single-state mux-states. If USB bindings require a
+  part-specific compatible (as in gpio-sbu-mux.yaml) instead of a
+  video-mux-style generic consumer, we will hold the binding until the
+  switch IC part number can be verified from hardware.
+- Preserve graph lookup order and probe deferral in class.c, and add
+  group registration so a second-port probe failure cannot leak the
+  first switch (Sashiko).
+- Separate mux ownership from selected route, drop cached ctrl_role and
+  probe-time route selection, reject overlapping sessions with -EBUSY
+  instead of live handover, drop disconnect rollback, and use
+  devm_kasprintf() for switch names (Sashiko).
+- Link: https://lore.kernel.org/linux-usb/20261229032908.1239380-1-xiaqinghuan@mail.ustc.edu.cn/
+
+An AI coding assistant helped draft the patches and this cover letter.
+
+-- 
+2.53.0
+
