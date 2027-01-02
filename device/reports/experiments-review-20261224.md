@@ -1,5 +1,21 @@
 # 跨主题进度与上机待测（2027-01-02）
 
+## 早班派单与收验（09:04–09:55，UTC+8）
+
+**收回 5 张执行卡（派出 4、自领 1），其中 3 次真机窗口、2 项离线审阅；回填 10 张原卡，未用前置或反例签收整卡。** 真机先后使用同一台 elden，核过同批 [B01](../../kernel/build/reports/artifacts/daily-elden-20261231T090126Z/B01/identity.tsv) IMAGE/SLIM，[QEMU 全链](../scripts/qemu-full-chain-smoke.sh) J1–4 4/4 只作安全对照。3 窗均核同窗前后 boot 不变、Off/4 和租约释放；无 RAM、刷写、在役件替换或 A4 实验。
+
+| 执行卡 | 结果 | 原卡与下一步 |
+|---|---|---|
+| `t-20270102-99a2e9` 生产只读 | [B18](../../forensic/reports/h2-c1-early-cache-device-20270102.md)缓存 2/2 一致，只有 LU EUI，合格 NAA 0；B17 拒收。 | `t-20270101-906553` **停止按 B17 推进**。先有独立的 LU 与分区预期再另审，不能靠扩测 QEMU 补齐。见[踩坑 #980](../../forensic/pitfalls/sessions/980-b17-device-first.md)。 |
+| `t-20270102-9dc4eb` 生产只读 | [输入与传感器](../../ime/reports/input-preflight-device-20270102.md)：Stevia 在役件是本地 overlay，非 !350；语音桥在，监听归属未证实。Droidloom 74 的 IME、传感器投影声明分别 1、0。 | `t-20261226-36ef1d`、`t-20261226-742db7`、`t-20261226-435c54`、`t-20261226-8bd3a3` 只核前置；不据此认定手指、语音、中文上屏或 HAL 注册与样本。 |
+| `t-20270102-2b2574` 自领、私有无头环境 | [ATL !383](../../atl/reports/atl-dialog-dismiss-device-20270102.md)：OK、Cancel 各一次应用内点击，同实例各 1 次 onClick、2 次 onDismiss。 | `t-20261226-c48902` 重复通知未解，恰一次 0/2；仅有新观测点或候选再测，非手指测试。 |
+| `t-20270102-552319` 离线 | [H09 重建](../../kernel/build/reports/daily-h09-review-20270102.md)历史摘要 12/12，普通、优化各 8/8，新批启动及独立恢复入口 0/4。 | `t-20270102-d8eecf`、`t-20270102-bb9849`、`t-20270101-acffe4`：先补新启动和恢复，D02 另缺非桩探针及操作者。 |
+| `t-20270102-38d778` 离线 | [Stevia S3](../../phosh/stevia/reports/stevia-s3-trace-20270102.md)补丁正反套一致，合成 12、拒绝 58，插桩实跑 0。 | `t-20270102-f125bd`：缺同包插桩复现和实体撤插，不认定超时归属。 |
+
+**待测仍为 40 张，非 40 个可直接开跑的实验。** [裸探针可能命中别机](../pitfalls/sessions/979-taskboard-device.md)，已把 40/40 的目标约束改为 `device:y700`，20 张无锁旧草稿仅登记。09:55 回读 37 `new`、2 `blocked`、1 `todo`，可领取 0、在途 0。派发前另跑[队列检查](../scripts/check-hw-queue.py)，首版只查调度条件，有锁的 B7.HW 被误判为可选；加停派判据后，显式指定该卡返回 `do-not-dispatch`；检查通过也不等于获准上机。
+
+## 夜间整合快照（08:53，UTC+8）
+
 **主线 48 个提交，5 次生产机只读核查，候选 D02 仍为 0/20，H2-C1 连续健康配对 0 对。** 统计窗口为 1 月 1 日 18:00 至 1 月 2 日 08:30（UTC+8，`48ce3b774b..65ce901a0d`，261 个文件）。本次整合未操作设备、未部署、未改签收。
 
 **任务板 40 张 `[需后续上机]`：复用 25 张，新建 15 张。** 含随本批复核的 Linux 旧单、父项和条件项，不是 40 场实验。回读为 37 张 `new`、2 张 `blocked`（D02、A4.C）、1 张 `todo`（A4.F 双依赖），可领取 0、在途 0。全部有设备约束和验收；20 张有 `device:1` 互斥，另 20 张旧草稿只有约束，**不可直接派发**。任务板锁不能代替[设备租约、桥锁和恢复条件](unattended-device-decision-20261231.md)。
@@ -7,6 +23,7 @@
 ```sh
 taskboard list --cwd "$PWD" | awk 'index($0, "[需后续上机]")'
 taskboard show t-20270101-acffe4  # 同时查 spec、验收、依赖和历史停线原因
+python3 -IB device/scripts/check-hw-queue.py  # 盘点；转执行前另传拟派卡号
 ```
 
 ## 日用核：先审新执行器，再测同一批（10 张）
@@ -48,15 +65,15 @@ taskboard show t-20270101-acffe4  # 同时查 spec、验收、依赖和历史停
 | `t-20270102-cc32bc` | [耳机夹具](../../kernel/audio/reports/audio-headset-fixture-20261231.md)机检 9/9，HPH 环回和假麦 0/2，另缺物理插拔；需 line-in、保护负载、线材和信号源。 |
 | `t-20261226-311adf` | [校时隔离 14/14](../../hostnet/reports/time-baseline-offline-20270101.md)，302 和 step 日志不证明设时成功。[现场](../../hostnet/reports/time-baseline-captive-portal-investigation-20261219.md#74-残余未做)仅 DNS 通、NTP 不通 1 次，仍缺强制门户与完全离线两种冷启。 |
 | `t-20261226-824bd9` · `t-20261226-742db7` | [Phosh !2018](../../phosh/shell/phosh-2018/reports/phosh-2018-fixture-f5-f6-device-20261227.md)夹具不替代真旋转与手指；[Stevia !350 T4](../../phosh/stevia/stevia-350/reports/stevia-350-t4-a2-keydrag-20261228.md) 79/79 是注入，另核在役件、真手指与长按。 |
-| `t-20261226-c48902` | [ATL !383](../../atl/reports/atl-dialog-click-closure-gap-20261229.md)先区分按钮 onClick 与随后 dismiss，能单独观测再测点击，不能重复旧路径充数。 |
+| `t-20261226-c48902` | [ATL !383 旧证据边界](../../atl/reports/atl-dialog-click-closure-gap-20261229.md)已由[同件独立读数](../../atl/reports/atl-dialog-dismiss-device-20270102.md)补充，重复关闭通知 2/2，不能把首次应答当成一次回调。 |
 
 ## 同步标记的 Linux 存量（9 张，非昨晚新增实验）
 
 - [内核与平台](todo-cleanup-kernel-phosh-platform-20261226.md)：T124 压力复现 `t-20261226-8c761c`、[新拓扑开机加载](../../kernel/audio/reports/audioreach-topology-99-device-20261226.md) `t-20261226-4875f4`、D23 全链 `t-20261226-f4e11b`。分别不能用 D02 短跑、声卡重绑、[原 run9 转储](../../forensic/reports/kexec-warm-boot-panic-test-20261222.md#L83-L108)代签。不得据此写 boot 或触发崩溃。
-- [应用与输入法](todo-cleanup-atl-ime-gaming-droidloom-20261226.md)：ATL !373–376 `t-20261226-5ec399` 仅按需；[正式补全延迟](../../ime/stevia-formal-ime/reports/stevia-formal-ime-57-comment-20261222.md#L106) `t-20261226-0903c8` 待实现；[当前根触摸三项](../../ime/TRAJECTORY.md#L29) `t-20261226-36ef1d` 先核实际在役件；[Steam/Proton](../../gaming/TRAJECTORY.md#L29) `t-20261226-850072` 需本人登录窗口。
-- [Droidloom 74](../../droidloom/reports/droidloom-74-upgrade-20261228.md)：[传感器](../../droidloom/sensors/reports/hal-delta-20261229.md) `t-20261226-8bd3a3` 先只读核 -19 与注册/投影，启用仍需人在场；中文输入 `t-20261226-435c54` 先核现件，不能沿用 67 清单。
+- [应用与输入法](todo-cleanup-atl-ime-gaming-droidloom-20261226.md)：ATL !373–376 `t-20261226-5ec399` 仅按需；[正式补全延迟](../../ime/stevia-formal-ime/reports/stevia-formal-ime-57-comment-20261222.md#L106) `t-20261226-0903c8` 待实现；[当前根触摸三项](../../ime/TRAJECTORY.md#L29) `t-20261226-36ef1d` 已辨在役件，尚缺交互及录音许可；[Steam/Proton](../../gaming/TRAJECTORY.md#L29) `t-20261226-850072` 需本人登录窗口。
+- [Droidloom 74](../../droidloom/reports/droidloom-74-upgrade-20261228.md)：[传感器](../../droidloom/sensors/reports/hal-delta-20261229.md) `t-20261226-8bd3a3` 未见约定投影或 socket，当前 -19 与注册未证实，启用仍需人在场；中文输入 `t-20261226-435c54` 已核宿主件，仍缺 cell 选中项和实输，不能沿用 67 清单。
 
-## 收单与复核边界
+## 夜间收单与复核边界（截至 08:53）
 
 - [P10 生产只读一次](../../phosh/shell/reports/phosh-packages-device-20270101.md)：41 项中 29 在机、另 9 有候选、3 无本地 policy。Stevia 单进程但文件校验与包清单不符，无 divert/hold，升级覆盖风险未解。`t-20261226-b5321d` 是取舍记录，不照旧清单补装。与 D02 三次及 B4 一次合计 5 次只读窗口，不是 5 次启动。
 - 原批 7 项交付（以下均为 `t-20270101-` 后缀）：[D02 探针](../../kernel/daily-next/display-input/reports/dpms-probe-20270101.md) `680b57`、[B12 单次账](../../forensic/reports/h2-c1-early-ledger-20270101.md) `ca310e`、[B13 切根](../../forensic/reports/h2-c1-early-handoff-20270101.md) `5bc091`、S1 `db3644`、W1 `5e6421`、T1 `cb4b2c`、N5 `558dc5`。与上面的设备卡分开。

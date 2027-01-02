@@ -8,6 +8,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 MARK = '[需后续上机]'
+HOLD = '（不派）'
 
 
 def check(task, selected=False):
@@ -20,10 +21,14 @@ def check(task, selected=False):
         issues.append('lock')
     if not (task['acceptance'] or '').strip():
         issues.append('acceptance')
+    # An explicit hardware veto can coexist with a valid lock, target and
+    # attempt budget. Reject it before promotion, and flag accidental promotion.
+    if HOLD in task['title'] and (selected or task['state'] in ('todo', 'doing')):
+        issues.append('do-not-dispatch')
     if selected:
         if task['max_attempts'] != 1 or task['attempt'] != 0:
             issues.append('attempt-limit')
-        if task['state'] not in ('new', 'todo') or task['waiting_on'] or task['stale']:
+        if task['state'] not in ('new', 'todo') or task['waiting_on'] or task['stale'] or task['overdue']:
             issues.append('state/deps')
     return issues
 
