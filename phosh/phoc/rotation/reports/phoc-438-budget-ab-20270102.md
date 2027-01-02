@@ -1,6 +1,7 @@
 # phoc #438 预算化输出过渡动画四档真机对照与默认值定稿（2027-01-02）
 
 - **任务卡**：`t-20270102-bbc6a5`（接续会话 `01a2d42f-3979-740a-a071-eabeaab049be`）
+- **上游补充回帖**：[World/Phosh/phoc#438#note_2981718](https://gitlab.gnome.org/World/Phosh/phoc/-/issues/438#note_2981718)（`2027-01-02T03:43:06.705Z`，HTTP 201，回读逐字符匹配；未触碰 `!838`）
 - **设备与内核**：`HA2EXB0E`（Lenovo Legion Y700 TB322FC / SM8750，1904×3040 @ 165 Hz，Mesa 26.3.2-2 freedreno Adreno 830，Linux `7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb`，active 槽 `_b`）
 - **测试二进制**（arm64 静态内嵌 wlroots 0.20.2，基线 `World/Phosh/phoc` `main` `0aea1d6d` + `!838` `b964a1d3` + `0002b`）：
   - **A（上游基线 150 ms 黑盾牌）**：`phoc-baseline-shield-arm64`（sha256 `bcf8fcfdf34f5839…`）

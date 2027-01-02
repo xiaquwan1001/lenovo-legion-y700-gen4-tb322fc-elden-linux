@@ -9,7 +9,8 @@
 | 目标 | 链接 | 动作 | 回读结果 | 状态词 |
 |---|---|---|---|---|
 | `World/Phosh/phoc!838` | https://gitlab.gnome.org/World/Phosh/phoc/-/merge_requests/838 | `PUT` 标题去除 `Draft: ` → 获授权后 `PUT /rebase` 服务端 rebase 到 `main` `0aea1d6d` | `draft=false`，`state=opened`，`has_conflicts=false`，`head_sha=b964a1d3`（保留原 commit 信息与 trailers），新 `pipeline=1177721/success`（14/16 success，必填 job 全绿，仅 `check-format` allow_failure 警告 + `sanitizers:arm64` manual） | 未解（等维护者评审） |
-| `World/Phosh/phoc#438` | https://gitlab.gnome.org/World/Phosh/phoc/-/issues/438#note_2981682 | `POST` 回复 `kramer650` 与 `guidog` 2027-01-01 新评论 | HTTP 201；note `2981682`（`created_at=2027-01-02T02:22:44.069Z`）；回读 `body` 逐字符匹配 | 未解（等后续讨论；动画系列待 `!838` 落地与上机三臂对照后再提 MR） |
+| `World/Phosh/phoc#438` | https://gitlab.gnome.org/World/Phosh/phoc/-/issues/438#note_2981682 | `POST` 回复 `kramer650` 与 `guidog` 2027-01-01 新评论 | HTTP 201；note `2981682`（`created_at=2027-01-02T02:22:44.069Z`）；回读 `body` 逐字符匹配 | 未解（等后续讨论；动画系列待 `!838` 落地后提 MR） |
+| `World/Phosh/phoc#438`（实机补充） | https://gitlab.gnome.org/World/Phosh/phoc/-/issues/438#note_2981718 | `POST` 补充四档真机对照、预算路径实测与 150 ms 默认值结论（2027-01-02 获用户授权补充） | HTTP 201；note `2981718`（`created_at=2027-01-02T03:43:06.705Z`，`author=xuqianhui1001`）；回读 `body` 逐字符匹配 | 未解（等后续讨论与 `!838` 评审） |
 
 ## 2. 触发背景（2027-01-01 新评论）
 
