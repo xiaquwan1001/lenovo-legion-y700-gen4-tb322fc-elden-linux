@@ -1,0 +1,62 @@
+2027-01-02 UTC (release stamp +08:00); file fields: kind mode bytes SHA256; - = not queried
+01:30:13
+01:30:14 exclusive alias+fd9+repo ok
+01:30:15 who TB322FC/elden Linux _b D00
+01:30:15 pre dt+slot+uts+root Off/4 ok
+comm phosh-osk-stevi 1
+comm phosh-osk-stub 0
+comm squeekboard 0
+comm elden-vosk-brid 0
+comm droidloomd 1
+droidloomd-exe file 0o755 6388856 e11034ddc0a4bcb361804845d642c15c7f4ce16f77d5be64ed21d1b66dd51c3c
+comm droidloom-wayla 1
+droidloom-wayla-exe file 0o755 10552888 0227461ce972b9b6b24eae46b29f90ac427fbcb847a9449fd0f77bf110fa410b
+comm droidloom-super 0
+comm system_server 1
+comm iio-sensor-prox 1
+comm ssccli 5
+osk file 0o755 992640 13b74d18fac4bbea222f15818aafdfd3e4551ae9e222335d4828acac853fc909
+stock file 0o755 659552 23b83b5b4c47e5d8aeda6a0e056eb4a0719eafda0e798a51e0595a94bf732e73
+live file 0o755 992640 13b74d18fac4bbea222f15818aafdfd3e4551ae9e222335d4828acac853fc909
+samefile True
+bridge file 0o755 39756 -
+voice-user file 0o644 2169 -
+voice-etc absent
+cli file 0o755 2826744 -
+base file 0o644 81768585 -
+small file 0o644 264464607 -
+stub absent
+stub-etc absent
+stub-lib absent
+enabled absent
+stub-cgroup absent
+ssc-bin file 0o755 67784 -
+ssc-lib file 0o644 133144 -
+ssc absent
+iio file 0o755 156704 -
+dir absent
+socket absent
+ime dir 0o755 - -
+ime-rc file 0o644 3853 -
+vendor file 0o644 76345344 -
+tcp-listen-2700 1
+tcp6-listen-2700 0
+unix-sensors 0
+droidloomd file 0o755 6388856 e11034ddc0a4bcb361804845d642c15c7f4ce16f77d5be64ed21d1b66dd51c3c
+droidloom-wayland file 0o755 10552888 0227461ce972b9b6b24eae46b29f90ac427fbcb847a9449fd0f77bf110fa410b
+droidloom-supervisor file 0o755 3242400 9ea1173cc823f4c29bf969dd7ad196ea5efffc7c0e16e3288201a205892be9bc
+pkg file 0o644 70 -
+release 74
+cell file 0o644 8239 -
+nproj 3
+projection ime target 1 exact 1
+projection sensors target 0 exact 0
+01:30:15 post dt+slot+uts+root Off/4 same_boot ok
+run_rc=0
+2027-01-02T09:30:15+08:00 leased 0 free 1 leases 0 queue 0 own 0
+
+Local references (SHA256; live OSK / disk OSK):
+overlay-P10 13b74d18fac4bbea222f15818aafdfd3e4551ae9e222335d4828acac853fc909 match/match
+stock-P10 23b83b5b4c47e5d8aeda6a0e056eb4a0719eafda0e798a51e0595a94bf732e73 different/different
+MR350-rework 42acc13bd20643d5f5c94ae127582cd183171fb79e05a450c8afc2eeb59a3ff4 different/different
+74 after-baseline lines 63-65: disk match 3/3; exe match 2/2 sampled (no supervisor exe sampled)
