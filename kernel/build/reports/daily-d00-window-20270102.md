@@ -84,4 +84,6 @@ python3 -IB kernel/build/scripts/test-daily-d00-transport.py stage-timeout
 
 初版 `616b4c56eb` 的 36 例中抽跑 12 例，正常和独立恢复的 80 行调用与读回逐字一致。补入 [Q01 日志拒收](../scripts/launch-daily-d00.py#L164-L182) 后全跑 40 例，逐行核矩阵及上述 80 行，分片、抽样均不累加。只读对照 [旧 Q01](artifacts/daily-elden-20261231T090126Z/Q01/matrix.tsv) 10/10 日志是不同的普通文件且摘要一致；[旧 B02](artifacts/daily-elden-20261231T090126Z/B02/modules.txt) 1522/1522 个包内模块路径、清单与 vermagic 的 UTS 相符。未重跑 QEMU，未把历史件移作新批输入。
 
+父审 `ae368990bc`：核对只读挂载三件及 [95 行附件](artifacts/daily-d00-window-20270102/transport.txt)摘要，按 77 个去重条目展开 4 条调用序列，逐项对账 147/67/63/63 次调用和 11/6/7/7 份上传回执。`stage-lost` 与 `stage-timeout` 都留四件和条件，但后者在前台退出后两锁仍忙。只收反例，不扩测，不计新设备样本。按[踩坑 #983](../pitfalls/sessions/983-d00-transport-lock.md)先证明本机传输退场，再单独核对远端状态，不能从父进程退出或锁释放推定恢复。
+
 新 RUN 仍缺实机入口、同批前置及独立恢复实证。须另审实际调度器与桥锁、设备传输和非桩探针，明确未收到 stage 或 remove 回执时如何保留隔离、核实残留；不得直接去掉离线门。回到[日用待测卡](../../../device/reports/experiments-review-20261224.md#日用核先审新执行器再测同一批10-张)核同批 B01 完整模块、B02、Q01 原始判据与单次窗口。
