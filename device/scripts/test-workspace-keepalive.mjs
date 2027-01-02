@@ -39,8 +39,8 @@ esac
 writeFileSync(join(home, 'pi-peer-agent'), `#!/bin/sh
 [ "$PI_SPAWN_MAX_PEERS_PER_CWD" = 1 ] || exit 8
 [ "$1" = --cwd ] && [ "$2" = "$PWD" ] || exit 9
-while [ "$1" != --kickoff-file ]; do shift; done
-[ -s "$2" ] || exit 10
+while [ "$#" -gt 0 ] && [ "$1" != --kickoff ]; do shift; done
+[ "\${#2}" -ge 40 ] || exit 10
 if [ "$3" = --dry-run ]; then
     echo '{"ok":true,"dryRun":true,"plan":"spawn"}'
 else

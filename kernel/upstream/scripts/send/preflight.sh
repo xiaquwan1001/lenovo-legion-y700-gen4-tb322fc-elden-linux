@@ -18,9 +18,7 @@
 #   G3 checkpatch.pl       —— pristine 树里的 checkpatch.pl --no-tree --strict，
 #                             补丁从 stdin 喂（PITFALLS #725）；只 ERROR 判红，WARNING 只记录。
 #   G4 mail-rcpt-check.py  —— 可选（--send-sh <SEND.sh> 时），逐收件人 RCPT 预检（#803 面）。
-#   G5 msg-style-check.py  —— commit message 风格门（判据 = Konrad Dybcio 原话，规则书
-#                             .pi/skills/upstream-kernel-style/SKILL.md）：逐枚补丁跑
-#                             python3 scripts/msg-style-check.py <patch>，按它的 VERDICT 行判：
+#   G5 msg-style-check.py  —— 逐枚检查补丁，按 VERDICT 行判：
 #                             RED ⇒ 判红（整个 preflight 失效）；WARN ⇒ 只记 [warn] 并写进
 #                             receipt，不判红；GREEN ⇒ [ok]；无 VERDICT 行 = 脚本/环境异常，判红。
 #                             --allow-verbose=<理由> = 人工豁免：G5 的 RED 降为 [warn]，理由原样
@@ -518,7 +516,6 @@ for p in "${PATCHES[@]}"; do
   fi
   fi
 
-  # G5 msg-style（commit message 风格门，判据 = Konrad 原话 / SKILL 规则书；按它的 VERDICT 行判）
   say "--G5 msg-style-check"
   say "\$ python3 scripts/msg-style-check.py $p"
   out=$(python3 "$MSG_STYLE" "$p" 2>&1); rc=$?
@@ -530,7 +527,7 @@ for p in "${PATCHES[@]}"; do
     if [ -n "$ALLOW_VERBOSE" ]; then
       say "[warn] G5 msg-style 判红已人工豁免（--allow-verbose），理由: $ALLOW_VERBOSE"
     else
-      say "[FAIL] G5 msg-style 判红（判据 = .pi/skills/upstream-kernel-style/SKILL.md）；判红项："
+      say "[FAIL] G5 msg-style-check.py 判红项："
       FAIL=1
     fi
     # 判红项原文必须进 stdout 与 receipt（否则无法定位，也无从审计豁免）

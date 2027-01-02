@@ -62,7 +62,7 @@ git grep -lE 'watchdog@16410000|qcom,apss-wdt-sm8750|15026471' "$ref" -- \
 后续独立试验，**未执行**：
 
 1. 固定新基线和固件，按[构建入口](../../../build/scripts/build-kernel.sh)重建，保留 #26。用 #25 作日用参照；真正的默认 / SoC `reserved` 对照两侧都撤 #25，后者取核过版本与摘要的原件。固定 Image、配置、模块、ramdisk、cmdline、header 和其余 DT。三板反解并比 `dtc -s`，elden 仅该节点状态变化；核绑定、CPU 域与成品内 DTB，拒绝遮蔽或额外差异。
-2. 每个新组合先过隔离的身份、成品与 [Q01](../../../build/drafts/vk214-daily-acceptance.md#L212-L234) 对照。下列命令只示意 `reserved` 臂的节点检查和[全链](../../../../device/scripts/qemu-full-chain-smoke.sh)；须有独立试验树和配套 initrd。核 UTS、EFI、`/init`、fbcon。virt 不模拟该 MMIO、固件权限和复位来源，需上机。
+2. 每个新组合先过隔离的身份、[成品](../../../build/drafts/vk214-daily-acceptance.md#b02-成品反解和负例门)与 [Q01](../../../build/drafts/vk214-daily-acceptance.md#q01-qemu-引导pstore-v3-与-kdump-对照) 对照。下列命令只示意 `reserved` 臂的节点检查和[全链](../../../../device/scripts/qemu-full-chain-smoke.sh)；须有独立试验树和配套 initrd。核 UTS、EFI、`/init`、fbcon。virt 不模拟该 MMIO、固件权限和复位来源，需上机。
 
 ```bash
 set -eu

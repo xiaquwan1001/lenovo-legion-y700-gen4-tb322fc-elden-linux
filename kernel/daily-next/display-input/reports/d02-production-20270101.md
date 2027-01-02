@@ -1,6 +1,6 @@
 # D02 生产 Linux 只读清点（2027-01-01）
 
-**4/4 采证工具有可执行文件，另查 12 个负载名称，6 个在 PATH。1 个 render 节点、1 个 DSI、1 个背光、1 个 SPI 触摸；同一生产 boot 前后均 Off/4，退出占用 0。** EGL 有 `es2gears_wayland`，Vulkan 有 `vkcube`，但没有查到 `vkcube-wayland`；通用程序能否走 Wayland **未证实**。本次只查采证条件，没有运行上述程序，候选未上机，不签收 [D02](../../../build/drafts/vk214-daily-acceptance.md#L261)。
+**4/4 采证工具有可执行文件，另查 12 个负载名称，6 个在 PATH。1 个 render 节点、1 个 DSI、1 个背光、1 个 SPI 触摸；同一生产 boot 前后均 Off/4，退出占用 0。** EGL 有 `es2gears_wayland`，Vulkan 有 `vkcube`，但没有查到 `vkcube-wayland`；通用程序能否走 Wayland **未证实**。本次只查采证条件，没有运行上述程序，候选未上机，不签收 [D02](../../../build/drafts/vk214-daily-acceptance.md#d02-gpu内屏触控和桌面)。
 
 ## 同机、同启动、同屏态
 

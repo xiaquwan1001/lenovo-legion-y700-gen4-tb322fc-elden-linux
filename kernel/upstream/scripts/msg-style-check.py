@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-# msg-style-check.py — 内核补丁 commit message 风格门（2026-12-03，判据 = Konrad Dybcio 原话，
-# 规则书 = .pi/skills/upstream-kernel-style/SKILL.md）。
+# 内核补丁与回信的文本检查。
 #
 # 用法:
 #   scripts/msg-style-check.py <file.patch> [file2.patch ...]

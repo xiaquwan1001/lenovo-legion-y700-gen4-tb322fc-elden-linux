@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""离线核对主题索引和报告内的相对链接。目标必须入 Git，不能只在本机存在。
+"""离线核对主题页和报告内的相对链接。目标必须入 Git，不能只在本机存在。
 
 从仓库运行 python3 -B device/scripts/test-report-links.py。只查下列索引及其
 一级报告的行内链接；不访问网络，不检查锚点或 Markdown 引用式链接。
 """
-from collections import Counter
 from fnmatch import fnmatchcase
 import posixpath
 from pathlib import Path
@@ -14,7 +13,7 @@ import unittest
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
-# 只枚举承诺完整索引的范围；仓库地图仅核对入口，不递归扫描所有主题。
+# 按路径收集报告，README 不必逐篇登记。
 INDEXES = {
     'device/reports/README.md': 'device/reports/*.md',
     'forensic/README.md': 'forensic/reports/*.md',
@@ -42,17 +41,15 @@ class ReportLinks(unittest.TestCase):
         data = subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT)
         files = set(data.decode().split('\0')[:-1])
         tracked = files | {str(d) for f in files for d in Path(f).parents}
-        for index, pattern in {'README.md': '*/README.md', **INDEXES}.items():
-            members = {f for f in files if f != index and f.count('/') == pattern.count('/')
-                       and fnmatchcase(f, pattern)}
-            self.assertTrue(members, pattern)
-            for doc in [index] + (sorted(members) if index in INDEXES else []):
-                with self.subTest(doc=doc):
-                    links = Counter(targets(doc, (ROOT / doc).read_text(encoding='utf-8')))
-                    self.assertEqual(sorted(links.keys() - tracked), [], '目标未入 Git')
-                    if doc == index:
-                        self.assertEqual({p: links[p] for p in members if links[p] != 1}, {},
-                                         '每份正文应有且仅有一条直链')
+        docs = {'README.md', *INDEXES}
+        for pattern in INDEXES.values():
+            docs.update(f for f in files if f.count('/') == pattern.count('/')
+                        and fnmatchcase(f, pattern))
+        for doc in sorted(docs):
+            with self.subTest(doc=doc):
+                self.assertIn(doc, files)
+                links = targets(doc, (ROOT / doc).read_text(encoding='utf-8'))
+                self.assertEqual(sorted(set(links) - tracked), [], '目标未入 Git')
 
 
 if __name__ == '__main__':

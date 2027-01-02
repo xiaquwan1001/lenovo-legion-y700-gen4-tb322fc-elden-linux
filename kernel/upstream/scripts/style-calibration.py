@@ -8,11 +8,10 @@
 子命令：
   collect   [--from-local] [--limit N] [--json]     抽出 review 意见（默认本地；联网失败降级不崩）
   classify  [--json]                                对 collect 结果落固定分类并抽触发片段
-  report    [--top N] [--out FILE]                  Markdown：Top N 高频问题 + 每条规则建议
+  report    [--top N] [--out FILE]                  Markdown：高频问题与评审原文
   --selftest                                        内置 13 条 gold（含干扰句）+ 3 条阴性对照（规则改坏 ⇒ rc=1）
 
 台账 = kernel/upstream/versions/style-calibration.tsv（date/source/reviewer/category/my_snippet/rule/status）。
-判据书 = .pi/skills/upstream-kernel-style/SKILL.md；机器检查 = kernel/upstream/scripts/msg-style-check.py。
 """
 import argparse
 import datetime
@@ -216,31 +215,19 @@ def collect_lore(limit=3):
 
 
 # ---------------------------------------------------------------- report
-RULE_MAP = {
-    "claim-bogus": "msg-style-check 建议项：commit message 每条 claim 必须对 pristine 上游树取证（PITFALLS #813 三问门），禁止引用本地 payload 行号/属性",
-    "wrong-tree": "同上（wrong-tree 是 claim-bogus 的成因面）：投前 `git -C <pristine> grep` 逐属性核行号",
-    "no-consumer": "投前三问门之一：pristine 树里 grep「谁在用/是否已有在飞同型件」（patchwork + lore 双查）",
-    "style-verbose": "已有 msg-style-check.py 红词表覆盖一部分；建议补 `less verbose`/`blurp` 语境自查（人工判据 = 20 行/75 列硬门）",
-    "product-name-leak": "msg-style-check.py PRODUCT_NAMES 已覆盖；升级为投前必跑（判红必须清零）",
-    "duplicate-post": "投前必查：`patchwork ?q=<属性名>` + lore `?q=\"<属性名>\"`（PITFALLS #724）",
-    "missing-tests": "人工判据：驱动行为分支必须有一条上机/注入测试证据行进 commit message",
-    "dt-binding": "人工判据：binding 变更先跑 dtbs_check 对 pristine yaml",
-    "other": "逐条人工归类，重复 ≥2 次的子模式再升级为规则",
-}
-
-
 def make_report(items, degrades, top=5):
     from collections import Counter
     cnt = Counter(i["category"] for i in items)
+    online = sum(i["source"].startswith("lore:") for i in items)
     lines = [
-        "# style-calibration 抽检报告（2026-12-01）", "",
-        f"- 样本数：**{len(items)}** 条（本地证据 8 条 + lore 在线 {'%d' % sum(1 for i in items if i['source'].startswith('lore:'))} 条）",
+        "# style-calibration 抽检报告", "",
+        f"- 样本数：**{len(items)}** 条（本地证据 {len(items) - online} 条 + lore 在线 {online} 条）",
         f"- lore 降级记录：{len(degrades)} 条" + ("" if not degrades else "：" + "; ".join(degrades)),
         "", "## Top 高频问题", "",
-        "| # | category | 次数 | 规则/判据建议 |", "|---|---|---|---|",
+        "| # | category | 次数 |", "|---|---|---|",
     ]
     for n, (cat, c) in enumerate(cnt.most_common(top), 1):
-        lines.append(f"| {n} | {cat} | {c} | {RULE_MAP.get(cat, RULE_MAP['other'])} |")
+        lines.append(f"| {n} | {cat} | {c} |")
     lines += ["", "## 明细", ""]
     for i in items:
         lines.append(f"- `{i['source']}` {i['reviewer']} → **{i['category']}**：{i['snippet'][:120]}")

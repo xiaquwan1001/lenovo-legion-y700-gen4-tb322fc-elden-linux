@@ -1,27 +1,6 @@
 # 踩坑总表（历史决策证据档案）
 
-> **本目录 = 只追加历史档案，不是日常入口、不必通读**；现行约束/禁止项已收编进 `AGENTS.md`「禁止项与硬断言」。
-> 这里只用于按编号追溯结论证据与长因果链。
-> 行为/授权标准见 `AGENTS.md`。
-> **同一坑多个说法时**按「实测证据优先、日期次之」处理：新证据胜，旧的标 `作废（YYYY-MM-DD）` 或删，不并列两说。
-> 在仓根用 `git log -1 -- '*/pitfalls/*.md'` 查最近更新，`git log --follow -- <正文路径>` 追溯单篇。首次检索前运行 `device/scripts/pitfall migrate` 从 Markdown 建库；用 `device/scripts/pitfall check` 核对正文、编号与索引。
-> 条目唯一性 = 每个 `#NNN` 在 `sessions/*.md` 里**只被定义一次**；新增条目取当前最大号 +1。
->
-> **2026-11-12 去重审计**（`archive/20261219-reports-old/pitfalls-dedup-audit-20261112.md` + `archive/20261219-reports-old/script-cleanup-audit-20261112.md` + `archive/20261219-reports-old/doc-dedup-audit-20261112.md`）：13 组重复已指针化、9 条被推翻条目已加 superseded 标记、`#53/#192/#282–#285` 撞号已让位；**28 个 `#NNN` 的正文只在专题报告**——该欠账 2026-11-20 实测清零：全库 226 条索引、sessions 正文 226/226（机器清单与逐条处置见 `archive/20261219-reports-old/pitfalls-body-backfill-20261120.md`）；原「只在专题报告」条目已在对应主题 sessions 文件补「结论+判据+指针」小节，报告原文仍是细节真源。
-
----
-
-## 0. 零号纪律（动手前先做这四件事）
-
-- **先查本地既有结论再取证**：`grep -rn -iE "unlock|解锁|rollback|testkey|GPT|EDL" ~/y700-elden/*.md archive/topics/*.md .pi/skills/*/references/*.md`（PITFALLS #87）。
-- **动分区/刷写前备份**：**本机 ABL 无 `fastboot fetch`**（实测 `Unable to get max-fetch-size`，**#290**）⇒ 设备侧 `dd if=/dev/disk/by-partlabel/<part>` 后取回 / 官方线刷包解出 / EDL 读回，三选一 + GPT 双表 dump；**写后读回校验**（不看"传输完成"）。
-- **单一远程通道的持久系统上不做自锁式实验**（电源/熄屏/网络）；用 `fastboot boot` **零写盘**验证，而非直接改 flash。
-   ⚠️ **两种「RAM 启动」别混**（#92/#93）：`-ram` 纯 RAM 变体**不启桌面/会话服务**，只适合内核/引导/分区级验证；
-   **功能/服务级测试（桌面、PipeWire、蓝牙音频、Waydroid、相机出流）必须 `fastboot boot` 持久变体**（RAM 内核 + 磁盘根，同样零写盘）。
-- **无设备证据不得写「已修复/已解决」**（2026-10-06 新增）：主机侧构建/编译/能进 BDS 一律只算「未上机验证」；间歇性故障**单次样本无效**（须同口径量化 + 单变量 + 长时窗）。见 `archive/topics/SESSION-AUDIT-2026-10-06.md` §3（F2/F4）。
-   参 #87、#92、#93、复盘-持久化与睡眠。
-
-> **行为/授权（谁手敲 fastboot、何时停下请用户物理干预、何时可自主执行）见 `AGENTS.md` §1；本节只讲「动手前该掌握的事实」。**
+`device/scripts/pitfall migrate` 从 Markdown 建库，`device/scripts/pitfall query <编号或关键词> --all` 检索。
 
 ## 节 → 文件 索引
 
@@ -124,9 +103,6 @@
 | 95 | **#407** 用陈旧 ramdisk 打包会静默落在 RAM shell：USB 会枚举、但没有 IP | [407](sessions/91-陈旧ramdisk静默进RAM-shell.md) |
 | 96 | **#408** GNU ld.bfd 2.46 在 1.6 GB debug 链接上 SIGSEGV：改用 LD=ld.lld（且必须写在 make 参数位） | [408](sessions/92-ldbfd超大debug链接段错误.md) |
 | 97 | **#409** 没有 prompt 的 Kconfig 符号「钉 `=y`」钉不住；顺带：载荷加载器会把 builtin 报成 loaded | [409](../../kernel/build/pitfalls/sessions/93-不可见kconfig符号钉不住.md) |
-> **索引只放「一句话主题」**：结论、命令、数字一律在正文 `sessions/NN-*.md`（唯一事实源）。
-> 单行超过 800 字节即视为「索引在做正文的活」，`scripts/check-doctor.sh` §8 会报错。
-> 编号不写死上下界；唯一性由 §8 的正文编号对账保证。
 | 98 | **#410** #412 · 迁移门禁三坑：依赖闭包模拟用错 status、管道 SIGPIPE 误判、rsync 漏空目录 | [410](sessions/94-迁移门禁三坑-闭包status与SIGPIPE与空目录.md) |
 | 99 | **#413** `fastboot boot` 到「disk root 有问题」的镜像后设备**全静默**：不是慢枚举，是恢复通道根本没起来 | [413](sessions/95-fastboot-boot到disk-root坏掉的镜像后全静默.md) |
 | 100 | **#414** #416 · 卡死取证的三个反直觉事实：pmsg 不落地、串口 console 后起、mount --move 之后 /proc 没了 | [414](sessions/96-卡死取证三反直觉-pmsg不落地与console后起与proc搬走.md) |

@@ -9,7 +9,7 @@
      用 local_artifacts 登记」的新增件？（棘轮：旧存量只准减不准增，新增未登记 = 红）
   2) 哪些已登记项已经到了可退役/该复核的时点（retirable：只报数，不自己红）？
 
-规则（判据见 upstream/DESIGN.md §5.2）
+规则：
   · 当前集合：--root 是 git 仓根时用 `git ls-files`（只看被跟踪件）；夹具等非 git 目录（或
     git 不可用）退回文件系统 walk，仍按 `^[^/]+/(patches|drafts)/` 过滤。
   · 基线集合：baseline TSV 的 path 列（表头必须含 path）。

@@ -19,7 +19,7 @@
 | 原件 | 路径约束 |
 |---|---|
 | B1 [0001 initrd](../../general/drafts/pstore-review-b1-20261231/0001-initrd-save-page-range.patch) → [0002 ramoops](../../general/drafts/pstore-review-b1-20261231/0002-ramoops-refuse-overlap.patch) | 迁出前须同时让 [blob-drift 根发现](../../upstream/scripts/upstream-blob-drift.sh#L67-L76)覆盖新层级、验证系列不漏不重，并为 [P0 对象命令](../../upstream/reports/artifacts/vk216-p0-review-20261231/qemu-objects.txt)的两轮取件提供新路径重放入口。历史命令不改。 |
-| [v2 投递快照](../../general/drafts/pstore-ram-initrd-overlap-v2-20261226/SHA256SUMS) · [v3 单枚原件](../../general/drafts/pstore-ram-initrd-overlap-v3-20261230/0001-local-hardening-v3.patch) · [7.4 QEMU](../../general/reports/artifacts/pstore-initrd-v3-qemu-20261230/summary.md) | v2 有独立投递指纹；[H00](../../build/reports/artifacts/daily-elden-20261231T020934Z/H00/source.tsv#L37-L43)按路径和 SHA 固定 V3 和 PLAN，后者[直接引用 QEMU 摘要](../../build/drafts/vk214-daily-acceptance.md#L232)。 |
+| [v2 投递快照](../../general/drafts/pstore-ram-initrd-overlap-v2-20261226/SHA256SUMS) · [v3 单枚原件](../../general/drafts/pstore-ram-initrd-overlap-v3-20261230/0001-local-hardening-v3.patch) · [7.4 QEMU](../../general/reports/artifacts/pstore-initrd-v3-qemu-20261230/summary.md) | v2 有独立投递指纹；[H00](../../build/reports/artifacts/daily-elden-20261231T020934Z/H00/source.tsv#L37-L43)按路径和 SHA 固定 V3 和 PLAN，后者[直接引用 QEMU 摘要](../../build/drafts/vk214-daily-acceptance.md#q01-qemu-引导pstore-v3-与-kdump-对照)。 |
 | [vk213 真机证据](../../general/reports/artifacts/vk213-ondevice-20261226/) | [去重审计](../../../device/reports/artifacts/repo-slim-audit-20261230/candidates-duplicates.tsv#L832-L833)记录两轮日志路径及摘要，整组保留。 |
 | [vk214 真机证据](../../general/reports/artifacts/vk214-ondevice-20261230/summary.md) | [H01](../../build/reports/artifacts/daily-elden-20261230T044140Z/H01/matches.tsv#L2-L31)和 [H03](../../build/reports/artifacts/daily-elden-20261230T044140Z/H03/raw.tsv#L40-L45)记录三臂路径、摘要；[H07](../../build/reports/artifacts/daily-elden-20261230T044140Z/H07/verify.sh#L134)按路径读生产 DT 日志。 |
 
@@ -27,5 +27,3 @@
 
 1. B2 的离线候选和 QEMU 矩阵已完成；剩余边界是 `DEBUG_VIRTUAL`/`PHYS_ADDR_MAX` 溢出、不同 bootloader 传参、真机保留/bootconfig 尾部/晚 probe。真机验证需另行授权，不能把本报告当作已修复或硬件回归。
 2. [v2 发信记录](../../upstream/versions/send-log.tsv#L102)不授权新稿。两枚拆件缺本人 DCO；按[上游流程](../../upstream/README.md)复核署名来源、披露和[正文](../../upstream/scripts/msg-style-check.py)，经用户二次核对后才走[投递门](../../upstream/scripts/send-gate.sh)。
-
-[M2 迁移核对与回滚](reports/layout-m2-20261231.md)

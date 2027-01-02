@@ -37,7 +37,7 @@
 | 12 | **krzk v5 重发 1/2** 组织/工具 | 2026-11-02 08:07:28Z；MID `<20261102-armored-arcane-serval-43faf4@quoll>`；DT patch `14931316` cmt `27326484` | 重发说明不进 git log、`misthreaded - missing rest of patchset`、要求读 submitting-patches 并用 b4 | v19 已用 `git format-patch` 完整成套投递 | — | v20 保持完整成套、无 resend/过程噪声进 commit msg |
 | 13 | **krzk v4 1/3** 未答 Sashiko drop | 2026-11-02 08:13:26Z；MID `<20261102-screeching-utopian-avocet-492500@quoll>`；usb patch `14915401` cmt `27326499` | `Unanswered Sashiko comments plus some confusion with duplicated posting of v5 without the rest, dropping.` | **同类复发**：v19 1/3 的 Sashiko 3 Low 自 12-29 起未回复、未修订 | S1 仅停在本地 | v20 cover 逐条给出 Sashiko 1/3/2/3/3/3 的闭环结果，不再留未答机器人评论 |
 | 14 | **krzk v10 1/3** AI 披露位置、高频重投、不回应反馈 | 2026-11-21 09:11:00Z；MID `<20261121-icy-bright-partridge-afe8de@quoll>`；usb `15007992` cmt `27394282`；DT `15007991` cmt `27394284` | `This does not go to commit msg, but changelog.` + 挂旧线程 + `Feedback was waiting for three days and then you send the same. That's just wasting our time.` | 披露移至 `---` 下与新线程已改对；**但 v19 在答 Rob 仅 ~3h15m 后即发且未闭环 Rob #1 / Sashiko 1/3** | **⚠ 发现 S1 新回归**：[S1 0001:12](../../dwc3/usb/drafts/dwc3-v19-sashiko-20261229/0001-dt-bindings-usb-constrain-USB-HS-mux-port-numbers-an.patch#L12)、[0002:12](../../dwc3/usb/drafts/dwc3-v19-sashiko-20261229/0002-usb-roles-preserve-graph-order-when-looking-up-port-.patch#L12)、[0003:13](../../dwc3/usb/drafts/dwc3-v19-sashiko-20261229/0003-usb-roles-defer-lookup-of-a-group-until-registration.patch#L13)、[0004:20](../../dwc3/usb/drafts/dwc3-v19-sashiko-20261229/0004-usb-roles-separate-HS-mux-ownership-from-the-selecte.patch#L20) 四枚均把 `"AI assistance: ..."` 放进了 commit message 正文！ | 压平生成 v20 时**必须**把 AI 披露移回各补丁 `---` 下方与 cover tearline 下；遵守 ≥1 天频率窗口且所有未答反馈清零后再投 |
-| 15 | **krzk v19 1/3** 最新回信 | 2027-01-02 08:43:35Z；MID `<20270102-striped-denim-beetle-f3bbe9@quoll>`；usb patch `15132013` cmt `27513373`；DT patch `15132018` 状态 `changes-requested` | 仅引 commit msg 前三行 + `Same feedback as last time.` | 触发 DT patchwork 标 `changes-requested`；同期（8 分钟后）他对本仓另一 `mdss-common v9 1/3` 正常给 `Reviewed-by`，说明并非全局拒审 | S1 未外发、未回信 | **现在不发空承诺回信**（见 [krzysztof-kozlowski.md](../../upstream/maintainer-style/krzysztof-kozlowski.md) §4）；等 v20 实改并实测完毕后随新线程短事实闭环 |
+| 15 | **krzk v19 1/3** 最新回信 | 2027-01-02 08:43:35Z；MID `<20270102-striped-denim-beetle-f3bbe9@quoll>`；usb patch `15132013` cmt `27513373`；DT patch `15132018` 状态 `changes-requested` | 仅引 commit msg 前三行 + `Same feedback as last time.` | 触发 DT patchwork 标 `changes-requested`；同期（8 分钟后）他对本仓另一 `mdss-common v9 1/3` 正常给 `Reviewed-by`，说明并非全局拒审 | S1 未外发、未回信 | [历次评审](../../upstream/maintainer-style/krzysztof-kozlowski.md) |
 
 ### 1.2 S1 0001 闭图小结
 
@@ -164,8 +164,6 @@ properties:
 
 ### 2.5 未来随 v20 向 Rob / krzk 附带的简短事实（仅草拟要点，**当前不发送**）
 
-> 按 [krzysztof-kozlowski.md](../../upstream/maintainer-style/krzysztof-kozlowski.md) 约束：≤10 行、纯事实锚点、无本地 commit sha/日志、AI 披露仅放 cover/patch `---` 之下，且仅在 v20 实改并实测完成后随新线程附入 cover changelog。
-
 - **Hardware**：Lenovo Legion Y700 Gen 4 (SM8750) shares one DWC3 HS D+/D− pair across two Type-C connectors via a board-level 2:1 analog switch controlled by TLMM GPIO 29; no schematic/IC part number is available and the stock DT exposes no switch regulator or OE pin (long edge also has an independent SS path).
 - **Binding model**：Modeled after existing generic `mux-controls` consumers (`media/video-mux.yaml`, `i2c/i2c-mux-gpmux.yaml`, `spi/spi-mux.yaml`): `gpio-mux` describes the control pin and any `mux-supply`, while `usb-hs-mux` sits in the OF graph between controller (`port@2`) and connectors (`port@0`/`port@1`).
 - **Closed items**：(1) Explain why `mux-controls` + port `reg` (per `mux-consumer.yaml` for multi-state selection) replaces the v18 reply's mention of `mux-states`; (2) Explicit `port@0..2` + `reg` const (Sashiko L1); (3) Add `type: boolean` in `usb-drd.yaml` without redefining type in `usb-hs-mux.yaml` (Rob + Sashiko L2); (4) Remove all driver/lookup prose (Sashiko L3).
@@ -188,7 +186,7 @@ properties:
 
 **结论：把“可独立合入的 DT/查找/单活口互斥驱动（Tier 1）”与“双口在线交接与控制器同步静默（Tier 2）”彻底拆开；v20 属于 Tier 1，不需要等 H2-C1/UFS/held 全线闭环，但不能跳过“单活口 + 重叠拒收”的完整真机验证，也必须诚实面对快速连续拔插的异步残留风险。**
 
-- **为什么 DT 绑定不能脱离驱动单独先投**：krzk 对本仓有明确判例（`Where is any user of that?` / `I still see no users of this binding`，见 [krzysztof-kozlowski.md §1](../../upstream/maintainer-style/krzysztof-kozlowski.md)），无消费者/驱动的孤立 binding 会直接被打回。因此 v20 至少应成套包含：`usb-drd.yaml`（前置 1 行）+ `usb-hs-mux.yaml` + `drivers/usb/roles/class.c` + `drivers/usb/roles/usb-hs-mux.c`。
+- **为什么 DT 绑定不能脱离驱动单独先投**：krzk 对本仓有明确判例（`Where is any user of that?` / `I still see no users of this binding`，见 [历次评审](../../upstream/maintainer-style/krzysztof-kozlowski.md)），无消费者/驱动的孤立 binding 会直接被打回。因此 v20 至少应成套包含：`usb-drd.yaml`（前置 1 行）+ `usb-hs-mux.yaml` + `drivers/usb/roles/class.c` + `drivers/usb/roles/usb-hs-mux.c`。
 - **为什么 Tier 1 驱动（S1 0004 压平版）有两条必须诚实写明的取舍分支**：
   - 既有 [H2 调研 §1–§2](dwc3-v19-h2-handover-research-20261229.md) 已证明：即使 S1 用 `-EBUSY` 拒绝了**重叠**双伙伴请求，若旧口 A 先拔出（`A:NONE`）并在 DWC3 `drd_work` 完成前（旧窗口实测 xHCI 移除最长 `317.657 ms`）新口 B 立刻插入（`B:data`），S1 在 `A:NONE` 瞬间已清空 `owner`，新请求仍可能与旧 worker 合并或抢跑。
   - 因此 v20 发车前须在以下两档间明选一档（**推荐先做 WP1–WP3 离线+真机单活口验证，再按选项 1 评估投递，同步推动 WP4 硬件 IC 辨识**）：

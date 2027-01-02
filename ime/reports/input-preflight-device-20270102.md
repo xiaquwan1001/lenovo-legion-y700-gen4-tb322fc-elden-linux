@@ -1,6 +1,6 @@
 # 输入与传感器只读前置（2027-01-02）
 
-**1 次生产窗，4 项前置，0 项功能签收。** 唯一 Stevia 与本地 overlay 摘要一致，不是 stock 或 !350 试验件。语音桥、user unit 和 TCP 2700 监听均在，监听归属未证实。Droidloom 74 的 3 条运行目录声明中，IME 命中 1、sensors 命中 0；宿主传感器进程在，不等于 cell 可用。[脱敏实读](artifacts/input-preflight-device-20270102/window.txt) · [待测范围](../../device/reports/experiments-review-20261224.md#同步标记的-linux-存量9-张非昨晚新增实验)
+**1 次生产窗，4 项前置，0 项功能签收。** 唯一 Stevia 与本地 overlay 摘要一致，不是 stock 或 !350 试验件。语音桥、user unit 和 TCP 2700 监听均在，监听归属未证实。Droidloom 74 的 3 条运行目录声明中，IME 命中 1、sensors 命中 0；宿主传感器进程在，不等于 cell 可用。[脱敏实读](artifacts/input-preflight-device-20270102/window.txt)
 
 ## 四张原卡：本次能判什么、还缺什么
 

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""离线核对 daily-next 一级报告的唯一入口；附件、历史 RUN 和网络不在扫描范围。
+"""离线核对 daily-next 一级报告及已有链接；附件、历史 RUN 和网络不在扫描范围。
 
 运行：python3 -B kernel/upstream/scripts/tests/test-daily-next-links.py
 报告和占位由索引枚举，正文及按叶推导的 README 读工作树，便于入库前复核。
 """
-from collections import Counter, defaultdict
+from collections import defaultdict
 from pathlib import Path
 import re
 import subprocess
@@ -63,15 +63,13 @@ def audit(files, load):
     external = set()
     for leaf, paths in reports.items():
         entry = leaf / 'README.md'
-        text = load(entry)
-        counts = Counter()
+        text = load(entry) if entry in files else ''
         for href in links(text):
             url = urlsplit(href)
             if url.scheme or url.netloc or not url.path:
                 continue
             dest = Path(unquote(url.path))
             if leaf / dest in paths:
-                counts[leaf / dest] += 1
                 continue
             # 允许 ../../主题/... 直达保留原件，但不能绕道回到本叶或别叶。
             parts = dest.parts
@@ -80,8 +78,6 @@ def audit(files, load):
                 raise ValueError(f'{entry}：失效或出叶链接 {href}')
             external.add(Path('kernel', *parts[2:]))
         for path in sorted(paths):
-            if counts[path] != 1:
-                raise ValueError(f'{entry} → {path}：直链 {counts[path]} 次，应为 1 次')
             body = load(path).strip()
             if not body or body in text:
                 raise ValueError(f'{entry}：报告为空或复制正文 {path}')
@@ -115,19 +111,17 @@ class DailyLinks(unittest.TestCase):
                          (1, 2, 1, {Path('kernel/power/reports/c.md')}))
         self.assertEqual(audit({keep: ''}, self.fail), (0, 0, 1, set()))
 
-    def test_not_a_direct_link(self):
-        for text in ('reports/a.md', '`' + self.link + '`', '!' + self.link,
-                     '    ' + self.link, '[正文](https://example.org/reports/a.md)',
-                     '<!-- ' + self.link + ' -->', '```md\n' + self.link + '\n```',
-                     '[同名](../../power/reports/a.md)', '[跳转](../../power/README.md)'):
-            with self.subTest(text=text), self.assertRaisesRegex(ValueError, '直链 0'):
-                self.fixture(text)
+    def test_reports_without_a_catalog(self):
+        self.assertEqual(audit({self.report: 'A'}, lambda _: '正文'), (1, 1, 0, set()))
+        self.assertEqual(self.fixture('简介'), self.fixture(self.link + ' ' + self.link))
+        with self.assertRaisesRegex(ValueError, '复制正文'):
+            self.fixture('独立正文 A')
 
     def test_bad_extra_link(self):
         for dest in ('reports/missing.md', '../other/reports/a.md',
                      '../demo/reports/a.md', 'reports/%2e%2e/reports/a.md',
                      '../../daily-next/demo/reports/a.md', '../../power/reports/a.md',
-                     '../../cache/x.md', '/reports/a.md', './reports/a.md#other'):
+                     '../../cache/x.md', '/reports/a.md'):
             with self.subTest(dest=dest), self.assertRaises(ValueError):
                 self.fixture(self.link + f' [多余]({dest})')
 
@@ -175,7 +169,7 @@ class DailyLinks(unittest.TestCase):
             self.assertEqual(set(index(*(f':(literal){p}' for p in external))), external)
             for path in external:
                 read(path)
-        print(f'daily-next：{leaves} 叶，{reports} 篇唯一直链，{empty} 叶占位，'
+        print(f'daily-next：{leaves} 叶，{reports} 篇报告，{empty} 叶占位，'
               f'{len(external)} 个原位文件')
 
 

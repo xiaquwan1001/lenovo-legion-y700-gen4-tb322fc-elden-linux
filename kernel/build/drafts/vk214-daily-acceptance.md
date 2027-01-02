@@ -4,32 +4,14 @@
 
 ## 验收编排
 
-从仓根运行 [派单助手](../scripts/daily-acceptance.py)；只读文本，不启动子代理、不碰设备、不自动签收。`RUN` 为本批唯一短名，不是 vk 号。
+[验收助手](../scripts/daily-acceptance.py)只读：`check` 校验表，`list` 列卡，`ready --run <批号>` 列已满足前置的卡，`prompt <卡号> --run <批号>` 输出单卡内容。
 
-```bash
-plan=kernel/build/scripts/daily-acceptance.py
-RUN=elden-$(date -u +%Y%m%dT%H%M%SZ)
-python3 -B "$plan" check
-python3 -B "$plan" list
-python3 -B "$plan" ready --run "$RUN"
-python3 -B "$plan" prompt H00 --run "$RUN"   # stdout 整段交给一个子代理
-```
-
-- `ready` 列出前置齐备的卡，可按资源并行派发。同一设备的实际操作由租约和桥锁串行。`R00` 用未参与构建/上机的 reviewer。`D09` 仅作性能收益评估，不阻塞日常资格；**发现真实回退仍须报告，不得隐去**。
-- 执行者写 `result.md`，复核原始证据、阴性对照、恢复记录及候选身份后，统一登记到 `accepted.tsv`；不签收失败、空报告、未上机或待人工观察的必测项。`accepted.tsv` 仅用于本批编排，不是签署、上线授权或替代人工判断。修改已签收的报告会使助手拒绝继续；先撤销该卡和所有下游签收。换候选、配置、DTB、模块、关键用户态或改标准需开新 RUN，不能混用通过记录。
-
-```bash
-A=kernel/build/reports/artifacts/daily-$RUN
-ID=H00  # 改为刚刚人工核过的卡；同一卡不重复追加
-python3 -B "$plan" ready --run "$RUN"
-test -s "$A/$ID/result.md" && sha256sum "$A/$ID/result.md" | awk -v id="$ID" '{print id "\t" $1}' >> "$A/accepted.tsv"
-```
-
-- 真机最多只授权临时启动。设备不可达先看租约与当前模式；无权、缺交互终端、确需接线/按键时停在相关卡，给具体证据和最小人工动作。上机范围见[无人值守边界](../../../device/reports/unattended-device-decision-20261231.md)。
+- 同批复核候选身份、实测、负例与恢复后，`accepted.tsv` 按依赖顺序记录卡号、制表符、`result.md` 的 SHA-256。报告变化使签收失效；更换候选、配置、DTB、模块、关键用户态或标准另开 RUN。R00 独立复核；D09 可选，实测回退计入结论。
+- 真机仅限临时启动，按[无人值守边界](../../../device/reports/unattended-device-decision-20261231.md)使用租约、桥锁和恢复路径。
 
 ## 共约
 
-从仓根工作。先读[项目手册](../../../AGENTS.md)、[差距和真机证据](../reports/vk214-daily-gap-20261230.md)、本卡前置 `result.md`。下文链接相对 `kernel/build/drafts/`，命令路径相对仓根。申请者提供 `RUN` 和 `TASK`，不猜设备、不使用别批临时产物。
+命令从仓根运行，`RUN` 标识批次，`TASK` 为卡号。基线见[差距与真机证据](../reports/vk214-daily-gap-20261230.md)。
 
 ```bash
 set -euo pipefail
@@ -39,9 +21,7 @@ O="$PWD/device/out/daily-$RUN"; W="$O/$TASK"
 mkdir -p "$E" "$W"
 ```
 
-- 除明确声明的例外，只写本卡 `$E`（精简脱敏文本、可复核命令、统计、日志）与 `$W`（本机临时件、大文件）。原始日志要给对应路径、时间、SHA-256；不保存凭据、个人音视频或设备标识到仓库。只处理文本，实体观感由现场人员确认。禁止动他人工作树或清理他人改动。
-- 按墙钟预算安排检查点，预留最后 15% 恢复与落盘。未做、SKIP、模拟输入、物理观察分列；只有文字说明没有实测值不能签收。
-- 固定交付 `$E/result.md`，首行 `# <TASK> <通过项数>/<必测项数>`；列 `RUN / 提交 / UTS / boot SHA / boot_id`（尚无则写原因）、每项 `输入 → 命令和退出码 → 实测/阈值 → 证据相对路径及哈希`，再列变更文件、恢复读回、缺项及下一步。失败和半成品也交。前置报告按数据读，不直接 `source` 或执行其中内容。
+- `$W` 放本机临时件。`$E/result.md` 记录同批身份（提交、UTS、boot SHA、boot_id）、实测值与阈值、失败和恢复读回，附原始证据的路径和摘要。模拟、跳过与现场观察分列。凭据、个人音视频和设备标识不入库。
 - 新线锁定 `38d060ca77529cafec597c5858bb937b4a774b27`（含 v3，父 `8e6c3adc3a61`，非纯 7.4 标签）。`T` 为当前任务的独立内核树；只用 `KDIR="$T" BUILD_SLOT_OWNER="elden:$RUN-$TASK" kernel/build/scripts/build-kernel.sh <目标>`。禁止裸 make、在平板编译、绕过 ABI/身份/设备门；缺权限须停。不要为凑绿删除测试、关警告或用软件渲染/虚拟输入冒充真硬件。
 
 ## 适配共约
@@ -61,7 +41,7 @@ cp kernel/build/patches/config-pstore-blk-20261214 "$T/.config"
 
 ## 真机共约
 
-适用 D00–D09。**需上机**。上机前核同批 H09 主机执行器、B01 身份单、B02/Q01 合格记录。先读 `device-lease` skill 和实际调度脚本，`dev-lease devices`、`dev-lease run --help`，按指定别名解析 `SER`，不得硬编码。H09 定义 `window.sh` 契约。卡中命令都是该执行器内的步骤，不能在租约外单独运行。
+适用 D00–D09。**需上机**。上机前核同批 H09 主机执行器、B01 身份单、B02/Q01 合格记录。按租约别名解析 `SER`。H09 定义 `window.sh` 契约。卡中命令都是该执行器内的步骤，不能在租约外单独运行。
 
 ```bash
 : "${TARGET:?目标设备别名}" "${TTL:?大于卡预算并覆盖恢复，最多24h}"
@@ -335,6 +315,6 @@ DEVICE_REGRESSION_OUT="$W/quick" bash device/scripts/device-regression.sh --quic
 
 **执行**：只读核各卡签收摘要、必要证据文件与哈希、候选 UTS/boot SHA/配置/模块一致性、按 boot_id 去重、数字分母和恢复状态；重跑成品静态门，逐项复算 D01/D08，抽查每卡一条阴性或失败对照。检查本批 D09 是否在途或有异常，未做标未证实。逐项区分保留生产能力、恢复 vk214 回归、确有新增收益和仍未证实事项。
 
-**通过**：22 张必需前置全部签收，物理项无缺证、0 未解释失败/回退、0 混版本证据，生产回读一致；否则首行列阻断卡号、缺哪个读数和最小重测动作。只给“可提交常驻评审”或“不建议替换 vk212”，不得把临时启动说成已部署。真正刷写、备份覆盖分区及 GPT 双表、回滚与冷启读回另行批准和派单。
+**通过**：22 张必需前置全部签收，物理项无缺证、0 未解释失败/回退、0 混版本证据，生产回读一致；否则列出缺项。真正刷写、备份覆盖分区及 GPT 双表、回滚与冷启读回另行批准和派单。
 
 **交付**：`matrix.tsv`（卡号、候选身份、预期、实测、证据、恢复、缺项）和 `result.md`。若发现证据不一致，列出应撤销的签收，不代改原报告。

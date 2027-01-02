@@ -78,7 +78,7 @@ async function tick() {
     const peer = spawnSync('pi-peer-agent', [
         '--cwd', cwd, '--source', 'auto', '--allow', '--json',
         '--goal', 'y700-elden：派发待办与待测，收验并整合工作区进度',
-        '--kickoff-file', join(cwd, '.agents/skills/elden-decision-review/references/workspace-round.md'),
+        '--kickoff', '仅处理本工作区已授权的 Linux 任务：收验上轮结果，派发一批待办与待测后结束。本次定时触发不新增设备、部署或外发权限。',
         ...(dryRun ? ['--dry-run'] : []),
     ], {
         cwd,
