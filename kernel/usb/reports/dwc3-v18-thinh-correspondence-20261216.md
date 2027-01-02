@@ -15,7 +15,7 @@
 | 1 | v17 回复 = 2026-12-15T23:36:44Z，MID `<ayHJ_BFwMt5vPJWV@vbox>`，In-Reply-To = v17 cover `<20261130012603.189458-1-xiaqinghuan@mail.ustc.edu.cn>`；**逐字在档**（linux-usb / linux-arm-msm / linux-devicetree 三归档 raw 均 200） | `mailctl.py show 14371`；`mailctl.py lore linux-usb ayHJ_BFwMt5vPJWV@vbox`；lore 三归档 raw 实测 |
 | 2 | 该回复是 Thinh 在 v1–v17 上的**首条**回复：lore 全库 `s:connectors AND f:thinh.nguyen@synopsys.com` 全时段 **只 1 条**（即它）；patchwork 本系列 17 枚 patch 的 comments 里 Thinh = **0** | 见 §2.2 三条命令 |
 | 3 | 他给了 **4 条 concern + 2 条要求**：① dwc3 不该管 receptacle mux，交独立 driver 管 mux 与两个 connector；② mux 要自己一个 node；③ 同 role 只换 port 为何要 reinit；④ 两口切换从未测，别投未测补丁；⑤ 别贴 LLM 长文；⑥ rebase 到 Greg 的 **usb-testing** | §1.2 原文引用 |
-| 4 | 14 天里本系列其余人类回信只有 **Rob Herring**（v8 11-10、v9 11-18）与 **Krzysztof Kozlowski**（RFC v3 10-23、v4 11-02、v10 11-21）；他们的意见（gpio-mux binding、单 port 双 endpoint）v9 起已吸收，与 Thinh 的 ① ② 方向**一致不冲突** | §2.4 |
+| 4 | 本系列其余人类回信只有 **Rob Herring**（v8 11-10、v9 11-18）与 **Krzysztof Kozlowski**（v1 10-14、RFC v3 10-23、v4/v5 11-02、v10 11-21）；他们的意见（gpio-mux binding、单 port 双 endpoint）v9 起已吸收，与 Thinh 的 ① ② 方向**一致不冲突** | §2.4 |
 | 5 | 答复 A 方案最大的三个雷：**解释/辩解第 3 点**、**把设计反问回他**（"does that match the shape you have in mind?" / "Which behaviour do you expect?"）、**在回复里再次铺陈门禁/版本史**。另外：**ping-04（12-16）必须取消**，不得在维护者刚回信后发 ping | §3 |
 
 ---
@@ -122,7 +122,7 @@ Thinh
    `s:connectors AND f:thinh.nguyen@synopsys.com`（`/all/`）→ **仅 1 条**：`ayHJ_BFwMt5vPJWV@vbox`（2026-12-15T23:37:12Z 归档）。
    同族搜索 `"two connectors sharing one HS"`（/linux-usb/）→ 该系列 v1…v17 全部 posting + sashiko 机器人 + **只有这一封人类回信**（Rob/Krzysztof 不在这个关键词集合内，见 §2.4）。
    `s:role-switch OR s:mux` + `f:thinh` → 与本系列无关（dwc2 / 2026-03 UCSI 语义讨论，见 §2.6）。
-2. **patchwork**：本系列在 patchwork linux-usb 下 17 枚 patch（14884729 … 15035417/15035418/15035416），逐枚拉 `/comments/`：**Thinh 一条都没有**；comments 非空的只有 sashiko/kernel-test-robot（submitter=None）与 Krzysztof ×3、Rob ×1。
+2. **patchwork**：本系列在 patchwork linux-usb 下 17 枚 patch（14884729 … 15035417/15035418/15035416），逐枚拉 `/comments/`：**Thinh 一条都没有**；comments 非空的只有 sashiko/kernel-test-robot（submitter=None）与 Krzysztof ×5（含 v1 10-14、v5 11-02；2027-01-02 勘误）、Rob ×1。
 3. **IMAP 三箱**（INBOX + Junk E-mail + Sent Items，`--days 400`，15242 行）：`From` 含 Thinh 的**只有 6 行 = 4 个唯一 MID**（2 个 MID 重复投递），其中 **只有 14371 与本系列有关**；Sent Items 里我方对 Thinh 的回信 **0 封**（唯一的我方 "Re:" 是 11-24 `duplicate-notice-1@local` 自动重投通知）。
 
 ### 2.3 邮筒里 Thinh 的全部 4 个 MID（供交叉引用）
@@ -138,11 +138,13 @@ Thinh
 
 | 日期(UTC) | 人 | MID / patchwork | 原话要点 |
 |---|---|---|---|
+| 2026-10-14T11:13Z | Krzysztof Kozlowski | patch 14884781 comment 27282012 | v1 2/3 把同系列 1/3 刚加的 `usb-psy-name` 搬家 → `No, you just added it!`（补丁组织，非 mux 内容） |
 | 2026-10-23T07:49Z | Krzysztof Kozlowski | `<20261023-conscious-newt-of-experience-2dddf2@quoll>`（patch 14899879 comment 2738xxxx） | RFC v3 夹在 v2 sashiko 线程里 → "I assume RFC, so I drop this patch from DT patchwork."（流程口径） |
-| 2026-11-02T08:13Z | Krzysztof Kozlowski | patch 14915401 comment | v4 binding 评审 |
+| 2026-11-02T08:07Z | Krzysztof Kozlowski | patch 14931316 comment 27326484 | v5 1/2 重发：resend 说明不进 git log、`misthreaded - missing rest of patchset`、要求读 submitting-patches 并用 b4 |
+| 2026-11-02T08:13Z | Krzysztof Kozlowski | patch 14915401 comment 27326499 | `Unanswered Sashiko comments plus some confusion with duplicated posting of v5 without the rest, dropping.` |
 | **2026-11-10T16:36:40Z** | **Rob Herring** | **`<20261110163640.GA85824-robh@kernel.org>`**（v8） | **"Use the gpio mux binding."** ＋「ports are for separate data streams. Endpoints are for mux'ed data streams… port@0 should have 2 endpoints and port@2 dropped.」→ **v9 起照办**；**与 Thinh 的 ① ② 同向** |
 | 2026-11-18T15:34:57Z | Rob Herring | patch 14991603 comment 27385275（v9） | 追加意见（v10 吸收） |
-| 2026-11-21T09:11:00Z | Krzysztof Kozlowski | patch 15007992 comment 27394282（v10 binding） | binding 细节 |
+| 2026-11-21T09:11:00Z | Krzysztof Kozlowski | patch 15007992 comment 27394282（v10 binding） | 流程：AI 披露不进 commit msg 要进 changelog、反复重投/挂旧线程、不回应反馈（非绑定内容；2027-01-02 勘误补正） |
 
 ⇒ **口径**：「此前无人回」不成立（Rob/Krzysztof 都回过）；「**此前的回应都是 DT 口径、Thinh 从未就本系列表态过**」成立。答复里**不要把 Rob 的话拿来当挡箭牌**（见 §3.3）。
 
@@ -169,7 +171,7 @@ Thinh
 | v16 | 11-25 22:23 / 14:23Z | `<20261125142309.3265777-1-…>` | 无（**sashiko "found no issues"**） |
 | **v17** | **11-30 09:26 / 01:26Z** | **`<20261130012603.189458-1-…>`** | 无（sashiko no issues 01:35Z）→ **Thinh 12-15T23:36Z** |
 
-（v1–v17 合计 19 次投递/重发，人类回信 5 条：Krzysztof ×3、Rob ×2、**Thinh ×1**。ping 发出数 = **0**。）
+（v1–v17 合计 19 次投递/重发，人类回信 8 条：Krzysztof ×5、Rob ×2、**Thinh ×1**。ping 发出数 = **0**。2027-01-02 勘误：原表漏列 v1 10-14 与 v5 11-02；v19 之后的 6 条 krzk 评论与 v18/v19 线程时间线见 [dwc3-v19-krzk-reply-20270102.md](dwc3-v19-krzk-reply-20270102.md)。）
 
 ### 2.6 Thinh 的在档设计表态（跨线程可引，都是他的原话）
 
