@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Hermetic y700 queue regression. Child processes run only this Python or stubs."""
 from contextlib import ExitStack
+import fcntl
 import hashlib
 import importlib.util
 import json
@@ -44,8 +45,11 @@ class Scheduler(unittest.TestCase):
     def setUp(self):
         root = tempfile.TemporaryDirectory(dir='/tmp', prefix='sim-y700-')
         self.addCleanup(root.cleanup)
-        self.folder = Path(root.name) / 'queue'
         self.env = {'HOME': root.name, 'PATH': root.name}
+        self.new_queue('queue')
+
+    def new_queue(self, name):
+        self.folder = Path(self.env['HOME']) / name
         self.clock = Clock()
         self.q = self.connect(init=True)
         self.calls = []
@@ -348,11 +352,12 @@ class Scheduler(unittest.TestCase):
         self.assertEqual(self.q.job(W2)['attempt'], 0)
         self.q.command('ack', [W1])
         self.q.command('resume', [])
-        self.clock.sleep(90_000)
         q = self.connect()
+        self.assertEqual(q.tick(2)['blocked'], 'quarantine')  # Even before expiry.
+        self.clock.sleep(90_000)
         self.assertEqual(q.drain(3)['blocked'], 'quarantine')
-        self.assertEqual(q.job(W2)['state'], 'queued')
-        self.assertEqual(q.job(W1)['attempt'], 1)
+        self.assertEqual((q.job(W2)['state'], q.job(W2)['attempt']), ('queued', 0))
+        self.assertEqual((q.job(W1)['reason'], q.job(W1)['attempt']), (reason, 1))
 
     def bad_read(self, step, value, reason):
         self.pair()
@@ -432,13 +437,184 @@ class Scheduler(unittest.TestCase):
         self.assertEqual(self.q.inbox(1)[0]['state'], 'quarantine')
         self.assertEqual(self.q.status()['skipped'], {'cancelled': 1})
 
+    def locked_fd(self, name):
+        # Do not pass the independent probe to the child or duplicate it by mistake.
+        fds = []
+        for entry in Path('/proc/self/fd').iterdir():
+            if entry.resolve() != self.folder / name:
+                continue
+            info = (Path('/proc/self/fdinfo') / entry.name).read_text()
+            if any(line.split()[2:5] == ['FLOCK', 'ADVISORY', 'WRITE'] for line in info.splitlines()):
+                fds.append(int(entry.name))
+        self.assertEqual(len(fds), 1)
+        return fds[0]
+
+    def assert_released(self, *extra):
+        paths = {self.folder / name for name in (*hw.LOCKS, *extra)}
+        self.assertFalse(paths.intersection(fd.resolve() for fd in Path('/proc/self/fd').iterdir()))
+        with ExitStack() as stack:
+            for path in paths:
+                handle = stack.enter_context(path.open('rb'))
+                fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
     def test_board_release_unknown(self):
         self.pair()
-        free = self.q.free
-        self.q.free = lambda name: name != 'board' and free(name)
-        self.q.tick(8)
-        self.assertEqual(self.q.job(W1)['lease'], 'verified')
+        with ExitStack() as stack:
+            def retain():
+                stack.callback(os.close, os.dup(self.locked_fd('board')))
+                return dict(hw.CLEAN_EXIT)
+            self.q.device.closeout = retain
+            self.q.tick(8)
+            self.assertFalse(self.q.free('board'))
+            self.assertEqual(self.q.job(W1)['lease'], 'verified')
+            self.assertEqual(self.q.job(W1)['board'], 'unknown')
+        self.assert_released()
         self.isolated('board-release')
+
+    def test_lock_missing_before_measure(self):
+        self.pair()
+        path, moved = self.folder / 'bridge', self.folder / 'original'
+
+        def read(step, recipe):
+            result = self.read(step, recipe)
+            if step == 'before':
+                path.rename(moved)
+            return result
+        self.q.device.read = read
+        self.assertEqual(self.q.tick(2)['blocked'], 'quarantine')
+        self.assertEqual(self.calls, [('who', 'kernel-v1'), ('before', 'kernel-v1')])
+        self.assertFalse(path.exists())
+        moved.rename(path)
+        self.assert_released()
+        self.isolated('bridge-identity')
+
+    def test_same_inode_but_no_longer_exclusive(self):
+        self.pair()
+
+        def read(step, recipe):
+            result = self.read(step, recipe)
+            if step == 'before':
+                fcntl.flock(self.locked_fd('critical'), fcntl.LOCK_SH | fcntl.LOCK_NB)
+            return result
+        self.q.device.read = read
+        self.assertEqual(self.q.tick(2)['blocked'], 'quarantine')
+        self.assertEqual(self.calls, [('who', 'kernel-v1'), ('before', 'kernel-v1')])
+        self.assert_released()
+        self.isolated('critical-lost')
+
+    def rename_cases(self, point, steps, test, restore, lease='unknown'):
+        for name in ('board', 'critical', 'bridge'):
+            with self.subTest(lock=name, point=point):
+                self.new_queue(name)
+                self.pair()
+                self.rename_lock(name, point)
+                reads = ('who', 'before', 'measure', 'who-after', 'after')
+                self.assertEqual(self.calls, [(s, 'kernel-v1') for s in reads[:steps]])
+                row = self.q.job(W1)
+                self.assertEqual((row['state'], row['board'], row['lease'], row['test'], row['restore']),
+                                 ('quarantine', 'unknown', lease, test, restore))
+                events = {e['step']: e['details']['observed'] for e in self.q.evidence(W1)['events']}
+                self.assertFalse({'lease-out', 'board-out', 'review'}.intersection(events))
+                if point == 'timeout':
+                    self.assertEqual(events['closeout-error'], dict(window_rc=124, cleanup_rc=65))
+                self.assert_released('original')
+                self.isolated('timeout' if point == 'timeout' else name + '-identity')
+
+    def rename_lock(self, name, point):
+        path, moved = self.folder / name, self.folder / 'original'
+        original = path.stat()
+        claim, finish, try_lock = self.q.claim, self.q.finish, hw.try_lock
+        pin = witness = None
+
+        def retain():
+            nonlocal pin
+            pin = os.dup(self.locked_fd(name))
+            stack.callback(os.close, pin)
+            self.assertTrue(os.path.samestat(original, os.fstat(pin)))
+
+        def replace():
+            path.rename(moved)
+            path.touch(mode=0o600, exist_ok=False)
+            self.assertEqual(path.stat().st_mode & 0o777, 0o600)
+            self.assertFalse(path.samefile(moved))
+
+        def claimed(win):
+            claim(win)
+            if point == 'claim':
+                replace()  # Before the lease locks are taken, no retained copy.
+
+        def read(step, recipe):
+            result = self.read(step, recipe)
+            if step == point:
+                retain()
+                replace()
+            return result
+
+        def closeout():
+            if point in ('closeout', 'timeout', 'release'):
+                retain()
+                if point != 'release':
+                    replace()
+            return dict(window_rc=124, cleanup_rc=65) if point == 'timeout' else dict(hw.CLEAN_EXIT)
+
+        def probe(handle, mode=fcntl.LOCK_EX):
+            nonlocal witness
+            if point == 'release' and os.path.samestat(original, os.fstat(handle.fileno())):
+                if mode == fcntl.LOCK_SH:
+                    if witness is None:
+                        witness = handle
+                    self.assertIs(handle, witness)
+                elif pin is not None:
+                    # Test the very same open description, not just the same path or fd number.
+                    self.assertIs(handle, witness)
+                    replace()
+                    self.assertFalse(try_lock(handle, mode))
+                    return False
+            return try_lock(handle, mode)
+
+        def seal(win, state, reason):
+            finish(win, state, reason)
+            if point == 'seal' and state == 'review':
+                for lock in ('board', 'critical', 'bridge'):
+                    self.assertFalse(self.q.free(lock))  # All three probes hold EX together.
+                replace()  # No leaked owner.
+
+        self.q.claim, self.q.finish = claimed, seal
+        self.q.device.read, self.q.device.closeout = read, closeout
+        with ExitStack() as stack:
+            with patch.object(hw, 'try_lock', probe):
+                status = self.q.tick(2)
+            self.assertEqual((status['blocked'], status['attempts']), ('quarantine', 1))
+            self.assertEqual(status['measured'], int(point in ('closeout', 'release', 'seal', 'timeout')))
+            with moved.open('rb') as old, path.open('rb') as new:
+                self.assertTrue(os.path.samestat(original, os.fstat(old.fileno())))
+                fcntl.flock(new, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                if pin is not None:
+                    with self.assertRaises(BlockingIOError):
+                        fcntl.flock(old, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    stack.close()
+                fcntl.flock(old, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+    def test_rename_on_claim(self):
+        self.rename_cases('claim', 0, 'not-run', 'n/a', 'n/a')
+
+    def test_rename_before_measure(self):
+        self.rename_cases('before', 2, 'not-run', 'unknown')
+
+    def test_rename_in_measure(self):
+        self.rename_cases('measure', 3, 'unknown', 'unknown')
+
+    def test_rename_at_closeout(self):
+        self.rename_cases('closeout', 5, 'pass', 'unknown')
+
+    def test_rename_preserves_timeout_and_cleanup(self):
+        self.rename_cases('timeout', 5, 'pass', 'unknown')
+
+    def test_rename_during_original_probe(self):
+        self.rename_cases('release', 5, 'pass', 'verified')
+
+    def test_rename_before_commit_without_dup(self):
+        self.rename_cases('seal', 5, 'pass', 'verified')
 
     def inherit_locks(self, timeout):
         # A real child inherits only two fake lifetime pins, not the runner lock.
@@ -447,9 +623,7 @@ class Scheduler(unittest.TestCase):
         children = []
 
         def closeout():
-            fds = [int(fd.name) for fd in Path('/proc/self/fd').iterdir()
-                   if fd.resolve() in (self.folder / 'critical', self.folder / 'bridge')]
-            self.assertEqual(len(fds), 2)
+            fds = [self.locked_fd(name) for name in ('critical', 'bridge')]
             children.append(subprocess.Popen([*PYTHON, '-c', 'import sys;sys.stdin.read(1)'],
                                              stdin=subprocess.PIPE, pass_fds=fds, env=self.env))
             return dict(window_rc=124, cleanup_rc=65) if timeout else dict(hw.CLEAN_EXIT)
@@ -468,7 +642,8 @@ class Scheduler(unittest.TestCase):
         finally:
             for child in children:
                 child.communicate(b'x', timeout=5)
-        self.assertTrue(self.q.free('critical'))
+        self.assertEqual(children[0].returncode, 0)
+        self.assert_released()
         self.isolated('timeout' if timeout else 'lease-release')
 
     def test_h09_timeout_cleanup65_pins_survive(self):

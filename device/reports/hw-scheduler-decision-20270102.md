@@ -1,6 +1,6 @@
 # y700 空窗调度：预约与执行分开（2027-01-02）
 
-**宿主模拟连续 2/2、重启重放 0，隔离回归普通及优化各 36/36；登记首窗后自动放行 0/51，未上机、未部署。** [调度器](../scripts/hw-scheduler.py)没有实机后端。只做宿主离线演练，不改轮值、自动补槽或真机入口，不由脚本写任务板。范围比[无人值守边界](unattended-device-decision-20261231.md)更窄：只设计固定的 Linux `_b` 同机同 boot 只读窗口；不接刷写、引导、切槽、注错、安装、真实交互、外发或现场救援。
+**宿主模拟连续 2/2、重启重放 0，[锁对象回归](#私有锁必须核原件)后普通及优化各 45/45；登记首窗后自动放行 0/51，未上机、未部署。** [调度器](../scripts/hw-scheduler.py)没有实机后端。只做宿主离线演练，不改轮值、自动补槽或真机入口，不由脚本写任务板。范围比[无人值守边界](unattended-device-decision-20261231.md)更窄：只设计固定的 Linux `_b` 同机同 boot 只读窗口；不接刷写、引导、切槽、注错、安装、真实交互、外发或现场救援。
 
 ## 首检：为什么不能把 ready 接到 shell
 
@@ -86,6 +86,40 @@ q evidence sim-window-2
 14:31 CST，两套回归共用的外部命令在 45 秒到限，未取得完整结果。临时模拟库只有 `control/jobs`，缺 `events`，旧版静默轮询仍返回 0。按[反例 #985](../pitfalls/sessions/985-hw-scheduler-init.md)改为原子建表并在连接时核对：独立子进程在创建事件表前被终止，旧版留 2 张表、新版 0 张；新入口对两份残库的状态、静默轮询、消费各 3/3 拒收。不会原地补建，也不把不可读当成零待审。保留现场核对，另起模拟须用新的私有目录。
 
 新增 3 项回归后按上方命令分开跑，普通与优化各 **36/36**，不累加早前样本。只验证模拟库，不改变板方领取、设备租约或对生产的授权。原卡 `t-20270102-818f60` 仍不派，生产 **0/1**。
+
+### 私有锁必须核原件
+
+**同一握手：旧版误收 2 窗，新版隔离首窗、后窗取数 0。** 01-02，`ad3cab33fa`，非特权 Linux，独占 `TemporaryDirectory` 和 0700 模拟目录。先约 `kernel-v1`，再约 `input-v1`。首个 `measure` 用 `/proc/self/fdinfo` 选中持独占的私有 `bridge`，`os.dup` 留存，原件改名，原名另建 0600 普通文件。`tick(2)` 返回后独立打开两件试锁：原件忙、新件空；关闭副本后原件可取。两版均如此，不同的是队列判定：
+
+- **旧版首错**：按路径重开，把新文件可锁当成原桥锁退出。两窗各走完五步，实际取数 / `measured` 为 **2 / 2**，均 `review/evidence`，业务 `pass`，恢复、租约、板锁均 `verified`。
+- **新版**：只走首窗 `who → before → measure` 三步，实际取数 / `measured` 为 **1 / 0**，`quarantine/bridge-identity`，四栏均 `unknown`。取数意图已提交，不采信失去锁身份证据后的回执，也不补取。此处 `who` 只是 Python 模拟步骤。
+
+按 [#988](../pitfalls/sessions/988-hw-scheduler-lock-object.md) 在[模拟器](../scripts/hw-scheduler.py#L195)为每把锁保留独立打开的原件，持有时共享试取须忙；关闭持有端后在同一观察端非阻塞取独占，三把同时持至封单，提交前再核名称与原件。只把领取前的路径试锁用作忙让位提示。发现漂移、缺名、失去独占或释放不明即停止，原有超时与清理回执不被覆盖。
+
+[替换回归](../scripts/test-hw-scheduler.py#L505)每行对 `board / critical / bridge` 各跑独立队列，每模式 **21/21 隔离**，后窗 `queued/attempt=0`。步数是首窗 `who → before → measure → who-after → after` 的前缀长度；`measured` 只计已采信的业务结果，不是实际调用数。
+
+| 替换点 | 步数 | 取数 / measured | 板锁 | 租约 | 业务 | 恢复 |
+|---|---:|---:|---|---|---|---|
+| claim 内，未留副本 | 0 | 0 / 0 | unknown | n/a | not-run | n/a |
+| before 返回前 | 2 | 0 / 0 | unknown | unknown | not-run | unknown |
+| measure 返回前 | 3 | 1 / 0 | unknown | unknown | unknown | unknown |
+| closeout 返回 0/0 | 5 | 1 / 1 | unknown | unknown | pass | unknown |
+| closeout 返回 124/65 | 5 | 1 / 1 | unknown | unknown | pass | unknown |
+| 关闭持有端、观察端试取独占时 | 5 | 1 / 1 | unknown | unknown | pass | verified |
+| 试取成功、封单未提交，未留副本 | 5 | 1 / 1 | unknown | unknown | pass | verified |
+
+除 `124/65` 保留 `timeout` 和两码外，其余首因按锁分别为 `board-identity`、`critical-identity`、`bridge-identity`。无 `lease-out`、`board-out` 或 `review` 事件落账。留副本的 15 组均核原件仍忙、新件可取；清场后 21 组均核本进程无对应锁 fd，原件与四个规范路径同时可取。`ack`、`resume` 和重开模拟库，在到期前后都不能再领。另测桥锁缺名和同 inode 独占降共享，均在取数前隔离。
+
+仓根分开执行，逐条退出 0。旧版原套普通 / 优化各 **36/36**，未覆盖替换；新版各 **45/45**（7 项三锁分测、另 2 项，子例不累加）。正常连窗、[继承原两锁的子进程](../scripts/test-hw-scheduler.py#L619)、板锁单独未退、忙让位、撤销、超时与中断均在内。子进程只继承持锁端，等待退出后核返回 0、锁可重取。
+
+```sh
+env -i PATH=/nonexistent /usr/bin/python3 -IBS device/scripts/test-hw-scheduler.py -fv
+env -i PATH=/nonexistent /usr/bin/python3 -OIBS device/scripts/test-hw-scheduler.py -fv
+```
+
+两套回归后，额外的 Markdown 链接检查（`env -i PATH=/nonexistent /usr/bin/python3 -IBS -` 内联脚本）退出 1。`<stdin>:10` 对正则捕获的元组调用 `target.partition('#')`，报 `AttributeError: 'tuple' object has no attribute 'partition'`。这项检查未核到链接，留证不重跑，不计入上述回归。
+
+仅证本次私有仿真在离散检查点的对象身份与锁冲突。文件名和 SQLite 提交不具跨进程原子性，不能排除两次检查间换走又换回或末次检查后的变化；不为 `runner`、其他入口或重启后的锁身份作保证。锁可取不证明实际传输退场或远端恢复，见 [#983](../../kernel/build/pitfalls/sessions/983-d00-transport-lock.md)。未接实机或真实板锁，生产首窗 **0/1**，`t-20270102-818f60` 不派。
 
 ## 派前核在途窗口
 

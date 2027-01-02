@@ -798,3 +798,4 @@
 | 765 | **#985** 模拟队列中断建表后仍报空；整库初始化同一事务，缺事件表或控制行数异常拒读 | [985](sessions/985-hw-scheduler-init.md) |
 | 766 | **#986** D00 写操作返回 0 也要先验回执原始字节，再清 pending；否则可能误删上传或放行重启 | [986](../../kernel/build/pitfalls/sessions/986-d00-guard-receipt.md) |
 | 767 | **#987** 派前别只看待测标记；独立执行卡预留即占单窗，写者冻结待复核也占窗 | [987](sessions/987-hw-window-conflict.md) |
+| 768 | **#988** 模拟锁改名后仍忙；新文件可锁不证明原件释放，三锁各留独立观察端核身份与退场 | [988](sessions/988-hw-scheduler-lock-object.md) |

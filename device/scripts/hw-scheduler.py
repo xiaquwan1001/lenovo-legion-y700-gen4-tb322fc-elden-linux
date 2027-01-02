@@ -137,21 +137,33 @@ def transaction(db):
         yield
 
 
+def private_lock(info):
+    return (stat.S_ISREG(info.st_mode) and info.st_uid == os.getuid()
+            and info.st_nlink == 1 and not info.st_mode & 0o077)
+
+
+@contextmanager
+def lock_file(path):
+    # These inodes belong only to this simulation, never the real device locks.
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(fd, 'rb') as handle:
+        if not private_lock(os.fstat(fd)):
+            raise ValueError('not a private simulation lock')
+        yield handle
+
+
+def try_lock(handle, mode=fcntl.LOCK_EX):
+    try:
+        fcntl.flock(handle, mode | fcntl.LOCK_NB)
+    except BlockingIOError:
+        return False
+    return True
+
+
 @contextmanager
 def grab(folder, name):
-    # These inodes belong only to this simulation, never the real device locks.
-    fd = os.open(folder / name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
-    with os.fdopen(fd, 'rb') as handle:
-        info = os.fstat(fd)
-        if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid()
-                or info.st_nlink != 1 or info.st_mode & 0o077):
-            raise ValueError('not a private simulation lock')
-        try:
-            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
-            yield False
-        else:
-            yield True
+    with lock_file(folder / name) as handle:
+        yield try_lock(handle)
 
 
 class SimulatedY700:
@@ -178,6 +190,41 @@ class SimulatedY700:
 
 class Unsafe(Exception):
     """Static reason codes only. Never include child output or exception text."""
+
+
+class WindowLock:
+    """Pin the owner's inode and a separate open file description for this window."""
+    def __init__(self, path, stack):
+        self.path = path
+        self.owner = stack.enter_context(lock_file(path))
+        self.original = os.fstat(self.owner.fileno())
+        self.probe = stack.enter_context(lock_file(path))  # Never dup the owner.
+
+    def bound(self):
+        try:
+            current = self.path.lstat()
+            handles = (self.probe,) if self.owner.closed else (self.owner, self.probe)
+            if (private_lock(current) and os.path.samestat(self.original, current)
+                    and all(os.path.samestat(current, os.fstat(h.fileno())) for h in handles)):
+                return
+        except (OSError, ValueError):  # Missing name or invalid descriptor.
+            pass
+        raise Unsafe(self.path.name + '-identity')
+
+    def held(self):
+        self.bound()
+        # Even a shared lock on the independent descriptor must conflict.
+        if self.owner.closed or try_lock(self.probe, fcntl.LOCK_SH):
+            raise Unsafe(self.path.name + '-lost')
+
+    def release(self):
+        self.held()
+        # LOCK_UN would also unlock inherited copies. Close only our handle;
+        # successful probes stay locked together until the window is sealed.
+        self.owner.close()
+        free = try_lock(self.probe)
+        self.bound()
+        return free
 
 
 class Queue:
@@ -317,27 +364,29 @@ class Queue:
                 self.record(win, step, **({'restore': 'unknown'} if entering else {'test': 'unknown'}))
             return reason, spec
 
-    def observe(self, win, spec, deadline):
+    def observe(self, win, spec, deadline, locks):
         reason = ''
 
-        def check_time():
+        def check_window():
             if self.device.board_held(win) is not True:
                 raise Unsafe('board-lost')
             if self.clock.monotonic() >= deadline or self.now() >= spec['expiry']:
                 raise Unsafe('timeout')
+            for lock in locks.values():
+                lock.held()
 
         for step, expected in (('who', BASE), ('before', RESTORED), ('measure', spec['expected']),
                                ('who-after', BASE), ('after', RESTORED)):
-            check_time()
+            check_window()
             if step == 'measure':
                 reason, current = self.intent(win, 'measure-intent')
                 if reason:
                     continue  # Only postconditions remain authorized.
                 if current != spec:
                     raise Unsafe('binding')
-                check_time()
+                check_window()
             value = self.device.read(step, spec['recipe'])
-            check_time()
+            check_window()
             if step == 'measure':
                 # The outer window can exit cleanly for either semantic outcome.
                 if encode(value) == encode(dict(reading=expected, judge_rc=0)):
@@ -352,7 +401,7 @@ class Queue:
             else:
                 self.record(win, step, expected)
         # Use only fixed enums in audit records, even on malformed closeout.
-        check_time()
+        check_window()
         exit_data = self.device.closeout()
         if encode(exit_data) != encode(CLEAN_EXIT):
             codes = exit_data if isinstance(exit_data, dict) else {}
@@ -362,24 +411,30 @@ class Queue:
                 observed[key] = value if type(value) is int and 0 <= value <= 255 else 'unknown'
             self.record(win, 'closeout-error', observed)
             raise Unsafe('timeout' if observed['window_rc'] == 124 else 'cleanup')
-        check_time()
+        check_window()
         self.record(win, 'restored', CLEAN_EXIT, restore='verified')
         return reason
 
-    def critical(self, win, deadline):
-        with ExitStack() as stack:
-            for name in ('critical', 'bridge'):
-                if not stack.enter_context(grab(self.folder, name)):
-                    # Lost a race after board admission; the attempt is spent.
-                    return 'busy-after-claim'
+    def critical(self, win, deadline, locks):
+        locks['board'].held()
+        acquired = []
+        for name in ('critical', 'bridge'):
+            lock = locks[name]
+            lock.bound()
+            if not try_lock(lock.owner):
+                # Lost a race after board admission; still verify any partial hold.
+                reason = 'busy-after-claim'
+                break
+            acquired.append(lock)
+        else:
             self.record(win, 'critical+bridge', lease='unknown')
             reason, spec = self.intent(win, 'enter')
             if not reason:
-                reason = self.observe(win, spec, deadline)
-        if not self.free('critical') or not self.free('bridge'):
-            self.record(win, 'lease-busy', lease='busy')
+                reason = self.observe(win, spec, deadline, locks)
+        busy = [lock.path.name for lock in acquired if not lock.release()]
+        if busy:
+            self.record(win, 'lease-busy', busy, lease='busy')
             raise Unsafe('lease-release')
-        self.record(win, 'lease-out', lease='verified')
         return reason
 
     def one(self):
@@ -394,9 +449,11 @@ class Queue:
                 if not ready:
                     return False
                 win = ready[0]
+                locks = {}
                 for name in ('board', 'critical', 'bridge'):
-                    free = (stack.enter_context(grab(self.folder, name)) if name == 'board'
-                            else self.free(name))
+                    lock = locks[name] = WindowLock(self.folder / name, stack)
+                    # Path-only availability is a preflight hint, not release evidence.
+                    free = try_lock(lock.owner) if name == 'board' else self.free(name)
                     if not free:
                         now = self.now()
                         self.db.execute('UPDATE control SET busy=?,retry_at=?,busy_since=coalesce(busy_since,?)',
@@ -406,22 +463,29 @@ class Queue:
                 self.claim(win)
                 deadline = self.clock.monotonic() + BUDGET / 1000
             # Committed active before even entering critical. No resume path.
-            reason = self.critical(win, deadline)
+            reason = self.critical(win, deadline, locks)
             if self.device.board_held(win) is not True:
                 raise Unsafe('board-lost')
-        if not self.free('board'):
-            raise Unsafe('board-release')
-        with transaction(self.db):
-            if self.clock.monotonic() >= deadline:
-                raise Unsafe('timeout')
-            self.record(win, 'board-out', board='verified')
-            if reason == 'busy-after-claim':
-                self.db.execute('UPDATE control SET busy=?, retry_at=?', (reason, self.now() + BACKOFF))
-            if reason:
-                self.finish(win, 'skipped', reason)
-            else:
-                late = self.job(win)['revoked']
-                self.finish(win, 'review', 'revoked-in-flight' if late else 'evidence')
+            board_free = locks['board'].release()
+            with transaction(self.db):
+                if reason != 'busy-after-claim':
+                    self.record(win, 'lease-out', lease='verified')
+                if board_free:
+                    if self.clock.monotonic() >= deadline:
+                        raise Unsafe('timeout')
+                    self.record(win, 'board-out', board='verified')
+                    if reason == 'busy-after-claim':
+                        self.db.execute('UPDATE control SET busy=?, retry_at=?', (reason, self.now() + BACKOFF))
+                    if reason:
+                        self.finish(win, 'skipped', reason)
+                    else:
+                        late = self.job(win)['revoked']
+                        self.finish(win, 'review', 'revoked-in-flight' if late else 'evidence')
+                # Roll back even a provisional review on late name drift.
+                for lock in locks.values():
+                    lock.bound()
+            if not board_free:
+                raise Unsafe('board-release')
         return True
 
     def isolate_active(self, reason):
