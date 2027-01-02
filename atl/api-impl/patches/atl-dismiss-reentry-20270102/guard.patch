@@ -1,0 +1,18 @@
+--- a/src/api-impl/android/app/Dialog.java
++++ b/src/api-impl/android/app/Dialog.java
+@@ -36,0 +37 @@
++	private int dismissCloseDepth; // Main thread only.
+@@ -144,0 +146,4 @@
++		// GTK close-request calls dismiss() synchronously. The enclosing task already notifies.
++		if (Looper.myLooper() == Looper.getMainLooper() && dismissCloseDepth != 0)
++			return;
++
+@@ -152 +157,7 @@
+-				nativeClose(nativePtr);
++				// Do not guard hide(): its close-request is the only source of dismissal.
++				dismissCloseDepth++;
++				try {
++					nativeClose(nativePtr);
++				} finally {
++					dismissCloseDepth--;
++				}

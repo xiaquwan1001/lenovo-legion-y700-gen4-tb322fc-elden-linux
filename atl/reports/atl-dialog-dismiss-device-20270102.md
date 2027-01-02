@@ -1,6 +1,6 @@
 # ATL !383：arm64 真机独立计数按钮与关闭回调（2027-01-02）
 
-**arm64 来源观测 1 窗、3 个独立实例：按钮 2/2 在原生关闭内重入，无按钮 1/1 仅一次关闭回调。** [三臂实录](#arm64-三臂实录)中 OK、Cancel 都是两个请求各派发一次，不是同一请求派发两次。三臂恰好一次为 **1/3**；重复未解，!383 保持 Draft。
+**arm64 来源观测 1 窗、3 个独立实例：按钮 2/2 在原生关闭内重入，无按钮 1/1 仅一次关闭回调。** [三臂实录](#arm64-三臂实录)中 OK、Cancel 都是两个请求各派发一次，不是同一请求派发两次。三臂恰好一次为 **1/3**；重复未解，!383 保持 Draft。[宿主候选](#宿主候选与后继关闭反例)在同实例第二次关闭时仍可见，不进入设备验证。
 
 ## 首窗：不插桩的独立计数
 
@@ -116,4 +116,72 @@ for mode in -IB -IOB; do
         atl/reports/artifacts/atl-dialog-dismiss-trace-20270102/arm64.txt || rc=$?
     test "$rc" = 10 || exit 1
 done
+```
+
+## 宿主候选与后继关闭反例
+
+**x86_64 各 1 窗，候选首次关闭 3/3，后继关闭 0/1，整窗拒收。** [最小反例：B 第 1–13 行](artifacts/atl-dialog-dismiss-candidate-20270102/B.txt#L1-L13)：点 OK 后同实例收到一次 `onDismiss`，1.5 s 后不可见。原对象再次 `show()`，500 ms 后可见，单独调用一次 `dismiss()`；方法返回后收到同实例第 2 次 `onDismiss`，但 1.5 s 后 **`isShowing()` 仍为 true**。后继通知没有被吞，不能据此判窗口已关闭。A 也仍可见，不能说是候选引入；两边均含 !383 转发，不作 !383 归因。
+
+| [同一 APK](../api-impl/probes/dismiss-383/candidate/Probe.java) 的动作顺序 | A 原版：1.5 s 时点击、关闭、可见 | B 仅加重入保护：同口径 |
+|---|---|---|
+| 实例 1 OK `performClick` | [1，2，否](artifacts/atl-dialog-dismiss-candidate-20270102/A.txt#L1-L8) | [1，1，否](artifacts/atl-dialog-dismiss-candidate-20270102/B.txt#L1-L7) |
+| 实例 1 再显示、直接 `dismiss`，沿用原 listener 和累计数 | [1，150，是](artifacts/atl-dialog-dismiss-candidate-20270102/A.txt#L305-L311) | [1，2，是](artifacts/atl-dialog-dismiss-candidate-20270102/B.txt#L8-L13) |
+| 实例 2 Cancel `performClick` | [点击 1](artifacts/atl-dialog-dismiss-candidate-20270102/A.txt#L408-L417)，[关闭 2，否](artifacts/atl-dialog-dismiss-candidate-20270102/A.txt#L708) | [1，1，否](artifacts/atl-dialog-dismiss-candidate-20270102/B.txt#L14-L20) |
+| 实例 3 不装按钮 `hide` | [点击 0](artifacts/atl-dialog-dismiss-candidate-20270102/A.txt#L808-L813)，[关闭 1，否](artifacts/atl-dialog-dismiss-candidate-20270102/A.txt#L1106) | [0，1，否](artifacts/atl-dialog-dismiss-candidate-20270102/B.txt#L21-L26) |
+
+- **观测边界**：两边 ATL 均不插桩。沿用 `T383` 行格式和[原收集器](../api-impl/probes/dismiss-383/trace/collect.awk)，本节编号由应用的独立 listener 实例和递增序号产生，不是请求号。回调逐次核 `d == dialog`，不去重。各次动作前 `isShowing()` 为真；按钮均是点击、返回 true、再通知；无按钮为原生标记、`hide` 返回、再通知。A 后两臂与实例 1 的迟到回调交错，不能把裸 C 标记分配给具体对象。可见性只指 ATL 查询，不是看屏。
+- **尾段与拒收**：[宿主运行器](../api-impl/probes/dismiss-383/trace/run-x86.sh)等末标再留 1 s，停进程后重采与附件逐字相同。A 原日志 2103 行，末标 1780；[末标后](artifacts/atl-dialog-dismiss-candidate-20270102/A.txt#L1107-L1317)仍有实例 1 回调 105 次（累计至 647）。原日志第 2044 行 `on_close_request` 前有 NUL，收集器记 `fatal=1`，不修剪重判，不签完整来源链。B 原日志第 161 行即末行，[回执](artifacts/atl-dialog-dismiss-candidate-20270102/B.txt#L27-L28)无迟到、`fatal=0`。两窗指定崩溃关键词均 0，宽匹配诊断 A/B 为 15/14，含 ART、GTK/GDK、包解析；A 末标后另见 `ZipFile.finalize` 空指针诊断。运行器均返回 0，**不等于**应用判据合格。
+- **候选范围**：[差异](../api-impl/patches/atl-dismiss-reentry-20270102/guard.patch)只改 `Dialog.java`（+12/−1）。仅主线程在本实例延迟任务的 `nativeClose` 栈内不再排第二个任务，`finally` 减深度后才通知 listener；保留原入口日志、10 ms、Builder 转发和 `hide()`。故 B 仍有 7 个入口（3 次主动请求和 4 个原生关闭标记与之相符），不是通过压掉日志得到 4 次通知。该保护不处理 GTK 窗口复用；根因未证实。`t-20270102-670085` 到此停止，不改原生生命周期、不换新实例绕过反例。候选 arm64 **0/3，未上机、未部署**；父会话回填 `t-20261226-c48902`，不拿此件放行。
+
+### 候选复核与回退
+
+[构建](../api-impl/probes/dismiss-383/candidate/build.sh)复用上文 D4 快照、SDK 和只读前缀，先跑 `trace/build.sh` 核原 7/7 class、dex、观测件两份摘要；观测件不参加 A/B。A 逐字复制原 jar。B 在私有源码副本 `patch -F0 -p1` 后重编，再 `-R` 反套、两份源码 `cmp`；hax 1815 项仅 4 个 `Dialog` 系 class 内容不同，运行 jar 112 项仅 `classes.dex` 不同。补入摘要门禁后另建目录重编，四件与运行时逐字相同，拒绝复用旧输出目录，未再启动 ATL。
+
+| 运行件 | 字节 | SHA-256 |
+|---|---:|---|
+| A `api-impl.jar` | 1206859 | `0312a9769f2e5406fb001e441776d195d999152e3a5201a98b27d746fc8ea503` |
+| B `api-impl.jar` | 1206104 | `6a5ddd815abfd2d6241982a5a1d31e3c83551f8d6d39f1e8b89569bb092fb181` |
+| 共用 `probe.apk` | 4033 | `38d5ac05389a039652e316377b512d044a59e89cbc3ad8deae6ad4b8344132f4` |
+
+06:36:45–55 / 06:37:34–45 UTC，私有 Xvfb、DBus、HOME 各跑一次，不接真实桌面，不安装。查本 UID 可读进程的 cwd 或 HOME 指向本窗目录，首查命中 1，后续复核均 0，未杀其他进程。复核原源件、工具、启动器、动态库和共享前缀 jar 摘要不变，核目录身份后清除两处私有目录并确认消失，无设备或上游操作。
+
+仓根回放：[严格检查器](../api-impl/probes/dismiss-383/candidate/check.py)对 A、B 均返回 **1**，首个不符分别在第 7、13 行。[回归](../api-impl/probes/dismiss-383/candidate/test.py)普通和优化各 4/4，含合成全匹配对照及逐删、逐重复、改实例号和引用 85/85 拒收，另拒收乱序、错误可见性、迟到与 fatal。历史回归各 6/6，原首窗和两份来源回执原检查器仍为 **10**。合成对照不增加运行分母。
+
+```sh
+(
+    set -eu
+    c=atl/api-impl/probes/dismiss-383/candidate
+    a=atl/reports/artifacts/atl-dialog-dismiss-candidate-20270102
+    for mode in -IB -IOB; do
+        python3 "$mode" "$c/test.py"
+        python3 "$mode" "$c/../trace/test.py"
+        for x in A B; do
+            rc=0; python3 "$mode" "$c/check.py" "$a/$x.txt" || rc=$?
+            test "$rc" = 1
+        done
+    done
+)
+```
+
+以下仅供同快照离线重现反例，不要求 A 的重复次数或诊断逐次相同；两份运行回执分别判定，不把拒收换算为合格：
+
+```sh
+(
+    set -eu
+    : "${MERGED:?}" "${ATL_PREFIX:?}" "${ANDROID_SDK_ROOT:?}"
+    c=atl/api-impl/probes/dismiss-383/candidate
+    out=$(mktemp -d "$c/.ab.XXXXXXXX")
+    trap 'rm -rf -- "$out"' EXIT
+    env -i PATH=/usr/bin:/bin LC_ALL=C.UTF-8 ANDROID_SDK_ROOT="$ANDROID_SDK_ROOT" \
+        bash "$c/build.sh" "$MERGED" "$ATL_PREFIX" "$out/build"
+    for x in A B; do
+        env -i PATH=/usr/bin:/bin LC_ALL=C.UTF-8 bash "$c/../trace/run-x86.sh" \
+            "$ATL_PREFIX" "$out/build/$x" >"$out/$x.txt"
+        LC_ALL=C awk -f "$c/../trace/collect.awk" "$out/build/$x/x86/atl.log" | cmp - "$out/$x.txt"
+        awk '/ counts | end$|^show=/{print NR, $0}' "$out/$x.txt"
+        rc=0; python3 -IB "$c/check.py" "$out/$x.txt" || rc=$?
+        printf '%s check=%s\n' "$x" "$rc"
+    done
+    exit "$rc"  # B 的验收码，本窗为 1
+)
 ```
