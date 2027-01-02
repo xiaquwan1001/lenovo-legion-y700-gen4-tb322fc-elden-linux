@@ -420,7 +420,7 @@
 | 388 | **#755** `uinput-touch` 注入的触摸只到 toplevel，**到不了宿主 OSK 层表面** ⇒ 自动化测键盘会是假阴性 | [755](../../phosh/pitfalls/sessions/594-uinput注入触摸到不了宿主OSK层表面.md) | <!-- created=2026-11-28, last=2026-11-28 -->
 | 389 | **#756** 别 `pkill -x phosh-osk-stub`：键盘会「画得出来但按不动」，只能重启会话来复原 | [756](../../phosh/pitfalls/sessions/595-别pkill-phosh-osk-stub-键盘画得出按不动.md) | <!-- created=2026-11-28, last=2026-11-28 -->
 | 390 | **#757** droidloom 上游**没有 PR 通道**（API 404）：只能 issue + compare 链接；上游只有 `main` 一条线 | [757](../../droidloom/pitfalls/sessions/596-droidloom上游关闭PR通道只能提issue.md) | <!-- created=2026-11-28, last=2026-11-28 -->
-| 391 | **#758** 分页循环终止判据不能认裸 `Next page`（stub 的 `Next page:` ⇒ 无限自我分页，挂死 30 min）；顺带：列表解析必须校验「广告行数 = 解析行数」否则静默漏信 | [758](sessions/597-分页判据只认Next-page-page-N.md) | <!-- created=2026-11-28, last=2026-11-28 -->
+| 391 | **#758** 分页循环终止判据不能认裸 `Next page`（stub 的 `Next page:` ⇒ 无限自我分页，挂死 30 min）；Outlook XOAUTH2 / 翻页失败不能当空箱，按日期限窗并核对行数 | [758](sessions/597-分页判据只认Next-page-page-N.md) | <!-- created=2026-11-28, last=2027-01-02 -->
 | 392 | **#759** 换 phoc/重启 greetd 后 `droidloom.service` 不会自己回来（症状 = 小红书打不开、catalog 每 2 s 报 `No such file or directory`） | [759](../../droidloom/pitfalls/sessions/598-重启greetd后droidloom不自启-小红书打不开.md) |
 | 393 | **#760** `tools/uinput-touch` 的**点按**能进合成器，但**滑动不触发 phoc 手势**（手势验收只能真手指） | [760](sessions/599-虚拟触屏能点不触手挥手势.md) |
 | 394 | **#761** Android 应用要出宿主键盘，droidloom 窗口必须**自己有宿主键盘焦点**；`adb shell input tap` 不给焦点 ⇒ 自动化会假阴性 | [761](sessions/600-Android出宿主键盘需要宿主键盘焦点-adb点击是假阴性.md) |

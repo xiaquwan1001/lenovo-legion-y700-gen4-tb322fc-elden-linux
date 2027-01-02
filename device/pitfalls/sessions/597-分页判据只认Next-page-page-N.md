@@ -18,4 +18,11 @@
   解析正则要求 `id` 后紧跟日期 ⇒ 未读行**整条丢弃且无告警**；实测 `--days 9 --mailbox inbox` 修复前 **9 行**、修复后 **36 行**（与直读 himalaya 一致）。
   修法 = 解析前 `sed` 去 `*` 列 + 每页比对「广告行数 vs 解析行数」不相等就 WARN；自检里加反样本（`*` 行必须出现）。
   纪律：**任何「按列解析外部输出」的工具，都要有行数守恒断言**，否则格式一变就是静默漏数据。
-- 出处：`scripts/read-mail-outlook.sh`、`archive/20261219-reports-old/outlook-mail-tooling-20261128.md` §3（§3.1 分页 / §3.2 漏信）。
+- 出处：[只读脚本](../../scripts/read-mail-outlook.sh)、[首版报告 §3](../../archive/20261219-reports-old/outlook-mail-tooling-20261128.md)。
+
+## 2027-01-02：Outlook 认证失败不是「没有新邮件」
+
+- **无需重新授权。** 北京时间 09:53 旧访问令牌过期，10:10 首次连接触发 Ortie 自动续期，仍有 IMAP 权限。该次列目录返回 1，约 30 秒后同一令牌列目录成功。10:12 主动续期后立即列目录也成功。三箱自检通过，收件箱可检出 !415 通知。首次失败原因未证实，不能归因于授权撤销或续期延迟。
+- **判断顺序**：在仓根跑 `sh device/scripts/read-mail-outlook.sh --check`。Ortie 取令牌失败时用 `ortie token inspect -a microsoft-imap-smtp` 看元数据；确认无刷新令牌、刷新授权失效或微软明确要求交互时，才由本人在本机交互终端执行 `ortie auth get -a microsoft-imap-smtp`。取令牌成功但 IMAP 失败要单独查连接和服务端错误，不打印令牌或授权链接。
+- **可复现的误报**：原来 `while …; done | awk …` 只返回末端状态，注入 XOAUTH2 失败时 shell 和 [mailctl](../../../kernel/upstream/scripts/mailctl.py) 都返回 0。改为每页限量、循环直接返回错误。首/后页或中途换箱失败时 mailctl 返回 3，不交付部分结果；真空箱仍是 0。直接用 shell 的调用者也须检查退出码。
+- **限窗**：只在本地滤日期会翻旧页；按窗口内邮件计数后，窗口不足 100 封的一次查询超过 55 秒。改用 IMAP 日期搜索并保留本地过滤。`--days 2` 收件箱与原列表首屏对照 71/71 个 ID 一致，三箱共 72 封、4.8 秒；默认 8 天三箱 327 个不同的（箱名、ID），34 秒。回归：`sh device/scripts/read-mail-outlook.sh --selftest` 用临时 HOME 和动态日期，不要求真实账号。
