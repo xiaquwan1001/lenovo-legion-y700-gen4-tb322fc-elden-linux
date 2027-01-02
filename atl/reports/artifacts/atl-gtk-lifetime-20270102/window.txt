@@ -1,0 +1,15 @@
+2027-01-02 07:28:37.393 UTC
+RuntimeError: probe rc=-6 stderr_bytes=150
+2027-01-02 07:28:39.861 UTC
+run default rc=1
+  11 1076 atl/reports/artifacts/atl-gtk-lifetime-20270102/default.txt
+27134ca7cec84d13ca1d8b4491ba047d66368d17a967b58f0d3c338b3f3419d8  atl/reports/artifacts/atl-gtk-lifetime-20270102/default.txt
+reject: line 12: expected r2 realize same=1 requests=1
+-IB default check=1
+reject: line 12: expected r2 realize same=1 requests=1
+-IOB default check=1
+remaining private dirs: 0
+same-uid readable cwd: 255 private-prefix hits incl deleted: 0 inaccessible: 10
+/tmp display range 1000..8999 entries= 0
+/tmp/.X11-unix display range 1000..8999 entries= 0
+2027-01-02 07:29:45.209 UTC

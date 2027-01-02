@@ -1,0 +1,11 @@
+arm=default gtk=4.22.4 display=X11 bus=connected clock=us
+01 14149 r1 present same=1 requests=0 hide=0 visible=0 mapped=0 realized=0 surface=-1 top=1 total=2 parent=1 transient=1 child=1 child-vmr=000
+02 14248 r1 realize same=1 requests=0
+03 17765 r1 map same=1 requests=0
+04 518285 r1 close same=1 requests=0 hide=0 visible=1 mapped=1 realized=1 surface=1 top=1 total=2 parent=1 transient=1 child=1 child-vmr=111
+05 518304 r1 close-request same=1 requests=1 hide=0 visible=1 mapped=1 realized=1 surface=1 top=1 total=2 parent=1 transient=1 child=1 child-vmr=111
+06 518362 r1 unmap same=1 requests=1
+07 518367 r1 unrealize same=1 requests=1
+08 518390 r1 returned same=1 requests=1 hide=0 visible=0 mapped=0 realized=0 surface=-1 top=0 total=1 parent=1 transient=1 child=1 child-vmr=000
+09 2019270 r1 settled same=1 requests=1 hide=0 visible=0 mapped=0 realized=0 surface=-1 top=0 total=1 parent=1 transient=1 child=1 child-vmr=000
+10 2019293 r2 present same=1 requests=1 hide=0 visible=0 mapped=0 realized=0 surface=-1 top=0 total=1 parent=1 transient=1 child=1 child-vmr=000
