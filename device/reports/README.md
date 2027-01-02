@@ -13,7 +13,7 @@
 - [夹具平台方案](fixture-test-platform-plan-20261226.md) · [首轮设备验证](fixture-platform-device-20261226.md) · [功能注册表](feature-registry-20261219.md)
 - [Android 与 UEFI/GRUB 只读预检](device-batch-android-uefi-20261226.md) · [D1 写盘尝试与切回 Android](device-d1-ondevice-20261226.md)
 - [ATL !383、GTK !10837 与 droid-juicer !46 设备核对](device-tests-atl-gtk-misc-20261226.md) · [droid-juicer !46 源码语义](droid-juicer-46-source-audit-20261226.md)
-- [1 月 1 日跨主题进度、真机派单与待测顺序](experiments-review-20261224.md) · [12 月 23 日上游跟进](upstream-followup-20261223.md)
+- [1 月 2 日夜间工作整合与 40 张上机待测卡](experiments-review-20261224.md) · [12 月 23 日上游跟进](upstream-followup-20261223.md)
 
 ## 恢复与故障调查
 

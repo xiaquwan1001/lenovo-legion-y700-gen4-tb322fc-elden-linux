@@ -4,10 +4,17 @@
 
 ## 直接验收入口
 
+[1 月 2 日真机待测卡与依赖](../../../device/reports/experiments-review-20261224.md#日用核先审新执行器再测同一批10-张)：原批 15/22 不变。执行器变更须新 RUN，先审 H09、同包制品与恢复，再重验 D00、D01。旧批 D02–07 的依赖满足不代表新批可上机。
+
 - [D00 生产基线与恢复预演](../../build/drafts/vk214-daily-acceptance.md#d00-生产基线与恢复预演)
 - [D01 预部署、三轮独立 RAM 启动与恢复](../../build/drafts/vk214-daily-acceptance.md#d01-预部署三轮独立-ram-启动与恢复)
 - [D02 内屏、GPU、触控和桌面](../../build/drafts/vk214-daily-acceptance.md#d02-gpu内屏触控和桌面) · [H09 候选窗口串联渲染、亮度、触控与 DPMS](../../build/reports/daily-d02-window-20270101.md)（隔离 238/238，含[单包钩子 15/15](../../build/reports/daily-d02-window-20270101.md#钩子单包与独立恢复)及[四段失联与独立恢复 28/28](../../build/reports/daily-d02-window-20270101.md#四段失联与独立恢复)，4 例恢复后释放，原错均保留；另验[控制器退出与控制目录清理](../display-input/reports/d02-touch-20270101.md#控制器退出与控制目录清理) H09 私有 GTK B 24/24、双 UID QEMU 两次各 30/30，异常退出或清理未证实不重启；真机渲染 0/2、亮度 0/3、触点 0/10、灭亮 0/20；不改 D00/D01 签收，无实机启动模式）
+- [D03 声学链与触觉](../../build/drafts/vk214-daily-acceptance.md#d03-声学链与触觉)
+- [D04 无线、蓝牙与重连](../../build/drafts/vk214-daily-acceptance.md#d04-无线蓝牙与重连)
 - [D05 充放电、温控、双口 USB 与 DP](../../build/drafts/vk214-daily-acceptance.md#d05-充放电温控双口-usb-与-dp)
+- [D06 相机出帧与视频硬解](../../build/drafts/vk214-daily-acceptance.md#d06-相机出帧与视频硬解)
+- [D07 传感器、Binder、存储与取证服务](../../build/drafts/vk214-daily-acceptance.md#d07-传感器binder存储与取证服务)
+- [D08 真挂起与唤醒](../../build/drafts/vk214-daily-acceptance.md#d08-真挂起与唤醒)
 - [D09 性能收益 A/B（非阻断）](../../build/drafts/vk214-daily-acceptance.md#d09-性能收益-ab非阻断)
 - [R00 独立复核和放行建议](../../build/drafts/vk214-daily-acceptance.md#r00-独立复核和放行建议)
 - [最新 D00 4/4 记录](../../build/reports/artifacts/daily-elden-20261231T090126Z/D00/result.md) · [最新 D01 3/3 记录](../../build/reports/artifacts/daily-elden-20261231T090126Z/D01/result.md)
