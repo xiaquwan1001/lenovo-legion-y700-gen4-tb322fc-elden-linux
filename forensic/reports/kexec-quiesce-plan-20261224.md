@@ -214,7 +214,7 @@ iris_hfi_queues_deinit(core)          iris_hfi_queue.c:292-317（dma_free_attrs�
 
 - 本机事故与 a/b 对照：`forensic/reports/kexec-warm-boot-panic-test-20261222.md` §7（run9 栈，L83-149）、§8.2（判定/异常观察，L165-171）、§8.5（a/b，L178-191）、§9（结案，L206-226）；artifacts `device/reports/artifacts/kexec-warm-test-20261222/{run9-dmesg-kdump.txt,run10a-*.log,run11b-*.log,run11-irisprobe.sh}`。
 - pitfalls：`device/pitfalls/sessions/952-kexec-暖启-iris-external-abort-根因-旧核-iris-PAS-会话未-quiesce-rmmod-或旧核启动禁-iris-后暖启正常.md`。
-- 进度梳理（本任务派工处）：`device/reports/experiments-review-20261224.md` §0 表第 1 行、§1.2。
+- [后继实测](../../kernel/reliability-next/iris-shutdown/reports/iris-kexec-quiesce-20261227.md#L54-L66)：独立冷→暖 10/10，不代签连续暖启；4 次串联均在第二次过渡后回生产。
 - 内核源码（`kernel/cache/wt/lts-74`；日常线 `pristine-7.3.6` 同样无 `.shutdown`）：
   - `drivers/media/platform/qcom/iris/iris_probe.c:246-266`(`iris_remove`)、`:268-275`(`iris_sys_error_handler`)、`:314-320`(threaded IRQ)、`:461-468`(driver 结构，**:463 `.remove`**)、`:471`(`module_platform_driver`)
   - `drivers/media/platform/qcom/iris/iris_core.c:14-34`(`iris_core_deinit`)、`:53+`(`iris_core_init`)

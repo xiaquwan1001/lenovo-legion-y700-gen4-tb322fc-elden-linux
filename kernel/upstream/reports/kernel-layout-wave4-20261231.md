@@ -37,9 +37,9 @@
 - `kernel/audio/reports/audio-share-restore-20261219.md`：与上一件同簇；仍被 `kernel/audio/reports/mute-ctrl-ok-rootcause-20261226.md:230` 等正文引用。
 - `kernel/audio/reports/audioreach-99-outbound-20261227.md`：被任务板 `t-20261226-07e863`（done）与 `upstream/reports/fork-closeout-20261227.md:19` 引用。
 - `kernel/audio/reports/audioreach-topology-99-device-20261226.md`：被任务板 `t-20261226-4875f4`（new）及 `t-20261226-1ac617/858630`（done）、`kernel/audio/drafts/audioreach-topology-99-rework-20261226/PUSH-COMMANDS.sh:5`、`upstream/versions/upstream-watch.tsv:33` 与活动链接 `upstream/reports/kernel-upstream-receipt-audit-20261229.md:34` 引用。
-- `kernel/audio/reports/audioreach-topology-99-rework-20261226.md`：被任务板 `t-20261226-07e863`（done）及 `kernel/audio/drafts/audioreach-topology-99-rework-20261226/README.md`、`device/reports/{human-device-batches,todo-cleanup-kernel-phosh-platform}-20261226.md` 引用。
+- `kernel/audio/reports/audioreach-topology-99-rework-20261226.md`：任务板 `t-20261226-07e863` 和[重做记录](../../audio/drafts/audioreach-topology-99-rework-20261226/README.md)仍需原件。
 - `kernel/audio/reports/aw88461-v4-device-test-20261223.md`：被 `device/scripts/lib-soft-bootloader.sh:25`、任务板 `t-20261226-858630`（done）与 `kernel/mainline-next/audio/README.md:9` 引用；第三批已登记保留。
-- `kernel/audio/reports/experiments-review-20261224.md`：与 `aw88461-v4-device-test-20261223.md` 同簇；被活动索引 `device/reports/experiments-review-20261224.md:3` 按路径引用。
+- `kernel/audio/reports/experiments-review-20261224.md`：与 `aw88461-v4-device-test-20261223.md` 同簇，旧进度索引已撤。
 - `kernel/audio/reports/mute-ctrl-ok-rootcause-20261226.md`：被 `kernel/audio/scripts/audio-path-verdict.sh:22,185`、`kernel/audio/scripts/fixture/thresholds.env:15` 与任务板 `t-20261226-858630`（done）引用。
 
 ### 3.2 相机邮件线程（2 篇）
@@ -51,22 +51,22 @@
 
 - `kernel/display/reports/m8-v8-sashiko-triage-20261218.md`：被冻结台账 `kernel/upstream/versions/bot-review-handled.tsv:232` 引用；第三批已登记保留。
 - `kernel/dts/reports/dts-hardware-audit-20261222.md`：被任务板 `t-20261226-3a67b0`（cancelled）及 `kernel/build/drafts/vk214-daily-acceptance.md:137`、`kernel/build/reports/vk214-daily-gap-20261230.md:24` 引用，且 H06 签收记录按原路径取证。
-- `kernel/dts/reports/elden-dts-boot-draft-timeliness-20261225.md`：被未完成任务 `t-20261226-a660d9`（todo）及 `device/reports/{human-device-batches,todo-cleanup-kernel-phosh-platform}-20261226.md` 引用。
+- `kernel/dts/reports/elden-dts-boot-draft-timeliness-20261225.md`：当时受投递卡 `t-20261226-a660d9` 约束；[实发记录](../../dts/drafts/elden-dts-boot-draft-20261216/SENT.md)已取代排期，本文不解冻原件。
 - `kernel/power/reports/persistent-display-log-20261227.md`：被冻结台账 `upstream/versions/upstream-watch.tsv:43` 与任务板 `t-20261227-dd6c62`（done）引用。
 
 ### 3.4 传感器：旧 D22/取证路线簇（7 篇）与 PR31/HexagonRPC 簇（13 篇）
 
 - `kernel/sensors/reports/abrupt-reset-adsp-remote-heap-thp-20261216.md`：被 `device/archive/2026-12-25-ledgers/feature-registry.tsv:54`、`device/versions/out-artifacts.tsv:73`、`kernel/build/versions/vk-registry.tsv:322` 与相关 pitfalls 正文引用。
-- `kernel/sensors/reports/d22-closure-20261221.md`：被活动报告 `device/reports/todo-cleanup-kernel-phosh-platform-20261226.md:45-46` 引用；内容依赖同簇 `route-plan`/`sensorspd` 报告。
+- `kernel/sensors/reports/d22-closure-20261221.md`：内容依赖同簇 `route-plan`/`sensorspd` 报告。
 - `kernel/sensors/reports/sensorspd-safety-state-recheck-20261219.md`：被 `kernel/sensors/reports/route-plan-20261220-hw.md:6,188,334-335`、`sensors-userspace/reports/libssc-firmware-sample-rate-research-20261224.md:28` 等引用。
 - `kernel/sensors/reports/hexagonrpcd-692-investigation-20261219.md`：被活动链接 `kernel/daily-next/platform/README.md:17`、`kernel/sensors/reports/route-plan-20261220-hw.md` 与 `sensorproxy-sync-boot-policy-20261219.md` 引用；第三批已登记保留。
-- `kernel/sensors/reports/hw-route3-exec-20261220.md`：被活动链接 `kernel/daily-next/platform/README.md:17`、`forensic/reports/forensic-channel-pstore-fix-20261220.md:9,70` 与 `device/reports/todo-cleanup-kernel-phosh-platform-20261226.md:45` 引用；第三批已登记保留。
+- `kernel/sensors/reports/hw-route3-exec-20261220.md`：[日用平台](../../daily-next/platform/README.md)与[取证通道](../../../forensic/reports/forensic-channel-pstore-fix-20261220.md)仍引用；第三批已登记保留。
 - `kernel/sensors/reports/route-plan-20261220-hw.md`：被未完成任务 `t-20261226-ef6020`、`t-20261226-8c761c` 及活动链接 `kernel/daily-next/display-input/README.md:9` 引用；第三批已登记保留。
 - `kernel/sensors/reports/sensorproxy-sync-boot-policy-20261219.md`：被 `distro/packaging/elden-userland/files/usr/local/sbin/elden-sensorproxy-sync.sh:15`、`distro/rootfs/debian/units-extra/elden-sensorproxy-sync.service:4` 与活动链接 `kernel/daily-next/platform/README.md:17` 引用；第三批已登记保留。
-- `kernel/sensors/reports/hexagonrpc-issue33-oob-analysis-20261226.md`：被任务板 `t-20261226-0ea085`（done）及 `device/reports/{human-device-batches,todo-cleanup-kernel-phosh-platform}-20261226.md` 引用。
+- `kernel/sensors/reports/hexagonrpc-issue33-oob-analysis-20261226.md`：任务板 `t-20261226-0ea085` 的历史证据。
 - `kernel/sensors/reports/hexagonrpc-outbound-20261227.md`：被冻结台账 `upstream/versions/upstream-watch.tsv:21`、任务板 `t-20261226-cf2e61/0ea085`（done）与活动链接 `upstream/reports/kernel-upstream-receipt-audit-20261229.md:35` 引用。
 - `kernel/sensors/reports/hexagonrpc-pr31-device-prep-20261221.md`、`hexagonrpc-pr31-device-run-20261221.md`、`hexagonrpc-pr31-dotdot-fix-20261221.md`、`hexagonrpc-pr31-hardware-verify-20261220.md`、`hexagonrpc-pr31-malformed-rpc-20261224.md`、`hexagonrpc-pr31-refactor-20261223.md`、`hexagonrpc-pr31-refactor-20261224.md`、`hexagonrpc-pr31-rework-20261226.md`、`hexagonrpc-pr31-rework-device-20261226.md`、`hexagonrpc-pr31-variant-b-evaluation-20261224.md`：同属 PR31 报告簇，被 `upstream/versions/upstream-watch.tsv:21`、`kernel/hexagonrpc/sensors/drafts/hexagonrpc-pr31-rework-20261226/COMMANDS.sh:6,8`、任务板 `t-20261224-07b6a5`/`t-20261226-cf2e61`/`t-20261226-f2b53c`（done）及各 `drafts/`、`patches/` README/SENT 与历史 artifacts 引用；第三批已登记保留。
-- `kernel/sensors/reports/experiments-review-20261224.md`：与 PR31 报告簇互引；被活动索引 `device/reports/experiments-review-20261224.md:3` 按路径引用。
+- `kernel/sensors/reports/experiments-review-20261224.md`：与 PR31 报告簇互引，旧进度索引已撤。
 
 ### 3.5 USB/DWC3：v18 与 hwtest 簇（11 篇）、H2 C1/A1 簇（8 篇）
 

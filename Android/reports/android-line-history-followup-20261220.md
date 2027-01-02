@@ -55,7 +55,7 @@
   - `scripts/device-job.sh`：设备事务 pre/steps/judge 在；未调用 E 门。
   - `AGENTS.md:30,55` + `.pi/AGENT-OPS.md:41,64`：规则文本在，无机械强制。
 
-**最小接线顺序未变**（同 REG 末节）：E-RC-PROPAGATION（纯调用侧/静态）→ E-HIGHRISK-REGISTRY（收据）→ E-GPT-COVERAGE（XML 展开 + LUN0 覆盖预测）→ E-BACKUP-SUFFICIENCY（需人裁）→ E-POST-STATE（依赖 handoff/judge 消费 blocker）。**本轮只读约束下未做任何接线**。
+**后续（12-21）**：`6d7f60ab1f` 退役五条草案、脚本与登记稿。上表只说明当时的自测，不是接线计划或生产保护。操作仍按[仓库硬断言](../../AGENTS.md)执行。
 
 ---
 

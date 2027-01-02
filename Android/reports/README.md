@@ -29,7 +29,7 @@
 | `android-clean-boot-route-20261219.md` | 12-19 只读规划：路线 A（Linux 内 droidloom cell）首选 / 路线 B（原生 a 槽单发）备选；实测 super 上 debug adb 5/5 块仍在、capex 现盘 = `e-i/rb` | 12-19 | 规划（路线 A 部分被后续 droidloom 线更新；路线 B 由 12-25 接续） | `reports/android-clean-boot-route-20261219.md` |
 | `android-line-history-retrospective-20261219.md` | 安卓线 24 事件时间线 + 8 类反复模式 + 最硬根因（破坏性写无机械判据 / rc 被吞 / 收尾不查） | 12-19 | 历史复盘（只读） | `reports/android-line-history-retrospective-20261219.md` |
 | `android-line-evidence-audit-20261219.md` | 对 L3 的对抗式复核：24 事件 19 证实 / 5 需纠正；8 模式 6 证实 / 2 需纠正；含 canonical/GPT 现状更正 | 12-19 | 复核（只读） | `reports/android-line-evidence-audit-20261219.md` |
-| `android-line-history-followup-20261220.md` | 续篇：12-19 事故复现 L3 模式（P5+R9+R10+E-POST-STATE）；五条 E 门 selftest 5/5 rc=0 但**生产接线 = 0（plan-only）** | 12-20 | 门禁接线**未做**（plan-only） | `reports/android-line-history-followup-20261220.md` |
+| `android-line-history-followup-20261220.md` | 续篇：12-19 事故复现 L3 模式（P5+R9+R10+E-POST-STATE）；五条 E 门仅有历史自测，生产接线 0 | 12-20 | 草案于 `6d7f60ab1f` 退役，不作为待接线项 | `reports/android-line-history-followup-20261220.md` |
 | `route-plan-20261220-zuxos.md` | 路线 6：ZUXOS 部署 6 候选 C0–C5（推荐 C0→C1→C2；C4 判禁止）、门序 G0–G7、Limbus root 接口；首要阻塞 = 现盘 LUN0 18 项 vs canonical Denial 16 项漂移 | 12-20 | 方案（其中「禁 `--set-active`」的切槽方式被 12-25 实测修正，见浓缩报告 §3） | `reports/route-plan-20261220-zuxos.md` |
 
 ### 1.1 `Android/reports/artifacts/`（只复制 README/SHA256SUMS/脚本/小文本；大二进制与日志留原址）

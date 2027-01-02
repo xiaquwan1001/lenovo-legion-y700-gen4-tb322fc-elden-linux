@@ -21,10 +21,13 @@ def check(task, selected=False):
         issues.append('lock')
     if not (task['acceptance'] or '').strip():
         issues.append('acceptance')
-    # An explicit hardware veto can coexist with a valid lock, target and
-    # attempt budget. Reject it before promotion, and flag accidental promotion.
+    # Tracking cards describe the remaining scope, not a single window. A
+    # queued historical plan may be held by deps; report it if they clear.
     if HOLD in task['title'] and (selected or task['state'] in ('todo', 'doing')):
         issues.append('do-not-dispatch')
+    elif MARK in task['title'] and (selected or task['state'] == 'doing' or
+                                  (task['state'] == 'todo' and not task['waiting_on'])):
+        issues.append('registration-only')
     if selected:
         if task['max_attempts'] != 1 or task['attempt'] != 0:
             issues.append('attempt-limit')

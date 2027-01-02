@@ -1,6 +1,6 @@
 # 路线 5 排线：Mobian+phosh 包查漏补缺 / mobile panel / 上游态 / OSK 分工（2026-12-20）
 
-> 性质：只读排线报告。**零设备写、零安装/删除、零外发/评论/push**。
+> 12 月 20 日的基线快照，不作安装或外发清单。后续见[生产根 41 项清点](phosh-packages-device-20270101.md)及 [#1378 维护者回复](../../drafts/external-drafts-20261220/SENT-20261220.md#L67-L69)。
 > 只读设备查询：`timeout 20 ssh -o BatchMode=yes root@192.168.7.1 'dpkg-query …'`（仅 `dpkg-query`），得到 1082 条已装包记录。
 > 参考（只读）：本仓 `reports/` 与 `patches-userland/`；设备仓只读 `reports/progress-consolidated-20261220.md`、
 > `reports/phosh-mobian-return-prep-20261219.md`、`reports/maintainer-mail-userland-20261220.md`、
@@ -20,7 +20,7 @@
 2. **Mobian 侧没有自有桌面栈**：Mobian 自有仓只发 meta（`mobian-phosh → phosh-full`），桌面栈全部来自 Debian forky；
    按既有裁决（G1-37）**不引入 `mobian-*` / `phosh-core` 元包**，只按叶级包补缺（P1/P2 表见 §1）。
 3. **pms #26 已闭环到 Draft !418**（12-20 创建，CI `1168934` success，0 notes）；下一批 = ① 跟评审收口 !418，
-   ② 落 gcc-panels 三选一，③ 按 #26 预留的 `MsApplicationSettingsSection` 注册表补 portal / notification 权限节（先定设计）。
+   ② 核目标包的 PMS 面板，③ 按 #26 预留的 `MsApplicationSettingsSection` 注册表补 portal / notification 权限节（先定设计）。
 4. **上游最高优先解锁项 = `phosh!2005`**（guidog 12-19 已 approved，仅 `need_rebase`，main 前进 5 提交到 `54706408`，
    无冲突/0 unresolved/只动 `src/monitor/monitor.c`）→ rebase + force-push 即可合，属人工门外发项。
 5. 本轮**零外发**；所有评论/推送/开 MR 均列 §3.2 人工门。
@@ -50,7 +50,7 @@
 
 | 缺口 | 类型 | 用途 | 候选源 | 验证命令（只读） | 备注 |
 |---|---|---|---|---|---|
-| `phosh-mobile-settings` 未启用 `-Dgcc-panels=true`（Debian `0.59.0-1` 默认关闭；见设备仓 `reports/t138-pms-gcc-panels-20261217.md`） | 构建/打包选项 | phosh 0.59 `wifi-status-page.ui` 的 `Wi-Fi Settings` 走 `launch-mobile-panel("wifi")`；无 gcc-panels 时 PMS 找不到 wifi 面板，只停在默认页 | 上游 PMS 默认值 / phosh 回退 / 发行版打包三选一（草稿 `reports/t138-upstream-issue-draft-20261217.md`） | `apt-cache show phosh-mobile-settings`；设备上 `update-alternatives --query Phosh-OSK` 与 PMS `--list`（需显示环境，动作前批） | 新根 GTK4 4.24.1 + libadwaita 1.10.0 已满足 PMS 0.59 版本门（≥4.22/≥1.9），本地重建 0.59 可行；详见 §2 |
+| `phosh-mobile-settings` 未启用 `-Dgcc-panels=true`（Debian `0.59.0-1` 默认关闭；见设备仓 `reports/t138-pms-gcc-panels-20261217.md`） | 构建/打包选项 | phosh 0.59 `wifi-status-page.ui` 的 `Wi-Fi Settings` 走 `launch-mobile-panel("wifi")`；无 gcc-panels 时 PMS 找不到 wifi 面板，只停在默认页 | 按 #1378 先核发行版补丁与 PMS 实际编译选项 | `apt-cache show phosh-mobile-settings`；设备上 `update-alternatives --query Phosh-OSK` 与 PMS `--list`（需显示环境，动作前批） | 新根 GTK4 4.24.1 + libadwaita 1.10.0 已满足 PMS 0.59 版本门（≥4.22/≥1.9），本地重建 0.59 可行；详见 §2 |
 
 #### P1（官方 phosh-core / phosh-full / Mobian 叶级缺项）
 
@@ -82,10 +82,10 @@
   **按 G1-37 裁决不引入**；若将来要「对齐 Mobian」，只评估其叶级内容（dconf/journald/PAM 默认值）而不装 meta。
 - `mobile-tweaks-common`（Debian 包，Mobian tweaks 的 Depends）：与 `phosh-mobile-tweaks` 同族，先确认是否被 `phosh-mobile-tweaks` 依赖再补。
 
-### 1.3 本路线动作顺序（后续轮执行，全部需设备窗口/用户批准）
+### 1.3 包与面板核对（不按旧清单补装）
 
-1. 先补「P0 能力」：确认并落 §2 的 gcc-panels 方案（上游 issue/MR 或打包改动），再回归 `Wi-Fi Settings` 入口。
-2. 再按 P1 表逐项现查（`apt-cache policy` 在宿主/设备只读；内容比对 `dpkg-deb -c`），**一批不超过 3–5 个包**，装后跑：
+1. 先核目标包和发行版补丁，区分 PMS 自带面板与打包路由，再回归 `Wi-Fi Settings` 入口。
+2. P1 已有清点，不按此表批装。若另有获准的具体变更，先确认在役覆盖件与回退，再核：
    `systemctl --failed`=0、`busctl --user get-property sm.puri.OSK0 /sm/puri/OSK0 sm.puri.OSK0 Visible` 可读、
    `dpkg -V phosh phoc phosh-osk-stevia phosh-mobile-settings` 输出为空（守住本地 divert 件不被覆盖）。
 3. 补 P2 只做登记与按需单装；`zram-tools`、`rsyslog` 属系统服务类，装前确认内核/会话门。
@@ -116,11 +116,11 @@
 
 | 档 | 缺口 | 证据 | 性质 |
 |---|---|---|---|
-| P0 | `gcc-panels` 未启用导致 phosh `Wi-Fi Settings` 死路 | 设备仓 `reports/t138-pms-gcc-panels-20261217.md`、`reports/t138-upstream-issue-draft-20261217.md` | 构建选项/打包与 phosh 回退二选一 |
+| P0 | `gcc-panels` 未启用导致 phosh `Wi-Fi Settings` 死路 | 设备仓 `reports/t138-pms-gcc-panels-20261217.md`、`reports/t138-upstream-issue-draft-20261217.md` | 先核打包与构建选项，不做 Phosh 回退 |
 | P1 | 每应用「Portal 权限」节缺失（只有 `MsAdaptiveSection`） | #26 guido 评审「structure so we can add portal and notification permissions as well」；MR !418 的注册表仅注册 adaptive | 需先定义设置来源（portal 权限存储/DBus API），不可自造 schema key |
 | P1 | 每应用「通知权限」节缺失 | 同上；现有 `ms-feedback-panel.c` 只有全局通知分类/唤醒设置，不是 per-app | 需先定义 phosh 通知抑制/屏蔽接口或复用现有机制 |
 | P1 | 新根上 PMS 0.59 的自编/本地件与发行版件关系未重定 | 设备为官方 `0.59.0-1`；T138 本地件是旧根产物（`out/t138-pms`） | 需明确后续是走上游合入后发行版包，还是暂以 divert+hold 件回归 |
-| P2 | 侧栏/面板覆盖只由 gcc-panels 决定（Sound 等） | T138 实证 g-c-c 面板需要 `gcc-panels=true` 与额外 dev 依赖 | 跟随 P0 方案一起裁 |
+| P2 | 侧栏/面板覆盖只由 gcc-panels 决定（Sound 等） | T138 实证 g-c-c 面板需要 `gcc-panels=true` 与额外 dev 依赖 | 随 P0 复核 |
 | 观察 | `phosh-tour` 首登引导缺（非 pms 面板，但属手机面体验） | 设备缺 `phosh-tour`（§1 P1） | 包级缺口，见 §1 |
 
 ### 2.3 下一批功能与验收判据
@@ -128,7 +128,7 @@
 | # | 功能/动作 | 验收判据（可测） | 人工门/备注 |
 |---|---|---|---|
 | F1 | **收口 !418（#26）**：等 guido 评审 → 逐条回复/必要时改代码 → 合入 | MR `approved` 或 merged；0 unresolved；CI 全绿；合入后设备以发行版/自编件打开 Applications 面板，C1–C6 复跑（C1 起且无崩溃；C2 列表/子页；C3 开关写 `force-adaptive`；C5 关开关幂等 + Reset 回 `@as []`；C6 `dpkg -V` 空） | 任何回帖/改描述/推送 = 外发人工门（§3.2） |
-| F2 | **gcc-panels 三选一落地**：① PMS 默认开启或文档/发布说明；② phosh 在 PMS 无面板时回退 GNOME Settings；③ 发行版打包开启 | 选定方案实现后：点 phosh 的 `Wi-Fi Settings` 必进真实 Wi-Fi 面板（非空页）；侧栏 Connectivity 分组与 Sound 可见；Applications 面板与子页不回归；构建 `-Dgcc-panels=true` 成功且 `strings`/`nm` 命中 `CcWifiPanel`/`CcNetworkPanel`/`ms_cc_panels_add_all`；`dpkg -V` 空 | 先由用户裁三选一落点；随后才允许投递/改包 |
+| F2 | **PMS 面板**：核发行版实际路由与 `gcc-panels` 开关，不做 Phosh 回退 | 选定方案实现后：点 phosh 的 `Wi-Fi Settings` 必进真实 Wi-Fi 面板（非空页）；侧栏 Connectivity 分组与 Sound 可见；Applications 面板与子页不回归；构建 `-Dgcc-panels=true` 成功且 `strings`/`nm` 命中 `CcWifiPanel`/`CcNetworkPanel`/`ms_cc_panels_add_all`；`dpkg -V` 空 | `t-20261226-77a282`；旧构建不等于现包，不据此改包或外发 |
 | F3 | **每应用 Portal 权限节**（`MsPortalSection`） | 先定设计（不改 schema、复用 portal 权限接口）；实现后单测 `application-sections` 断言注册表含新节、类型唯一、is-a `AdwPreferencesGroup`；设备上对某 app 开关后 D-Bus/权限存储读回一致，撤回幂等；面板/对话框零改动（仅新子类 + 注册表一行） | 设计未定前**不写代码**；需与 guido 对齐 |
 | F4 | **每应用通知权限节**（`MsNotificationSection`） | 同 F3 结构判据；行为判据需先确认 phosh 是否已有 per-app 通知策略接口（现无则先上游提 issue，不自造） | 同上，先定设计 |
 | F5 | **新根面板回归基线** | 在设备新根（0.59.0-1，GTK 4.24.1/adw 1.10.0）重跑：pms 启动无 abort；`--list`（或 UI 侧栏）清单与上游 0.59 面板表一致（About/Alerts/Applications/Compositor/Convergence/Features/Feedback/Lang/Lockscreen/OSK/Overview/Sensor/Topbar/Updates/Welcome + 若 gcc-panels 开启则 Connectivity/Sound）；`systemctl --failed`=0；OSK 仍 single starter | 设备只读/写窗后续轮批；本轮未跑 |
@@ -147,7 +147,7 @@
 |---|---|---|---|
 | **phosh!2005**（monitor power-save） | `approved=true`（guidog，12-19T17:47:23Z）；`detailed_merge_status=need_rebase`，`merge_status=can_be_merged`、无冲突、0 unresolved；main 已前进 5 提交至 `54706408`（12-19T18:32Z）；改动仅 `src/monitor/monitor.c` | **P0 解锁项**：以现 main `54706408` 为基 rebase，不改内容，重推同分支并复核 pipeline；备料=`patches-userland/phosh-2005-review-20261201/`（含 0001 fixup 与回帖论证） | guidog 已批，只等 rebase；**外发（push）需人工放行** |
 | **pms #26 / !418**（applications 面板） | #26 guidog 12-19 note `2971618` 要开了 MR 再看；!418 Draft 12-20 创建，head `67b43419`，CI `1168934` success，0 notes，无冲突 | 可选：在 #26 留**一句**指向 !418 的链接（不刷屏）；跟进 guido 评审并逐条回复；不改代码直到有评审意见 | 等评审；所有评论/推送人工门 |
-| **pms gcc-panels**（T138 草稿） | 草稿 `reports/t138-upstream-issue-draft-20261217.md`（三落点候选），**未发** | 先由用户裁落点（PMS 默认 / phosh 回退 / 发行版打包）；裁后按 §2 F2 实现/投递 | 待用户裁；外发人工门 |
+| **PMS gcc-panels** | #1378 已报并有维护者反馈 | 按 §2 F2 核目标包与入口，不再讨论 Phosh 回退 | 不重复发帖 |
 | **stevia!350**（分栏键盘，Draft，引 #72） | head `d9e43aa6`（3 commits）；CI `1165969` success；**16 unresolved**；guido 12-16 口径：三变体 + 「wide 自动 / split 选项」偏好；更早要求「先 pin down full design」；当前分支仍含除非已改的 `PosOskSplitWidget` + NULL-symbol fix；本地设备件 D5/D6 PASS（`reports/stevia-d5d6-device-r117-20261216.md`）与 MR 分支无关联 | 1) 先只答设计：按 guido 要的六问给「普通宽布局 + spring/spacer」「是否保留派生类」「自动 vs 显式布局菜单」「只维护 `us-split.json` opt-in」「不新增 GSettings」；2) 设计对齐后才重写分支：删 NULL-symbol fix（归 !351）、按 !351 的 key 对象格式、撤/保留派生类按设计；3) 重写 MR 描述（旧描述仍是派生类旧形态） | 等 guido 设计确认；**评论/描述/推送人工门**；不可在未对齐前改代码烧工时 |
 | **stevia!351**（guidog 的，非我方） | `layouts: Add all keys to the layout`，未合入；我们的 `us-split.json` 参照其 key 对象格式 | 只读跟踪其合入；若先合入，按新 main 重写 !350 时同步 | 只读 |
 | **stevia #127 / !344** | #127 关闭时 guidog 说可另发 cleanup MR；!344 closed；我方 12-03 承诺 1-commit cleanup MR **未发** | 低优先（P2）：等 !350 收口后发 1-commit cleanup MR，或并入下一批 | 外发人工门 |
@@ -164,7 +164,7 @@
 
 1. **phosh!2005 rebase + force-push**（不改内容，基 `54706408`）——用户放行后做，预计可立即被合入。
 2. **pms #26 一句链接 / !418 评审回复**（可选，等评审后）——用户放行后做。
-3. **T138 gcc-panels 落点裁定**（三选一）→ 之后才写 issue/MR/打包变更。
+3. **T138**：#1378 已报，维护者反对 Phosh 回退；不重复开 issue。
 4. **stevia!350 设计回复 + 描述重写 +（设计确认后的）分支重写推送**。
 5. **phoc!838 `(transfer none)` 修复推送** 与 **phoc!829 按承诺改写推送**（各自等维护者/协议结论）。
 6. **wayland-protocols #343 Draft MR（Path A）+ #343 描述修正**——等用户批。

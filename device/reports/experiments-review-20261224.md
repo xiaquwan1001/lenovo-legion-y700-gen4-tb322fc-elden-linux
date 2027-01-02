@@ -1,6 +1,38 @@
-# 跨主题进度与上机待测（2027-01-02）
+# 项目进度与派单顺序（2027-01-02）
 
-## 早班派单与收验（09:04–09:55，UTC+8）
+**先做 3 张离线准备，不派真机。** 生产 vk212 和候选 vk218 分开记。候选旧批 15/22，新批 H09 的启动与独立恢复入口 **0/4**，D02 灭亮 **0/20**；USB A4.C 连续健康配对 **0 对**。本轮整理和离线复核未上机、未部署。以下是派发计划，不是设备窗口或发布许可。
+
+## 下一批：三个写入范围，最多两路并行
+
+| 顺序与任务板草稿 | 交付及停止条件 | 接回原卡 |
+|---|---|---|
+| 1 · 内核构建 `t-20270102-c1a424`，90 分钟 | 在[H09 缺口](../../kernel/build/reports/daily-h09-review-20270102.md)基础上交付新 D00 外层与独立撤销。先证明 guard 拦截后仍能按原锁、同机同 boot 和本轮标记安全撤销；证明不了就保留隔离。不是再跑一遍旧脚本。 | `d8eecf`；代码另审，不能凭离线卡结束直接起 D00。 |
+| 2 · ATL `t-20270102-8c69c6`，45 分钟 | 区分按钮路径、原生关闭重入与重复派发，保留 OK、Cancel、无按钮关闭对照。首查同版源码；不能分辨来源就不再原样点击。 | `c48902`；只收观测判据，非实机归因。 |
+| 3 · 桌面 `t-20270102-980a20`，60 分钟 | 核 Debian Phoc 0.59.0-1 源包与 S3 插桩差异。构建只走[指定入口](../../AGENTS.md)，先核同源与权限，缺一即停；各取一次 newim、mapped 完整事务账，不增加模拟流。 | `f125bd`；只换私有内层，不能抵扣实物撤插。 |
+
+1、2 可并行；释放一个名额后接 3。三单均为 `new`，单次、独立写锁、无设备动作。第一次检查就报告输入缺口，结束按报告、反例和恢复证据收验；不按退出码自动签字。**第一场候选相关窗口只做生产 D00**，须先审 H09 和恢复、核同批 B01/B02/Q01。若先有独立生产只读窗口，可合并核 PMS 版本/面板注册和已获准的 Droidloom 74 选中项；不启服务、不装包、不录音，不占用 D00 额度。
+
+## 队列口径（1 月 2 日 10:30，UTC+8）
+
+- 本仓非终态 **65**：50 张上机登记、3 张离线准备、4 张历史草稿、8 张其它条件或边界记录。上机登记从早班 40 到 50：P8 原卡补标 1，漏项补登记 9；分为日用 10、USB/取证 12、其余原卡 18、下表 10。47 张 `new`、2 张 `blocked`、1 张 `todo` 等双依赖；29 张有设备锁，21 张旧草稿无锁。**可领取 0、在途 0。** 这不是 50 个待执行窗口。
+- [队列检查](../scripts/check-hw-queue.py)只读：`python3 -IB device/scripts/check-hw-queue.py` 盘点，末尾追加拟派卡号才检查选取资格。显式指定登记卡即拒绝，转执行须用无登记标记的单窗卡，核 `device:y700`、`device:1` 和单次预算；再查正文、`taskboard check`、派发预览及[设备准入](unattended-device-decision-20261231.md)。[裸探针会选错设备](../pitfalls/sessions/979-taskboard-device.md)，锁和探针均不是租约。每次只派一张，首错停，失联保全隔离不补发，核恢复读回及释放后再切窗。
+- 两份 12 月 26 日清单按正文去重 **64** 个编号：33 张 `done/pass`（仅原范围）、6 张取消、24 张草稿、1 个查无卡号。缺号 `t-20261226-d3a96f` 对应五条 E 门，草案与自测在 `6d7f60ab1f` 已退役，不重建。旧表见 `9ec0be0735`，已移除重复派单清单。取消不计通过：如 [0019 复验](../../kernel/dts/reports/dts-hardware-audit-20261222.md)有原件，[iio 单件](../../sensors-userspace/reports/iio-3.9-4elden-deploy-20261228.md)不能代签 [libssc 独立试验](../../sensors-userspace/reports/libssc-disable-device-20261228.md)或两件联合部署。
+- 四张历史草稿从计划剔除，原记录保留：`3b39a0` [p71 重叠复现](../../uefi/reports/pstore-mu-uefi-initrd-overlap-repro-20261231.md)、`7b3f9a` [iio 已报](../../sensors-userspace/reports/iio-421-integration-20261230.md)、`b5321d` [P10 清点 41 项](../../phosh/shell/reports/phosh-packages-device-20270101.md)、`383f8b` N5 设计。非创建者正常取消首张被拒，未强关。P10 的 29 个在机、9 个另有候选、3 个无 policy 不是补装指令；Stevia 无 divert/hold，覆盖风险未解。
+- 其余 8 张：A4.F 专项门 `ad4e83`；[GTK 角色接口](../../upstream/versions/upstream-watch.tsv) `7ca443` 等接口变化或征测；[ATL 真 OpenXR](../../atl/reports/route-plan-20261220-atl.md#L152-L157) `164342` 只先评估空间，不能安装；原厂系统、布局与游戏专项 `47480d / 2d0aad / 117083 / d9b3d8 / 10a322` 不排入 Linux 测试，不解除停令、不改变引导。[开机向导](../../Android/archive/reports/zuxos-boot-scope-decision-20261231.md)不立项。
+
+## 补齐的条件与现场项（10 张）
+
+| 登记卡 | 为什么不能用现成记录结单 |
+|---|---|
+| P8 `t-20261226-77a282` | [#1378 维护者回复](../../phosh/drafts/external-drafts-20261220/SENT-20261220.md#L67-L69)明确启用 PMS 面板，反对 Phosh 回退。先查目标包补丁与构建选项，再验实际 Wi-Fi 入口 0/1；[旧 T138](../../phosh/pms/reports/t138-pms-gcc-panels-20261217.md)不能代替当前套件。不重发、不替用户选装。 |
+| Phoc `t-20270102-fdb2d3`、GRUB `t-20270102-103104` | [实物抽检](human-device-batches-20261226.md)分开：双输出/动态热插拔 H1/H2 0/2，菜单按键与看屏 0 窗。不是 Stevia 事务或 p71 复现。无实物和专项窗口不派；观感不单独开工单。 |
+| pstore `t-20270102-b30616` | [B2 纯 bootconfig](../../kernel/reliability-next/pstore/reports/pstore-b2-20270101.md)仅 QEMU。缺真实保留、裁尾与模块晚探测，须独立安全载具与专项窗口，不触发 D23。 |
+| APSS `t-20270102-fefbed`、SCMI `t-20270102-d6287c` | [reserved](../../kernel/reliability-next/watchdog/reports/apss-decision-20270101.md) 0/3，先排除板端覆盖，禁启动默认风险负例；[CPU](../../kernel/reliability-next/cpu-opp/reports/scmi-decision-20270101.md)另固定 disabled，缺有无表首错、两簇实频与带宽配对。 |
+| Iris `t-20270102-de6fdc` | [旧组合](../../kernel/reliability-next/iris-shutdown/reports/iris-kexec-quiesce-20261227.md#L54-L66)独立冷→暖 10/10，连续第三跳日志 0/4，不能混算。[新草稿](../../kernel/display/drafts/iris-shutdown-b2-20261231/README.md)缺 3/3 IRQ 前提，禁止启用；[生产硬解](../../kernel/daily-next/media/reports/iris-vk212-20270101.md)也不代签退出链。 |
+| GPU `t-20270102-0f8829`、灯控 `t-20270102-5f5c5a` | [生产绑定](../../kernel/reliability-next/gpu-thermal/reports/gpu-bindings-20261231.md)32/32，候选另核实际档位与跨 bin；[关断重试](../../kernel/reliability-next/flash/reports/flash-stop-decision-20261231.md)24/24 仅主机，缺独立断电测光台架，不向平板注错。 |
+| 换基父项 `t-20270102-107964` | [保留检查](../../kernel/mainline-next/baseline/reports/repin-decision-20270101.md#L68-L72)17 文件中 6 缺行，不起试迁 W。只按最终选入增量核 DPU、DSC、DSP 回包、[限流](../../kernel/reliability-next/charge-limit/reports/icl-replay-decision-20261231.md)等，不把主机请求序列当电流，不提前展开整套重复卡。 |
+
+## 早班收验（09:04–09:55，UTC+8）
 
 **收回 5 张执行卡（派出 4、自领 1），其中 3 次真机窗口、2 项离线审阅；回填 10 张原卡，未用前置或反例签收整卡。** 真机先后使用同一台 elden，核过同批 [B01](../../kernel/build/reports/artifacts/daily-elden-20261231T090126Z/B01/identity.tsv) IMAGE/SLIM，[QEMU 全链](../scripts/qemu-full-chain-smoke.sh) J1–4 4/4 只作安全对照。3 窗均核同窗前后 boot 不变、Off/4 和租约释放；无 RAM、刷写、在役件替换或 A4 实验。
 
@@ -11,20 +43,6 @@
 | `t-20270102-2b2574` 自领、私有无头环境 | [ATL !383](../../atl/reports/atl-dialog-dismiss-device-20270102.md)：OK、Cancel 各一次应用内点击，同实例各 1 次 onClick、2 次 onDismiss。 | `t-20261226-c48902` 重复通知未解，恰一次 0/2；仅有新观测点或候选再测，非手指测试。 |
 | `t-20270102-552319` 离线 | [H09 重建](../../kernel/build/reports/daily-h09-review-20270102.md)历史摘要 12/12，普通、优化各 8/8，新批启动及独立恢复入口 0/4。 | `t-20270102-d8eecf`、`t-20270102-bb9849`、`t-20270101-acffe4`：先补新启动和恢复，D02 另缺非桩探针及操作者。 |
 | `t-20270102-38d778` 离线 | [Stevia S3](../../phosh/stevia/reports/stevia-s3-trace-20270102.md)补丁正反套一致，合成 12、拒绝 58，插桩实跑 0。 | `t-20270102-f125bd`：缺同包插桩复现和实体撤插，不认定超时归属。 |
-
-**待测仍为 40 张，非 40 个可直接开跑的实验。** [裸探针可能命中别机](../pitfalls/sessions/979-taskboard-device.md)，已把 40/40 的目标约束改为 `device:y700`，20 张无锁旧草稿仅登记。09:55 回读 37 `new`、2 `blocked`、1 `todo`，可领取 0、在途 0。派发前另跑[队列检查](../scripts/check-hw-queue.py)，首版只查调度条件，有锁的 B7.HW 被误判为可选；加停派判据后，显式指定该卡返回 `do-not-dispatch`；检查通过也不等于获准上机。
-
-## 夜间整合快照（08:53，UTC+8）
-
-**主线 48 个提交，5 次生产机只读核查，候选 D02 仍为 0/20，H2-C1 连续健康配对 0 对。** 统计窗口为 1 月 1 日 18:00 至 1 月 2 日 08:30（UTC+8，`48ce3b774b..65ce901a0d`，261 个文件）。本次整合未操作设备、未部署、未改签收。
-
-**任务板 40 张 `[需后续上机]`：复用 25 张，新建 15 张。** 含随本批复核的 Linux 旧单、父项和条件项，不是 40 场实验。回读为 37 张 `new`、2 张 `blocked`（D02、A4.C）、1 张 `todo`（A4.F 双依赖），可领取 0、在途 0。全部有设备约束和验收；20 张有 `device:1` 互斥，另 20 张旧草稿只有约束，**不可直接派发**。任务板锁不能代替[设备租约、桥锁和恢复条件](unattended-device-decision-20261231.md)。
-
-```sh
-taskboard list --cwd "$PWD" | awk 'index($0, "[需后续上机]")'
-taskboard show t-20270101-acffe4  # 同时查 spec、验收、依赖和历史停线原因
-python3 -IB device/scripts/check-hw-queue.py  # 盘点；转执行前另传拟派卡号
-```
 
 ## 日用核：先审新执行器，再测同一批（10 张）
 
@@ -42,14 +60,14 @@ python3 -IB device/scripts/check-hw-queue.py  # 盘点；转执行前另传拟�
 | D08 `t-20270102-c2c569` | D02–07 同批全过后真挂起 0/5，需唤醒和救援手段。其后 R00 是独立审阅，不另算设备卡。 |
 | D09 `t-20270102-81f62d` | D02、D05 后可选；两核每项各至少 3 个有效样本，未做不阻断 R00，实测回退不得隐去。 |
 
-**D02 昨晚做到了哪一步。** 生产机 3 次：[节点与工具清点](../../kernel/daily-next/display-input/reports/d02-production-20270101.md)（4/4 工具、1 render、1 DSI、1 背光、1 SPI 触摸）、[会话探针](../../kernel/daily-next/display-input/reports/d02-dpms-20270101.md#真机只读会话探针)（未发 SetActive）、[GI 与桌面归属](../../kernel/daily-next/display-input/reports/d02-production-20270101.md#桌面会话与-python-gi)（2 个套接字、3 项服务）。各窗前后均 Off/4，不能沿用为候选 On/0 起点。
+**D02 已有的生产对照。** 生产机 3 次：[节点与工具清点](../../kernel/daily-next/display-input/reports/d02-production-20270101.md)（4/4 工具、1 render、1 DSI、1 背光、1 SPI 触摸）、[会话探针](../../kernel/daily-next/display-input/reports/d02-dpms-20270101.md#真机只读会话探针)（未发 SetActive）、[GI 与桌面归属](../../kernel/daily-next/display-input/reports/d02-production-20270101.md#桌面会话与-python-gi)（2 个套接字、3 项服务）。各窗前后均 Off/4，不能沿用为候选 On/0 起点。
 
 [H09 隔离 238/238](../../kernel/build/reports/daily-d02-window-20270101.md)含四段失联 28 例，4 例释放、24 例继续隔离；DPMS 采集从旧 90 秒改为单独 360 秒，非实测保证。[控制器退出与目录清理](../../kernel/daily-next/display-input/reports/d02-touch-20270101.md#控制器退出与控制目录清理)另验私有 GTK 24/24、双 UID 初轮 29/30 后两轮各 30/30；[原始字节回执](../../kernel/daily-next/display-input/reports/d02-touch-20270101.md#操作者回执原始字节)17/17，82 次跨 UID 读回拒绝。专项不相加；身份、退出或清理未证实不重启。
 
 ## USB 与取证：早期、晚期和健康配对分开（12 张）
 
 - **HW-03 父项** `t-20261229-02f2ae` 不直接派。**A4.C** `t-20270101-393d8e` 的首次写前停止是旧尝试；[新入口真机记录](../../kernel/usb/reports/dwc3-v19-h2-c1-a4-c-device-20270101.md#真机记录) C0 恢复读回 4/4、严格 LINE 2/4、全项 1/4。C1 探针前回退，另一次诊断到 SSH 不算。按 [C2](../../kernel/usb/reports/dwc3-v19-h2-c1-a3-dispatch-20261231.md#2027-01-01-第二批取证与-c2-复核)不重开、不复用 STOP。独立救援及全备恢复等重新核准后，仍须新 C0 全过，C1 从其末次生产 UUID 接续。
-- **早期 B7.HW** `t-20270101-906553` 仅立项。[B4 生产只读一次](../../kernel/usb/reports/dwc3-v19-h2-c1-a4-snapshots-20270101.md)：仅诊断轮有快照，不能把 412 条锚点补给回退轮。[B11–17](../../forensic/reports/h2-c1-early-file-20270101.md#b7hw-后续上机)普通、优化各 53/53，三启动同根真机 0 组。[切根与父 LUN](../../forensic/reports/h2-c1-early-root-20270101.md)须核唯一挂载 ID、分区、父盘及独立 LU 预期；[B18 实测](../../forensic/reports/h2-c1-early-cache-device-20270102.md)缓存 2/2 仅 EUI，合格 NAA 0；[停止按 B17 推进](../../forensic/pitfalls/sessions/980-b17-device-first.md)，不扩大模拟矩阵，不主动读 UFS 串。缺标识就停，空槽不重发；无观察器、只采、采写分别核准。
+- **早期 B7.HW** `t-20270101-906553` 不派。[B4 生产只读一次](../../kernel/usb/reports/dwc3-v19-h2-c1-a4-snapshots-20270101.md)：仅诊断轮有快照，不能把 412 条锚点补给回退轮。[B11–17](../../forensic/reports/h2-c1-early-file-20270101.md#b7hw-后续上机)普通、优化各 53/53，三启动同根真机 0 组。[切根与父 LUN](../../forensic/reports/h2-c1-early-root-20270101.md)须核唯一挂载 ID、分区、父盘及独立 LU 预期；[B18 实测](../../forensic/reports/h2-c1-early-cache-device-20270102.md)缓存 2/2 仅 EUI，合格 NAA 0；[停止按 B17 推进](../../forensic/pitfalls/sessions/980-b17-device-first.md)，不扩大模拟矩阵，不主动读 UFS 串。缺标识就停，空槽不重发；无观察器、只采、采写分别核准。
 - **晚期 K.HW** `t-20270102-5e941e` 条件项。[K3](../../forensic/reports/h2-c1-tail-qemu-20270101.md)两组 QEMU 各 9/9；新模块未入实机包，另审同包及恢复，不移植负控、不用诊断代 LINE，不推断旧帧写者。
 - **A4.F** `t-20261231-11a02e` 保留 A4.C 和 `t-20270101-ad4e83` 双依赖。后者只记[专项许可与救援条件](../../kernel/usb/reports/h2-c1-constraint-drift-20270101.md)，不标为测试。**A4.N** `t-20261231-e1afb3` 只作原核 nosplash 备选，追加 0/1。均不自动执行。
 - [H2 其余六张旧草稿](../../kernel/reliability-next/usb-recovery/reports/dwc3-v19-h2-dd-model-20261230.md#需再次上机的待办)：HW-01 `t-20261230-3c2850`、02 `t-20261230-835364`、04 `t-20261230-0d708a` 等 03；05 `t-20261230-c65589` 等 01、04；06 `t-20261230-432193` 先核隔离台架；07 `t-20261230-25616d` 等 02、05、06。保持禁止注入、双伙伴和换路的边界。
@@ -58,7 +76,7 @@ python3 -IB device/scripts/check-hw-queue.py  # 盘点；转执行前另传拟�
 
 | 任务板编号 | 证据与尚缺的实测 |
 |---|---|
-| `t-20270102-f125bd` | [Stevia 撤屏](../../phosh/stevia/reports/stevia-replug-20270101.md)候选 7/7 正常退出但 3/7 超时。[S2](../../phosh/stevia/reports/stevia-pending-20270101.md)复算同批 3/10，余 1 归属未证实；先隔离跟踪 Phoc 每层计数，再测真实拔插、焦点与输入恢复。 |
+| `t-20270102-f125bd` | [Stevia 撤屏](../../phosh/stevia/reports/stevia-replug-20270101.md)候选 7/7 正常退出但 3/7 超时。[S2](../../phosh/stevia/reports/stevia-pending-20270101.md)复算同批 3/10，余 1 归属未证实；先用同包插桩核对 Phoc 每层计数，再测真实拔插、焦点与输入恢复。 |
 | `t-20270102-28df52` | [WCN7861](../../kernel/mainline-next/wireless/reports/wcn7861-reentry-20270101.md)重进 16/16；1,023 个子集只有 16 个与全量消息相同。另核主线组合冷启、供电实际读回与双无线恢复，不能靠 D04 推断留票，不搬宿主注错。 |
 | `t-20270102-9bc5a9` | [AW99706](../../kernel/mainline-next/display-input/reports/aw99706-probe-decision-20261231.md)主机 24/24；[断电首读与亮屏接管](../../kernel/display/drafts/aw99706-probe-b1-20261231/README.md#最小判别对照需上机)需独立台架和同板可逆方案，三臂各至少 3 次，不用 D02 暖启动代替。 |
 | `t-20270102-69e410` | [N5 外接键盘](../../ime/reports/stevia-120-decision-20270101.md) 0/5，仅条件登记。先决定立项并有可关闭的实现及隔离回归；不重派设计，不授权投稿或部署。 |
@@ -69,46 +87,14 @@ python3 -IB device/scripts/check-hw-queue.py  # 盘点；转执行前另传拟�
 
 ## 同步标记的 Linux 存量（9 张，非昨晚新增实验）
 
-- [内核与平台](todo-cleanup-kernel-phosh-platform-20261226.md)：T124 压力复现 `t-20261226-8c761c`、[新拓扑开机加载](../../kernel/audio/reports/audioreach-topology-99-device-20261226.md) `t-20261226-4875f4`、D23 全链 `t-20261226-f4e11b`。分别不能用 D02 短跑、声卡重绑、[原 run9 转储](../../forensic/reports/kexec-warm-boot-panic-test-20261222.md#L83-L108)代签。不得据此写 boot 或触发崩溃。
-- [应用与输入法](todo-cleanup-atl-ime-gaming-droidloom-20261226.md)：ATL !373–376 `t-20261226-5ec399` 仅按需；[正式补全延迟](../../ime/stevia-formal-ime/reports/stevia-formal-ime-57-comment-20261222.md#L106) `t-20261226-0903c8` 待实现；[当前根触摸三项](../../ime/TRAJECTORY.md#L29) `t-20261226-36ef1d` 已辨在役件，尚缺交互及录音许可；[Steam/Proton](../../gaming/TRAJECTORY.md#L29) `t-20261226-850072` 需本人登录窗口。
+- 内核与平台：T124 压力复现 `t-20261226-8c761c`、[新拓扑开机加载](../../kernel/audio/reports/audioreach-topology-99-device-20261226.md) `t-20261226-4875f4`、D23 全链 `t-20261226-f4e11b`。分别不能用 D02 短跑、声卡重绑、[原 run9 转储](../../forensic/reports/kexec-warm-boot-panic-test-20261222.md#L83-L108)代签。不得据此写 boot 或触发崩溃。
+- 应用与输入法：ATL !373–376 `t-20261226-5ec399` 仅按需；[正式补全延迟](../../ime/stevia-formal-ime/reports/stevia-formal-ime-57-comment-20261222.md#L106) `t-20261226-0903c8` 待实现；[当前根触摸三项](../../ime/TRAJECTORY.md#L29) `t-20261226-36ef1d` 已辨在役件，尚缺交互及录音许可；[Steam/Proton](../../gaming/TRAJECTORY.md#L29) `t-20261226-850072` 需本人登录窗口。
 - [Droidloom 74](../../droidloom/reports/droidloom-74-upgrade-20261228.md)：[传感器](../../droidloom/sensors/reports/hal-delta-20261229.md) `t-20261226-8bd3a3` 未见约定投影或 socket，当前 -19 与注册未证实，启用仍需人在场；中文输入 `t-20261226-435c54` 已核宿主件，仍缺 cell 选中项和实输，不能沿用 67 清单。
 
-## 夜间收单与复核边界（截至 08:53）
+## 旧回执与后继结果
 
-- [P10 生产只读一次](../../phosh/shell/reports/phosh-packages-device-20270101.md)：41 项中 29 在机、另 9 有候选、3 无本地 policy。Stevia 单进程但文件校验与包清单不符，无 divert/hold，升级覆盖风险未解。`t-20261226-b5321d` 是取舍记录，不照旧清单补装。与 D02 三次及 B4 一次合计 5 次只读窗口，不是 5 次启动。
-- 原批 7 项交付（以下均为 `t-20270101-` 后缀）：[D02 探针](../../kernel/daily-next/display-input/reports/dpms-probe-20270101.md) `680b57`、[B12 单次账](../../forensic/reports/h2-c1-early-ledger-20270101.md) `ca310e`、[B13 切根](../../forensic/reports/h2-c1-early-handoff-20270101.md) `5bc091`、S1 `db3644`、W1 `5e6421`、T1 `cb4b2c`、N5 `558dc5`。与上面的设备卡分开。
-- 本次确认 6 条交付回执，11 个附件路径均在主线：D02 清点 `65377f`、[窗口预检](../../kernel/daily-next/display-input/reports/d02-window-20270101.md) `95cf0a`、[DPMS 采集与验收](../../kernel/daily-next/display-input/reports/d02-dpms-20270101.md) `61978a`、B14 `06359b`、S2 `1d537b`、C2 `e3188e`。整合时复跑 D02 预检 31/31、渲染 28/28、触控 44/44、DPMS 两套；B11–17 普通/优化各 53/53；S2 拒收反例 50/50；W1、T1 与归档逐字相同。整窗和 QEMU 数字引自各报告，未重算为新轮次。
-- 首次[报告索引检查](../scripts/test-report-links.py)报取证入口重复：B7 同文 2 链，B14–17 同文 4 链。合并为每篇一条直链。D02 旧验收累积至 4091 字节，首次追加超出 4096 字节被拒，改为保留标准、停线要求与最新证据摘要，历史分轮记录留在对应报告。
-- [主线基线](../../kernel/mainline-next/baseline/reports/repin-decision-20270101.md) 1 撤、2 替换、23 原样，不据此切日用。隔离邮件树同期另有 2 个提交；[三封实发账](../../kernel/upstream/reports/mail-reply-gate-decision-20270101.md#实际投递)已含代发 2 封、本人 1 封，列表回读 12/12。未合并私人草稿及旧投递规则，不重发。
-- [Mu p71](../../uefi/reports/pstore-mu-uefi-initrd-overlap-repro-20261231.md)、[iio #442](../../sensors-userspace/reports/outbound-20261227.md)、[PMS !418 后继复测](../../phosh/pms/pms-418/reports/pms-418-rework-device-20261226.md)不按旧单重派。[ZUXOS 向导](../../Android/archive/reports/zuxos-boot-scope-decision-20261231.md)只留误派记录，不纳入 Linux 待测。
+**47 条待确认 → 0。** 23 条交付回执、2 条取消、1 条 A4.C 历史阻塞、21 条同伴回报。按同一交付去重，不按条数累加实验；确认回执不变更任务结果。
 
----
-
-## 2026-12-24 历史快照
-
-> 下列 §0–§2 保留当时的读数和任务编号，不作当前派单依据。分主题快照：[Phosh](../../phosh/reports/experiments-review-20261224.md) · [传感器](../../kernel/sensors/reports/experiments-review-20261224.md) · [音频](../../kernel/audio/reports/experiments-review-20261224.md)。
-
-## 0. 一页结论（按状态）
-
-| 路线 | 状态 | 关键数字/读数 | 下一步（谁做） |
-|---|---|---|---|
-| kexec 暖启新核 panic（iris/PAS） | **已上机定位**（残留源已证实；底层保护层级未证实） | 触发 uevent=`aa00000.video-codec` add；`modprobe qcom_iris` 单因复现；panic 栈 `__pi_memset_generic ← iris_fw_load ← iris_core_init ← iris_open ← v4l2_open`；对照 a/b 后暖启存活 5 s 无 abort | 退出链 quiesce 方案调研（researcher，t-20261224-756996）；未证实项：`rmmod` 只走 `qcom_pas_shutdown` 为何足够、TZ/XPU vs PAS/IOMMU 层级、一次 `rmmod` 卡 D 态原因 |
-| DTS/binding 审计（elden 0019） | **已上机（fastboot boot 零写盘）** | schema 诊断 1→0；5 个 binding 5/5 rc=0；iris 板级 `firmware-name` 生效（h264/hevc 各 24 帧 framemd5 MATCH）；wl2868c 5/5 supplies；BT `hci0 UP RUNNING`；触觉两路 FF_RUMBLE rc=0；运行 >379 s，failed=0 | 未刷 boot_b；`kexec-boot.sh` 假绿判据/`serial-fanout` 旧路径等债另修 |
-| pstore ping-08 rebase（initrd 重叠 zone） | **真机守卫行为 PASS；原 UEFI/GRUB 路径未复现** | QEMU 4/4 + ramoops A/B PASS；真机守卫三段重叠 zone 被 ignore 并继续启动；生产恢复 `_b` 核；msg-style **RED**（继承 v1） | 原 Mu UEFI/GRUB 路径未证实；发前处理 msg-style |
-| battmgr ping-01 v4 rebase（SDP power_now on） | **真机 A/B PASS** | base `power_now=111077708`；v4 `power_now` 不存在且其余属性/充控不变；+27/-2；checkpatch 0E/0W/0C；msg-style **RED**（继承 v3） | 发前处理 msg-style |
-| ATL 真机/上游线（!379 / !383） | 已投 MR（!383 Draft，CI success）；设备运行时证据在 `atl/reports/` | !379 +124/−1 CI success；!383 +6/−0 CI success | 持有等评审 |
-| phosh / sensors / audio | 见本节开头三份主题快照 | 各主题分列 | 子代理调研/真机重测/上游 review 跟进 |
-
-## 1. 待下一轮测试 / 子代理调研 / 外发（跨主题汇总）
-
-1. **真机重测已完成**：pstore/battmgr rebase（t-20261224-b84322 done）；pstore 原 UEFI/GRUB 路径未复现/未证实。
-2. **调研已完成（待上游/后续实施）**：kexec 退出链 quiesce 方案（t-20261224-756996）；iio 25 s 超时归因已定位（t-20261224-b570a3）；libssc Message 130 解码与上游化建议（t-20261224-5b1709）。
-3. **默认锁屏策略**：留给 guido；本仓只列[设想方案](../../phosh/shell/phosh-2018/drafts/phosh-2018-intent-20261224/lockscreen-policy-options.md)，t-20261224-a5be76。
-4. **当日外发（2026-12-24）**：phosh !2018 描述、hexagonrpc PR #31 comment、iio #378 固件补充已发并回读落账；aw88461 v4 增量此前已发。
-5. **未上机 / 未证实**：hexagonrpc B variant（判定不上机）、kexec `rmmod` D 态、pstore 原 UEFI/GRUB 路径；listener 畸形 RPC（23/23 PASS）与 App 网格单枚隔离已完成（见 topic 报告），未证实的仅人眼/录屏与最终因果。
-
-## 2. 证据指针
-
-- [kexec 暖启 §6–§8.5](../../forensic/reports/kexec-warm-boot-panic-test-20261222.md) · [DTS §4 上机读数](../../kernel/dts/reports/dts-hardware-audit-20261222.md)。
-- [pstore rebase](../../kernel/general/drafts/pstore-ram-initrd-overlap-rebase-20261224/README.md) · [battmgr rebase](../../kernel/power/drafts/battmgr-sdp-20261129-v17-rebase-20261224/README.md)。
-- [上游清单](../../upstream/versions/upstream-watch.tsv) · [12 月 23 日跟进](upstream-followup-20261223.md)。
+- 12 对回报属于[内核布局迁移](../../kernel/upstream/reports/kernel-layout-closeout-20261231.md)，[消费端规则已在主线](../../kernel/upstream/reports/kernel-layout-consumer-switch-20270101.md)，不重拣；另 9 份 B1–B3 备稿见[P0 复核](../../kernel/upstream/reports/vk216-p0-20261231.md)，pstore 以迁入后的路径为准，不等同于部署或外发。余下 11 条交付含上表相关前置、[单屏动画](../../phosh/stevia/reports/stevia-353-anim-20261230.md)、[旧 A4.0](../../kernel/usb/reports/dwc3-v19-h2-c1-a4-recovery-20261231.md)、[独立锁告警](../../kernel/usb/reports/dwc3-v19-h2-c1-lockdep-followup-20270101.md)与 [ATL 8 项回读](../../atl/open-mrs-rework-20261226/VERIFY-CLOSE-20261231.md)。不重复投递。
+- 两张失败卡保留。PMS !418 `efa116` 功能 6/6 但 Reset 触发一次 CRITICAL；[后继 b5930e](../../phosh/pms/pms-418/reports/pms-418-rework-device-20261226.md) 6/6、CRITICAL 0。Stevia `ae6c46` 的[原 T4](../../phosh/stevia/reports/stevia-350-fixture-device-20261227.md)有 12 项不符；后继 79/79 使用逐键契约，不改旧判定。另有 [GTK !10837](../../phosh/gtk/gtk-10837/reports/gtk-10837-arm64-device-runtime-20261226.md) 和 [Droidloom 74 相机](../../droidloom/reports/droidloom-74-camera-20261228.md)实测，不沿早期缺件清单再派。
+- 本轮离线复核：[布局](../../kernel/upstream/scripts/tests/test-kernel-layout.py) 9/9；[日用索引](../../kernel/upstream/scripts/tests/test-daily-next-links.py)首次因生产报告重复直链报错，合并生产和触摸重复条目后 8/8，5 叶 17 篇。H09 重建 8/8、S3 合成 12/拒绝 58、ATL 两臂各两次关闭（预期 rc=10），均非新增真机数据。旧检查器误放行锁齐的 D00、S1/S2 登记卡，[回归](../scripts/test-hw-queue.py)覆盖登记、停派和单次执行；这是派前检查，不是调度器内置拦截。
