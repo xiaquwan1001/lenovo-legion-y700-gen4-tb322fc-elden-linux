@@ -12,6 +12,7 @@
 - 现态判据：`device/scripts/device-ctl who`（Linux 侧只看 `ssh 192.168.7.1`；
   `adb` 非空 ≠ 本机在 Android，写操作前先确认归属）。
 - [夜间无人值守边界：已验证的常规操作与高风险例外](../../reports/unattended-device-decision-20261231.md)
+- [空窗调度：离线预约、隔离与批量收验（无实机执行入口）](../../reports/hw-scheduler-decision-20270102.md)
 - 常用入口：`device/scripts/device-ctl`（who/ssh/put/get）、`device/scripts/lib-ssh.sh`、
   `device/scripts/device-lock.sh`、`device/scripts/trial.sh`。
 - 服务/权限/端口等操作纪律见 `AGENTS.md` 与 `device/pitfalls/`。

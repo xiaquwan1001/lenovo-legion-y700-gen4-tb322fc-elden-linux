@@ -1,0 +1,81 @@
+# y700 空窗调度：预约与执行分开（2027-01-02）
+
+**宿主模拟连续 2/2、重启重放 0，隔离回归普通及优化各 31/31；实机自动放行 0/50，未上机、未部署。** [调度器](../scripts/hw-scheduler.py)没有实机后端。只做宿主离线演练，不改轮值、自动补槽、真机入口或任务板。范围比[无人值守边界](unattended-device-decision-20261231.md)更窄：只设计固定的 Linux `_b` 同机同 boot 只读窗口；不接刷写、引导、切槽、注错、安装、真实交互、外发或现场救援。
+
+## 首检：为什么不能把 ready 接到 shell
+
+13:47 CST，基点 `71da6016bd`。[盘点](../scripts/check-hw-queue.py) 50 张登记，47 new、2 blocked、1 todo，21 无板锁，ready 0；逐张 `check(selected=True)` 无一结构全过。另有 ATL `f4e8e8` 在途，非本队列。只读 list，不做 probe、claim 或设备查询。字符串只作否决提示，不能证明同意、消除停令或生成命令。参见 [#979](../pitfalls/sessions/979-taskboard-device.md)。
+
+- 读本机 pi-taskboard 的 `src/cli.mjs` 和 `src/core/tasks-write/{claim,lifecycle,finish}.mjs`：显式 `claim <id> --cwd …` 只接 todo，不接 new 或派发预留。它在事务外探针，事务内重核快照、依赖、容量和锁，一起写 doing、attempt+1、租期和资源锁。但 `promote` 另有事务，中间能被通用派发抢走；显式 claim 没有“按审批时版本只认这一次”的接口。`release` 回 todo，`run` 仅尽力心跳，有 acceptance 且 rc=0 就按 pass 收单。都不能直接接无人值守队列。不开 auto-dispatch 也挡不住手工 dispatch。
+- 最小缺口：板方提供限定本仓、执行器独占的**单窗草稿原子领取**（不可通用 promote/dispatch），同时校验原卡与执行卡版本、授权、停令、依赖、有效期、`device:y700`、`device:1` 容量恰 1、attempt=0/max=1；成功才扣一次并返回带期限的执行权。需可安全传递凭证、确认续持、冻结不明窗口且不自动回队。不能用加一把本地 flock、改库或抢占替代。只模拟此契约，实机没有降级路径。
+- 外部 `dev-lease` 的 `lib/dev_lease.py`：`run --mode critical` 同时钉住租约与已配置的整机桥锁，将桥传到 fd 9；失败可能留下 recovery，退出码 3 也可能来自子命令。不可用 `take`、同名 owner、自设环境变量或再加一把不同路径的锁。[桥锁库](../scripts/lib-device-lock.sh)给出唯一规范路径。[who](../scripts/device-ctl#L915) 会列举 adb，SSH 不通还可能查询首台 fastboot；上线前须限制为目标独占的 Linux 路径，不能把输出原样交给 Agent。
+- 借用 [device-job](../scripts/device-job.sh) 分段日志和[夹具](../fixtures/README.md)的基线/断言/恢复分栏，不接任意 argv、默认续跑、输入或熄屏写操作。只读要求前后 **Off 且 4**，不是夹具的一项命中。现有[五分钟轮值](../scripts/pi-workspace-keepalive.mjs)遇活会话或在途卡会跳过，不是执行时钟。
+
+## 从预约到收验
+
+1. **先审后约。** 设计者核原卡停令、依赖、授权和恢复路径，限定一张专用执行卡、一个版本、一个窗口、一种测试、时间段和一次预算。宿主演练仅认 `sample` 的 `sim-origin-N → sim-window-N`，两种独立读数 `kernel-v1 / input-v1`。`reserve` 要求逐字一致的配方及明确指定的审核摘要（含目标、输入、同包 J1–4、基线、判据、恢复、预算和优先级），拒绝额外参数、改件、过期或重复预约；在私有 SQLite 保存原件，交付后即可退出。**摘要只绑定字节，不是签署或权限凭证；样本里没有真实授权、制品或 QEMU 结果。** 真板 JSON 只可从 stdin 做计数，不能喂给执行器。
+2. **独立消费。** 新建私有模拟目录，整队只有一个非阻塞 `runner` flock。`tick` 默认最多领 8 笔，每笔重新分拣；按 `max(入队,最早开窗) - 优先级×60s` 升序，同分 FIFO，0–3 档最多超前 180s。预约不超过 24h，示例整窗预算 15s，含退出读回。`drain` 默认最多 20 轮，在有待办但尚不能执行时退让 15s，睡眠不持任何锁，队空即退。并发 tick 立即让位；不启动模型、worker、设备或任务板客户端。
+3. **单窗提交点。** 私有 `board/critical/bridge` 是三个模拟锁文件，既非板锁、租约也非真 fd 9。先试空闲，再用短事务提交 `active/attempt=1`，此后绝不重放。锁齐重核材料、许可和时间，先 `who`，再核同机 Linux `_b`、boot、Off/4 与无残留，另一个短事务提交 `measure-intent` 后才取数；独立核 `who-after`、基线、退出和恢复，再读回租约/桥及板锁释放，之后才进下一窗。测试、还原、租约、板锁四栏独立，缺证不填成功。事务不跨取数或等待。`active` 持久记录在 SIGTERM/KILL 后由下个获得 runner 的 tick 转隔离；写盘失败保留隔离或未决意图，不能以“无回执”重试。
+4. **周期收验。** `status` 看 `eligible/would_skip/skipped/waiting/blocked`、累计次数及 `unread`，`inbox --if-pending` 只读未确认批次，空时无输出，隔离优先。只取固定枚举、编号、时间与计数，不读原卡正文、令牌、串号或原始日志。先逐窗 `evidence` 核摘要和事件、对照原验收分母，再由收验者单独回填原卡，最后 `ack` 这批**确切窗口号**。重复读不消费，ack 原子、幂等，不跨过新到项，不消隔离、不改判、不操作任务板。失败、部分实测和未确认项留在原范围。
+
+### 不可控情况
+
+| 机器结果 | 例子 | 处理及恢复条件 |
+|---|---|---|
+| 等待，不扣次数 | `future`、`busy-*`、`concurrent-tick`、`paused` | 仅明确尚未领取且未触机才可让位重查。竞争输在领取之后的 `busy-after-claim` 计一次、封单并退让，不回队。 |
+| `skipped` | 依赖、需人、材料不符、停令、撤销、预算不足、过期、相关失败 | 登记只预览；其他拒收保存原因。补齐缺项、解除原停令，重新审一个新窗口；不能换卡绕停。 |
+| `review` | 业务符合，或取得完整反例，且恢复、退场、释放均实证 | 不自动通过。反例封存，同配方停止，仅明确独立的另一配方可继续。`ack` 也不解禁同配方。 |
+| `quarantine` | 身份或 boot 漂移、Off/4 不全、失联、回执不明、超时、残留、续持或释放不明、意图后中断 | 整队停止；保留首错现场。超时、PID 消失、锁后来可取都不能解除。离线无解隔离命令；实机须升级给独立恢复者，核进程树与 pin/fd、同机同 boot、远端动作边界、清理与终态，再按专项恢复流程审查，禁止自行 recover、reap、强制释放或重发。 |
+
+`pause` 阻止新领取，`resume` 只解除普通暂停。`cancel <窗口>` 仅限排队，`revoke <窗口>` 还可撤在途授权：在进入、取数意图前再查，已提交的动作不能撤回，已取数只完成必要收尾并留审。隔离与暂停都不靠删目录回退。
+
+## 复跑与观测
+
+仓根运行，[回归](../scripts/test-hw-scheduler.py)只用 Python 标准库和临时目录；第一条清点单独执行，不是测试依赖：
+
+```bash
+set -eo pipefail
+s=device/scripts/hw-scheduler.py
+taskboard list --cwd "$PWD" --json | python3 -IBS "$s" preview
+for f in -IBS -OIBS; do
+    env -i PATH=/nonexistent "$(command -v python3)" "$f" device/scripts/test-hw-scheduler.py
+done
+```
+
+14:08 CST `62fca50ca5` 复查：50 张按**首个原因互斥计数**为无锁 21 → 标题停派 5 → 状态/依赖 11 → 仅登记 13，结构全过 0。按**重叠项**：锁 21、停派 6、次数 23、状态/依赖 16、仅登记 42；不能相加。没有借人员在场、用旧准入放行或提升卡片。
+
+离线演练：每次新建空目录，以下自动取摘要只用于固定样本。长期模拟状态也可在忽略的 `device/out/hw-scheduler/<运行号>` 下，先建父目录。无 `--sim-dir` 不能执行。未装 timer。
+
+```bash
+set -eu
+s=device/scripts/hw-scheduler.py
+d=$(mktemp -d /tmp/y700-scheduler.XXXXXXXX)
+q() { python3 -IBS "$s" --sim-dir "$d/sim" "$@"; }
+q init
+q sample 1 kernel-v1 --priority 1 >"$d/one.json"
+q sample 2 input-v1 >"$d/two.json"
+for f in "$d/one.json" "$d/two.json"; do
+    q reserve "$f" --reviewed "$(sha256sum "$f" | cut -c1-64)"
+done
+q status
+# 另一个进程占用模拟板锁；本次 0 领取，后续由独立宿主命令等空并串行接单。
+flock -n "$d/sim/board" python3 -IBS "$s" --sim-dir "$d/sim" tick
+q drain --ticks 3
+q tick
+q inbox --if-pending
+q evidence sim-window-1
+q evidence sim-window-2
+# 收验者核过后另执行：q ack sim-window-1 sim-window-2
+```
+
+宿主实跑将调度进程的 PATH 指向不存在的目录，两个预约进程退出并删样本原文件后，忙时 `attempts=0`；`drain` 后 `attempts=2 measured=2 review=2 unread=2`。再次 `tick` 读数不变，确认两笔后 `unread=0`、静默轮询无输出。`wait_ms=15091`（第一次观测忙至再领取，含限频）、`held_ms=415`（模拟领取至封单 196+219，不含不明窗口）、`gap_ms=14`（前窗封单到后窗领取）。三者是宿主队列耗时，不是设备性能；等锁可与空档重叠。可控时钟同项 15000/2500/0 ms。
+
+- [ATL f4e8e8](../../atl/reports/atl-dialog-dismiss-device-20270102.md#arm64-三臂实录)合成反例：`window_rc=0 cleanup_rc=0 judge_rc=10`，第一笔 `test=fail`，同配方跳过，独立项执行；缺字段或未知回执隔离。
+- [H09 cfa583 / #983](../../kernel/build/pitfalls/sessions/983-d00-transport-lock.md)合成反例：`124/65` 且真实 Python 子进程继承两把私有 flock；另测 `0/0` 但锁未退。两者都隔离，子进程退出后仍拦后单。另测独立进程取数中被 SIGTERM、SIGKILL，板锁续持不明、丢联、SQLite 写回失败和确认竞态。只模拟控制面，不声称复现真机、实际 fd 号、外部租约或远端恢复。
+
+## 首个实机小窗的上线清单（非执行指令）
+
+1. **先补板方接口及防双派。** 独占草稿、原子领取和原卡单窗占位对所有派发入口有效，通用派发不得绕过。按版本复核原卡与执行卡、已审配方和实际输入摘要、同包 QEMU 原件、终态与恢复证据；预览仅这一笔，不把原卡变成可领取任务。宿主写不可重放意图后才发领取请求，回执不明即冻结。现行 `reap.mjs` 已会冻结带资源的过期写者，不是可重试信号。
+2. **独立宿主托管。** 核本机别名与目标映射、规范桥路径及唯一容量。仅用长寿命宿主监督进程绑定板租约、私有传递 token，按 TTL 的 1/3 前确认 heartbeat 的卡、尝试、归属及新期限；续租不是延长单窗预算。整窗 `dev-lease run` 指定目标、critical、零排队，锁内核租约 pin、fd 9 指向及独占、版本及撤销。唯一首动作是已限制查询范围的 `device-ctl who`；另核 DT/根/UTS、boot 和 Off/4。先做进程树超时控制与异常冻结演练：模拟器只有阶段间预算检查，不能打断卡死的真实传输。禁止沿用模拟目录作为实机队列，后者须按唯一物理目标持久化、跨进程及重启生效，板侧冻结和设备调度侧隔离都须能挡住本执行器以外的入口。
+3. **先一窗，不接第二窗。** 需后续上机 **0/1**：独立授权的生产 Linux `_b` 同机只读基线，限定一次执行和零写入，前后同 boot、身份和 Off/4；先有同包 QEMU 对照及独立恢复路径。核全部后代退出、远端无残留与终态，critical 退出后回读对应 pin、桥、`leased=0 free=1 queue=0`，再用 token 和预期版本将**执行卡**转 `blocked` 待审（不 `release` 回 todo），回读板锁无本窗持有者。任一不明先全局冻结，不能让另一路真机派发穿过；单窗收验前不开放连续真机。由父会话登记，本次未写板。
+4. **周期收验与回退。** 未来单独的宿主触发器只消费经审队列；只读巡检以非空 `inbox --if-pending` 为交接条件，不从锁内通知、不按每单启动 Pi。当前轮值不读取本队列；上线前将拉取未确认摘要纳入现有收验者每轮开头和结束，活会话承担，跳过或在途时留存至下一轮，定期报积压与最老时间，隔离走独立运维告警。无回执不追加模型调用。停用先 pause 并停止新触发，等已入窗者核完退出；不明保持冻结，证据与未审结果原地保留，不能直接切回手工派发。
