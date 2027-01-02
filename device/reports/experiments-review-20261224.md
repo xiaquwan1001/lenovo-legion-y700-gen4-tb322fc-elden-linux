@@ -1,6 +1,6 @@
 # 项目进度与派单顺序（2027-01-02）
 
-**收验 ATL 真机 1 窗：三臂来源完整 3/3，关闭恰好一次 1/3，恢复码 0。H09 离线传输 3 例符合预期、1 例超时后两锁仍忙。** 生产机按窗口实读 UTS，不套用旧 vk212 标签。[D00 参照](../../kernel/build/reports/artifacts/daily-elden-20261231T090126Z/D00/window-baseline.tsv)是 vk189，候选 vk218 旧批 15/22。新批 D00 **0/4**，D02 灭亮 **0/20**；USB A4.C 连续健康配对 **0 对**。派发、QEMU 与生产只读均不能签收候选。
+**机械调度离线连续 2/2，首个生产只读窗口 0/1，未部署。** ATL 真机来源完整 3/3，关闭恰好一次 1/3；H09 离线传输 3 例符合预期、1 例超时后两锁仍忙。生产机按窗口实读 UTS，不套用旧 vk212 标签。[D00 参照](../../kernel/build/reports/artifacts/daily-elden-20261231T090126Z/D00/window-baseline.tsv)是 vk189，候选 vk218 旧批 15/22。新批 D00 **0/4**，D02 灭亮 **0/20**；USB A4.C 连续健康配对 **0 对**。派发、QEMU 与生产只读均不能签收候选。
 
 ## 五分钟轮值与首轮派发
 
@@ -31,9 +31,10 @@ journalctl --user -u "$u.service" -n 6
 
 13:28 CST，同批 B01 IMAGE/SLIM 前后校验相符，全链 J1–4 4/4，只作 ATL 窗口安全对照。13:31:08 设备调度 `leased=0 free=1 queue=0`、设备板锁空闲；本仓 headless 预览仅 `cfa583 / f4e8e8`，两单执行者和板锁各回读 1/1，不代表已获租或有实测。`d8eecf` 因超时反例标为不派，[选卡检查](../scripts/check-hw-queue.py)拒绝 `do-not-dispatch`；旧 B02 模块清单与 UTS 1522/1522、旧 Q01 日志 10/10 不抵新批。**第一场候选相关窗口只做生产 D00**，须另审非桩入口和实际传输、未收到回执时的隔离与恢复、同批 B01 完整模块、B02 和 Q01，再定单窗。生产只读不占用 D00 额度。
 
-## 队列口径（1 月 2 日 13:58，UTC+8）
+## 队列口径（1 月 2 日 14:17，UTC+8）
 
-- 本仓非终态 **61**：50 张上机登记、1 张 S3 离线草稿、8 张其他条件或边界记录、2 张未获租的生产只读执行卡。上机登记 47 张 `new`、2 张 `blocked`、1 张 `todo` 等双依赖；29 张有设备锁，21 张旧草稿无锁。`bbc6a5` 已另结。终态旧卡按 `keep=10 / older-than=0` 轮回归档 214 张（只置 `archived_at`，原行和事件保留）；另有 3 张此前已归档。
+- 本仓非终态 **62**：51 张上机登记、1 张 S3 离线草稿、8 张其他条件或边界记录、2 张未获租的生产只读执行卡。上机登记 48 张 `new`、2 张 `blocked`、1 张 `todo` 等双依赖；30 张有设备锁，21 张旧草稿无锁。`bbc6a5` 已另结。终态旧卡按 `keep=10 / older-than=0` 轮回归档 214 张（只置 `archived_at`，原行和事件保留）；另有 3 张此前已归档。
+- [机械调度首窗](hw-scheduler-decision-20270102.md#首个实机小窗的上线清单非执行指令) `t-20270102-818f60` 不派。独立宿主模拟优先级、忙转空、串行消费、恢复与分批收验，补[短预约唤醒](../pitfalls/sessions/984-hw-scheduler-wakeup.md)后普通和优化各 33/33；[预览](../scripts/hw-scheduler.py) 51 张首因无锁 21、停派 6、状态或依赖 11、仅登记 13。先补独占原子领取、续持冻结与跨入口隔离、限定 `who` 范围及退场证明，再过同包 QEMU，首个只读单窗收验前不接第二窗。现行轮值未接入自动执行。
 - [队列检查](../scripts/check-hw-queue.py)只读：`python3 -IB device/scripts/check-hw-queue.py` 盘点，末尾追加拟派卡号才检查选取资格。登记卡本身是明确单窗且无停令时可持锁直接派，核 `device:y700`、`device:1` 和单次预算。无锁、合并或只测部分的另开单窗回填原卡；再查正文、`taskboard check`、派发预览及[设备准入](unattended-device-decision-20261231.md)。[裸探针会选错设备](../pitfalls/sessions/979-taskboard-device.md)，锁和探针均不是租约。每次只派一张，首错停，失联保全隔离不补发，核恢复读回及释放后再切窗。
 - 两份 12 月 26 日清单按正文去重 **64** 个编号：33 张 `done/pass`（仅原范围）、6 张取消、24 张草稿、1 个查无卡号。缺号 `t-20261226-d3a96f` 对应五条 E 门，草案与自测在 `6d7f60ab1f` 已退役，不重建。旧表见 `9ec0be0735`，已移除重复派单清单。取消不计通过：如 [0019 复验](../../kernel/dts/reports/dts-hardware-audit-20261222.md)有原件，[iio 单件](../../sensors-userspace/reports/iio-3.9-4elden-deploy-20261228.md)不能代签 [libssc 独立试验](../../sensors-userspace/reports/libssc-disable-device-20261228.md)或两件联合部署。
 - 四张历史草稿按 01-02 用户清理要求强制取消，原行与事件保留：`3b39a0` [p71 重叠复现](../../uefi/reports/pstore-mu-uefi-initrd-overlap-repro-20261231.md)、`7b3f9a` [iio 已报](../../sensors-userspace/reports/iio-421-integration-20261230.md)、`b5321d` [P10 清点 41 项](../../phosh/shell/reports/phosh-packages-device-20270101.md)、`383f8b` N5 设计。P10 的 29 个在机、9 个另有候选、3 个无 policy 不是补装指令；Stevia 无 divert/hold，覆盖风险未解。

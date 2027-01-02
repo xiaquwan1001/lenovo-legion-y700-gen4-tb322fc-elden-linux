@@ -247,7 +247,7 @@ class Queue:
         if now + budget > spec['expiry']:
             return 'budget', None
         if now < spec['start']:
-            return 'future', None
+            return 'future', spec
         return '', spec
 
     def plan(self):
@@ -258,6 +258,7 @@ class Queue:
             blocked = 'paused' if ctrl['paused'] else ctrl['busy'] if self.now() < ctrl['retry_at'] else ''
         failed = {r[0] for r in self.db.execute("SELECT recipe FROM jobs WHERE test='fail'")}
         ready, skip, wait = [], {}, Counter()
+        next_start = None
         for job in self.db.execute("SELECT * FROM jobs WHERE state='queued' ORDER BY rowid"):
             reason, spec = self.gate(job)
             if job['attempt'] or job['recipe'] in failed:
@@ -266,12 +267,15 @@ class Queue:
                 skip[job['window']] = reason
             elif reason or blocked:
                 wait[reason or blocked] += 1
+                # Include already-due windows blocked only by the busy cooldown.
+                if next_start is None or spec['start'] < next_start:
+                    next_start = spec['start']
             else:
                 # One priority step buys at most one minute over an older ready job.
                 score = max(job['queued'], spec['start']) - 60_000 * spec['priority']
                 ready.append((score, job['window']))
         ready.sort(key=lambda r: r[0])  # stable FIFO for ties
-        return [win for _, win in ready], skip, wait, blocked
+        return [win for _, win in ready], skip, wait, blocked, next_start
 
     def free(self, name):
         with grab(self.folder, name) as acquired:
@@ -369,7 +373,7 @@ class Queue:
         # Runner flock serializes ticks; controls/reservations remain independent.
         with ExitStack() as stack:
             with transaction(self.db):
-                ready, skip, _, blocked = self.plan()
+                ready, skip, _, blocked, _ = self.plan()
                 if blocked == 'quarantine':
                     return False
                 for win, reason in skip.items():
@@ -440,12 +444,17 @@ class Queue:
             if (report['blocked'] in ('quarantine', 'paused', 'concurrent-tick')
                     or not report['counts'].get('queued')):
                 break
-            if not report['eligible'] and i + 1 < ticks:
-                self.clock.sleep(BACKOFF / 1000)
+            if not report['eligible'] and report['next_start'] is not None and i + 1 < ticks:
+                # A future reservation is not contention. Recheck at its start,
+                # but never shorten a busy cooldown or sleep past a full poll.
+                wake = max(report['next_start'], report['retry_at'])
+                delay = min(BACKOFF, wake - self.now())
+                if delay > 0:
+                    self.clock.sleep(delay / 1000)
         return report
 
     def status(self):
-        ready, skip, wait, blocked = self.plan()
+        ready, skip, wait, blocked, next_start = self.plan()
         counts = Counter(r[0] for r in self.db.execute('SELECT state FROM jobs'))
         totals = self.db.execute('''SELECT count(*) FILTER(WHERE test IN ('pass','fail')) AS measured,
             count(*) FILTER(WHERE finished IS NOT NULL AND NOT ack) AS unread,
@@ -454,7 +463,8 @@ class Queue:
             total(gap_ms) AS gap_ms FROM jobs''').fetchone()
         skipped = Counter(r[0] for r in self.db.execute("SELECT reason FROM jobs WHERE state='skipped'"))
         return dict(counts=counts, eligible=len(ready), would_skip=Counter(skip.values()), skipped=skipped,
-                    waiting=wait, blocked=blocked, retry_at=self.control()['retry_at'], **dict(totals))
+                    waiting=wait, blocked=blocked, next_start=next_start,
+                    retry_at=self.control()['retry_at'], **dict(totals))
 
     def inbox(self, limit):
         rows = self.db.execute('''SELECT window,original,recipe,state,reason,attempt,test,restore,lease,

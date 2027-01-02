@@ -162,6 +162,26 @@ class Scheduler(unittest.TestCase):
         with self.assertRaises(sqlite3.IntegrityError):
             self.add(1, 'input-v1')
 
+    def test_drain_wakes_for_earliest_window_not_fixed_backoff(self):
+        self.add(delay=12, ttl=40, priority=3)
+        self.add(2, 'input-v1', delay=1, ttl=20)
+        report = self.q.drain(2)
+        self.assertEqual((report['attempts'], report['measured']), (1, 1))
+        self.assertEqual(self.q.job(W2)['started'], 1_001_000)
+        self.assertEqual(self.q.job(W1)['state'], 'queued')
+        self.assertTrue(all(recipe == 'input-v1' for _, recipe in self.calls))
+
+    def test_drain_respects_remaining_busy_delay_over_earlier_window(self):
+        self.add()
+        with hw.grab(self.folder, 'critical'):
+            self.assertEqual(self.q.tick(1)['blocked'], 'busy-critical')
+        self.clock.sleep(12)
+        self.add(2, 'input-v1', delay=1, ttl=20, priority=1)
+        report = self.q.drain(2)
+        self.assertEqual(report['measured'], 2)
+        self.assertEqual(self.q.job(W2)['started'], 1_015_000)
+        self.assertEqual(self.q.job(W2)['wait_ms'], 3000)
+
     def test_critical_and_bridge_contention_backoff(self):
         self.add()
         for lock in ('critical', 'bridge'):
