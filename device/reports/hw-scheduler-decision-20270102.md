@@ -91,7 +91,27 @@ q evidence sim-window-2
 
 **非原子预检，不是独占领取。** 01-02 15:54 CST，本仓 51 张登记、2 张在途离线卡，不带登记标记的真机在途 0。按[单窗反例 #987](../pitfalls/sessions/987-hw-window-conflict.md)把旧执行卡的状态只在内存中改成在途，旧预检漏看；现有一张在途时再选一张，4/4 组拒绝，移除在途的单选对照 1/1。普通与优化模式[派前回归](../scripts/test-hw-queue.py)各 7/7；不计入模拟器 36 例。
 
-[派前检查](../scripts/check-hw-queue.py)按本仓一次快照核 `reserved/doing` 和本次拟选卡的并集；[模拟预览](../scripts/hw-scheduler.py)仍仅对登记做分类，不用于推断设备空闲。快照之后仍可能被其他入口领取，跨入口冻结和恢复不明都不能靠此脚本解决。生产首窗 0/1，`t-20270102-818f60` 不派。
+`ef7ad91079` 又补上[冻结也占窗](../pitfalls/sessions/987-hw-window-conflict.md#冻结也占窗)：设备卡 `review-required` 尚保留板锁，盘点即拒绝；若再选一张则同时报冲突。两种标题下冻结各拒绝，`blocked` 对照不占窗。普通及优化各 **9/9**。复核写者退出与业务恢复仍是两件事。
+
+[派前检查](../scripts/check-hw-queue.py)按本仓一次快照核 `reserved/doing/review-required` 和本次拟选卡的并集；[模拟预览](../scripts/hw-scheduler.py)仍仅对登记做分类，不用于推断设备空闲。快照之后仍可能被其他入口领取，跨入口冻结和恢复不明都不能靠此脚本解决。生产首窗 0/1，`t-20270102-818f60` 不派。
+
+## 限定首读的隔离对照
+
+**现行入口不能加一个参数就用。** `t-20270102-bdfdd4` 在首报后中断，事件 9878 冻结，9887 核唯一写者退出后保留 blocked，不重派。复核时只见补丁；测试文件在事件 9887 后出现，不作该卡的交付。轮值复查无在途写者，原件和两个库与 `cf72cb288a` 一致，另审并实跑[补丁](../patches/who-linux-only/0001-device-ctl-who-linux-only.patch)与[隔离测试](../scripts/test-who-linux-only.py)，**未应用到工作树**。
+
+- [原分派](../scripts/device-ctl#L1704)忽略参数。对原件传 `who --linux-only`，模拟 SSH 在线仍枚举 adb 一次；SSH 不通还调用 fastboot 两次（枚举和查首台槽位）、adb 一次。补丁副本普通 `who` 两例的输出和调用序列与原件相同。上线前必须核实际执行件，不能用真机试探是否支持参数。
+- 限定模式普通、优化各 **32/32**，每轮 **14** 例仅一次 SSH 桩调用（正常、有效帧但退出 255、实等超时、11 种身份或帧错误）；另 **18** 例无客户端调用（参数 8、dry-run 2、目标 5、桥 3）。两轮超时分别 8.020、8.019 秒。限定模式 adb、fastboot、scp 均 0。每次核原模拟桥锁可重取、PID 空间只余初始进程，末尾核未建日志，正反套及 `bash -n` 均过。
+- 非特权 bwrap 隔离 PID、网络、用户、挂载，白名单工具与只读副本，私有锁、桩客户端和保留测试地址。核实际 timeout 和 SSH 参数、目标及唯一只读命令，传输和整帧都符合才输出固定的 `who=linux_b`。原件、补丁、正套件 SHA-256 前缀分别为 `f7a434f5 / 3f005c4c / aa7479e9`。仓根复核：
+
+```sh
+set -e
+git apply --check device/patches/who-linux-only/0001-device-ctl-who-linux-only.patch
+for m in -IBS -OIBS; do
+    env -i PATH=/usr/bin:/bin LC_ALL=C python3 "$m" device/scripts/test-who-linux-only.py
+done
+```
+
+显式 IPv4、环境标志和 fd 9 同文件不证明目标映射、租约或持锁独占；内核只核 UTS 格式，不比生产版本。严格 SSH 主机核验、真实帧、同机同 boot、原 pin 与桥及异常后所有传输退场都未实测。不能放宽核验或回退普通枚举；生产首窗仍 **0/1，不派**。
 
 ## 首个实机小窗的上线清单（非执行指令）
 

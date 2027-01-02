@@ -1,0 +1,81 @@
+diff --git a/device/scripts/device-ctl b/device/scripts/device-ctl
+--- a/device/scripts/device-ctl
++++ b/device/scripts/device-ctl
+@@ -57,2 +57,4 @@
+ # 单一实现来源：SSH 选项/TAB 默认、软路径重启、设备锁全部复用现有库
++# --linux-only 不得把漏传的 TAB 静默补成 TABLET 或默认地址。
++WHO_TAB=${TAB-}
+ . "$ROOT/device/scripts/lib-ssh.sh"
+@@ -99,2 +101,3 @@
+                             —— 判「设备在 Linux 还是 Android」的唯一口径（2026-12-02 立）
++  who --linux-only         仅在外层已持桥锁时查显式 TAB=root@IPv4；只判 Linux/elden/_b，不枚举其他设备
+   ssh <cmd...>             远端逃生口（经 device-lock）
+@@ -913,3 +916,42 @@
+ }
+-
++
++# 限定首读不走通用 who 的任何分支。只验外层交来的 fd 指向；
++# 租约、真锁独占、同机同 boot 和退出恢复由外层另核。
++who_linux_only() {
++	local LC_ALL=C
++	# 只接显式 root@IPv4，避免别名、多地址解析和选项歧义。
++	local octet='(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])'
++	local target="^root@($octet\.){3}$octet$"
++	if [[ $WHO_TAB != "$TAB" || ! $TAB =~ $target ]]; then
++		echo who=target-error
++		return 1
++	fi
++	if [[ ${DEVICE_LOCK_HELD:-} != 1 || ! -f ${DEVICE_LOCK:-} ||
++	      ! /proc/self/fd/9 -ef ${DEVICE_LOCK:-} ]]; then
++		echo who=lock-error
++		return 1
++	fi
++	# 仍走 rrun；不允许配置文件或环境 SSH_OPTS 改写目标或追加命令。
++	local SSH_OPTS='-F none -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=yes -o UpdateHostKeys=no -o IdentityAgent=none'
++	local -a rc
++	# 只读一批；保留传输状态，按原始字节核整帧，不让命令替换吃掉 NUL 或多余换行。
++	rrun 'uname -s && uname -r && hostname && qbootctl -a' 8 2>/dev/null |
++		python3 -IBS -c '
++import re, sys
++frame = sys.stdin.buffer.read(256)
++pattern = rb"Linux\n(?=.{1,64}\n)[0-9]+\.[0-9]+\.[0-9]+[-+.a-zA-Z0-9_]*\nelden\nActive slot: _b\n"
++sys.exit(0 if re.fullmatch(pattern, frame) else 1)
++' 2>/dev/null
++	rc=("${PIPESTATUS[@]}")
++	case ${rc[0]} in
++	124|137) echo who=timeout ;;
++	0) if [[ ${rc[1]} == 0 ]]; then echo who=linux_b; return 0; fi
++	   echo who=identity-error ;;
++	*) echo who=ssh-error ;;
++	esac
++	return 1
++}
++
++who_usage() { echo who=usage; exit 2; }
++
+ # who — 本仓「设备现态」的唯一判据。
+@@ -1679,3 +1721,9 @@
+ LOG=/dev/null
+-
++
++# 全局解析会吞掉 --yes、--help、--selftest 和重复 --dry-run。
++# who 只认零或一个 --dry-run，不能把误传参数变成普通枚举或自检。
++if [[ ${ARGS[0]-} == who && ( $SUB == -* || $SUB == help || $SUB == selftest ) ]]; then
++	who_usage
++fi
++
+ case "${SUB:-}" in
+@@ -1703,3 +1751,12 @@
+ type) cmd_type "${ARGS[@]}" ;;
+-who) cmd_who ;;
++--linux-only*) who_usage ;;
++who)
++	(( $# == 1 + DRY + ${#ARGS[@]} )) || who_usage
++	if (( ${#ARGS[@]} )); then
++		(( ${#ARGS[@]} == 1 )) && [ "${ARGS[0]}" = --linux-only ] || who_usage
++	fi
++	if (( DRY )); then echo who=dry-run
++	elif (( ${#ARGS[@]} )); then who_linux_only
++	else cmd_who
++	fi ;;
+ wait-ssh) cmd_wait_ssh "${ARGS[@]}" ;;
