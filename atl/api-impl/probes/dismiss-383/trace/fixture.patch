@@ -1,0 +1,47 @@
+--- a/stage.sh
++++ b/stage.sh
+@@ -16,4 +16,6 @@
+ impl=/opt/atl-arm64/lib/aarch64-linux-gnu/java/dex/android_translation_layer
+-printf '%s  %s\n' 0312a9769f2e5406fb001e441776d195d999152e3a5201a98b27d746fc8ea503 api-impl.jar \
+-    "$2" probe.apk "$3" headless.sh | sha256sum -c -
++# Trace-only copy: pin the paired jar and APK, not the original D383 fixture.
++[ "$2" = f64c2f9eb1e7bced9012c09b5eb1b83ca9062e80fb0de17e277fa835df87f68b ] || exit 65
++printf '%s  %s\n' 83d1be9c42496dceaf232f5e713829328491640a9be080e6a203acdc95adc61f api-impl.jar \
++    "$2" probe.apk "$3" headless.sh "$4" collect.awk | sha256sum -c - >&2
+ [ -r "$impl/framework-res.apk" ] && [ -r "$impl/natives/libtranslation_layer_main.so" ] || exit 65
+@@ -26,3 +28,3 @@
+ chmod 755 res res/framework-res
+-chmod 644 headless.sh api-impl.jar probe.apk
++chmod 644 headless.sh api-impl.jar probe.apk collect.awk
+ chown "$uid" work work/run
+@@ -32,2 +34,2 @@
+     HOME="$PWD/work" XDG_RUNTIME_DIR="$PWD/work/run" TMPDIR="$PWD/work" \
+-    dbus-run-session -- sh ./headless.sh
++    sh -c 'exec dbus-run-session -- sh ./headless.sh 3>&1 >&2'
+--- a/headless.sh
++++ b/headless.sh
+@@ -40,3 +40,3 @@
+     LD_LIBRARY_PATH="$lib:$prefix/lib/art:$prefix/lib:$impl/natives" \
+-    "$prefix/bin/android-translation-layer" "$PWD/probe.apk" >"$log" 2>&1 &
++    stdbuf -o0 "$prefix/bin/android-translation-layer" "$PWD/probe.apk" >"$log" 2>&1 &
+ ap=$!
+@@ -44,3 +44,3 @@
+ while [ "$i" -lt 120 ] && kill -0 "$ap" 2>/dev/null; do
+-    if grep -aq 'D383 end' "$log"; then sleep 1; break; fi
++    if grep -aqE '^T383 3 [0-9]+ end$' "$log"; then sleep 1; break; fi
+     i=$((i+1)); sleep .25
+@@ -54,12 +54,5 @@
+ # Only print test markers and counts. Do not include arbitrary log lines.
+-tr -d '\000' < "$log" | awk '
+-    /D383 / { print substr($0, index($0, "D383 ")) }
+-    /showing the Dialog/ { shows++ }
+-    /dismissing the Dialog/ { dismisses++ }
+-    /JNI DETECTED|NoSuchMethod|Fatal signal|SIGABRT|SIGSEGV|Exception in thread/ { fatal++ }
+-    /[Ee]rror|Exception|FATAL|Fatal|failed|not found/ { diagnostics++ }
+-    END { printf "show=%d dismiss_call=%d fatal=%d diagnostics=%d\n", shows, dismisses, fatal, diagnostics }
+-'
++LC_ALL=C awk -f ./collect.awk "$log" >&3
+ [ "$alive" = 1 ] || exit 67
+-grep -aq 'D383 end' "$log" || exit 68
++grep -aqE '^T383 3 [0-9]+ end$' "$log" || exit 68
+ if grep -aqE 'JNI DETECTED|NoSuchMethod|Fatal signal|SIGABRT|SIGSEGV|Exception in thread' "$log"; then exit 69; fi

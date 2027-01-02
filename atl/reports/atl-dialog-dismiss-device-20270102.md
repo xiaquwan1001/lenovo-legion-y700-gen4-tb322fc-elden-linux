@@ -28,3 +28,54 @@ python3 -IB atl/api-impl/probes/dismiss-383/check-events.py atl/reports/artifact
 ```
 
 [构建脚本](../api-impl/probes/dismiss-383/build.sh)需 `ANDROID_SDK_ROOT`、android-35 和 build-tools 36.0.0，参数为不存在的输出目录；重建另核摘要。按[踩坑 #981](../pitfalls/sessions/981-dismiss-callback.md)保留原卡：只有具备区分重入来源的观测或可回退候选才另审真机窗口，届时核两按钮各恰好一次、无按钮关闭仍有效、恢复一致。不要为补报原样再点，未外发。
+
+## 三臂来源观测
+
+**最终版独立构建 2 次，各跑 1 个 x86_64 宿主进程，回执逐字相同。** 按钮 4/4 见同一实例在第 1 次 `nativeClose` 返回前再次进入 `dismiss`，两个请求各派发一次；无按钮 2/2 只派发一次。每窗 [55 行回执](artifacts/atl-dialog-dismiss-trace-20270102/host-x86.txt)的检查结果都是 **10**。新观测在 arm64 **0/3，未上机**，不能倒推上面的真机次数由哪一层造成，也不能归因于 !383 或转 ready。
+
+| [观测 APK](../api-impl/probes/dismiss-383/trace/Probe.java) 一次动作 | 直接请求 → 关闭回入 | 派发请求号 → 同实例回调序号 | 末计数（点击，关闭） |
+|---|---|---|---|
+| [OK](artifacts/atl-dialog-dismiss-trace-20270102/host-x86.txt#L1-L20) | 按钮 `1` → `2 parent=1` | 1→1、2→2 | 1,2 |
+| [Cancel](artifacts/atl-dialog-dismiss-trace-20270102/host-x86.txt#L21-L40) | 按钮 `1` → `2 parent=1` | 1→1、2→2 | 1,2 |
+| [不装按钮，调用 `hide()`](artifacts/atl-dialog-dismiss-trace-20270102/host-x86.txt#L41-L54) | `nativeClose` 入口 `0` → `1 parent=0` | 1→1 | 0,1 |
+
+该版 `Dialog.hide()`（L212–215）只调用 `nativeClose`，自己既不调 `dismiss` 也不通知 listener。因此第三臂检验不经过按钮的原生关闭路径，**不是**直接调 `dismiss()`，也不等同于 [D4 的 AT-SPI `window.close`](atl-dialog-click-closure-20261226.md#L87-L100) 或手势。三臂均核动作前可见、1.5 s 后不可见和应用引用相等，末标再等 1 s，停进程后取全流。未改 10 ms 延迟、监听器转发或 GTK 行为；插桩和刷新输出可能影响时序。
+
+### 怎么区分
+
+- [观测差异](../api-impl/probes/dismiss-383/trace/observe.patch)只改两份 Java 副本。`T383 实例号 事件序号 事件` 从主线程按构造顺序分实例，逐实例连续编号；每次 `dismiss` 另取请求号，捕获到对应的延迟任务，跨 `native-enter/leave` 和 `dispatch/dispatched` 对账。`parent=-1` 是不在本实例 `nativeClose` 内的入口；在此状态再来一次是 `direct-repeat`，不能记作重入。
+- 同树 `android_app_Dialog.c` L60 注册 `close-request`，L86–91 调 `gtk_window_close`，L11–16 在调用 `DialogInterface.dismiss` 前打印 `on_close_request`。`stdbuf -o0` 保持 C 输出顺序。该行自身**没有实例号**；只在单窗串行、同实例 `native-enter N` 与 `native-leave N` 之间，且紧接 `dismiss M parent=N` 时记 `N→M`。单行、错位、丢失不判重入。每个延迟任务均核派发与应用回调；同请求多次派发是 `dispatch-repeat`，一次派发内多次回调是 `callback-repeat`。
+- [检查器](../api-impl/probes/dismiss-383/trace/check.py)的 0 只表示三臂各收到一次；10 表示完整流有重复；1 表示证据不足，不能签收。漏行、异实例、顺序错、末标后事件、汇总不符或 fatal 均拒收。[回归](../api-impl/probes/dismiss-383/trace/test.py)普通和 `-O` 各 5 组，逐删 55 行、逐改 51 个实例字段和 7 个回调引用判据；单次与三类直接重复是**合成对照**，不作运行证据。原检查器和原回执未改，仍返回 10。
+
+### 同版核对、复算与回退
+
+[构建脚本](../api-impl/probes/dismiss-383/trace/build.sh)先核 D4 合并树快照 `mr383-merged` 的原 jar、`rework-hax.jar`、两份 Java 与 JNI C 源和两份工具 jar 摘要。`javac 25.0.5.1` 重编 `Dialog` 和 `AlertDialog` 的 **7/7** 个 class 与 hax 逐字一致，`dx` 再生 dex 与原 `0312a976…` 内 `classes.dex` 逐字一致（`b96ef1f1…`），不是凭 MR 分支名认同版。改一字节或复用输出目录均拒绝构建。仅向新目录的 jar 副本换入观测 dex，112 项仅 `classes.dex` 内容改变，反向补丁后两份源码 `cmp` 一致。两次重建配对件：
+
+| 件 | 字节 | SHA-256 |
+|---|---:|---|
+| `api-impl.jar` | 1206468 | `83d1be9c42496dceaf232f5e713829328491640a9be080e6a203acdc95adc61f` |
+| `probe.apk` | 3486 | `f64c2f9eb1e7bced9012c09b5eb1b83ca9062e80fb0de17e277fa835df87f68b` |
+
+[宿主运行器](../api-impl/probes/dismiss-383/trace/run-x86.sh)用 `prefix-fixed`、私有 Xvfb/总线/HOME，不安装。启动器 `3570242b…`，`libtranslation_layer_main.so` `1634600a…` 与本地 `tree/build` 产物一致，该树 C 文件同摘要 `ad253db3…`；未核 arm64 动态库。首轮预演靠 12 s 超时停止（124），改为等末标后另留 1 s；脚本预演时总线服务在 stdout 加了一行 `SpiRegistry`，检查器拒收；现将服务输出另存 `session.log`，只对 ATL 日志用[收集器](../api-impl/probes/dismiss-383/trace/collect.awk)。最终窗各 `fatal=0 diagnostics=14`，含 ART 镜像回退、GTK/GDK 和包解析诊断，不表示无异常。
+
+仓根可直接回放；后半段需原构建快照、宿主前缀、SDK 35/build-tools 36.0.0，不具备时不要以别版代替：
+
+```sh
+p=atl/api-impl/probes/dismiss-383/trace
+python3 -IB "$p/test.py" && python3 -IOB "$p/test.py"
+rc=0; python3 -IB "$p/check.py" atl/reports/artifacts/atl-dialog-dismiss-trace-20270102/host-x86.txt || rc=$?
+test "$rc" = 10
+
+# 仅宿主重建：本次 MERGED=/tmp/mr383-merged，ATL_PREFIX=/tmp/atlwork/prefix-fixed
+(
+    set -eu
+    : "${MERGED:?}" "${ATL_PREFIX:?}" "${ANDROID_SDK_ROOT:?}"
+    out=$(mktemp -d "$p/.verify.XXXXXXXX")
+    trap 'rm -rf -- "$out"' EXIT
+    bash "$p/build.sh" "$MERGED" "$ATL_PREFIX/lib/x86_64-linux-gnu/java" "$out/build"
+    bash "$p/run-x86.sh" "$ATL_PREFIX" "$out/build" >"$out/events"
+    rc=0; python3 -IB "$p/check.py" "$out/events" || rc=$?; test "$rc" = 10
+)
+```
+
+**`t-20261226-c48902` 仍需同机验证。** [夹具差异](../api-impl/probes/dismiss-383/trace/fixture.patch)只供后续审查，在原 `stage.sh`、`headless.sh` 的独立副本上 `patch -F0 -p1`，另带 `collect.awk`。固定新 jar/APK，stage 参数依次为 boot ID、APK 摘要、headless 摘要、收集器摘要；哈希回执走 stderr，降权后 fd 3 单送事件。仅做正反应用、`dash -n`、ShellCheck、反向 `cmp` 和宿主私有总线 fd 3 分流对照，未执行设备脚本。新件必须配套，不能放宽原入口校验。本轮回退只撤宿主私有目录，不改在役件；真机仍须按上节原恢复标准复核。另审获准窗口才按原准入、同机身份、隔离和恢复条件核三臂，先核 native 标记与顺序；缺标即停，不靠次数猜来源。观测不消除重复，保留原验收和 Draft。

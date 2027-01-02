@@ -1,0 +1,45 @@
+--- a/src/api-impl/android/app/AlertDialog.java
++++ b/src/api-impl/android/app/AlertDialog.java
+@@ -44,0 +45 @@
++				trace383("button " + whichButton);
+@@ -45,0 +47 @@
++				trace383("button-dismiss " + whichButton);
+--- a/src/api-impl/android/app/Dialog.java
++++ b/src/api-impl/android/app/Dialog.java
+@@ -37,0 +38,21 @@
++	// Probe-only: all three dialogs are constructed and driven on the main thread.
++	private static int next383;
++	private final int id383 = ++next383;
++	private int seq383, requests383, closing383 = -1;
++
++	public final void trace383(String event) {
++		if (Thread.currentThread() != Looper.getMainLooper().getThread())
++			event = "off-main " + event;
++		System.out.println("T383 " + id383 + " " + (++seq383) + " " + event);
++		System.out.flush();
++	}
++
++	private void close383(int request) {
++		int previous = closing383;
++		closing383 = request;
++		trace383("native-enter " + request);
++		nativeClose(nativePtr);
++		trace383("native-leave " + request);
++		closing383 = previous;
++	}
++
+@@ -143,0 +165,2 @@
++		final int request = ++requests383;
++		trace383("dismiss " + request + " parent=" + closing383);
+@@ -152,2 +175,3 @@
+-				nativeClose(nativePtr);
+-				if (onDismissListener != null)
++				close383(request);
++				if (onDismissListener != null) {
++					trace383("dispatch " + request);
+@@ -154,0 +179,2 @@
++					trace383("dispatched " + request);
++				}
+@@ -214 +240 @@
+-		nativeClose(nativePtr);
++		close383(0);
