@@ -1,0 +1,7 @@
+sha256 inputs 65a7049d05402850531ad1db31d55621538443f58fbee208ac683a690102a8e9 draft 8fae84fd1ae3e39526cac4e9f4f8592a56a86c166147c208c21a29b31b2419f4 test 590745e59e97bf0d6778c198ca077b03e6a7fe18348284dcefe2e6f9c276a918
+slot-output=expected slot-rc=37 close=65 decisions=0 sensor=0 upload=4 extra=0 restored=0
+close-first open=66 close=0 late=77 inspect=closed-empty sensor=0 installed=0 upload=4
+close round-drift=65 same-bytes-new-inode=65 extra=0 restored=0
+writer-first marker-only=1/3 inherited=2 close=75 inspect=75
+writer-exit stage=0 observer-bytes=7 inspect=claimed-installed-not-restored sensor=1 reload=1 installed=3 upload=4
+writer round-drift=65 same-bytes-new-inode=65 extra=0 restored=0

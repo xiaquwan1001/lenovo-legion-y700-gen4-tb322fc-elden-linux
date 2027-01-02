@@ -193,7 +193,7 @@ python3 -IB kernel/build/scripts/test-d00-writer-fence.py | cmp - kernel/build/r
 
 此前在仓根用 `python3 -IB -` 及 `git cat-file blob 017f98ed0d:<仓根相对路径>` 核 **21/21**：上节 18 件清单摘要、旧壳、旧测试与旧附件原字节相符。沿用原白名单加 flock，非特权 bwrap 只执行隔离探测，PID、网络、用户和挂载命名空间均不同于宿主，只有 init 和观察者，18 项只读，无真实客户端，rc=0。未运行旧 stage、控制器、调度器或租约。
 
-草稿假定四件外另有可信且不重置的私有目录，预置记录绑定原 seal 与目录的设备号、inode、本轮摘要和模拟身份。拟在同一 fd 8 独占内核验，首次创建 `closed` 或 `claimed` 子目录作为单向提交点；只有本次取得 `claimed` 的写者直接继承锁执行原 sensor。**不是已验证协议**。尚未通过握手验证先封闭且退出后迟到写者进不了 sensor，也未验证写者先持锁时封闭者判忙、写子进程继承锁与末态独立读回。忙、状态不明、轮次或对象漂移均须拒收；四件和隔离须保留。无恢复、重发、删除、解隔离或新 RUN 许可，D00 **0/4，不派**。
+草稿假定四件外另有可信且不重置的私有目录，预置记录绑定原 seal 与目录的设备号、inode、本轮摘要和模拟身份。拟在同一 fd 8 独占内核验，首次创建 `closed` 或 `claimed` 子目录作为单向提交点；只有本次取得 `claimed` 的写者直接继承锁执行原 sensor。该卡**未验证协议**；两种时序的独立试验另见下节。忙、状态不明、轮次或对象漂移均须拒收；四件和隔离须保留。无恢复、重发、删除、解隔离或新 RUN 许可，D00 **0/4，不派**。
 
 ## 轮值独立核封闭与写入顺序
 
@@ -213,6 +213,21 @@ qbootctl exit=37 expected-slot-output, close= 0 stdout= b'closed\n' stderr= b'' 
 ```
 
 因此前两种时序不能证明身份查询异常时安全。这个模拟反例也不证明生产槽位或真实命令行为。
+
+## 身份输出正确也要核命令码
+
+[离线准入壳](../patches/d00-stage-admission/admission.sh)对单行文本单独核命令成功、值及末尾 LF；用于 stat、boot、UTS、槽和根源查询。摘要和服务属性仍走原检查。不是任意二进制回执校验。[新回归](../scripts/test-d00-stage-admission.py#L134)在独立根内只试一次 close：正确槽位输出后退出 37，[新结果](artifacts/daily-d00-window-20270102/admission-query-rc.txt)为 65、决策 0、sensor 0，保留原 grant 和四件。按上节一次性对照的原命令另核，stdout 为空、stderr 为 `round-drift`、目录只余 grant。两种先后各在另一新根检查，五行正文与 `d5a7c5551a` 原件逐字一致，不叠加分母。仓根复核：
+
+```bash
+set -euo pipefail
+p=kernel/build/patches/d00-stage-admission/admission.sh
+dash -n "$p"
+shellcheck -s sh "$p"
+env -i PATH=/usr/bin:/bin LC_ALL=C.UTF-8 python3 -IB kernel/build/scripts/test-d00-stage-admission.py </dev/null |
+    cmp - kernel/build/reports/artifacts/daily-d00-window-20270102/admission-query-rc.txt
+```
+
+[回执双向检查 #986](../pitfalls/sessions/986-d00-guard-receipt.md)只覆盖这个模拟准入点。原 [sensor](../scripts/d00-sensor.sh#L32-L38) 和[控制端身份查询](../scripts/launch-daily-d00.py#L389-L392)仍有管道截首行；前置成功不能证明后一次命令也成功。后续先审真实工具帧及各层错误传播、对象锚来源与服务读回；不能照搬桩的单行格式或仅凭本轮给出恢复许可。D00 0/4，不派。
 
 ## 父审与缺项
 

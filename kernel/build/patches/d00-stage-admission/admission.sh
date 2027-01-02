@@ -19,9 +19,18 @@ extra=/in/distro/packaging/elden-userland/extra
 deny() { printf '%s\n' "$1" >&2; exit "$2"; }
 unknown() { deny state-unknown 66; }
 absent() { [ ! -e "$1" ] && [ ! -L "$1" ]; }
-private() { [ ! -L "$1" ] && [ -d "$1" ] && [ "$(stat -c %u:%g:%a "$1")" = 0:0:700 ]; }
+# A tool may print the expected line before failing. Check its own status,
+# not just the exit code of the enclosing test. Keep the line terminator.
+line_is() {
+    expected=$1
+    shift
+    answer=$("$@" && printf .) || return 1
+    [ "$answer" = "$expected
+." ]
+}
+private() { [ ! -L "$1" ] && [ -d "$1" ] && line_is 0:0:700 stat -c %u:%g:%a "$1"; }
 regular() {
-    [ ! -L "$1" ] && [ -f "$1" ] && [ "$(stat -c %u:%g:%a:%h "$1")" = "0:0:$2:1" ]
+    [ ! -L "$1" ] && [ -f "$1" ] && line_is "0:0:$2:1" stat -c %u:%g:%a:%h "$1"
 }
 # Exact set in C glob order (ordinary, then hidden), including dangling links.
 entries() {
@@ -56,15 +65,15 @@ fi
 # Nothing checked before this point grants admission. Recheck the open object,
 # the visible name, identity and the explicit positive grant under this flock.
 same_objects() {
-    [ "$(stat -Lc %d:%i:%u:%g:%a:%h /proc/self/fd/8)" = "$lock:0:0:600:1" ] &&
-        regular seal 600 && [ "$(stat -c %d:%i seal)" = "$lock" ] &&
-        private "$round" && [ "$(stat -c %d:%i "$round")" = "$anchor" ]
+    line_is "$lock:0:0:600:1" stat -Lc %d:%i:%u:%g:%a:%h /proc/self/fd/8 &&
+        regular seal 600 && line_is "$lock" stat -c %d:%i seal &&
+        private "$round" && line_is "$anchor" stat -c %d:%i "$round"
 }
 same_round() {
-    sha_is /proc/self/fd/8 "$7" && [ "$(head -1 /proc/sys/kernel/random/boot_id)" = "$1" ] &&
-        [ "$(uname -r)" = "$2" ] && [ "$(qbootctl -a)" = 'Active slot: _b' ] &&
+    sha_is /proc/self/fd/8 "$7" && line_is "$1" head -1 /proc/sys/kernel/random/boot_id &&
+        line_is "$2" uname -r && line_is 'Active slot: _b' qbootctl -a &&
         sha_is /proc/cmdline "$3" && sha_is /dev/disk/by-partlabel/boot_b "$4" &&
-        sha_is /boot/grub/grub.cfg "$5" && [ "$(findmnt -no SOURCE /)" = "$6" ]
+        sha_is /boot/grub/grub.cfg "$5" && line_is "$6" findmnt -no SOURCE /
 }
 originals() {
     private . && entries . condition ready seal sensor && regular sensor 600 &&

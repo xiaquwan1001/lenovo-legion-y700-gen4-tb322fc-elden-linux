@@ -131,6 +131,23 @@ def writer_first(args, grant, initial):
           'sensor=1 reload=1 installed=3 upload=4')
 
 
+def bad_identity(args, grant, initial):
+    # Correct bytes alone used to be enough for the closer to commit a decision.
+    D.put(P('/mock/qbootctl'), '''#!/bin/sh
+test "$#" = 1 && test "$1" = -a || exit 97
+printf 'Active slot: _b\\n'
+printf 'slot rc=37\\n' >> /work/slot-query
+exit 37
+''', True)
+    peer('close', args, 65, err=b'round-drift\n')
+    check(P('/work/slot-query').read_bytes() == b'slot rc=37\n', 'slot not checked exactly once')
+    audit(args, grant)
+    for path in (I.LOG, INHERITED, SENSOR, I.MARKER.parent, I.HELPER):
+        check(not os.path.lexists(path), 'mutation on failed identity')
+    check(T.processes() == initial, 'process leak')
+    print('slot-output=expected slot-rc=37 close=65 decisions=0 sensor=0 upload=4 extra=0 restored=0')
+
+
 def guest(order, ns):
     initial = T.processes()
     check(D.inside() and initial == {1, os.getpid()} and os.getpid() != 1 and len(ns) == 4 and
@@ -141,6 +158,8 @@ def guest(order, ns):
     os.umask(0o077)
     args, grant = fixture()
     audit(args, grant)
+    if order == 'bad-slot':
+        return bad_identity(args, grant, initial)
     if order == 'close':
         close_first(args, grant, initial)
     else:
@@ -174,11 +193,11 @@ def host():
     check(F.HERE.resolve() == root / D.S / 'test-d00-writer-fence.py' and
           D.h(F.HERE) == '9f5e06a52cbc32b6fe365accf512150b3e6dbacd6ceb947c7d920bed185147b8' and
           admission.resolve() == root / admission and
-          D.h(admission) == 'e1eb4301022ba4a2322df841990495fefc5957ddc7750a1175030a33ae7f9c14', 'draft drift')
+          D.h(admission) == '8fae84fd1ae3e39526cac4e9f4f8592a56a86c166147c208c21a29b31b2419f4', 'draft drift')
     print('sha256 inputs', F.PIN, 'draft', D.h(admission), 'test', D.h(HERE), flush=True)
     cmd.extend(['--ro-bind', str(F.HERE), '/in/fence-test', '--ro-bind', str(root / admission), '/in/admission',
                 '--ro-bind', str(HERE), '/in/admission-test', 'python3', '-IB', '/in/admission-test'])
-    for order in ('close', 'writer'):
+    for order in ('bad-slot', 'close', 'writer'):
         sp.run([*cmd, order, *I.namespaces()], stdin=sp.DEVNULL, timeout=40, check=True)
 
 
