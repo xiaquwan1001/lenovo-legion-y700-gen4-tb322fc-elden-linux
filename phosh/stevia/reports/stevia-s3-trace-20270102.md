@@ -73,3 +73,11 @@ python3 -B "$s/test-s3.py" --emit mapped | awk 'NR!=30' | python3 -B "$s/check-s
 有经批准、核对过包源码的插桩件后，在[私有夹具](../scripts/stevia-353/run.py#L126-L152)副本仅替换 inner 的 Phoc，保持 outer、Stevia A 加[同一候选](../patches/stevia-input-surface-20270101/input-surface.patch)和刺激不变。先按 [S1 窗口](../scripts/stevia-353/check-replug.py)独立核 newim 失名与 mapped 第二次撤屏，再将每轮完整内层文件交给 `python3 -B "$s/check-s3.py" "$run/phoc.log"`。须同时看到末号相同、ack 后无主面提交、内部 destroy 先于 timeout、同 T 唯一等待项为 G2，才支持该次残留。若已退账或别层余一则否证。
 
 配对轮只在末 ack 后、销毁前补一次 state-only 提交（mapped 在撤屏前），另从客户端确认没有新 buffer；要求同号 current、有效减账、无更新 configure。`one-commit-paid` 只证服务器侧一次提交和退账，不能证明 state-only 或刺激命中。若输出先消失、未命中 current 或重发换号，不能算反例。此配对与实际焦点、输入恢复、实体重插均未证实。
+
+## 派前核对 Debian 源包
+
+**目标二进制 1/1，匹配源包 0 份，未编译。** `t-20270102-980a20` 的首个检查点要求同版包源码。只读核对本地 `kernel/cache/build/stevia-353-20261229`：
+
+- `deb/phoc_0.59.0-1_arm64.deb` 与[原包摘要](artifacts/stevia-353-host-20261229/debs.sha256#L5)相符。直接从 deb 取出的 ELF 与夹具逐字相等，均为 [0f2b6bd8…c882](artifacts/stevia-replug-20270101/inputs.txt#L13)，无 `S3TRACE`。
+- 包内 `changelog.Debian.gz` 首行是 `0.59.0-1 unstable`，上游标签的 `debian/changelog` 是 `0.59.0 experimental`。本地构建缓存的两份 .dsc 是 `0.58.0-1` 和 `0.59~rc1-1`；arm64 sid 构建根的 `build-phoc-src0591/debian/changelog` 也是后者，不能按目录名认版。未见可核的目标 .dsc、原始包与 Debian 差异包；不能从变更日志推断 src 相同或不同。
+- 构建根有 Meson 1.12.1-2、Ninja 1.13.2-1+b1、libwlroots-0.20-dev 0.20.2-1 和 libgmobile-dev 0.7.5-1；封装存在不证明权限和依赖已满足。按卡在同源门停止，未请求特权、未下载、未调用构建或夹具。备齐可验证的同版输入后先核打包补丁、构建选项及六文件差异，再审[构建入口](../../../AGENTS.md)；不换发行件。`t-20270102-f125bd` 插桩 newim、mapped 各 0/1，实体 0 窗。
