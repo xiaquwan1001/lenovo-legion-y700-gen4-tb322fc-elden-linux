@@ -28,7 +28,7 @@ journalctl --user -u "$u.service" -n 6
 | 3 · ATL 真机 `t-20270102-f4e8e8`，45 分钟 | 13:46:48–13:47:05 CST [arm64 实录](../../atl/reports/atl-dialog-dismiss-device-20270102.md#arm64-三臂实录) 55 行，两个按钮均在首次原生关闭内重入，两请求各派发一次；无按钮 `hide()` 仅一次。[恢复记录](../../atl/reports/artifacts/atl-dialog-dismiss-trace-20270102/arm64-window.txt#L44-L64) 5 份快照摘要与 PID 相同，Off/4，私有目录消失，租约释放。 | `c48902`；取数 0、检查器 10、恢复 0。按钮恰一次 **0/2**，无按钮 **1/1**；不将插桩结果归因为 !383 引入。 |
 | 3 · H09 离线 `t-20270102-cfa583`，75 分钟 | [原版控制器](../../kernel/build/reports/daily-d00-window-20270102.md#原版控制器的前台退出不等于传输退场)：正常上传 11/11；落位失联、stage 丢回执、超时首错 1/255/124，均未重启、重发或交接。超时 61.002 秒后前台已退，SSH 桩仍持锁，专项非零；不与原 40 例合计。 | `d8eecf`；[退场反例 #983](../../kernel/build/pitfalls/sessions/983-d00-transport-lock.md)未解。先证本机传输与锁退场，再单独核对远端写入和恢复。 |
 | 4 · H09 离线 `t-20270102-7d9a32`，75 分钟 | [原传输附件](../../kernel/build/reports/artifacts/daily-d00-window-20270102/transport.txt#L81-L95) 77 项展开 147/67/63/63 次，原控制器与两库摘要 3/3。先按原时限核超时后所有传输进程退出及原两把锁可独占，不能靠延长时限或销毁沙箱。 | `d8eecf`；只收本机退场证据。超时仍应 124/65，保留模拟端四件、已装条件和隔离，不派真机。 |
-| 4 · ATL 离线 `t-20270102-670085`，60 分钟 | [原观测件](../../atl/reports/atl-dialog-dismiss-device-20270102.md#同版核对复算与回退)源与制品 5/5、工具 2/2，原三臂回放仍为 10。只测同版宿主候选，除按钮和无按钮外，另核同实例再显示后能否关闭。 | `c48902`；中途报告再关闭后仍可见，按反例停测，完整回执未证实。候选 arm64 0/3，不得凭回调次数上机。 |
+| 4 · ATL 离线 `t-20270102-670085`，60 分钟 | [同 APK 各一窗](../../atl/reports/atl-dialog-dismiss-device-20270102.md#宿主候选与后继关闭反例)，B 首关 3/3，但原对象再显示后直接关闭，回调到了，1.5 秒后仍可见，后继 0/1。A 也仍可见，末标后另有 105 次回调，`fatal=1`，不签完整来源。 | `c48902`；父审重建摘要相符，A/B 均拒收，保留失败，不重派。候选 arm64 0/3。 |
 | 草稿 · 桌面 `t-20270102-980a20`，60 分钟 | [派前核包](../../phosh/stevia/reports/stevia-s3-trace-20270102.md#派前核对-debian-源包)确认 arm64 ELF 1/1 与 S1 一致，但本地 .dsc 只有 0.58.0-1 和 0.59~rc1-1，未派。先补 Debian Phoc 0.59.0-1 同版源包，再走[指定入口](../../AGENTS.md)。 | `f125bd`；插桩 newim、mapped 各 0/1，实体 0 窗，不以二进制或合成流替代。 |
 
 13:28 CST，同批 B01 IMAGE/SLIM 前后校验相符，全链 J1–4 4/4，只作 ATL 窗口安全对照。13:31:08 设备调度 `leased=0 free=1 queue=0`、设备板锁空闲；本仓 headless 预览仅 `cfa583 / f4e8e8`，两单执行者和板锁各回读 1/1，不代表已获租或有实测。`d8eecf` 因超时反例标为不派，[选卡检查](../scripts/check-hw-queue.py)拒绝 `do-not-dispatch`；旧 B02 模块清单与 UTS 1522/1522、旧 Q01 日志 10/10 不抵新批。**第一场候选相关窗口只做生产 D00**，须另审非桩入口和实际传输、未收到回执时的隔离与恢复、同批 B01 完整模块、B02 和 Q01，再定单窗。生产只读不占用 D00 额度。
@@ -107,7 +107,7 @@ journalctl --user -u "$u.service" -n 6
 | `t-20270102-cc32bc` | [耳机夹具](../../kernel/audio/reports/audio-headset-fixture-20261231.md)机检 9/9，HPH 环回和假麦 0/2，另缺物理插拔；需 line-in、保护负载、线材和信号源。 |
 | `t-20261226-311adf` | [校时隔离 14/14](../../hostnet/reports/time-baseline-offline-20270101.md)，302 和 step 日志不证明设时成功。[现场](../../hostnet/reports/time-baseline-captive-portal-investigation-20261219.md#74-残余未做)仅 DNS 通、NTP 不通 1 次，仍缺强制门户与完全离线两种冷启。 |
 | `t-20261226-824bd9` · `t-20261226-742db7` | [Phosh !2018](../../phosh/shell/phosh-2018/reports/phosh-2018-fixture-f5-f6-device-20261227.md)夹具不替代真旋转与手指；[Stevia !350 T4](../../phosh/stevia/stevia-350/reports/stevia-350-t4-a2-keydrag-20261228.md) 79/79 是注入，另核在役件、真手指与长按。 |
-| `t-20261226-c48902` | [ATL !383 旧证据边界](../../atl/reports/atl-dialog-click-closure-gap-20261229.md)由首窗独立计数、第二窗插桩分别补证；[同实例重入](../../atl/pitfalls/sessions/981-dismiss-callback.md)不是同请求重复派发。只在有可回退候选后再核按钮、无按钮及恢复，不原样补跑。 |
+| `t-20261226-c48902` | [ATL !383 旧证据边界](../../atl/reports/atl-dialog-click-closure-gap-20261229.md)由首窗独立计数、第二窗插桩分别补证；[同实例重入](../../atl/pitfalls/sessions/981-dismiss-callback.md)不是同请求重复派发。[重入保护候选](../../atl/reports/artifacts/atl-dialog-dismiss-candidate-20270102/B.txt#L7-L13)未通过宿主同实例后继关闭。先核原生窗口复用，另有通过该门的可回退件再审，不原样补跑。 |
 
 ## 同步标记的 Linux 存量（9 张，非昨晚新增实验）
 
