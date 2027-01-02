@@ -1,6 +1,6 @@
 # PMS 生产面板只读核查（2027-01-02）
 
-**1 窗，10/10 包在机，3/3 主包校验无输出；PMS 五个面板类名命中 0/5。** 现装二进制与 [12 月 26 日恢复的原件](../pms-418/reports/pms-418-rework-device-20261226.md#L98-L100) 大小和完整 SHA-256 一致，不是 [T138 自编件](t138-pms-gcc-panels-20261217.md)。Wi-Fi Settings 实际落页未证实。
+**生产只读 1 窗，10/10 包在机，3/3 主包校验无输出。离线核同摘要程序：6/6 个控制中心占位页初始禁用，注册函数直接返回。** 现装二进制与 [12 月 26 日恢复的原件](../pms-418/reports/pms-418-rework-device-20261226.md#L98-L100) 大小和完整 SHA-256 一致，不是 [T138 自编件](t138-pms-gcc-panels-20261217.md)。Wi-Fi Settings 实际落页未证实。
 
 ## P8 打包与保护 · `t-20261226-77a282`
 
@@ -13,6 +13,38 @@
 [对现装主程序取证](artifacts/pms-panel-prod-readonly-20270102/window.txt#L50-L68)：ASCII 子串和 `strings -a` 均未见 `CcWifiPanel`、`CcNetworkPanel`、`CcBluetoothPanel`、`CcSoundPanel`、`MsApplicationsPanel`，均见 `ms_cc_panels_add_all` 1 次。`gresource list` 列出 49 项；按路径含 wifi/network/bluetooth/sound/applications 且以 `.ui` 结尾计，分别为 0/0/0/1/0。
 
 [源码路由](../../shell/reports/phosh-mobile-panel-routing-audit-20261220.md#L125-L131)显示关闭 `gcc-panels` 时仍有同名空函数；一条含 sound 的资源也不能证明 Sound 页可用。反过来，单个可执行文件中没找到类名不能证明系统无此页。仍需独立交互窗，从 Wi-Fi 状态页点 **Wi-Fi Settings**（不是热点插件同名入口）核实是否进入 PMS 的 Wi-Fi 页，再核 Bluetooth、Sound、Applications 回归。
+
+## P8 离线核对注册函数和内嵌模板
+
+**Wi-Fi 页名存在，但本件不会通过控制中心注册函数填入该页。** 用 [12 月 26 日留存的原件](../pms-418/reports/pms-418-rework-device-20261226.md#L98-L106)比对[本窗主程序](artifacts/pms-panel-prod-readonly-20270102/window.txt#L44)：789608 B、SHA-256 全长相同。另两份恢复副本也相同，三份只算一个程序，未启动。
+
+- AArch64 ELF 的 `ms_cc_panels_add_all` 有直接调用点（`0x33e64`），但函数总长仅 8 B：`0x3fdc0: d503245f bti c`、`0x3fdc4: d65f03c0 ret`。该函数没有创建或插入任何面板。与[关闭 gcc-panels 的源码分支](../../shell/reports/phosh-mobile-panel-routing-audit-20261220.md#L120-L135)一致。
+- 内嵌 `ms-window.ui` 共 20 个栈页。`wifi / network / bluetooth / sound / wwan / online-accounts` 的子对象均为通用 `MsPanel`，显式 `enabled=False`；那一项 sound 资源是 `MsSoundRow`（行），不是面板。这里没有 `applications` 页，不能把 !418 或 T138 的应用页算给发行件。
+- 另一个禁用项是 `language`（`MsLangPanel`），不属于上述六项。将上游 0.59.0 发布包的同名模板（SHA-256 `7a16f5e2…`）与内嵌模板（`56d191ac…`）逐行比较，发行件仅在此处多两行：指向 [Debian #1133781](https://bugs.debian.org/1133781) 的注释和禁用属性。不能把[上游模板和打包规则](../../shell/reports/phosh-mobile-panel-routing-audit-20261220.md#L188-L194)原样套给发行件。本轮未取得 Debian 同版完整差异包和构建日志，不据此反推实际构建命令。
+
+仓根离线复核（只读本地留件，不随 Git 分发；缺件即停）。输出末列 `-` 仅表示模板未显式指定，不代表运行时启用。替换为同目录 !418 自编件时摘要门拒收。
+
+```bash
+set -euo pipefail
+p=phosh/pms/reports/artifacts
+f=$p/pms-418-rework-device-20261226/orig-phosh-mobile-settings.bin
+sha=$(awk '$1=="file" && $2=="/usr/bin/phosh-mobile-settings" {sub(/^sha256=/,"",$NF); print $NF}' "$p/pms-panel-prod-readonly-20270102/window.txt")
+printf '%s  %s\n' "$sha" "$f" | sha256sum -c -
+aarch64-linux-gnu-objdump -d --disassemble=ms_cc_panels_add_all "$f"
+python3 -IB - "$f" <<'PY'
+import subprocess, sys, xml.etree.ElementTree as ET
+ui = subprocess.check_output(['gresource', 'extract', sys.argv[1],
+                              '/mobi/phosh/MobileSettings/ui/ms-window.ui'])
+pages = ET.fromstring(ui).findall('.//object[@class="AdwViewStackPage"]')
+print('pages', len(pages))
+for page in pages:
+    child, = page.findall('property[@name="child"]/object')
+    print(page.findtext('property[@name="name"]'), child.attrib['class'],
+          child.findtext('property[@name="enabled"]', '-'))
+PY
+```
+
+**上机范围不变**：本次新增 0 窗，Wi-Fi Settings 落页 0/1。遵照 [#1378 回复](../../drafts/external-drafts-20261220/SENT-20261220.md#L67-L69)，核发行补丁与启用控制中心面板的可回退件，不做 Phosh 回退。另审用户交互窗口和恢复条件后，按上文入口核实际落页及三项回归；不能用模板推断点击后呈现哪一页。
 
 ## 单窗与复跑条件
 

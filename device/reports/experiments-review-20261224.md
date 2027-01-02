@@ -1,6 +1,6 @@
 # 项目进度与派单顺序（2027-01-02）
 
-**本轮收回 2/2 张离线单：H09 仅收本机退场，ATL 候选否决。未新增真机窗口。机械调度首个生产只读窗口 0/1，未部署。** ATL 原 arm64 关闭恰好一次 1/3，宿主候选同实例后继关闭 0/1。H09 本机退场 5/5，远端恢复未证实。生产机按窗口实读 UTS，不套用旧 vk212 标签。[D00 参照](../../kernel/build/reports/artifacts/daily-elden-20261231T090126Z/D00/window-baseline.tsv)是 vk189，候选 vk218 旧批 15/22。新批 D00 **0/4**，D02 灭亮 **0/20**；USB A4.C 连续健康配对 **0 对**。派发、QEMU 与生产只读均不能签收候选。
+**第 5 批离线派发 2/2、首报 2/2、收验 0/2；新增真机窗口 0。** PMS 同摘要程序的控制中心注册函数直接返回，Wi-Fi 落页 0/1。机械调度首个生产只读窗口 0/1，未部署。上批 ATL 宿主候选同实例后继关闭 0/1，否决；原 arm64 关闭恰好一次 1/3。H09 本机退场 5/5，远端恢复未证实。生产机按窗口实读 UTS，不套用旧 vk212 标签。[D00 参照](../../kernel/build/reports/artifacts/daily-elden-20261231T090126Z/D00/window-baseline.tsv)是 vk189，候选 vk218 旧批 15/22。新批 D00 **0/4**，D02 灭亮 **0/20**；USB A4.C 连续健康配对 **0 对**。派发、QEMU 与生产只读均不能签收候选。
 
 ## 五分钟轮值与首轮派发
 
@@ -29,15 +29,19 @@ journalctl --user -u "$u.service" -n 6
 | 3 · H09 离线 `t-20270102-cfa583`，75 分钟 | [原版控制器](../../kernel/build/reports/daily-d00-window-20270102.md#原版控制器的前台退出不等于传输退场)：正常上传 11/11；落位失联、stage 丢回执、超时首错 1/255/124，均未重启、重发或交接。超时 61.002 秒后前台已退，SSH 桩仍持锁，专项非零；不与原 40 例合计。 | `d8eecf`；[退场反例 #983](../../kernel/build/pitfalls/sessions/983-d00-transport-lock.md)保留，后继只核本机进程与锁。 |
 | 4 · H09 离线 `t-20270102-7d9a32`，75 分钟 | [本机退场](../../kernel/build/reports/daily-d00-window-20270102.md#本机传输退场与双锁复核) 5/5，原 40 例另计。父审复跑超时 124/65、TERM 143/65；两次在隔离销毁前额外进程均为 0，原锁可取 2/2。 | `d8eecf`；模拟端仍留四件、已装条件和隔离。先独立核实失联后写入边界和恢复，不派真机。 |
 | 4 · ATL 离线 `t-20270102-670085`，60 分钟 | [同 APK 各一窗](../../atl/reports/atl-dialog-dismiss-device-20270102.md#宿主候选与后继关闭反例)，B 首关 3/3，但原对象再显示后直接关闭，回调到了，1.5 秒后仍可见，后继 0/1。A 也仍可见，末标后另有 105 次回调，`fatal=1`，不签完整来源。 | `c48902`；父审重建摘要相符，A/B 均拒收，保留失败，不重派。候选 arm64 0/3。 |
+| 5 · H09 离线 `t-20270102-1d45a2`，65 分钟 | [D00 写入回执](../../kernel/build/scripts/launch-daily-d00.py#L519-L561)：命令返回 0 不等于收到完整原始字节。核 `stage/remove` 空、截断、额外字节、CRLF 和有效对照，确认隔离、四件上传及已装条件各自的去留。 | `d8eecf`；仅限隔离根。不得因命令返回 0 删除未确认写入的现场或发交接票。 |
+| 5 · GTK4 离线 `t-20270102-1cb4d3`，50 分钟 | 拆出[同对象再关闭](../../atl/reports/atl-dialog-dismiss-device-20270102.md#宿主候选与后继关闭反例)的原生路径。仅在私有显示对比默认关闭和隐藏，核同一窗口第二次关闭后的可见性、映射和顶层登记，不接回 Java。 | `c48902`；不重跑 A/B，不以 GTK 现象归因 !383 或放行旧件。 |
 | 草稿 · 桌面 `t-20270102-980a20`，60 分钟 | [派前核包](../../phosh/stevia/reports/stevia-s3-trace-20270102.md#派前核对-debian-源包)确认 arm64 ELF 1/1 与 S1 一致，但本地 .dsc 只有 0.58.0-1 和 0.59~rc1-1，未派。先补 Debian Phoc 0.59.0-1 同版源包，再走[指定入口](../../AGENTS.md)。 | `f125bd`；插桩 newim、mapped 各 0/1，实体 0 窗，不以二进制或合成流替代。 |
 
 13:28 CST，同批 B01 IMAGE/SLIM 前后校验相符，全链 J1–4 4/4，只作 ATL 窗口安全对照。13:31:08 设备调度 `leased=0 free=1 queue=0`、设备板锁空闲；本仓 headless 预览仅 `cfa583 / f4e8e8`，两单执行者和板锁各回读 1/1，不代表已获租或有实测。`d8eecf` 保持不派，[选卡检查](../scripts/check-hw-queue.py)拒绝 `do-not-dispatch`；旧 B02 模块清单与 UTS 1522/1522、旧 Q01 日志 10/10 不抵新批。**第一场候选相关窗口只做生产 D00**，须另审非桩入口和实际传输、未收到回执时的隔离与恢复、同批 B01 完整模块、B02 和 Q01，再定单窗。生产只读不占用 D00 额度。
 
 14:28:33 CST，第 4 批本仓 headless 预览与实际各 2/2，只有 `7d9a32 / 670085`。两单各用一次预算，回读 `elden-h09-pack / elden-atl-dismiss` 各 1/1；14:30 首报 2/2。15:01 两单均已回报，两把专用锁均已释放。未动生产设备、定时器或自动派发。
 
-## 队列口径（1 月 2 日 15:01，UTC+8）
+15:11:43 CST，第 5 批本仓 headless 预览与实际均仅 `1d45a2 / 1cb4d3`，两单各 1/1，分别持 `elden-h09-pack / elden-atl-dismiss`。15:13:09 首报：前者核 7/7 输入摘要及四类命名空间隔离，后者核两树 JNI 文件摘要一致和 GTK 4.22.4。两项均只核前置，原卡不派。[索引检查](../scripts/test-report-links.py)首跑发现设备索引漏列空窗调度正文，补直链后 2/2。
 
-- 本仓非终态 **62**：51 张上机登记、1 张 S3 离线草稿、8 张其他条件或边界记录、2 张未获租的生产只读执行卡。上机登记 48 张 `new`、2 张 `blocked`、1 张 `todo` 等双依赖；30 张有设备锁，21 张旧草稿无锁。`bbc6a5` 已另结。终态旧卡按 `keep=10 / older-than=0` 轮回归档 214 张（只置 `archived_at`，原行和事件保留）；另有 3 张此前已归档。
+## 队列口径（1 月 2 日 15:14，UTC+8）
+
+- 本仓非终态 **64**：51 张上机登记、2 张在途离线单、1 张 S3 离线草稿、8 张其他条件或边界记录、2 张未获租的生产只读执行卡。上机登记 48 张 `new`、2 张 `blocked`、1 张 `todo` 等双依赖；30 张有设备锁，21 张旧草稿无锁。`bbc6a5` 已另结。终态旧卡按 `keep=10 / older-than=0` 轮回归档 214 张（只置 `archived_at`，原行和事件保留）；另有 3 张此前已归档。
 - [机械调度首窗](hw-scheduler-decision-20270102.md#首个实机小窗的上线清单非执行指令) `t-20270102-818f60` 不派。独立宿主模拟优先级、忙转空、串行消费、恢复与分批收验，补[短预约唤醒](../pitfalls/sessions/984-hw-scheduler-wakeup.md)及[中断初始化拒收](../pitfalls/sessions/985-hw-scheduler-init.md)后普通和优化各 36/36；[预览](../scripts/hw-scheduler.py) 51 张首因无锁 21、停派 6、状态或依赖 11、仅登记 13。先补独占原子领取、续持冻结与跨入口隔离、限定 `who` 范围及退场证明，再过同包 QEMU，首个只读单窗收验前不接第二窗。现行轮值未接入自动执行。
 - [队列检查](../scripts/check-hw-queue.py)只读：`python3 -IB device/scripts/check-hw-queue.py` 盘点，末尾追加拟派卡号才检查选取资格。登记卡本身是明确单窗且无停令时可持锁直接派，核 `device:y700`、`device:1` 和单次预算。无锁、合并或只测部分的另开单窗回填原卡；再查正文、`taskboard check`、派发预览及[设备准入](unattended-device-decision-20261231.md)。[裸探针会选错设备](../pitfalls/sessions/979-taskboard-device.md)，锁和探针均不是租约。每次只派一张，首错停，失联保全隔离不补发，核恢复读回及释放后再切窗。
 - 两份 12 月 26 日清单按正文去重 **64** 个编号：33 张 `done/pass`（仅原范围）、6 张取消、24 张草稿、1 个查无卡号。缺号 `t-20261226-d3a96f` 对应五条 E 门，草案与自测在 `6d7f60ab1f` 已退役，不重建。旧表见 `9ec0be0735`，已移除重复派单清单。取消不计通过：如 [0019 复验](../../kernel/dts/reports/dts-hardware-audit-20261222.md)有原件，[iio 单件](../../sensors-userspace/reports/iio-3.9-4elden-deploy-20261228.md)不能代签 [libssc 独立试验](../../sensors-userspace/reports/libssc-disable-device-20261228.md)或两件联合部署。
@@ -48,7 +52,7 @@ journalctl --user -u "$u.service" -n 6
 
 | 登记卡 | 为什么不能用现成记录结单 |
 |---|---|
-| P8 `t-20261226-77a282` | [#1378 维护者回复](../../phosh/drafts/external-drafts-20261220/SENT-20261220.md#L67-L69)明确启用 PMS 面板，反对 Phosh 回退。[现装 0.59.0-1](../../phosh/pms/reports/pms-panel-prod-readonly-20270102.md) 三主包校验无输出，面板类名 0/5，注册函数标记 1 不代表有页面。核同版打包选项后再测 Wi-Fi 入口 0/1；[旧 T138](../../phosh/pms/reports/t138-pms-gcc-panels-20261217.md)不能代替当前套件。不重发、不替用户选装。 |
+| P8 `t-20261226-77a282` | [#1378 维护者回复](../../phosh/drafts/external-drafts-20261220/SENT-20261220.md#L67-L69)明确启用 PMS 面板，反对 Phosh 回退。[现装 0.59.0-1 同摘要程序](../../phosh/pms/reports/pms-panel-prod-readonly-20270102.md#p8-离线核对注册函数和内嵌模板)注册函数只有 `bti c; ret`，控制中心占位页初始禁用 6/6，模板无 `applications`。核发行补丁和可回退件后另测 Wi-Fi 落页 0/1 与三项回归；[旧 T138](../../phosh/pms/reports/t138-pms-gcc-panels-20261217.md)不能代替当前套件。不重发、不替用户选装。 |
 | Phoc `t-20270102-fdb2d3`、GRUB `t-20270102-103104` | [实物抽检](human-device-batches-20261226.md)分开：双输出/动态热插拔 H1/H2 0/2，菜单按键与看屏 0 窗。不是 Stevia 事务或 p71 复现。无实物和专项窗口不派；观感不单独开工单。 |
 | pstore `t-20270102-b30616` | [B2 纯 bootconfig](../../kernel/reliability-next/pstore/reports/pstore-b2-20270101.md)仅 QEMU。缺真实保留、裁尾与模块晚探测，须独立安全载具与专项窗口，不触发 D23。 |
 | APSS `t-20270102-fefbed`、SCMI `t-20270102-d6287c` | [reserved](../../kernel/reliability-next/watchdog/reports/apss-decision-20270101.md) 0/3，先排除板端覆盖，禁启动默认风险负例；[CPU](../../kernel/reliability-next/cpu-opp/reports/scmi-decision-20270101.md)另固定 disabled，缺有无表首错、两簇实频与带宽配对。 |
