@@ -793,6 +793,6 @@
 | 760 | **#980** 先验能否决路线的实机前提：B17 要求 LU NAA，B18 生产根仅 EUI，停止原方案，不能用 QEMU 补票 | [980](../../forensic/pitfalls/sessions/980-b17-device-first.md) |
 | 761 | **#981** ATL 首次应答掩盖重复关闭；arm64 按钮重入，宿主候选同实例二次回调后仍可见 | [981](../../atl/pitfalls/sessions/981-dismiss-callback.md) |
 | 762 | **#982** D00 复核 Q01 不能只看矩阵摘要；逐臂核串口日志与文件身份 | [982](../../kernel/build/pitfalls/sessions/982-d00-q01-log.md) |
-| 763 | **#983** D00 超时前台已退，另一进程组仍持租约与桥锁；两锁空闲也不证明远端恢复 | [983](../../kernel/build/pitfalls/sessions/983-d00-transport-lock.md) |
+| 763 | **#983** D00 超时要查全部传输后代和原两锁；后继隔离测试已退场，不能推断远端恢复 | [983](../../kernel/build/pitfalls/sessions/983-d00-transport-lock.md) |
 | 764 | **#984** 预约未到不等于锁忙；按最近开窗和既有退让截止唤醒，避免空闲错过短窗 | [984](sessions/984-hw-scheduler-wakeup.md) |
 | 765 | **#985** 模拟队列中断建表后仍报空；整库初始化同一事务，缺事件表或控制行数异常拒读 | [985](sessions/985-hw-scheduler-init.md) |
