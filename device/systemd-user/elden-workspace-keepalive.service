@@ -1,0 +1,12 @@
+[Unit]
+Description=Coordinate y700-elden tasks and reviews only when the workspace is idle
+Wants=pi-hub.service
+After=pi-hub.service
+
+[Service]
+Type=oneshot
+UMask=0077
+WorkingDirectory=%h/y700-elden
+Environment="PATH=%h/.pi/agent/bin:%h/.local/share/pi-node/current/bin:%h/.local/bin:/usr/local/bin:/usr/bin:/bin"
+ExecStart=/usr/bin/env node device/scripts/pi-workspace-keepalive.mjs
+TimeoutStartSec=220s

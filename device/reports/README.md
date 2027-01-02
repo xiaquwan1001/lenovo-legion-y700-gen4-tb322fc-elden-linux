@@ -6,7 +6,7 @@
 
 - [真机派发与无人值守上机边界](unattended-device-decision-20261231.md) · [六批机检与实物边界](human-device-batches-20261226.md)
 - [仓库精简、保留决策与工作树整合](repo-slim-audit-20261230.md) · [主题拆分依据](reorg-topic-split-coarse-20261226.md) · [重构后门禁与路径核对](local-gates-reorg-20261226.md)
-- [项目进度与派单顺序：离线准备、上机登记、旧卡去重](experiments-review-20261224.md)
+- [项目进度与派单顺序：五分钟轮值、持锁上机、离线准备](experiments-review-20261224.md)
 
 ## 夹具、上机与上游核对
 

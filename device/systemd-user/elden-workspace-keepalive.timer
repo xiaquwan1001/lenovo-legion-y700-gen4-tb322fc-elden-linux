@@ -1,0 +1,10 @@
+[Unit]
+Description=Check y700-elden for an unattended coordinator every five minutes
+
+[Timer]
+OnCalendar=*-*-* *:00/5:00
+AccuracySec=1s
+Persistent=false
+
+[Install]
+WantedBy=timers.target

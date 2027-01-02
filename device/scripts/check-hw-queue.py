@@ -8,7 +8,9 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 MARK = '[需后续上机]'
-HOLD = '（不派）'
+HOLD = '不派'
+# Existing locked drafts can explicitly prohibit promotion in their body.
+REGISTRATION_ONLY = ('本卡只登记', '仅排计划', '不派发', '禁止自动提升', '不直接派发')
 
 
 def check(task, selected=False):
@@ -21,16 +23,21 @@ def check(task, selected=False):
         issues.append('lock')
     if not (task['acceptance'] or '').strip():
         issues.append('acceptance')
-    # Tracking cards describe the remaining scope, not a single window. A
-    # queued historical plan may be held by deps; report it if they clear.
-    if HOLD in task['title'] and (selected or task['state'] in ('todo', 'doing')):
+    # A reviewed, locked registration may itself cover one window. Its
+    # tracking prefix does not override a stop in the title or the brief.
+    live = task['state'] in ('reserved', 'doing')
+    queued = task['state'] == 'todo' and not task['waiting_on']
+    if HOLD in task['title'] and (selected or live or task['state'] == 'todo'):
         issues.append('do-not-dispatch')
-    elif MARK in task['title'] and (selected or task['state'] == 'doing' or
-                                  (task['state'] == 'todo' and not task['waiting_on'])):
-        issues.append('registration-only')
-    if selected:
-        if task['max_attempts'] != 1 or task['attempt'] != 0:
+    elif MARK in task['title'] and (selected or live or queued):
+        body = (task.get('spec') or '') + '\n' + (task['acceptance'] or '')
+        if any(stop in body for stop in REGISTRATION_ONLY):
+            issues.append('registration-only')
+    if selected or live or queued:
+        expected_attempt = 1 if live else 0
+        if task['max_attempts'] != 1 or task['attempt'] != expected_attempt:
             issues.append('attempt-limit')
+    if selected:
         if task['state'] not in ('new', 'todo') or task['waiting_on'] or task['stale'] or task['overdue']:
             issues.append('state/deps')
     return issues

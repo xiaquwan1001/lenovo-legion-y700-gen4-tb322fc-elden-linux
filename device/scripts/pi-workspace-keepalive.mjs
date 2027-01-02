@@ -3,12 +3,12 @@
 import { spawnSync } from 'node:child_process';
 import { openSync, realpathSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { homedir } from 'node:os';
+import { homedir, hostname } from 'node:os';
 import { isAbsolute, join } from 'node:path';
 
 const pi = createRequire(join(homedir(), '.pi/agent/npm/package.json'));
 const { HUB_PATHS, hubFetchJson, isLocalEndpoint, resolveHubEndpoint } = pi('pi-hub-client');
-const { listLivePresence, peerSessionPresence, peersInCwd } = pi('pi-session-registry/lib');
+const { listLivePresence, peerSessionPresence, peersInCwd, pidAlive } = pi('pi-session-registry/lib');
 const cwd = realpathSync(join(import.meta.dirname, '..', '..'));
 const dryRun = process.argv.includes('--dry-run');
 
@@ -35,6 +35,27 @@ async function hubPeers() {
     return peersInCwd(body.sessions, cwd);
 }
 
+// Headless taskboard workers have no UI presence. Read one snapshot without
+// --ready/--dispatchable: neither includes reserved work, and probes are not needed.
+function activeTasks() {
+    const board = spawnSync('taskboard', ['list', '--cwd', cwd, '--json'], {
+        cwd, encoding: 'utf8', timeout: 15000, maxBuffer: 8 * 1024 * 1024,
+    });
+    if (board.status !== 0) fail('taskboard unavailable');
+    let data;
+    try { data = JSON.parse(board.stdout); } catch { fail('invalid taskboard response'); }
+    if (data?.ok !== true || !Array.isArray(data.tasks) || data.tasks.some(t => !t?.state)) {
+        fail('incomplete taskboard snapshot');
+    }
+    return data.tasks.filter(({ state, lease }) => {
+        if (state !== 'reserved' && state !== 'doing') return false;
+        // Don't let a stale row suppress review forever. Never reap or retry here.
+        const expires = Date.parse(lease?.expires_at);
+        if (!Number.isFinite(expires) || expires > Date.now()) return true;
+        return lease.host === hostname() && pidAlive(lease.pid, lease.proc_start);
+    }).length;
+}
+
 async function tick() {
     if (process.argv.length !== (dryRun ? 3 : 2)) fail('usage: pi-workspace-keepalive.mjs [--dry-run]');
     const runtimeDir = process.env.XDG_RUNTIME_DIR;
@@ -48,14 +69,16 @@ async function tick() {
 
     const local = peersInCwd(peerSessionPresence(listLivePresence(), { selfPid: process.pid }), cwd);
     if (local.length) return `no-op: workspace live=${local.length} (registry)`;
+    const active = activeTasks();
+    if (active) return `no-op: workspace tasks in flight=${active}`;
     const live = await hubPeers();
     if (live.length) return `no-op: workspace live=${live.length} (Hub)`;
 
     // Recheck presence in the plugin just before creation. --reuse-live would send mail.
     const peer = spawnSync('pi-peer-agent', [
         '--cwd', cwd, '--source', 'auto', '--allow', '--json',
-        '--goal', '继续推进本工作区已授权的待办',
-        '--kickoff', '读取 AGENTS.md 与项目任务状态，按现有规则继续推进本工作区已授权的待办；上机遵守项目准入边界，完成后正常收尾。',
+        '--goal', 'y700-elden：派发待办与待测，收验并整合工作区进度',
+        '--kickoff-file', join(cwd, '.agents/skills/elden-decision-review/references/workspace-round.md'),
         ...(dryRun ? ['--dry-run'] : []),
     ], {
         cwd,
