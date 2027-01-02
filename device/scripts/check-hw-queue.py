@@ -9,7 +9,10 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 MARK = '[需后续上机]'
 HOLD = '不派'
-LIVE = ('reserved', 'doing')
+# A frozen writer has no reporting lease, but its resource locks and
+# unverified side effects survive until the matching review is closed.
+FROZEN = 'review-required'
+LIVE = ('reserved', 'doing', FROZEN)
 # Existing locked drafts can explicitly prohibit promotion in their body.
 REGISTRATION_ONLY = ('本卡只登记', '仅排计划', '不派发', '禁止自动提升', '不直接派发')
 
@@ -27,6 +30,8 @@ def check(task, selected=False):
     # A reviewed, locked registration may itself cover one window. Its
     # tracking prefix does not override a stop in the title or the brief.
     live = task['state'] in LIVE
+    if task['state'] == FROZEN:
+        issues.append(FROZEN)
     queued = task['state'] == 'todo' and not task['waiting_on']
     if HOLD in task['title'] and (selected or live or task['state'] == 'todo'):
         issues.append('do-not-dispatch')

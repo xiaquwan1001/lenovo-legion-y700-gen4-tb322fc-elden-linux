@@ -35,6 +35,27 @@ class HardwareQueue(unittest.TestCase):
                 self.assertIn('window-conflict first next', err)
                 self.assertEqual(self.audit(live, dict(live, id='other'))[0], 1)
 
+    def test_frozen_writer_blocks_even_without_a_reporting_lease(self):
+        candidate = dict(self.card, id='next')
+        for title in ('独立执行卡', mark + '生产只读'):
+            with self.subTest(title=title):
+                frozen = dict(self.card, id='first', title=title, state='review-required', attempt=1)
+                self.assertEqual(self.audit(frozen, candidate, selected=['next']),
+                                 (1, 'window-conflict first next\nfirst review-required\n'))
+                self.assertEqual(self.audit(frozen), (1, 'first review-required\n'))
+                self.assertEqual(self.audit(dict(frozen, state='blocked'), candidate,
+                                            selected=['next']), (0, ''))
+
+    def test_frozen_writer_missing_lock_still_blocks_but_offline_does_not(self):
+        candidate = dict(self.card, id='next')
+        frozen = dict(self.card, id='first', state='review-required', attempt=1,
+                      title='只读', locks=[])
+        rc, err = self.audit(frozen, candidate, selected=['next'])
+        self.assertEqual((rc, err), (1, 'window-conflict first next\nfirst lock review-required\n'))
+        offline = dict(frozen, title='[离线] 只读', constraints=[],
+                       locks=[dict(resource='build', amount=1)])
+        self.assertEqual(self.audit(offline, candidate, selected=['next']), (0, ''))
+
     def test_live_device_evidence_is_checked_even_if_one_hint_is_missing(self):
         live = dict(self.card, id='active', title='单窗', state='doing', attempt=1)
         for change, reason in ((dict(locks=[]), 'lock'), (dict(constraints=[]), 'target'),
