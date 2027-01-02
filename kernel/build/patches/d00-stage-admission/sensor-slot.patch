@@ -1,0 +1,14 @@
+--- a/kernel/build/scripts/d00-sensor.sh
++++ b/kernel/build/scripts/d00-sensor.sh
+@@ -31,7 +31,10 @@
+ [ "$#" = 8 ]
+ [ "$(head -1 /proc/sys/kernel/random/boot_id)" = "$2" ]
+ [ "$(uname -r)" = "$3" ]
+-[ "$(qbootctl -a | head -1)" = 'Active slot: _b' ]
++# Never let head or test hide a failed slot query from the actual writer.
++slot=$(qbootctl -a && printf .) || exit 65
++[ "$slot" = 'Active slot: _b
++.' ] || exit 65
+ [ "$(sha /proc/cmdline)" = "$4" ]
+ [ "$(sha /dev/disk/by-partlabel/boot_b)" = "$5" ]
+ [ "$(sha /boot/grub/grub.cfg)" = "$6" ]

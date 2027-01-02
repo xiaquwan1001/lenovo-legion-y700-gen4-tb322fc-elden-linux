@@ -1,0 +1,5 @@
+sha256 original c1338f1f30a8e7efd6f74f25042b66e0132a112cdfd12faea274bd19c81a769d patch 73e5cccfa7e5633009edd6ad162abbde09764650679d2b2d49c5515dd9eb763c candidate 7b07ed5033366e9b1714991725e67167c81fac3311efab114f1d72adf7184daa test f174bf87380c01f118bcf419f255842afa508e1e8f6094fab0c1c98d9a4fe752
+admission=0 sensor-slot=37 stage=65 service-ps=0 install-dir-attempts=0
+claimed=1 upload=4 installed=0 extra=0 restored=0
+admission=0 sensor-slot=0 stage=97 service-ps=6 install-dir-attempts=1 intercepted=1
+claimed=1 upload=4 installed=0 extra=0 restored=0

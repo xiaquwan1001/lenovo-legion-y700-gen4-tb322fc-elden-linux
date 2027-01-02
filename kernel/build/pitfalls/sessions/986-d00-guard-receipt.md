@@ -6,4 +6,4 @@
 
 [回归](../../scripts/test-d00-receipt.py)对 stage/remove 各核空、截断、尾加 NUL、CRLF；[实录](../../reports/artifacts/daily-d00-window-20270102/receipts.txt)中 8/8 保留隔离，正常对照 1/1。仅证明本机隔离判据，不能替代同机读回和远端恢复。
 
-**相反方向也要拦。** [模拟准入反例](../../reports/daily-d00-window-20270102.md#轮值独立核封闭与写入顺序)中，槽位查询输出正确后退出 37，`[ "$(…)" = … ]` 却只保留比较结果，`set -e` 不会拦住这个 0，错误创建了 `closed`。现在[准入壳](../../patches/d00-stage-admission/admission.sh#L22-L30)先核命令状态再核单行值；[回归](../../scripts/test-d00-stage-admission.py#L134)要求同一失败不产生决策。只验隔离根，不能推及真实读槽、原 sensor 的管道或远端恢复。
+**相反方向也要拦。** [模拟准入反例](../../reports/daily-d00-window-20270102.md#轮值独立核封闭与写入顺序)中，槽位查询输出正确后退出 37，`[ "$(…)" = … ]` 却只保留比较结果，`set -e` 不会拦住这个 0，错误创建了 `closed`。现在[准入壳](../../patches/d00-stage-admission/admission.sh#L22-L30)先核命令状态再核单行值；[回归](../../scripts/test-d00-stage-admission.py#L134)要求同一失败不产生决策。[写者随后再查槽](../../reports/daily-d00-window-20270102.md#进入写者后第二次查槽)仍可因 `head` 吞首项错误而尝试建目录；[副本回归](../../scripts/test-d00-sensor-slot.py)用两次查询的不同退出码覆盖这个边界。未改原件，未验真实读槽或远端恢复。

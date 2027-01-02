@@ -1,6 +1,6 @@
 # H09：新 D00 生产窗口和独立撤销候选（2027-01-02）
 
-**[失联时写者仍在 1/1](#双锁可取时写者仍在)、[写入回执 9/9](#写入回执必须逐字节确认)、[本机退场 5/5](#本机传输退场与双锁复核)、隔离回归 41/41，分别计数。** 独立撤销 3 次完整读回、15 次保留隔离。真实设备、真实租约、候选启动及部署均 0 次。 [D00](../drafts/vk214-daily-acceptance.md#d00-生产基线与恢复预演) 新批 **0/4，未上机、未部署**。父审只收离线实现，不是设备窗口、签收或启动许可。原卡 `t-20270102-d8eecf` 仍只登记，不据此派 D01/D02。
+**[写者第二次查槽](#进入写者后第二次查槽)失败仍会尝试建目录，仅补丁副本拒收；[失联时写者仍在 1/1](#双锁可取时写者仍在)、[写入回执 9/9](#写入回执必须逐字节确认)、[本机退场 5/5](#本机传输退场与双锁复核)、隔离回归 41/41，分别计数。** 独立撤销 3 次完整读回、15 次保留隔离。真实设备、真实租约、候选启动及部署均 0 次。 [D00](../drafts/vk214-daily-acceptance.md#d00-生产基线与恢复预演) 新批 **0/4，未上机、未部署**。父审只收离线实现，不是设备窗口、签收或启动许可。原卡 `t-20270102-d8eecf` 仍只登记，不据此派 D01/D02。
 
 ## 首要判据：failed 先拦截，如何认领本轮条件
 
@@ -228,6 +228,32 @@ env -i PATH=/usr/bin:/bin LC_ALL=C.UTF-8 python3 -IB kernel/build/scripts/test-d
 ```
 
 [回执双向检查 #986](../pitfalls/sessions/986-d00-guard-receipt.md)只覆盖这个模拟准入点。原 [sensor](../scripts/d00-sensor.sh#L32-L38) 和[控制端身份查询](../scripts/launch-daily-d00.py#L389-L392)仍有管道截首行；前置成功不能证明后一次命令也成功。后续先审真实工具帧及各层错误传播、对象锚来源与服务读回；不能照搬桩的单行格式或仅凭本轮给出恢复许可。D00 0/4，不派。
+
+## 进入写者后第二次查槽
+
+**准入查询返回 0，sensor 再查返回 37：原件仍尝试建目录，补丁副本在此之前拒收 65。** 两次都输出 `Active slot: _b` 和 LF，只有第二次查询的退出码不同。命令经 `head -1` 后，POSIX sh 的管道状态只反映末项，再由 `[ … ]` 比较输出，`set -e` 不会替调用者验首项。[旧机读数](../../../device/reports/artifacts/pstore-guard-v2-20261226/post-production.remote.txt#L6-L8)可见该行，但不证明本批完整帧和退出码。以下没有访问设备。
+
+`87fb3b6e9d` 的一次性最小反例：新隔离根、原 [sensor](../scripts/d00-sensor.sh#L34)，用 `sensor-exec` 记录区分前后两次查询。允许创建本轮 `claimed`，到首次尝试建服务目录时由 mkdir 桩截停，未安装。**97 是测试桩拦截，不是读槽失败码**。无回执，保留隔离。
+
+```text
+qbootctl ['0', '37'] sensor ['sensor stage'] first mkdir intercepted True rc 97 stdout 0 stderr 0 installed=0 extra=0
+pre-mkdir ['systemctl show -p User --value elden-sensorspd.service', 'systemctl is-enabled elden-sensorspd.service', 'systemctl show -p DropInPaths --value elden-sensorspd.service', 'systemctl show -p ExecCondition --value elden-sensorspd.service', 'systemctl is-active elden-sensorspd.service', 'ps -eo comm']
+```
+
+[最小补丁](../patches/d00-stage-admission/sensor-slot.patch)只用于[私有副本对照](../scripts/test-d00-sensor-slot.py)，未应用到原脚本。核 18 项输入清单、夹具和准入壳，只换测试根内只读 sensor 的来源；先在私有副本零模糊正套，反套还原字节。两个全新隔离根各只尝试一次 stage，不重发。额外进程均为 0。[五行记录](artifacts/daily-d00-window-20270102/sensor-slot.txt)：
+
+- 第二次输出正确但退出 37，stage 返回 65，服务和 ps 查询 0，尝试建立服务目录 0。
+- 第二次返回 0，对照实读 5 条服务查询与 1 条 ps，尝试建目录 1 次，被同样的桩截停 97。不是成功安装对照。
+- 两根均为 `claimed`、上传 4 件、实装 0。**没有实装不等于仍可写入或允许解隔离**。这不是对端恢复，亦未覆盖 remove、非桩槽位命令、控制端与探针的截行、其他工具错误或完整清单换件。仍缺这些证据、同批前置、真实退场和独立恢复。原件及其历史摘要不变，D00 0/4，不派。
+
+仓根仅验补丁副本：
+
+```bash
+set -euo pipefail
+git apply --check kernel/build/patches/d00-stage-admission/sensor-slot.patch
+env -i PATH=/usr/bin:/bin LC_ALL=C.UTF-8 python3 -IB kernel/build/scripts/test-d00-sensor-slot.py </dev/null |
+    cmp - kernel/build/reports/artifacts/daily-d00-window-20270102/sensor-slot.txt
+```
 
 ## 父审与缺项
 
