@@ -30,14 +30,18 @@ read_panel() {
 
 # Sandbox handoffs only: no simulated observation can sign a physical result.
 operator() {
-    local reply pin=-
+    local reply="$W/operator.$1.reply" expected="$W/operator.$1.expected" pin=-
     if [[ $1 == keyboard ]]; then
         pin=$(<"$W/touch.sha256")
         [[ $pin =~ ^[0-9a-f]{64}$ && $(sha256sum "$W/touch.log") == "$pin  $W/touch.log" ]] || return 65
     fi
-    reply=$(timeout -k 1 "$2" python3 -IB /in/mock.py operator "$1" "$tmp" "$BOOT_ID" "$pin") || return "$?"
-    [[ $reply == "OFFLINE_ONLY $tmp $BOOT_ID $pin $3" ]] || return 65
-    printf '%s\n' "$reply" >> "$W/operator.log"
+    # Never carry a reply through a shell variable: $() discards a trailing LF
+    # and cannot retain NUL. Preserve raw bytes and require an exact match.
+    rm -f -- "$reply" "$expected"
+    timeout -k 1 "$2" python3 -IB /in/mock.py operator "$1" "$tmp" "$BOOT_ID" "$pin" > "$reply" || return "$?"
+    printf 'OFFLINE_ONLY %s %s %s %s\n' "$tmp" "$BOOT_ID" "$pin" "$3" > "$expected" || return 65
+    cmp -s -- "$reply" "$expected" || return 65
+    cat -- "$reply" >> "$W/operator.log"
 }
 
 if [[ $1 == restore ]]; then

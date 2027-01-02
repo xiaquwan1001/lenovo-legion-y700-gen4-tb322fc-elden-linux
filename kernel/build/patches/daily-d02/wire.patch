@@ -1,0 +1,19 @@
+--- a/H09/mock.py.txt
++++ b/H09/mock.py.txt
+@@ -53,2 +53,3 @@
+ def bid(num):
++    if num == 2: return Path('/tmp/wire-boot').read_text()
+     return f'00000000-0000-4000-8000-{num:012d}'
+@@ -428,2 +429,3 @@
+ if SUITE!='full': CASES=[]
++D02 = runpy.run_path('/in/aux/test-daily-d02-wire.py')['CASES']
+ CASES += [('D02-'+k,'D02',rc,ram,boot) for k,rc,ram,boot in D02]
+--- a/H09/run-mock.sh
++++ b/H09/run-mock.sh
+@@ -47,1 +47,5 @@
+-exec bwrap "${args[@]}" /usr/bin/python3 -IB /in/mock.py
++args+=(--ro-bind /usr/bin/qemu-system-aarch64 /usr/bin/qemu-system-aarch64
++       --ro-bind "$base/../wire/Image" /in/Image
++       --ro-bind "$base/../wire/uid.cpio.gz" /in/wire.gz)
++ulimit -c 0
++exec /usr/bin/gnutimeout -k 5 350 bwrap "${args[@]}" /usr/bin/python3 -IB /in/aux/test-daily-d02-wire.py

@@ -141,6 +141,16 @@ def device(case, argv, state, reply, uts, boot):
     fake = {'dpms-panel': 'two-connected', 'dpms-pll': 'late-pll', 'dpms-rc': 'on-rc',
             'dpms-both': 'on-rc', 'dpms-copy': 'truncated'}.get(case, 'normal')
     result = simulate(tmp, action, args, render['FAKE'].get(case, fake), case)
+    if action == 'touch' and Path('/in/suite').read_text().strip() == 'wire':
+        assert result.returncode == 0
+        wire = runpy.run_path('/in/aux/test-daily-d02-wire.py')
+        rc, data = wire['exchange'](case, 'touch', str(tmp), boot, body=result.stdout.encode())
+        if case == 'resume-touch-ok':
+            assert rc == 255 and not data
+            state.update(mode='unknown', lost=action)
+        import sys
+        sys.stdout.buffer.write(data)
+        reply(code=rc)
     if case.startswith('resume-'):
         # Execute the actual guard first. Lose its reply, not the request.
         kind = case.split('-')[1]

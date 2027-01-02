@@ -42,7 +42,7 @@ RECOVER = [('resume-' + k, 255, 1, 0) for k in RECOVERY]
 
 
 def real(case):
-    return case == 'ok' or case.startswith(('aux-', 'resume-', 'seat-'))
+    return case == 'ok' or case.startswith(('aux-', 'resume-', 'seat-', 'wire-'))
 
 
 def write(path, text, mode=0o600):
@@ -133,6 +133,9 @@ def operator(case, argv, state, reply, boot):
         assert (w / 'touch.sha256').read_text() == pin + '\n' and (w / 'touch.rc').read_text() == '0\n'
     else:
         assert pin == '-'
+    if Path('/in/suite').read_text().strip() == 'wire':
+        import runpy
+        runpy.run_path(str(HERE / 'test-daily-d02-wire.py'))['operator'](case, argv, state, reply)
     if Path('/in/suite').read_text().strip() == 'seat':
         import runpy
         runpy.run_path(str(HERE / 'test-daily-d02-seat.py'))['handoff'](case, argv, state, reply)
@@ -235,6 +238,10 @@ def verify(key, env, calls, events, must):
     w = Path(env['W']) / 'round-1'
     actions = [a[0] for t, a in calls if t == 'hooks']
     puts = [a for _, a in calls if a[0] == 'put' and '/tmp/daily-aux.' in a[2]]
+    if key.startswith('wire-'):
+        import runpy
+        runpy.run_path(str(HERE / 'test-daily-d02-wire.py'))['verify'](key, env, calls, events, must)
+        return
     if key.startswith('seat-'):
         import runpy
         runpy.run_path(str(HERE / 'test-daily-d02-seat.py'))['verify'](key, env, calls, events, must)

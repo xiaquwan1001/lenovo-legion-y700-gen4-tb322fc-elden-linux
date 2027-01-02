@@ -1,0 +1,83 @@
+OFFLINE_ONLY 2027-01-02 UTC. Selected lines; no device run, no sign-off.
+QEMU vk218 diskless guest: one virtio port per surface/touch/keyboard/close request.
+H09: private bwrap sandbox, synthetic seat/observer/touch and guard. Bytes original; no SSH.
+Old window: bash stdout command substitution. New window: raw private file + exact byte compare.
+old.rc=0 on the six-case pre-fix subset (formal baseline). new.rc=0 on 17 cases. full.rc=0 on 238.
+
+# Pre-fix subset: malformed replies still produced cleanup/reboot
+D02-wire-keyboard-short 0 ram 1 reboot 1 lease - run,restore,stage,health,run,restore,unstage
+D02-wire-keyboard-lf 0 ram 1 reboot 1 lease - run,restore,stage,health,run,restore,unstage
+D02-wire-keyboard-nul 0 ram 1 reboot 1 lease - run,restore,stage,health,run,restore,unstage
+D02-wire-close-short 255 ram 1 reboot 1 lease recovery run,restore,stage,health,run,restore,unstage
+D02-wire-close-lf 255 ram 1 reboot 1 lease recovery run,restore,stage,health,run,restore,unstage
+D02-wire-close-nul 255 ram 1 reboot 1 lease recovery run,restore,stage,health,run,restore,unstage
+end 2027-01-01T23:44:44.403752+00:00 failures= 0
+suite=wire cases=6 D02=6 bad=0
+WIRE wire-keyboard-short surface rc=0 bytes=116 drop=0
+WIRE wire-keyboard-short touch rc=0 bytes=13926 drop=0
+WIRE wire-keyboard-short keyboard rc=0 bytes=213 drop=0
+WIRE wire-keyboard-lf surface rc=0 bytes=116 drop=0
+WIRE wire-keyboard-lf touch rc=0 bytes=13926 drop=0
+WIRE wire-keyboard-lf keyboard rc=0 bytes=215 drop=0
+WIRE wire-keyboard-nul surface rc=0 bytes=116 drop=0
+WIRE wire-keyboard-nul touch rc=0 bytes=13926 drop=0
+WIRE wire-keyboard-nul keyboard rc=0 bytes=215 drop=0
+WIRE wire-close-short surface rc=0 bytes=116 drop=0
+WIRE wire-close-short touch rc=0 bytes=13928 drop=1
+WIRE wire-close-short close rc=0 bytes=105 drop=0
+WIRE wire-close-lf surface rc=0 bytes=116 drop=0
+WIRE wire-close-lf touch rc=0 bytes=13928 drop=1
+WIRE wire-close-lf close rc=0 bytes=107 drop=0
+WIRE wire-close-nul surface rc=0 bytes=116 drop=0
+WIRE wire-close-nul touch rc=0 bytes=13928 drop=1
+WIRE wire-close-nul close rc=0 bytes=107 drop=0
+
+# Fixed wire suite: 17 cases, 82 cross-UID denials, all retired, malformed replies quarantined
+D02-wire-surface-nul 65 ram 1 reboot 1 lease recovery run,restore,stage,health,run,restore,unstage
+D02-wire-surface-short 65 ram 1 reboot 1 lease recovery run,restore,stage,health,run,restore,unstage
+D02-wire-surface-lf 65 ram 1 reboot 1 lease recovery run,restore,stage,health,run,restore,unstage
+D02-wire-truncated 1 ram 1 reboot 1 lease recovery run,restore,stage,health,run,restore,unstage
+D02-wire-wrong-pin 65 ram 1 reboot 1 lease recovery run,restore,stage,health,run,restore,unstage
+D02-wire-touch-drop 255 ram 1 reboot 1 lease recovery run,restore,stage,health,run,restore,unstage
+D02-wire-keyboard-short 65 ram 1 reboot 0 lease recovery run,restore,stage,health,run,restore
+D02-wire-keyboard-lf 65 ram 1 reboot 0 lease recovery run,restore,stage,health,run,restore
+D02-wire-keyboard-nul 65 ram 1 reboot 0 lease recovery run,restore,stage,health,run,restore
+D02-wire-keyboard-status 255 ram 1 reboot 0 lease recovery run,restore,stage,health,run,restore
+D02-wire-keyboard-drop 255 ram 1 reboot 0 lease recovery run,restore,stage,health,run,restore
+D02-wire-close-short 255 ram 1 reboot 0 lease recovery run,restore,stage,health,run,restore
+D02-wire-close-lf 255 ram 1 reboot 0 lease recovery run,restore,stage,health,run,restore
+D02-wire-close-nul 255 ram 1 reboot 0 lease recovery run,restore,stage,health,run,restore
+D02-wire-close-status 255 ram 1 reboot 0 lease recovery run,restore,stage,health,run,restore
+D02-wire-close-drop 255 ram 1 reboot 0 lease recovery run,restore,stage,health,run,restore
+end 2027-01-02T00:18:35.263615+00:00 failures= 0
+OFFLINE_ONLY wire complete
+OFFLINE_ONLY wire cases= 17 retired= 17 denied= 82
+suite=wire cases=17 D02=17 bad=0
+WIRE wire-keyboard-short surface rc=0 bytes=116 drop=0
+WIRE wire-keyboard-short touch rc=0 bytes=13928 drop=0
+WIRE wire-keyboard-short keyboard rc=0 bytes=213 drop=0
+WIRE wire-keyboard-short close rc=75 bytes=0 drop=0
+WIRE wire-keyboard-lf surface rc=0 bytes=116 drop=0
+WIRE wire-keyboard-lf touch rc=0 bytes=13928 drop=0
+WIRE wire-keyboard-lf keyboard rc=0 bytes=215 drop=0
+WIRE wire-keyboard-lf close rc=75 bytes=0 drop=0
+WIRE wire-keyboard-nul surface rc=0 bytes=116 drop=0
+WIRE wire-keyboard-nul touch rc=0 bytes=13928 drop=0
+WIRE wire-keyboard-nul keyboard rc=0 bytes=215 drop=0
+WIRE wire-keyboard-nul close rc=75 bytes=0 drop=0
+WIRE wire-close-short surface rc=0 bytes=116 drop=0
+WIRE wire-close-short touch rc=0 bytes=13928 drop=1
+WIRE wire-close-short close rc=0 bytes=105 drop=0
+WIRE wire-close-lf surface rc=0 bytes=116 drop=0
+WIRE wire-close-lf touch rc=0 bytes=13928 drop=1
+WIRE wire-close-lf close rc=0 bytes=107 drop=0
+WIRE wire-close-nul surface rc=0 bytes=116 drop=0
+WIRE wire-close-nul touch rc=0 bytes=13928 drop=1
+WIRE wire-close-nul close rc=0 bytes=107 drop=0
+
+# Existing suites after change
+suite=full cases=238 D02=183 bad=0
+
+D02_UID 7.4.0-debug-vk218-suspend-rustbinder-g5cedc06ef711 uid=0 children=1001:1002 cases= 30
+OFFLINE_ONLY seat-uid complete
+D02_UID_GUEST_EXIT=0

@@ -11,6 +11,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess as sp
+import sys
 import tempfile
 
 HERE = Path(__file__).resolve().parent
@@ -38,7 +39,7 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def build(work):
+def build(work, *, wire=False):
     identity = dict(s.split('\t', 1) for s in B01.read_text().splitlines())
     for key in ('IMAGE', 'SLIM'):
         path = ROOT / identity[key]
@@ -55,7 +56,14 @@ def build(work):
     bb.write_bytes(sp.check_output(['cpio', '--quiet', '-i', '--to-stdout', 'bin/busybox'], input=raw))
     bb.chmod(0o755)
     (root / 'bin/sh').symlink_to('busybox')
-    (root / 'init').write_text(INIT)
+    init = INIT
+    if wire:
+        # Open one port per request before covering /dev; neither desktop
+        # child inherits these descriptors.
+        init = init.replace('# Outside', '''exec 3<>/dev/vport0p1 4<>/dev/vport0p2 5<>/dev/vport0p3 6<>/dev/vport0p4
+# Outside''').replace('/test/uid.py', '/test/wire.py')
+        shutil.copyfile(HERE / 'test-d02-seat-wire-guest.py', root / 'test/wire.py')
+    (root / 'init').write_text(init)
     (root / 'init').chmod(0o755)
     (root / 'in/suite').write_text('seat-uid\n')
     (root / 'in/uts').write_text(identity['UTS'])
@@ -99,6 +107,16 @@ def build(work):
 
 
 def main():
+    if len(sys.argv) == 3 and sys.argv[1] == '--wire-initrd':
+        work = Path(sys.argv[2])
+        work.mkdir(mode=0o700)
+        image, _ = build(work, wire=True)
+        shutil.copyfile(image, work / 'Image')
+        if sha(work / 'Image') != sha(image):
+            raise ValueError('Image changed')
+        return
+    if len(sys.argv) != 1:
+        raise SystemExit(64)
     with tempfile.TemporaryDirectory(prefix='d02-uid-') as directory:
         work = Path(directory)
         image, initrd = build(work)
