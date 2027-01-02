@@ -797,3 +797,4 @@
 | 764 | **#984** 预约未到不等于锁忙；按最近开窗和既有退让截止唤醒，避免空闲错过短窗 | [984](sessions/984-hw-scheduler-wakeup.md) |
 | 765 | **#985** 模拟队列中断建表后仍报空；整库初始化同一事务，缺事件表或控制行数异常拒读 | [985](sessions/985-hw-scheduler-init.md) |
 | 766 | **#986** D00 写操作返回 0 也要先验回执原始字节，再清 pending；否则可能误删上传或放行重启 | [986](../../kernel/build/pitfalls/sessions/986-d00-guard-receipt.md) |
+| 767 | **#987** 派前别只看待测标记；独立执行卡预留即占单窗，保留目标、板锁和次数检查 | [987](sessions/987-hw-window-conflict.md) |

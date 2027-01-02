@@ -9,6 +9,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 MARK = '[需后续上机]'
 HOLD = '不派'
+LIVE = ('reserved', 'doing')
 # Existing locked drafts can explicitly prohibit promotion in their body.
 REGISTRATION_ONLY = ('本卡只登记', '仅排计划', '不派发', '禁止自动提升', '不直接派发')
 
@@ -25,7 +26,7 @@ def check(task, selected=False):
         issues.append('acceptance')
     # A reviewed, locked registration may itself cover one window. Its
     # tracking prefix does not override a stop in the title or the brief.
-    live = task['state'] in ('reserved', 'doing')
+    live = task['state'] in LIVE
     queued = task['state'] == 'todo' and not task['waiting_on']
     if HOLD in task['title'] and (selected or live or task['state'] == 'todo'):
         issues.append('do-not-dispatch')
@@ -43,11 +44,25 @@ def check(task, selected=False):
     return issues
 
 
+def in_flight(task):
+    # A separate execution card need not have the tracking prefix. Any one
+    # hint is enough to inspect it, even if the lock or target was omitted.
+    return task['state'] in LIVE and (
+        MARK in task['title'] or '[真机' in task['title']
+        or any(c.split(':', 1)[0] == 'device' for c in task['constraints'])
+        or any(lock['resource'] == 'device' for lock in task['locks']))
+
+
 def audit(tasks, ids):
-    rows = {t['id']: t for t in tasks if MARK in t['title'] or t['id'] in ids}
+    live = {t['id'] for t in tasks if in_flight(t)}
+    windows = live | ids
+    rows = {t['id']: t for t in tasks if MARK in t['title'] or t['id'] in windows}
     if not rows or not ids.issubset(rows):
         raise ValueError('empty board or missing live task')
     states, legacy, errors = Counter(), [], 0
+    if len(windows) > 1:
+        print('window-conflict', *sorted(windows), file=sys.stderr)
+        errors += 1
     for key, task in rows.items():
         states[task['state']] += 1
         issues = check(task, key in ids)

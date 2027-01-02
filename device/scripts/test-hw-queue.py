@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Offline regression for the pre-dispatch check; never invoke taskboard."""
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
 from pathlib import Path
 import runpy
 import unittest
@@ -15,6 +17,42 @@ class HardwareQueue(unittest.TestCase):
                          constraints=['device:y700'], acceptance='恢复读回',
                          locks=[dict(resource='device', amount=1)],
                          attempt=0, max_attempts=1, stale=False, overdue=False)
+
+    def audit(self, *tasks, selected=()):
+        out, err = StringIO(), StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            rc = queue['audit'](tasks, set(selected))
+        return rc, err.getvalue()
+
+    def test_unmarked_window_blocks_selection_even_before_spawn(self):
+        candidate = dict(self.card, id='next')
+        for state in ('reserved', 'doing'):
+            live = dict(self.card, state=state, attempt=1, id='first')
+            with self.subTest(state=state):
+                self.assertEqual(self.audit(live), (0, ''))  # inventory, not a new dispatch
+                rc, err = self.audit(live, candidate, selected=['next'])
+                self.assertEqual(rc, 1)
+                self.assertIn('window-conflict first next', err)
+                self.assertEqual(self.audit(live, dict(live, id='other'))[0], 1)
+
+    def test_live_device_evidence_is_checked_even_if_one_hint_is_missing(self):
+        live = dict(self.card, id='active', title='单窗', state='doing', attempt=1)
+        for change, reason in ((dict(locks=[]), 'lock'), (dict(constraints=[]), 'target'),
+                               (dict(constraints=['device']), 'target'),
+                               (dict(locks=[], constraints=[], title='[真机 B18] 只读'), 'target lock'),
+                               (dict(max_attempts=2), 'attempt-limit')):
+            with self.subTest(change=change):
+                self.assertEqual(self.audit(dict(live, **change)), (1, f'active {reason}\n'))
+
+    def test_one_selected_window_alongside_offline_work(self):
+        first = dict(self.card, id='first', title=mark + '单窗')
+        other = dict(self.card, id='other')
+        offline = dict(self.card, id='offline', title='[离线] 宿主复核', state='doing', attempt=1,
+                       constraints=[], locks=[dict(resource='build', amount=1)])
+        self.assertEqual(self.audit(first, offline, dict(other, state='blocked', attempt=1),
+                                    selected=['first']), (0, ''))
+        self.assertEqual(self.audit(first, other, selected=['first', 'other']),
+                         (1, 'window-conflict first other\n'))
 
     def test_tracking_is_not_execution(self):
         tracked = dict(self.card, title=mark + '[日用 D00] 生产基线',
