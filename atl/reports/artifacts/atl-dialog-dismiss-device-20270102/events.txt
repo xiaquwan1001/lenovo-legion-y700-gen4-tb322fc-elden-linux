@@ -1,0 +1,17 @@
+api-impl.jar: 成功
+probe.apk: 成功
+headless.sh: 成功
+D383 -1 perform
+D383 -1 click=-1 same=true
+D383 -1 returned=true
+D383 -1 dismiss=1 same=true
+D383 -1 dismiss=2 same=true
+D383 -1 counts=1,2
+D383 -2 perform
+D383 -2 click=-2 same=true
+D383 -2 returned=true
+D383 -2 dismiss=1 same=true
+D383 -2 dismiss=2 same=true
+D383 -2 counts=1,2
+D383 end
+show=2 dismiss_call=4 fatal=0 diagnostics=9

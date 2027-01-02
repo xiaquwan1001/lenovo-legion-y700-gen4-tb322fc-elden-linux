@@ -1,0 +1,7 @@
+# #981 首次应答掩盖重复关闭：按钮和 listener 要在同实例分别计数
+
+[旧 D4](../../reports/atl-dialog-click-closure-20261226.md#L93-L112)中 OK 会先确认，Cancel 与关闭 listener 都取消；JsResult 只认第一次应答。看到 JS 分支正确、没有超时、甚至两行 dismiss 方法入口，都不能判断 listener 是否收到一次通知。无按钮关闭走的是另一条路径。
+
+2027-01-02 [arm64 同件实测](../../reports/atl-dialog-dismiss-device-20270102.md)：两个独立弹窗各只触发一次按钮，先收到一次同实例 onClick，随后均收到两次同实例 onDismiss。首个通知即判通过会漏掉 2/2 的重复。GTK 关闭请求回到 dismiss 是可解释路径，未证实是 !383 新引入。
+
+[回执检查器](../../api-impl/probes/dismiss-383/check-events.py)要看完整窗口与迟到事件，逐臂核按钮、引用相等、先后和次数。对[本轮原始事件](../../reports/artifacts/atl-dialog-dismiss-device-20270102/events.txt)返回 10；不许去重后重算。探针退出 0、恢复 0 和每个弹窗回调恰好一次是三件事。
