@@ -1,5 +1,9 @@
 # ATL !383：arm64 真机独立计数按钮与关闭回调（2027-01-02）
 
+**arm64 来源观测 1 窗、3 个独立实例：按钮 2/2 在原生关闭内重入，无按钮 1/1 仅一次关闭回调。** [三臂实录](#arm64-三臂实录)中 OK、Cancel 都是两个请求各派发一次，不是同一请求派发两次。三臂恰好一次为 **1/3**；重复未解，!383 保持 Draft。
+
+## 首窗：不插桩的独立计数
+
 **1 窗、2 个独立弹窗，按钮回调各 1 次，关闭回调各 2 次。** 两臂均先 `onClick` 后 `onDismiss`，所有回调对象与该臂 `create()` 返回的实例相同。准确一次的判据 **0/2**。这回答了[旧补报核查 §3](atl-dialog-click-closure-gap-20261229.md#3-不确定性与必须保留的边界不得写过头)不能从 `JsResult` 推断的问题，但不能说行为正常，也不能把本次的次数补写成旧应用的实读。
 
 | 应用内 `performClick()` | 点击 | 方法返回 | 随后同实例关闭 | 1.5 s 后计数（点击，关闭） |
@@ -27,11 +31,11 @@
 python3 -IB atl/api-impl/probes/dismiss-383/check-events.py atl/reports/artifacts/atl-dialog-dismiss-device-20270102/events.txt
 ```
 
-[构建脚本](../api-impl/probes/dismiss-383/build.sh)需 `ANDROID_SDK_ROOT`、android-35 和 build-tools 36.0.0，参数为不存在的输出目录；重建另核摘要。按[踩坑 #981](../pitfalls/sessions/981-dismiss-callback.md)保留原卡：只有具备区分重入来源的观测或可回退候选才另审真机窗口，届时核两按钮各恰好一次、无按钮关闭仍有效、恢复一致。不要为补报原样再点，未外发。
+[构建脚本](../api-impl/probes/dismiss-383/build.sh)需 `ANDROID_SDK_ROOT`、android-35 和 build-tools 36.0.0，参数为不存在的输出目录；重建另核摘要。按[踩坑 #981](../pitfalls/sessions/981-dismiss-callback.md)保留原卡；首窗不能判别重复来源，故另审下文三臂观测，不为补报原样再点。
 
 ## 三臂来源观测
 
-**最终版独立构建 2 次，各跑 1 个 x86_64 宿主进程，回执逐字相同。** 按钮 4/4 见同一实例在第 1 次 `nativeClose` 返回前再次进入 `dismiss`，两个请求各派发一次；无按钮 2/2 只派发一次。每窗 [55 行回执](artifacts/atl-dialog-dismiss-trace-20270102/host-x86.txt)的检查结果都是 **10**。新观测在 arm64 **0/3，未上机**，不能倒推上面的真机次数由哪一层造成，也不能归因于 !383 或转 ready。
+**最终版独立构建 2 次，各跑 1 个 x86_64 宿主进程，回执逐字相同。** 按钮 4/4 见同一实例在第 1 次 `nativeClose` 返回前再次进入 `dismiss`，两个请求各派发一次；无按钮 2/2 只派发一次。每窗 [55 行回执](artifacts/atl-dialog-dismiss-trace-20270102/host-x86.txt)的检查结果都是 **10**。这是宿主分母，与[后续真机窗口](#arm64-三臂实录)分开记。
 
 | [观测 APK](../api-impl/probes/dismiss-383/trace/Probe.java) 一次动作 | 直接请求 → 关闭回入 | 派发请求号 → 同实例回调序号 | 末计数（点击，关闭） |
 |---|---|---|---|
@@ -56,7 +60,7 @@ python3 -IB atl/api-impl/probes/dismiss-383/check-events.py atl/reports/artifact
 | `api-impl.jar` | 1206468 | `83d1be9c42496dceaf232f5e713829328491640a9be080e6a203acdc95adc61f` |
 | `probe.apk` | 3486 | `f64c2f9eb1e7bced9012c09b5eb1b83ca9062e80fb0de17e277fa835df87f68b` |
 
-[宿主运行器](../api-impl/probes/dismiss-383/trace/run-x86.sh)用 `prefix-fixed`、私有 Xvfb/总线/HOME，不安装。启动器 `3570242b…`，`libtranslation_layer_main.so` `1634600a…` 与本地 `tree/build` 产物一致，该树 C 文件同摘要 `ad253db3…`；未核 arm64 动态库。首轮预演靠 12 s 超时停止（124），改为等末标后另留 1 s；脚本预演时总线服务在 stdout 加了一行 `SpiRegistry`，检查器拒收；现将服务输出另存 `session.log`，只对 ATL 日志用[收集器](../api-impl/probes/dismiss-383/trace/collect.awk)。最终窗各 `fatal=0 diagnostics=14`，含 ART 镜像回退、GTK/GDK 和包解析诊断，不表示无异常。
+[宿主运行器](../api-impl/probes/dismiss-383/trace/run-x86.sh)用 `prefix-fixed`、私有 Xvfb/总线/HOME，不安装。启动器 `3570242b…`，`libtranslation_layer_main.so` `1634600a…` 与本地 `tree/build` 产物一致，该树 C 文件同摘要 `ad253db3…`；宿主阶段未核 arm64 动态库。首轮预演靠 12 s 超时停止（124），改为等末标后另留 1 s；脚本预演时总线服务在 stdout 加了一行 `SpiRegistry`，检查器拒收；现将服务输出另存 `session.log`，只对 ATL 日志用[收集器](../api-impl/probes/dismiss-383/trace/collect.awk)。最终窗各 `fatal=0 diagnostics=14`，含 ART 镜像回退、GTK/GDK 和包解析诊断，不表示无异常。
 
 仓根可直接回放；后半段需原构建快照、宿主前缀、SDK 35/build-tools 36.0.0，不具备时不要以别版代替：
 
@@ -80,6 +84,36 @@ test "$rc" = 10
 
 ### 派前复核（13:28 CST）
 
-父审 `2b5072ab27`（`t-20270102-8c69c6`）：另建一次干净宿主副本，原 7 个 class 和 dex 回比相等，观测 jar、APK 两个摘要均与表中相同。Xvfb 复跑 1 窗，55 行与归档逐字相同；普通、优化各 5 组回归，原 arm64 与新宿主检查器均返回 10。此窗只验可复现性，不并入作者两窗或真机分母。独立夹具副本正反套、`dash -n`、ShellCheck 与还原比对均通过，私有构建与检查目录已清。13:28:19–32 CST 复用上文 B01 路径，两件摘要前后均符，[全链](../../device/scripts/qemu-full-chain-smoke.sh) J1–4 4/4，仅作安全对照，尚未核 arm64 库标记、事件顺序及撤场。
+父审 `2b5072ab27`（`t-20270102-8c69c6`）：另建一次干净宿主副本，原 7 个 class 和 dex 回比相等，观测 jar、APK 两个摘要均与表中相同。Xvfb 复跑 1 窗，55 行与归档逐字相同；普通、优化各 5 组回归，原 arm64 与新宿主检查器均返回 10。此窗只验可复现性，不并入作者两窗或真机分母。独立夹具副本正反套、`dash -n`、ShellCheck 与还原比对均通过，私有构建与检查目录已清。13:28:19–32 CST 复用上文 B01 路径，两件摘要前后均符，[全链](../../device/scripts/qemu-full-chain-smoke.sh) J1–4 4/4，仅作安全对照，arm64 库标记、事件顺序及撤场由下文真机窗口另核。
 
-**`t-20261226-c48902` 仍需同机验证。** [夹具差异](../api-impl/probes/dismiss-383/trace/fixture.patch)只供后续审查，在原 `stage.sh`、`headless.sh` 的独立副本上 `patch -F0 -p1`，另带 `collect.awk`。固定新 jar/APK，stage 参数依次为 boot ID、APK 摘要、headless 摘要、收集器摘要；哈希回执走 stderr，降权后 fd 3 单送事件。仅做正反应用、`dash -n`、ShellCheck、反向 `cmp` 和宿主私有总线 fd 3 分流对照，未执行设备脚本。新件必须配套，不能放宽原入口校验。本轮回退只撤宿主私有目录，不改在役件；真机仍须按上节原恢复标准复核。另审获准窗口才按原准入、同机身份、隔离和恢复条件核三臂，先核 native 标记与顺序；缺标即停，不靠次数猜来源。观测不消除重复，保留原验收和 Draft。
+[夹具差异](../api-impl/probes/dismiss-383/trace/fixture.patch)在原 `stage.sh`、`headless.sh` 的独立副本上 `patch -F0 -p1`，另带 `collect.awk`。固定新 jar/APK，stage 参数依次为 boot ID、APK 摘要、headless 摘要、收集器摘要；哈希回执走 stderr，降权后 fd 3 单送事件。派前只做正反应用、`dash -n`、ShellCheck、反向 `cmp` 和宿主私有总线 fd 3 分流对照，不计真机样本。
+
+## arm64 三臂实录
+
+**来源链完整 3/3，应用收到 5 次关闭回调。** `t-20270102-f4e8e8` 只用下列一窗，三臂串行。按[判据](#怎么区分)逐实例对账：
+
+| 动作 | 同实例请求与同步原生标记 | 派发请求号 → 回调序号 | 点击，关闭 |
+|---|---|---|---|
+| [OK](artifacts/atl-dialog-dismiss-trace-20270102/arm64.txt#L1-L20) `performClick()` ×1 | `1 parent=-1`；在 1 内 `on_close_request` 紧接 `2 parent=1` | 1→1，2→2 | 1，2 |
+| [Cancel](artifacts/atl-dialog-dismiss-trace-20270102/arm64.txt#L21-L40) `performClick()` ×1 | `1 parent=-1`；在 1 内 `on_close_request` 紧接 `2 parent=1` | 1→1，2→2 | 1，2 |
+| [无按钮](artifacts/atl-dialog-dismiss-trace-20270102/arm64.txt#L41-L54) `hide()` ×1 | 在 0 内 `on_close_request` 紧接 `1 parent=0`；0 本身不派发 | 1→1 | 0，1 |
+
+两次按钮点击都先收到一次 `onClick`。请求 1 的 `native-leave` 之前已经进入第二次 `dismiss`，随后两个请求分别派发并各收到一次 `same=true` 回调。各臂动作前可见，1.5 s 后不可见。这里能区分的是**本窗**的重入来源；没有未加 !383 的对照，也不能倒推首窗或旧应用的调用栈。C 标记本身仍不带实例号，插桩和刷流可能改变时序。不是用户手势、AT-SPI 或修复验收。
+
+- **准入与用时**：45 min 预算，05:31 UTC 开工，05:38 首报。复核[派前全链对照](#派前复核1328-cst)的 B01 IMAGE/SLIM 摘要 2/2，未另算 QEMU 样本。SDK 35 / build-tools 36.0.0 新目录重建，原 7 个 class 与 dex 回比相等，观测件与上表两份全摘要一致。私有夹具副本零模糊套、审差、反套比对、语法和 ShellCheck 通过。撤场由宿主独立执行，离线模拟确认拒收不一致的读回，检查命令不匹配自身。05:46:48.815–05:47:05.384 UTC [单次 critical 窗](artifacts/atl-dialog-dismiss-trace-20270102/arm64-window.txt#L4-L20)，不等待、不补发；租约 600 s，宿主设备命令预算 360 s，降权会话 / Weston / ATL 各限 52 / 46 / 35 s。
+- **同机与隔离**：板锁 `device:1`，`elden:atl383-trace` 首尾核 pin 与默认桥锁 fd 9 独占、别名与 SSH 目标一致。首条 [who](../../device/scripts/device-ctl#L920) 隔离 adb、禁 fastboot 回退。对上生产 DT、UTS、根、槽及 stock，另核资源、桌面 PID 和 socket 属主。先核在役库 ELF64 AArch64、`on_close_request` 字串与 `stdbuf -o0` 映射，再用 [put](../../device/scripts/device-ctl#L1126) 逐件双校验 5/5。只在本次新建的 `/tmp/d383.*` 用上述夹具副本降权，使用独立 HOME、私有会话总线和无头 Weston，未安装、未替换在役件、未接真实桌面。库摘要不等同于从参考 C 源重建的证明。
+- **完整性和诊断**：末标后另留 1 s，停子进程再收集。对停止后的 170 行 ATL 日志重算，与 fd 3 [55 行实录](artifacts/atl-dialog-dismiss-trace-20270102/arm64.txt)逐字相同，末标在原日志第 170 行，其后 0 行。与宿主前 54 行相同，末行仅 `diagnostics=9` 而非 14。指定 fatal 0；[9 行宽匹配](artifacts/atl-dialog-dismiss-trace-20270102/arm64-window.txt#L26-L42)按关键词先匹配先计，GTK/GDK/Wayland 6、ART 类 1、包或资源类 2，仅分类不判根因。另一路 stderr 有 GTK portal `cannot open display` 和激活失败各 11 行等，不能与 9 行逐条对应，也不能说无警告。
+- **恢复**：[5 份快照](artifacts/atl-dialog-dismiss-trace-20270102/arm64-window.txt#L44-L64)逐字一致，同 boot、`_b`、生产根、stock jar、native 库和启动器，Weston/ATL/Phoc/Phosh 为 0/0/1/1，桌面 UID、PID 不变，实读 Off/4；仅无头夹具记 `na`。两次核对均未见进程以本窗目录或其 `work` 子目录为当前目录，也未见降权 UID 下命令行或环境含本窗路径。同机、同 boot、root 属主、非链接、设备号和 inode 匹配才清，路径消失，恢复码 0，`leased=0 free=1 queue=0`。
+
+仓根离线复核：[检查器](../api-impl/probes/dismiss-383/trace/check.py)普通和优化模式均返回 **10**（重复），与取数 `stage_rc=0` 和恢复码分列。对本窗实录的内存副本，逐删 55 行、逐改 51 个实例号和 7 个 `same=true` 字段，两种模式各拒收 113/113；另核 fatal、尾部多事件、两种错误 parent 和标记错位均拒收。这些是离线反例，不增加真机分母。
+
+原卡 `t-20261226-c48902` 仍缺可回退候选的同机验证：两个按钮各恰好一次，且无按钮关闭仍有效、撤场一致。由父会话回填；不沿用本次发令，不转 ready，未外发。
+
+```sh
+for mode in -IB -IOB; do
+    rc=0
+    python3 "$mode" atl/api-impl/probes/dismiss-383/trace/check.py \
+        atl/reports/artifacts/atl-dialog-dismiss-trace-20270102/arm64.txt || rc=$?
+    test "$rc" = 10 || exit 1
+done
+```

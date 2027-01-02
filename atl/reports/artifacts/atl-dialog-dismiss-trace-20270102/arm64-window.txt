@@ -1,0 +1,64 @@
+t-20270102-f4e8e8 / 2027-01-02 (UTC unless offset shown) / one foreground window
+Redacted ledger. Device serial, bus address, boot ID, path suffix and inode omitted.
+
+2027-01-02T13:46:48+08:00 free 1 queue 0
+dev-lease: y700 -> elden:atl383-trace (critical)
+2027-01-02T05:46:48.815+00:00 y700/elden/SSH aliases, pin and default fd9 FLOCK WRITE verified
+05:46:49.842 who rc=0 TB322FC/elden host=elden Linux _b adb=absent_from_ctl_PATH fastboot_fallback=disabled
+05:46:50.264 native=aarch64 marker=on_close_request stdbuf=unbuffered
+MemAvailable_KiB=10172380 tmp_free_KiB=7180484 capacity_pct=98
+05:46:50.428 /tmp/d383.<random> root:0700 non-link dev:ino pinned
+
+put: api-impl.jar sha=83d1be9c42496dceaf232f5e713829328491640a9be080e6a203acdc95adc61f size=1206468
+put: probe.apk sha=f64c2f9eb1e7bced9012c09b5eb1b83ca9062e80fb0de17e277fa835df87f68b size=3486
+put: headless.sh sha=8038f986277b7d81e3a3cee40285cafe0f56dc82b8e9d428ae2b67e9fb86b482 size=2278
+put: stage.sh sha=cef5a762b567cb330b88c862b120548547e6bab0695adc9f430a9adcfe0a5dd1 size=1786
+put: collect.awk sha=0b2e0dbf88f9cb06d89e9990d2b25cc1fd8f05dbe64bcdb3c6b2b8c5a4a19288 size=753
+2027-01-02T05:46:54.534+00:00 begin stage
+2027-01-02T05:47:02.961+00:00 end stage 0
+arm64.txt sha256=ea9fdf2805acaed5639360531b0396e80789ea5a58d7568a94120f86fc0251c3 bytes=1393 lines=55
+05:47:04.512 collect.awk recount of stopped ATL log equals fd3 receipt
+check.py rc=10
+OK dismiss=2 callback=2 path=1->2
+Cancel dismiss=2 callback=2 path=1->2
+hide dismiss=1 callback=1 path=0->1
+
+ATL log (line numbers before filtering, first matching class only):
+match line=2 class=gtk-gdk-display error=1 exception=0 failed=0 missing=0 fatal=0
+match line=4 class=gtk-gdk-display error=1 exception=0 failed=0 missing=0 fatal=0
+match line=8 class=art error=1 exception=0 failed=1 missing=0 fatal=0
+match line=24 class=gtk-gdk-display error=1 exception=0 failed=0 missing=0 fatal=0
+match line=26 class=gtk-gdk-display error=1 exception=0 failed=0 missing=0 fatal=0
+match line=28 class=gtk-gdk-display error=1 exception=0 failed=0 missing=0 fatal=0
+match line=68 class=gtk-gdk-display error=1 exception=0 failed=0 missing=0 fatal=0
+match line=80 class=package-resource error=0 exception=1 failed=0 missing=0 fatal=0
+match line=81 class=package-resource error=0 exception=1 failed=0 missing=0 fatal=0
+lines=170 markers=54 end_at=170 tail=0 late_markers=0 hits=9
+
+Separate stage stderr (104 lines, mutually exclusive categories):
+lock=1 sha_ok=4 blank=34
+bus_activation_request=15 bus_activation_success=4 gtk_portal_activation_failure=11
+last_resort_gtk_portal=11 cannot_open_display=11 proxy_creation_failure=9
+settings_no_backend=1 requires_access_impl=2 bus_connection_failed=1
+
+Snapshots (5 byte-identical originals; same boot, UID and PIDs):
+arch dt slot uts root dpms bl_power weston atl phoc phosh
+aarch64 lenovo,elden _b 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb /dev/sda17 Off 4 0 0 1 1
+stock_sha256=f5f765df9c46a773ca70b9cdc6253c6f2540b6b0724ab040d45bc965b6ad8057
+libtranslation_layer_main.so_sha256=4e950ce5d3326817a2a917ce01213391f74e2773874fab5c760fe5a0af610645
+android-translation-layer_sha256=6e4a8bf37a450127e58455ed2a1a60181390f599a74b9bebd4a012636d65eabc
+05:46:50.093 before phoc_pid=1795690 phosh_pid=1795847 sha256=b607cdf03154cc09033add0ee05c136506148f56b727e2f84870d79d1eed25ce
+05:46:54.534 ready phoc_pid=1795690 phosh_pid=1795847 sha256=b607cdf03154cc09033add0ee05c136506148f56b727e2f84870d79d1eed25ce
+05:47:04.168 drained phoc_pid=1795690 phosh_pid=1795847 sha256=b607cdf03154cc09033add0ee05c136506148f56b727e2f84870d79d1eed25ce
+05:47:04.725 stopped phoc_pid=1795690 phosh_pid=1795847 sha256=b607cdf03154cc09033add0ee05c136506148f56b727e2f84870d79d1eed25ce
+05:47:05.325 restored phoc_pid=1795690 phosh_pid=1795847 sha256=b607cdf03154cc09033add0ee05c136506148f56b727e2f84870d79d1eed25ce
+05:47:04.346 scope cwd_root_or_work_match=0 phoc_uid_process_path_match=0
+05:47:04.911 references cwd_root_or_work_match=0 phoc_uid_process_path_match=0
+05:47:05.116 same boot + root + dev:ino + non-link; removal rc=0 path=absent
+05:47:05.325 path=absent symlink=absent
+2027-01-02T05:47:05.345+00:00 screen_teardown=N/A
+screen_teardown_reason=private headless Weston only; physical Off/4 read separately
+2027-01-02T05:47:05.384+00:00 y700/elden/SSH aliases, pin and default fd9 FLOCK WRITE verified
+2027-01-02T05:47:05.384+00:00 restoration_rc=0
+window_rc=0
+2027-01-02T13:47:05+08:00 leased 0 free 1 queue 0 []
