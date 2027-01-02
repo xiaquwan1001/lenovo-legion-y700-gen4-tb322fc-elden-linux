@@ -119,9 +119,8 @@
   `reports/artifacts/r110/ATL-UPSTREAM-SEND/receipt.md`。
 - **工具副产品（如实记录）**：`SEND.sh` 写死把 POST 响应落在包目录 `01-libandroid-openxr-null-guards/MR-CREATE.json`（脚本既有设计，未改脚本）。
 
-## 5. 未做 / 交接（给父会话）
+## 5. 后续记录
 
-1. `TASKS/next/T109.md` 台账、`INDEX.md`、`versions/**` 不在本 lane 写面：请父会话补记 —— `!375` 链接/iid/`10ac6a43`/UTC 时间/CI `3200681163` success/查重读数（本文件 §1/§3 即读数来源）。
-2. `02` 包留待下一轮（`PITFALLS #847` 同仓每轮 ≤1 条）；下一轮投前按 T109 三件再核在飞 MR/issue 与查重。
-3. `!369` 仍 `need_rebase`（上游 master 已前进），等维护者动作再 rebase；`!368/!373/!374` 与 `#129/#130` 无新回复，本轮无回帖动作。
-4. `glab auth status` 的三行 `! Invalid token provided in configuration file.` 是 glab 静态检查 quirk（API 与 POST 全部实测成功）—— 记进备查，不必处理。
+1. `02` 后续投递见 [!376](../api-impl/drafts/02-api-impl-fragment-activity-created/SENT.md)。
+2. `!369` 仍 `need_rebase`（上游 master 已前进），等维护者动作再 rebase；`!368/!373/!374` 与 `#129/#130` 无新回复，本轮无回帖动作。
+3. `glab auth status` 的三行 `! Invalid token provided in configuration file.` 是 glab 静态检查 quirk（API 与 POST 全部实测成功）—— 记进备查，不必处理。

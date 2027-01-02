@@ -5,7 +5,7 @@
 > **SSOT 声明**：本目录是 **Android 侧摘要**，只用于索引与快速判据；每条结论的权威源是下列「原文件指针」，冲突时**以 `device/pitfalls/sessions/` 与 `device/docs/` 为准**。
 > 正文：`android-native-pitfalls.md`（按主题归类，每条 = 判据一句 + 因果 + 证据指针 + 规避/门禁）。
 > 设备/分区/槽位/双系统布局口径：`../docs/android-device-layout.md`（SSOT = `device/docs/DEVICE/README.md`）。
-> 状态词只用「**未解 / 未证实 / 未上机**」；已被后续证据推翻的条目在条目里显式标「作废」。
+> 已被后续证据推翻的条目在条目里显式标「作废」。
 
 ## 索引表（编号 | 结论一句话 | 原文件指针）
 

@@ -174,7 +174,7 @@ build_capture() {
   mkdir -p "$OUT/bin" || die_env "建不了 $OUT/bin"
   if [ ! -x "$bin" ] || [ "$PROBE_DIR/src/xwin_capture.c" -nt "$bin" ]; then
     gcc -O2 -Wall -Wextra -o "$bin" "$PROBE_DIR/src/xwin_capture.c" -lXcomposite -lX11 \
-      || die_env "xwin_capture 编译失败（缺 libXcomposite/libX11 头时先报父代理，不要装包）"
+      || die_env "xwin_capture 编译失败（检查 libXcomposite/libX11 头文件）"
   fi
   printf '%s' "$bin"
 }

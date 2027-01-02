@@ -4,7 +4,7 @@
 > 未改任何既有脚本/UCM/tplg/报告、未 git add/commit/push、未外发。唯一新增 = 本文件。
 > 上游方案：`device/reports/fixture-test-platform-plan-20261226.md`（§2 行 7、§3 层模型、§4 P1-5/P2-9）；
 > 人工批次：`device/reports/human-device-batches-20261226.md` §7（slug `kernel-audio-headset`，task `t-20261226-cc8c6a`）。
-> 状态词限定：**已具备 / 需补件 / 需 HIL / 未上机 / 未证实 / 未解**。凡未上机项一律不冒充已验证。
+> 凡未上机项一律不冒充已验证。
 
 ## 0. 结论（数字先行）
 

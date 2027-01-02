@@ -3,7 +3,6 @@
 - 任务：taskboard `t-20261230-d21507`（`[integrity][host] 12-25 ZUXOS rcap 证据重挖：.sealing_reports/配置/网络行为时序对照`）。
 - 边界：**纯 host-only 数据分析**——零设备动作（未调用 `device-ctl`/`adb`/`ssh`/`fastboot`）、零外发、未 commit/push/stage、未改任何原始证据；只新增本草稿。
 - 输入（只读）：`integrity/evidence/zuxos-risk-20261225/{probe-20261225a,probe-20261225b,limbus-baseline,collect}`、`play-integrity-20261225/limbus-baseline-after-store/`、`zuxos-cil-h0-20261230/raw`、`zuxos-b63-uprobe-20261230/attempt2/raw`、`zuxos-readonly-20261230/`、`cell-ftrace-20261230/`、`cell-uprobe-gates-20261230/`、`droidloom-limbus-run-20261228/`、`droidloom-e1e2-20261228-device/`、`droidloom-e8f-{device,uprobe}-20261230/`；参照既有报告 `gaming/limbus/reports/limbus-rootcap-{run,complete}-20261225.md`、`integrity/reports/limbus-droidloom-{20063-zuxos-diff,20063-zuxos-uprobe}-20261230.md`。
-- 状态词仅用：已实证 / 未证实 / 未解 / 未上机 / 未部署。
 
 ## 0. 结论速览（数字先行）
 

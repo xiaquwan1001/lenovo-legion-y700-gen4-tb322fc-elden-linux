@@ -35,5 +35,5 @@
 
 ## 遗留 / 边界
 
-- P0 与 P2 尚未投递上游（同仓每轮 ≤1 条；本轮只更新 `!379` Draft）。P2 仍缺独立真实 APK after 判据。
+- P0 与 P2 尚未投递上游（本轮只更新 `!379` Draft）。P2 仍缺独立真实 APK after 判据。
 - P1 补丁未含 `JsResult` 在 app 显式 `cancel()` 后再 `confirm()` 的 UI 侧测试（first-wins 逻辑由 `run3` reload 与代码审阅覆盖）。

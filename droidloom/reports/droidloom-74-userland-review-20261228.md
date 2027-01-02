@@ -4,7 +4,7 @@
 > 来源 = `droidloom/reports/droidloom-74-upgrade-preflight-20261228.md` R3/§5 与 `droidloom/reports/droidloom-74-upgrade-20261228.md` §5。
 > 设备 = 本机平板 TB322FC（`root@192.168.7.1`，Linux active=`_b`，`device-ctl who` 现态）；设备侧脚本 POSIX sh 整文件 `device-ctl put /tmp` 再 `sh`；整窗持 `device/scripts/device-lock.sh`；写动作先记基线（备份）+ 写后读回 + 同轮回滚读回；不写删 `.sealing_reports`、不动 GPT/boot/槽/固件。
 > 证据目录 = `droidloom/reports/artifacts/droidloom-74-userland-20261228/`（下称 `artifacts/`）；原文日志在 `artifacts/logs/`；设备侧/宿主侧脚本在 `artifacts/device-scripts/`；PCM 原始件 `artifacts/raw/*.raw.gz`（`raw/SHA256SUMS.txt` 记 gz 与解压后 sha）。
-> 零外发、零 git commit/push、零子代理、零外网依赖。状态词只用「已实证 / 未证实 / 未上机 / 未解」。
+> 零外发、零 git commit/push、零子代理、零外网依赖。
 
 ## 0 结论（先数字）
 

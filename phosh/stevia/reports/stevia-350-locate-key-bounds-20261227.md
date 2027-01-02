@@ -4,7 +4,6 @@
 - 基线：!350 现 head `0079e0375fa38e5cdf8f2ae330293088093a61d9`（`src/pos-osk-widget.c` 与上机件
   `1e2295d` blob 同 `f4dd8ad3…`）；源码工作树 `/tmp/stevia-followup-20261227`。
 - 补丁/日志：`phosh/stevia/stevia-350/drafts/stevia-350-followup-20261227/`。
-- 状态词仅用：**未解 / 未证实 / 未上机 / 未部署**。
 
 ## 0. 结论（数字先行）
 

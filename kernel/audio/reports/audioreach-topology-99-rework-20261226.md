@@ -108,7 +108,7 @@
    若 0 run 或 `action_required`：`POST /repos/linux-msm/audioreach-topology/actions/runs/<RUN_ID>/approve`
    仅 owner 权限可批 ⇒ **需维护者点同意**（我方 token 无 upstream 写权限，不得代批）。
 
-## 6. 上机/未证实清单（状态词限定）
+## 6. 上机/未证实清单
 
 | 项 | 状态 | 判据/待办 |
 |---|---|---|

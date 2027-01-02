@@ -139,41 +139,19 @@ MR 描述硬线（`upstream-pr-etiquette`：≤30 行、≤1200 字符）已用 
 
 ---
 
-## 4. 未外发状态 与 一键投递入口
+## 4. 投递记录
 
 **本 lane 零外发**：未 `git push`、未 `POST` 任何 MR/issue、未发评论、未发邮件、未改上游任何 ref。
 唯一可能的网络动作 = 只读 GET（GitLab API）与只读 clone/fetch（`out/atl-upstream-r109-20261215/{work,clean}`）与 clang-format 工件下载。
 
-投递入口（父会话复核后执行；**本 lane 未执行**）：
-
-```bash
-# 投前：再扫一眼在飞 MR/issue 有无维护者新回复（同 §1 的 fetch_inflight.py）
-python3 out/atl-upstream-r109-20261215/fetch_inflight.py
-
-# 01（建议先投）：dry-run 看载荷 → 确认后 --yes
-bash patches-userland/atl-upstream-draft-20261215/01-libandroid-openxr-null-guards/SEND.sh
-bash patches-userland/atl-upstream-draft-20261215/01-libandroid-openxr-null-guards/SEND.sh --yes
-
-# 02：隔轮/隔天（同仓每轮 ≤1 条）
-bash patches-userland/atl-upstream-draft-20261215/02-api-impl-fragment-activity-created/SEND.sh
-bash patches-userland/atl-upstream-draft-20261215/02-api-impl-fragment-activity-created/SEND.sh --yes
-```
-
-`SEND.sh --yes` 的行为（写死、可预审）：`git clone https://gitlab.com/android_translation_layer/android_translation_layer.git <out/atl-upstream-send-<UTC>/<件>>`
-→ `git checkout -B <branch> 2db81583…` → `git am <patch>`（并断言 subject = 标题）→
-`git push https://gitlab.com/xiaquwan1001/android_translation_layer.git HEAD:refs/heads/<branch>` →
-`glab api --hostname gitlab.com -X POST projects/89936235/merge_requests -f source_branch=… -f target_branch=master -f target_project_id=23475119 -f title=… -F description=@<PASTE 块>`
-→ 把响应落 `MR-CREATE.json`，提示立刻写 `SENT.md`。
+后续投递：[OpenXR !375](../openxr/drafts/01-libandroid-openxr-null-guards/SENT.md)、[Fragment !376](../api-impl/drafts/02-api-impl-fragment-activity-created/SENT.md)。
 
 ---
 
-## 5. 未做 / 交接（给父会话）
+## 5. 验证范围
 
-1. **`TASKS/next/T109.md` 不在本 lane 写面**：请父会话补记 —— ① 本轮现查读数（`!369` = `need_rebase`；其余无新回复）；
-   ② 新草案两件指针（`patches-userland/atl-upstream-draft-20261215/{01,02}/`，状态 = 未外发）；
-   ③ `atl-r74-20261210/0002` 的「暂缓 + 建议先开 issue」判词。
-2. **`!369` `need_rebase`**：上游 master 已前进 9+ 提交；若维护者让它合，需要 rebase（本轮不动，符合 T109「只看维护者回复」）。
-3. **草案 02 的验证来源是 r74 组合档**：r71 改后 flower_finder 到 `5-window/ran_ok`，但随后撞独立的 `Resources$NotFoundException`（r74 的 0002 修）；
+1. `!369` 当时仍为 `need_rebase`，上游 master 已前进 9+ 提交。
+2. **草案 02 的验证来源是 r74 组合档**：r71 改后 flower_finder 到 `5-window/ran_ok`，但随后撞独立的 `Resources$NotFoundException`（r74 的 0002 修）；
    MR 描述已如实写「It then stops on an unrelated `Resources$NotFoundException`」。若父会话希望描述更强，可等 0002 的 issue 讨论有结果再合并叙事。
-4. **`atl-r74-20261210/0002`（resources-sdk-from-targetSdk）**：建议下一轮以 issue 先问（口径冲突：上游 `Build.java:144` 注释），而不是直接 MR。
-5. **未编译整包**：本轮只做 `gcc -fsyntax-only`（01）与 clang-format/apply 门；完整 `ninja` 构建在 r87（01 同源代码）与 r71（02 同语义）各已实测过。
+3. `atl-r74-20261210/0002` 的口径分歧见[后续 issue 记录](../runtime/drafts/atl-resources-sdk-issue-20261220/SENT.md)。
+4. **未编译整包**：本轮只做 `gcc -fsyntax-only`（01）与 clang-format/apply 门；完整 `ninja` 构建在 r87（01 同源代码）与 r71（02 同语义）各已实测过。

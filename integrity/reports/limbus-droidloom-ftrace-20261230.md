@@ -63,7 +63,7 @@
 
 ## 4. 对现有候选面的影响（更新矩阵）
 
-| 候选 | 本轮新证据 | 判词（只用状态词） |
+| 候选 | 本轮新证据 | 判词 |
 |---|---|---|
 | **C1 SELinux** | 明确 `openat("/selinux_version")`×2 ENOENT + `newfstatat("/sys/fs/selinux/load")` ENOENT（紧贴判定末尾）；interposer 使 `is_selinux_enabled()/security_getenforce()=0` | **未证实**（1.122 线索复活；旧 T57 R0 只覆盖 1.118 文件面，不可外推）；可做不重建内核的外观单变量（E8，**未上机**） |
 | **mounts（C4/U5）** | `/proc/self/mounts` 成功 ×3，末次在判定末尾；cell 340 行含 94 条 droidloom + 98 行 `/dev/sda17`；`/proc/self/mountstats` EACCES | **未证实**；R1（1.118 旧轮）只洗 source 字段与 11 masks，仍留 31 条 droidloom 目标路径/98 条 sda17 ⇒ 不能外推「mounts 全净阴性」；E9 **未上机** |

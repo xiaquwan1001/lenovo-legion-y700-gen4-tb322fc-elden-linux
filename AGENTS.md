@@ -13,7 +13,7 @@
 - 决策与踩坑以 Git 中的 Markdown 正文为准，不能只留在会话、任务板、索引或本地数据库。收尾时将本次正文和对应索引一起提交；提交后 `git status --short --ignored -- <本次文档路径…>` 应无输出。
 - 决策：在所属主题的 `reports/<事项>-decision-YYYYMMDD.md` 记录结论、取舍与证据；已有专题文档就原位更新，不另抄一份。归档后用 `git log --follow -- <正文路径>` 追溯。
 - 踩坑：`<topic>/pitfalls/sessions/` 正文及[总索引](device/pitfalls/PITFALLS-INDEX.md)；检索 `device/scripts/pitfall query`。`pitfalls.db` 只作本地检索，不入库。
-- 汇报：先数字结论、后细节，状态词只允许「未解/未证实/未上机/未部署」；失败与半成品必落盘（证据进 `<topic>/reports/`、补丁进 `<topic>/patches/`）。
+- 汇报：先数字结论、后细节；失败与半成品必落盘（证据进 `<topic>/reports/`、补丁进 `<topic>/patches/`）。
 - 不纳管：构建产物/运行镜像/备份按 `.gitignore` 排除（`device/out/` `device/backup/` `device/wt/` `device/logs/` `device/runs/` `kernel/cache/` 及上游源码软链）。
 
 ## 核心原则（每条只写判据口径，细节在指针处）

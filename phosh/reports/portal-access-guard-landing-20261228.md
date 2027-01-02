@@ -4,7 +4,7 @@
 > 来源 = `phosh/reports/portal-access-unknownmethod-rootcause-20261228.md`、
 > `phosh/shell/drafts/portal-access-guard-20261228/{phosh-portals.conf,0001-portal-access-answer-already-open.patch}`、
 > `droidloom/reports/droidloom-74-userland-review-20261228.md` §1.2。
-> **零设备、零外发、零子代理、零 git commit/push**。状态词只用「已实证 / 未证实 / 未上机 / 未部署」。
+> **零设备、零外发、零子代理、零 git commit/push**。
 > 证据目录 = `phosh/reports/artifacts/portal-access-20261228/`（含 `SHA256SUMS-portal-access-guard.txt`）。
 
 ---

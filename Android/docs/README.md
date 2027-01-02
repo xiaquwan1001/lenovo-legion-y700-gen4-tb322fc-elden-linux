@@ -33,7 +33,7 @@
 ## 口径提醒（读/写 Android 侧前）
 
 1. **设备现态判据 = `device/scripts/device-ctl who`**（只看 `ssh 192.168.7.1`）；`adb devices` 非空 ≠ 本机在 Android（同总线他人手机不属本项目，**禁写**）。
-2. **状态词只用「未解 / 未证实 / 未上机」**；无设备证据不写「已修复/已解决」，间歇性故障单次样本无效。
+2. 无设备证据不写「已修复/已解决」，间歇性故障单次样本无效。
 3. **写入口优先 fastboot**：能用 fastboot 完成的不进 EDL；写前先备份（本机 ABL **无 `fastboot fetch`**，备份走官方包解出 / 设备侧 `dd` / EDL 读回）+ GPT 双表 dump，写后读回校验。
 4. **归档 `.img` 禁跑 `fsck.f2fs -l` 等原地改写工具**（会改写镜像）；pending 镜像只读（`debugfs -R` 或 `mount -o ro,loop`）。
 5. **禁止在仓根对 `.` 跑 `grep -rn`/`find`**（会扫进 `kernel/cache/`、`device/out/` 巨型树）⇒ 只查定向路径或 `git grep … -- ':!kernel/cache' ':!device/out'`。

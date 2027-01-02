@@ -8,7 +8,6 @@
   与设备实测件 `1e2295d`（sha256 `42acc13b…`）的 `src/pos-osk-widget.c`、`src/pos-osk-key.c`、`src/pos-enums.h`、
   `src/phosh-osk-enums.h`、`src/layouts/us-split.json` **blob 完全相同**（见 §1.1），下文的 `src/pos-osk-widget.c`
   行号对两者一致；`src/pos-char-popup.c` 与两个测试文件因 rebase 到含 char-popup slide-select 的 main 而不同。
-- 状态词仅使用：**未解 / 未证实 / 未上机 / 未部署**。
 
 ## 0. 结论（数字先行）
 

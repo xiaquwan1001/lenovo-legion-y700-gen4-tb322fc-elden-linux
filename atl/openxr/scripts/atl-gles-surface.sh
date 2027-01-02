@@ -64,7 +64,7 @@ build_probe() {
   mkdir -p "$BIN" || die_env "建不了 $BIN"
   if [ ! -x "$PROBE" ] || [ "$SRC/egl_probe.c" -nt "$PROBE" ]; then
     gcc -O2 -Wall -Wextra -o "$PROBE" "$SRC/egl_probe.c" -lgbm -lEGL -lGLESv2 -lX11 \
-      || die_env "egl_probe 编译失败（缺 libEGL/GLESv2/gbm/X11 头时先报父代理，不要装包）"
+      || die_env "egl_probe 编译失败（检查 libEGL/GLESv2/gbm/X11 头文件）"
   fi
 }
 build_capture() {
@@ -73,7 +73,7 @@ build_capture() {
   mkdir -p "$BIN" || die_env "建不了 $BIN"
   if [ ! -x "$CAPTURE" ] || [ "$SRC/xwin_capture.c" -nt "$CAPTURE" ]; then
     gcc -O2 -Wall -Wextra -o "$CAPTURE" "$SRC/xwin_capture.c" -lXcomposite -lX11 \
-      || die_env "xwin_capture 编译失败（缺 libXcomposite 头时先报父代理）"
+      || die_env "xwin_capture 编译失败（检查 libXcomposite 头文件）"
   fi
 }
 

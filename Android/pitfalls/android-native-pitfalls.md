@@ -2,7 +2,7 @@
 
 > **角色**：`Android/pitfalls/README.md` 索引表的正文。只写**判据 + 因果 + 证据指针 + 规避/门禁**，不复写会话原文。
 > **权威源**：`device/pitfalls/sessions/<原文件>`（编号 `#NNN` 为全局 pitfall 号）与 `device/docs/DEVICE/README.md`。
-> **状态词**：只用「未解 / 未证实 / 未上机」；被后续证据推翻的条目显式标「作废」。
+> 被后续证据推翻的条目显式标「作废」。
 > **机器/单元**：除非另注，实测均为 U2（`HA2EXB0E`，16+512，SM8750P，UFS 4.0，LUN0=`/dev/sda`、LUN4=`/dev/sde`，4096 B 扇区）。
 
 ---

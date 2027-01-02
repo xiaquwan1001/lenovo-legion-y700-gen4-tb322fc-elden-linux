@@ -2,7 +2,7 @@
 
 > **本文件 = Android 侧摘要，非权威源**。权威源见 `README.md` 的 SSOT 表；本文件任一数字与 `device/docs/DEVICE/README.md`（下称 DEVICE）、`device/docs/RUNBOOK-BRINGUP/*`（下称 RUNBOOK/GPT-MINIMAL）冲突时，**以 DEVICE/RUNBOOK 为准**。
 > 写盘/动表前一律**现 dump 现查**：`python3 scripts/gpt-surgery-tb322fc.py list`、`scripts/gpt-dump.sh`、`scripts/partlun.py`。本文件不替代它们。
-> 状态词只用「未解 / 未证实 / 未上机」；实测日期附在行内。
+> 实测日期附在行内。
 
 ---
 

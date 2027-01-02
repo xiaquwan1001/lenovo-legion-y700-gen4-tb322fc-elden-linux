@@ -88,7 +88,7 @@ build_probe() {
 	mkdir -p "$BIN" || die_env "建不了 $BIN"
 	if [ ! -x "$PROBE" ] || [ "$SRC/vk_wsi_probe.c" -nt "$PROBE" ]; then
 		gcc -O2 -g -Wall -Wextra -rdynamic -o "$PROBE" "$SRC/vk_wsi_probe.c" -lvulkan -lX11 \
-			|| die_env "vk_wsi_probe 编译失败（缺 libvulkan/libX11 头时先报父代理，不装包）"
+			|| die_env "vk_wsi_probe 编译失败（检查 libvulkan/libX11 头文件）"
 	fi
 }
 

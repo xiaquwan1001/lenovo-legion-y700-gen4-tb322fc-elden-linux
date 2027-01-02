@@ -132,7 +132,7 @@ Uid/Gid 均 `10105`；`CapEff=0`；`VmRSS` 863,224 kB（+2050 ms）；`Threads` 
 | 旁文件 | `PM015221.ro` 703 B：`Root_Detection=`（空）、`ErrCode=20061`、`hackingDetectedTimeFromLaunch=73`；`PM015221.str` 634 B；稍后 App 自建 `PM015232.ro`（20061）与 `PM015232.so.hkr`（20059）——13:52:32 命名/13:55 读回可见 | `e0b/sealing-late-files-content.txt`、`logs/cleanup-readback.txt` |
 | `.sealing_reports` 前后 sha | 前 5 件 `AM031127.hkr` `930e6b33…`、`AM031138.ro` `33b2e024…`、`AM031138.so.hkr` `e36c4d2b…`、`requestExit.ext` `6e340b9c…`、`working` `e3b0c442…`：**前后逐一相等**；新增 3 件由 App 自建（拷贝件 sha 与原件一致）；清理后复读 5 件旧件 sha 仍一致（新增 2 件 `PM015232` 由 App 自建，sha `8d3f45f2…`/`24993d3f…`） | `e0b/baseline/sealing-before.sha256`、`e0b/sealing/sealing-after.sha256`、`e0b/sealing/sealing-copies.sha256`、`logs/cleanup-readback.txt`、`logs/tmp-cleanup-20261228.txt` |
 
-## 4. 对静态报告 §3 候选面的逐项判读（本轮读数更新；因果状态只用未解/未证实/未上机/未部署）
+## 4. 对静态报告 §3 候选面的逐项判读（本轮读数更新）
 
 | # | 候选面 | 本轮读数（E0a/E0b） | 判读与后续 |
 |---|---|---|---|
@@ -185,7 +185,7 @@ Uid/Gid 均 `10105`；`CapEff=0`；`VmRSS` 863,224 kB（+2050 ms）；`Threads` 
 
 复跑说明：E0a/E0b 脚本在 `scripts/`（host wrapper 与 cell 侧脚本；本次运行经 `device-lock` + `device-ctl put /tmp` + `sh`，跑完已删平板 `/tmp`）。本轮只读证据均已回拷到本目录，无设备侧残留。
 
-## 7. 状态分档（状态词严格限定：未解 / 未证实 / 未上机 / 未部署）
+## 7. 状态分档
 
 - **未解**：droidloom cell `Root_Detection=1/20059` 根因。
 - **未证实**：`/sys/module` ENOENT 是否触发 20059；app environ（`DROIDLOOM_CELL`/`LD_PRELOAD`/宿主 systemd·locale 变量）是否触发 20059；属性组一致性；mounts/mountstats 内容；maps 语义；`/proc/modules` 9 次 open 的模块名；包名面。已降级候选（PATH-su、root/emulator 路径存在、seccomp、mounts 文本）同样**未证实**参与 20059。

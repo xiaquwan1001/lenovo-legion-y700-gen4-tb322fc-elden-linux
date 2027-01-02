@@ -138,7 +138,7 @@ timeout -k 5 30 curl -sS -H "PRIVATE-TOKEN: $GITLAB_TOKEN_COM" \
   - 证据读数（来自 r74 §3）：同前缀只差一个 dex jar，`flower_finder` before `colors=1` / `Resources$NotFound` 8 条 / `service=3 signal=1` / `atl_rc=134` → after `colors=619` / 异常 0 条 / `service=0 signal=0` / `atl_rc=124`。
   - 产物路径：`patches-userland/atl-upstream-issue-2026122x/{DRAFT.md,SENT.md}`（或命名随轮次）+ 报告；若维护者接受再落下一轮 MR 备料。
 - **上游化对象**：`android_translation_layer` issues（`Build.java` 资源 SDK 口径）。
-- **门**：**外发门**（用户批准 + T109 三件前提：逐字读贡献要求 / 查重到 closed / AI 披露与可复现证据；同仓每轮 ≤1 条）。
+- **门**：**外发门**（用户批准 + T109 三件前提：逐字读贡献要求 / 查重到 closed / AI 披露与可复现证据）。
 
 ### S4（P1/P2）WebView 面收敛：只读跟踪 `!359`，按 r133 新规不新开 MR
 
@@ -163,9 +163,9 @@ timeout -k 5 30 curl -sS -H "PRIVATE-TOKEN: $GITLAB_TOKEN_COM" \
 
 | 类别 | 事项 | 判据或说明 |
 |---|---|---|
-| **外发门** | 任何 GitLab `note` / 评论 / resolve 线程 / `push` / force-push / 新 MR / 新 issue / 邮件 | 只读现查不需要门；外发一律先经用户放行，并守 T109 三件前提 + 同仓每轮 ≤1 条 |
+| **外发门** | 任何 GitLab `note` / 评论 / resolve 线程 / `push` / force-push / 新 MR / 新 issue / 邮件 | 只读现查不需要门；外发一律先经用户放行，并守 T109 三件前提 |
 | **人工门（硬）** | `!374` / `!375` commit message | Mis012 12-18 原话：`commit messages must be fully human-written`；须人工逐字撰写/确认，不可由 LLM 代笔后再推 |
-| **人工门** | `!373` julianwi 线程 resolve/回复；S3 新 issue；任何新 MR | 需用户批准；每轮 ≤1 条 |
+| **人工门** | `!373` julianwi 线程 resolve/回复；S3 新 issue；任何新 MR | 需用户批准 |
 | **人工/新容积门** | S5 真 OpenXR runtime 安装/构建 | 改变宿主环境、需下载/构建；需用户批准 |
 | **环境门** | 任何重跑（S2/S5） | 只用 vscreen headless profile；不碰 `:0`（r96 SKIP③：无头 Xwayland 可能抢 `:0`，`ATL_HOST_DISPLAY` 兜底须显式避开 `:0`）；不碰设备；外部命令套 `timeout -k` |
 | **本地卫生门** | `python3 tools/redline-check.py` 现 rc=1（1 文件 1 命中，见 §5） | 修复二选一：改写 `reports/atl-maintainer-reply-r133-20261219.md:5` 的本机绝对路径为通用措辞，或在 `tools/redline-allowlist.tsv` 登记该文件 1 行；因本任务「不改已有其它报告」，本轮未动，交 owner 裁定。修后判据：`python3 tools/redline-check.py` rc=0 且输出 `REDLINE OK: ...` |

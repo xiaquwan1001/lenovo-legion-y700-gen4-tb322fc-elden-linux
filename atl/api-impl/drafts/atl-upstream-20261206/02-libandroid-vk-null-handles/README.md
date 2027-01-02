@@ -26,7 +26,3 @@
 | 上游 CI lint | `clang-format -Werror --dry-run`（CI 同版本 22.1.0-rc3 + `src/.clang-format`） | CLEAN |
 | 查重 | `search=Vulkan` / `search=vkCreateAndroidSurfaceKHR`，`state=all`，issues + MR | `vkCreateAndroidSurfaceKHR` **0/0**；`Vulkan` 命中 issue !2（2024 构建失败，无关）、MR !334（Java 触摸事件传播，提到 Vulkan 但不动此处）、MR !60（SkArea→GskCanvas，无关）⇒ **无撞车** |
 | A/B 证据 | `out/atl-t110-20261205/control2` vs `final2`（同命令同 APK） | 未修：`fault addr 0x968` / `XGetWindowAttributes+21`；修后：该崩消失且 `5-window ran_ok` |
-
-## 发送（**本轮不发**）
-
-同 01 的流程；**与 01 分轮**（同仓每轮 ≤1 条）。建议顺序：先 01（缺 API，零风险），后 02（bug 修复，需 reviewer 判「拒绝 vs 建子窗」）。

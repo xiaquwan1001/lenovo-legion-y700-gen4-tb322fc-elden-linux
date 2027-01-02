@@ -190,7 +190,7 @@ strings -a integrity/evidence/uprobe-recon-20261230/bin/libselinux.so | grep -n 
 strings -a integrity/evidence/uprobe-recon-20261230/bin/libcovault-appsec.so | grep -i selinux   # 0
 ```
 
-## 5. 状态总账（只用这些状态词）
+## 5. 状态总账
 
 - ZUXOS a 槽 `selinuxfs /sys/fs/selinux` 挂载：**实证**（2026-12-25 两次采集）。
 - ZUXOS `/sys/fs/selinux/load` 存在性：**推断**（selinuxfs 语义），ZUXOS 侧实测 **未上机 / 未证实**。

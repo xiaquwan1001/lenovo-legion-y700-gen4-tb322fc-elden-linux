@@ -39,17 +39,7 @@
 | 与 A/B 实测树（`out/atl-gap-r87`）逐行 diff | 只差 1 行注释 + 1 处多余 `(xr_func)` cast | `06-diff-vs-r87-tested-tree.log` |
 | `SEND.sh` dry-run | rc=0（15 行 / 1193 字符） | `07-send-dryrun.log` |
 
-## 投递（本 lane **未执行**）
-
-```bash
-# 1) 先看会做什么（默认 dry-run，不碰任何远端）
-bash patches-userland/atl-upstream-draft-20261215/01-libandroid-openxr-null-guards/SEND.sh
-# 2) 父会话复核后一键投递（clone 固定基线 → am → push fork 分支 → fork 侧 POST MR）
-bash patches-userland/atl-upstream-draft-20261215/01-libandroid-openxr-null-guards/SEND.sh --yes
-# 3) 立刻把 iid/URL/时间/CI 读数写进本目录 SENT.md，并回报 T109 台账（TASKS/** 归父会话写）
-```
-
-同仓每轮 ≤1 条（`PITFALLS #847`）：`!368/!369/!373/!374` 都在飞；投前再看一遍 `!373`/`!374` 有没有维护者新回复。
+[投递记录：!375](SENT.md)
 
 ## 回退 / 退役
 

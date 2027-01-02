@@ -3,7 +3,6 @@
 > 目标：回溯源 `state[0x8f6+2050] == '1'`（门4，SELinux 块 `0x97370` + 20063 块 `0x98a00` 共用）与 latch `[*(0x193320)+44] & 0x10`（`0x98078: cbz w23, 0x988c4`）的全部写入/翻转点，判定条件与语义，并给出「ZUXOS 不报 20063」的差异面排序与下一步。
 > 输入：`integrity/evidence/uprobe-recon-20261230/bin/libcovault-appsec.so`（sha256 `ddc0a18a4d33e0de4a287fa2a2fce9359ac8de767cb36cbc2b522ac6e819f2a4`，1,774,064 B；本轮已核）。
 > 边界：**host-only**（未 ssh/adb/fastboot/device-lock；未 launch；未上机；只读既有 evidence）；**未改其它文件、未 commit**；无设备动作。反汇编在 `/tmp/cov3/`（临时）。
-> 状态词只用 已实证 / 未证实 / 未解 / 未上机 / 未部署。
 
 ---
 

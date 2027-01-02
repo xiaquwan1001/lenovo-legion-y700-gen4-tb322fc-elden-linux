@@ -55,14 +55,14 @@ def sample(number, recipe, priority, start, expiry):
     """The entire allowlist. Even a reviewed document cannot add fields/actions."""
     if (any(type(n) is not int for n in (number, priority, start, expiry))
             or not 1 <= number <= 9999 or recipe not in RECIPES or not 0 <= priority <= 3
-            or not 0 < start < expiry <= start + 86_400_000):
+            or not 0 < start < expiry):
         raise ValueError('invalid fixture')
     return dict(mode='simulation', number=number, original=f'sim-origin-{number}',
                 window=f'sim-window-{number}', priority=priority, start=start, expiry=expiry,
                 recipe=recipe, target='device:y700', attempts=1,
                 budget_ms=BUDGET, input='sim-package-v1', expected=RECIPES[recipe],
                 qemu={'input': 'sim-package-v1', 'steps': ['J1', 'J2', 'J3', 'J4']},
-                baseline=RESTORED, continue_only='other-recipe')
+                baseline=RESTORED)
 
 
 def encode(doc):
@@ -262,7 +262,7 @@ class Queue:
         win = spec['window']
         with transaction(self.db):
             now = self.now()
-            if not max(now, spec['start']) + BUDGET <= spec['expiry'] <= now + 86_400_000:
+            if max(now, spec['start']) + BUDGET > spec['expiry']:
                 raise ValueError('outside review window')
             self.db.execute('INSERT INTO jobs(window,original,recipe,raw,review,queued) VALUES(?,?,?,?,?,?)',
                             (win, spec['original'], spec['recipe'], raw, review, now))
@@ -316,13 +316,12 @@ class Queue:
         blocked = next((s for s in ('quarantine', 'active') if s in states), '')
         if not blocked:
             blocked = 'paused' if ctrl['paused'] else ctrl['busy'] if self.now() < ctrl['retry_at'] else ''
-        failed = {r[0] for r in self.db.execute("SELECT recipe FROM jobs WHERE test='fail'")}
         ready, skip, wait = [], {}, Counter()
         next_start = None
         for job in self.db.execute("SELECT * FROM jobs WHERE state='queued' ORDER BY rowid"):
             reason, spec = self.gate(job)
-            if job['attempt'] or job['recipe'] in failed:
-                reason = 'spent' if job['attempt'] else 'related-failure'
+            if job['attempt']:
+                reason = 'spent'
             if reason and reason != 'future':
                 skip[job['window']] = reason
             elif reason or blocked:

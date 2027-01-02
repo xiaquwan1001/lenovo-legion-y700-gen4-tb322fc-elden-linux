@@ -5,7 +5,6 @@
   依据 `phosh/stevia/reports/stevia-350-adjudication-options-20261227.md` §2.0/§2.3；
   旧上机报告 `phosh/stevia/reports/stevia-350-fixture-device-20261227.md` §1.6（12 FAIL 归因）。
 - 范围：改**草案 + 夹具脚本**（不改 DUT 代码），设备窗口（device-lock 内）重跑 T4 四朝向，恢复读回 + 屏态终态。
-- 状态词只用：**已实证 / 未上机 / 未证实 / 未解 / 未部署**。
 
 ## 0. 数字结论（先数字）
 

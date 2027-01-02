@@ -5,7 +5,6 @@
 > `7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb`。
 > 证据目录：`kernel/audio/reports/artifacts/audioreach-topology-99-device-20261226/`（下称 `EV/`）。
 > 本报告只写设备测试与恢复；未 push、未改 MR/issue、未外发、未改待发草稿/命令。
-> 状态词限定：**已上机 / 未上机 / 未证实 / 未解**。
 
 ## 0. 数字结论（先数字）
 

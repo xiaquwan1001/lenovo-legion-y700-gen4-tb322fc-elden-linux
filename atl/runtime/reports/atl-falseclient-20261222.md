@@ -89,5 +89,5 @@ dialog-falseclient	PASS	falseclient-cancelled-ok	ok	atl-dialog-falseclient.apk	8
 
 - `!379` 补丁、`MR-DESCRIPTION.md`、`COMMIT-MESSAGE*.txt`、`upstream/` 冻结面未改；
   `generated_headers` 与首轮 nit 仍为已知 note。
-- 相邻缺口补丁（`atl-alertdialog-dismiss-20261222/`、`atl-webview-client-r135-20261222/`）仍待另轮 MR（同仓每轮 ≤1 条）。
+- 相邻缺口补丁（`atl-alertdialog-dismiss-20261222/`、`atl-webview-client-r135-20261222/`）不在本次投递范围。
 - 新证据目录 `device/out/atl-webview-dialogs-falseclient-20261222/` 未跟踪；其 `prefix`/`prefix-base` 为只读历史前缀软链。

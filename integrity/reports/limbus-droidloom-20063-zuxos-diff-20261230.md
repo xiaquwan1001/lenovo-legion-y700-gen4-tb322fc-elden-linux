@@ -85,7 +85,7 @@
   - `app-netlink.txt` 尝试读 `/proc/<pid>/net/netlink`（仅 best-effort，零写）。
   - 回 Linux `_b`（`slot-switch b` rc=1 仍为已知 `slot-attr.py` 缺 `partlun.py` 误判，`qbootctl -n b` successful；`device-ctl who` 在线 Linux `_b`）；屏态 PASS、`/tmp` 0 残留。
 
-## 3. 更新后的 ZUXOS 差异面排序（全部状态词：已实证/未证实/未解）
+## 3. 更新后的 ZUXOS 差异面排序
 
 | 排序 | 假设 | 本轮证据 | 状态 |
 |---|---|---|---|

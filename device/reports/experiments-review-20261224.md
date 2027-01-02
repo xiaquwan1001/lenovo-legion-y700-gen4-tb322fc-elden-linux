@@ -45,6 +45,19 @@
 
 14:28–17:30 六轮协调共派出 **11 张，全限离线**（D00 5、ATL/GTK 3、调度 3）。执行者无权改做真机。离线工作揭示了对端仍在写、弹窗复用失败等反例，但未见同批入口串联验证。[D00 与 D02 要求同一路径下的文件有不同内容](../../kernel/build/reports/daily-h09-review-20270102.md#同一批的窗口不能同时满足两个原型)，不能把新批未上机全归因于提示词。
 
+### 交接限制复核（2027-01-02）
+
+**6 个协调会话、11 个执行会话的模型记录均为 `gpt-6.3-astra`。** 对上节第 4 批起的 11 张离线单，按任务板 `created_by` 和 `report.session` 对照本工作区会话的 `model_change` 元数据。`bc24b5 / 4dccd6 / 8fb433` 的停令连准备阶段的路径、编辑、检索错误也覆盖，三张原卡保留失败记录。这能定位派单和执行，不能据此认定所有旧规则由 GPT 撰写或用户要求。
+
+按 `802d9789dc` 的 19,653 个跟踪路径检索交接用语和检查逻辑，沿 Git 历史复核。以下标记的是删除项，不是新的派单条件。
+
+| 来源 | 删除项和复核结果 |
+|---|---|
+| `cd3d069ed7` [验收编排](../../kernel/build/drafts/vk214-daily-acceptance.md#验收编排)、[派单器](../../kernel/build/scripts/daily-acceptance.py) | 删整卡串行、额外父会话许可和固定编译并行数。旧批 D02–07 六份提示与依赖表一致；无关文档缺链只影响 `check`。[D02 离线审查](../../kernel/build/scripts/d02-window.py)查实际依赖和预算，不再钉提示文案的整文件摘要；签收表、入口和窗口仍核原件。D00 隔离 41/41，D02 演练 31/31，均非真机。 |
+| `5feb7aa748` [模拟队列](hw-scheduler-decision-20270102.md) | 删按历史业务反例永久跳过同配方、预约最多提前一天。正常退场和异常隔离分开验，普通、优化各 46/46。 |
+| [D00](../../kernel/build/reports/daily-d00-window-20270102.md)、[ATL](../../atl/reports/atl-dialog-dismiss-device-20270102.md)、[音频旧清单](../../kernel/audio/reports/audio-share-and-sync-prep-20261219.md) | 删跨轮停派结论和旧角色模板。远端恢复缺证、弹窗复用失败仍在；未改原始数据、签收、依赖或上机分母。 |
+| `a3a93ec332` [项目手册](../../AGENTS.md)、`da91ae22c0` [ATL 口径](../../atl/TRAJECTORY.md) | 删汇报词表及重复提示、ATL 草案和脚本中的逐轮条数限制与编译失败请示。历史投递记录与实际验收结果保留。 |
+
 ## 五分钟轮值与首轮派发
 
 - 用户级 [timer](../systemd-user/elden-workspace-keepalive.timer) 启用时全天每五分钟调用一次 [oneshot](../systemd-user/elden-workspace-keepalive.service)，不补跑错过的时点。沿用 pi-auto 的用户单元模板，不把仓库加入全局开机清单：仅开 TUI 不能判定其它会话，也不能靠邮箱启动离线项目。[检查脚本](../scripts/pi-workspace-keepalive.mjs) 对本仓加锁，遇本地或 Hub 在线会话（包括空闲）、任务板预留或在途 worker 则跳过；任务板读取失败或 Hub 视图不完整不拉起。只有空窗才通过 pi-peer-agent 新建一个会话，投递[轮值简报](../../.agents/skills/elden-decision-review/references/workspace-round.md)并回查。定时器不直接操作设备，不回收租约，不启用自动补槽。

@@ -13,7 +13,6 @@
   - **sha256 = `ddc0a18a4d33e0de4a287fa2a2fce9359ac8de767cb36cbc2b522ac6e819f2a4`**，1,774,064 B（与 12-28 静态、12-30 uprobe 记录同值；**已核对**）
   - `.text` vaddr `0x17130` 大小 `0x135c90`；`.rodata` `0x14cdc0` 大小 `0xf6b0`；3,201 个 FDE 函数；最大函数 `0x92fc0–0x9f8e4`（51,492 B）
 - 边界：**host-only**（未 ssh/adb/fastboot/droidloomctl，未 launch，未上机）；**未 commit/push**；未改任何既有报告/证据/二进制；只新增本文件。反汇编与重构产物在 `/tmp/cov/`（临时）。
-- 状态词只用 未解/未证实/未上机/未部署/已实证。
 
 ---
 

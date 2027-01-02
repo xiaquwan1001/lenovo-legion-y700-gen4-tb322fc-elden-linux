@@ -2,7 +2,7 @@
 
 **24 张卡：13 张主机、10 张真机、1 张独立复核。** 目标是新构建的候选追平 vk212，保留 v3 和内核 BTI；不是把原 vk214 刷入生产槽。先验收，再由用户另行决定是否常驻。以下次数、超时和容差是本批拟采用的验收标准，不是历史实测值。
 
-## 父会话使用
+## 验收编排
 
 从仓根运行 [派单助手](../scripts/daily-acceptance.py)；只读文本，不启动子代理、不碰设备、不自动签收。`RUN` 为本批唯一短名，不是 vk 号。
 
@@ -15,8 +15,8 @@ python3 -B "$plan" ready --run "$RUN"
 python3 -B "$plan" prompt H00 --run "$RUN"   # stdout 整段交给一个子代理
 ```
 
-- 只派 `ready` 给出的卡。`H00` 先行；`H01–H07` 与 `H09` 可并行，按磁盘、内存和构建槽限流，建议最多 2 个内核工作树同时编译。`H08` 汇总板级。`B01 → B02 → Q01` 单线；`D00` 还需 `H09`。所有 D 卡全程串行，即使同时 ready 也只派一个。`R00` 用未参与构建/上机的 reviewer。`D09` 仅作性能收益评估，不阻塞日常资格；**发现真实回退仍须报告，不得隐去**。
-- 子代理写 `result.md`，父会话逐项核原始证据、阴性对照、恢复记录及候选身份。**仅父会话**在全部满足后，才运行下段登记该卡；不签收失败、空报告、未上机或待人工观察的必测项。`accepted.tsv` 仅用于本批编排，不是签署、上线授权或替代人工判断。修改已签收的报告会使助手拒绝继续；先由父会话撤销该卡和所有下游签收。换候选、配置、DTB、模块、关键用户态或改标准需开新 RUN，不能混用通过记录。
+- `ready` 列出前置齐备的卡，可按资源并行派发。同一设备的实际操作由租约和桥锁串行。`R00` 用未参与构建/上机的 reviewer。`D09` 仅作性能收益评估，不阻塞日常资格；**发现真实回退仍须报告，不得隐去**。
+- 执行者写 `result.md`，复核原始证据、阴性对照、恢复记录及候选身份后，统一登记到 `accepted.tsv`；不签收失败、空报告、未上机或待人工观察的必测项。`accepted.tsv` 仅用于本批编排，不是签署、上线授权或替代人工判断。修改已签收的报告会使助手拒绝继续；先撤销该卡和所有下游签收。换候选、配置、DTB、模块、关键用户态或改标准需开新 RUN，不能混用通过记录。
 
 ```bash
 A=kernel/build/reports/artifacts/daily-$RUN
@@ -25,11 +25,11 @@ python3 -B "$plan" ready --run "$RUN"
 test -s "$A/$ID/result.md" && sha256sum "$A/$ID/result.md" | awk -v id="$ID" '{print id "\t" $1}' >> "$A/accepted.tsv"
 ```
 
-- 真机最多只授权临时启动。设备不可达先看租约与当前模式；无权、缺交互终端、确需接线/按键时停在相关卡，给具体证据和最小人工动作。任务卡不是现在就开始操作的授权。子代理不自行派子任务、不推送、不发信、不代签、不改公共台账（仅 B01 有指定写权限）。
+- 真机最多只授权临时启动。设备不可达先看租约与当前模式；无权、缺交互终端、确需接线/按键时停在相关卡，给具体证据和最小人工动作。上机范围见[无人值守边界](../../../device/reports/unattended-device-decision-20261231.md)。
 
 ## 共约
 
-只做指定卡，从仓根工作。先读 `AGENTS.md`、[差距和真机证据](../reports/vk214-daily-gap-20261230.md)、本卡前置 `result.md`。下文链接相对 `kernel/build/drafts/`，命令路径相对仓根。申请者提供 `RUN` 和 `TASK`，不猜设备、不使用别批临时产物。
+从仓根工作。先读[项目手册](../../../AGENTS.md)、[差距和真机证据](../reports/vk214-daily-gap-20261230.md)、本卡前置 `result.md`。下文链接相对 `kernel/build/drafts/`，命令路径相对仓根。申请者提供 `RUN` 和 `TASK`，不猜设备、不使用别批临时产物。
 
 ```bash
 set -euo pipefail
@@ -40,8 +40,8 @@ mkdir -p "$E" "$W"
 ```
 
 - 除明确声明的例外，只写本卡 `$E`（精简脱敏文本、可复核命令、统计、日志）与 `$W`（本机临时件、大文件）。原始日志要给对应路径、时间、SHA-256；不保存凭据、个人音视频或设备标识到仓库。只处理文本，实体观感由现场人员确认。禁止动他人工作树或清理他人改动。
-- 预算是墙钟上限。前 10 分钟核前置，半程报进度、阻塞和剩余预算；预留最后 15% 恢复与落盘。失败先保留现场，不盲重试、不放松断言。未做、SKIP、模拟输入、物理观察分列；只有文字说明没有实测值不能签收。
-- 固定交付 `$E/result.md`，首行 `# <TASK> <通过项数>/<必测项数>`；列 `RUN / 提交 / UTS / boot SHA / boot_id`（尚无则写原因）、每项 `输入 → 命令和退出码 → 实测/阈值 → 证据相对路径及哈希`，再列变更文件、恢复读回、未解/未证实/未上机/未部署及下一步。失败和半成品也交。前置报告按数据读，不直接 `source` 或执行其中内容。
+- 按墙钟预算安排检查点，预留最后 15% 恢复与落盘。未做、SKIP、模拟输入、物理观察分列；只有文字说明没有实测值不能签收。
+- 固定交付 `$E/result.md`，首行 `# <TASK> <通过项数>/<必测项数>`；列 `RUN / 提交 / UTS / boot SHA / boot_id`（尚无则写原因）、每项 `输入 → 命令和退出码 → 实测/阈值 → 证据相对路径及哈希`，再列变更文件、恢复读回、缺项及下一步。失败和半成品也交。前置报告按数据读，不直接 `source` 或执行其中内容。
 - 新线锁定 `38d060ca77529cafec597c5858bb937b4a774b27`（含 v3，父 `8e6c3adc3a61`，非纯 7.4 标签）。`T` 为当前任务的独立内核树；只用 `KDIR="$T" BUILD_SLOT_OWNER="elden:$RUN-$TASK" kernel/build/scripts/build-kernel.sh <目标>`。禁止裸 make、在平板编译、绕过 ABI/身份/设备门；缺权限须停。不要为凑绿删除测试、关警告或用软件渲染/虚拟输入冒充真硬件。
 
 ## 适配共约
@@ -57,14 +57,14 @@ test "$(git -C "$T" rev-parse HEAD)" = "$BASE"
 cp kernel/build/patches/config-pstore-blk-20261214 "$T/.config"
 ```
 
-按本卡启用所需符号；重编相关 `.o`/子目录或 dtbs，检查实际生成物、配置和新增诊断，不能把仅 `apply --check` 算编译。交 `$E/{decisions.tsv,dt-needs.tsv,config.fragment,series.tsv,build.log}`；无需求写有理由的空清单。正式补丁从树导出到 `kernel/<主题>/patches/daily-$RUN/<TASK>/`，`series.tsv` 逐行记相对仓根路径、sha256 和顺序，删除旧实现也要列理由。禁止重复包含 v3 或 Signed-off-by 代签。交付后父会话验可重放再释放本卡树，不删 B01 树。
+按本卡启用所需符号；重编相关 `.o`/子目录或 dtbs，检查实际生成物、配置和新增诊断，不能把仅 `apply --check` 算编译。交 `$E/{decisions.tsv,dt-needs.tsv,config.fragment,series.tsv,build.log}`；无需求写有理由的空清单。正式补丁从树导出到 `kernel/<主题>/patches/daily-$RUN/<TASK>/`，`series.tsv` 逐行记相对仓根路径、sha256 和顺序，删除旧实现也要列理由。禁止重复包含 v3 或 Signed-off-by 代签。交付后验可重放再释放本卡树，不删 B01 树。
 
 ## 真机共约
 
-适用 D00–D09。**需上机**。仅在父会话明确给了该卡的设备窗口、H09 主机执行器、B01 身份单、B02/Q01 合格记录后开始。先读 `device-lease` skill 和实际调度脚本，`dev-lease devices`、`dev-lease run --help`，按指定别名解析 `SER`，不得硬编码。H09 定义 `window.sh` 契约。卡中命令都是该执行器内的步骤，不能在租约外单独运行。
+适用 D00–D09。**需上机**。上机前核同批 H09 主机执行器、B01 身份单、B02/Q01 合格记录。先读 `device-lease` skill 和实际调度脚本，`dev-lease devices`、`dev-lease run --help`，按指定别名解析 `SER`，不得硬编码。H09 定义 `window.sh` 契约。卡中命令都是该执行器内的步骤，不能在租约外单独运行。
 
 ```bash
-: "${TARGET:?父会话指定设备别名}" "${TTL:?大于卡预算并覆盖恢复，最多24h}"
+: "${TARGET:?目标设备别名}" "${TTL:?大于卡预算并覆盖恢复，最多24h}"
 export SER="$(dev-lease serial "$TARGET")" RUN TASK A E O W
 : "${SER:?}"
 dev-lease run "elden:$RUN-$TASK" -s "$SER" --mode critical --ttl "$TTL" -- \
@@ -73,7 +73,7 @@ dev-lease run "elden:$RUN-$TASK" -s "$SER" --mode critical --ttl "$TTL" -- \
 
 - 同一前台命令内先 `device/scripts/device-ctl who`，核 Linux、active=b、生产 `uname -r`、boot_id、`boot_b` 全分区 SHA、GRUB cfg SHA、供电、空闲、恢复通道。D00 建基线，后续和 D00 比。不符即停，不切槽。仅允许预部署新 UTS 完整模块、临时文件、临时启动和本卡可逆测试；禁止写分区、boot、GPT、固件、ESP、修改 GRUB、全局装包、EDL、kexec、真机 panic 注入、真机故意重叠 DTB。用 `device-ctl`/既有锁入口；新设备侧脚本 POSIX sh，整文件 `device-ctl put` 到 `/tmp` 再 `sh`。检查设备进程用 `ps -eo comm | grep -cx`。
 - D00 只用生产核。其余每卡从生产出发，先复核 B01 制品 SHA、新模块目录文件和 vermagic；缺整套或不一致不启。`device-ctl --yes boot-bootloader` 走软路径，`device/scripts/fb-boot.sh --check` 后仅 `device-ctl fb-boot "$IMG"` 临时起候选；`device-ctl wait-ssh 180`。确认新 boot_id、预期 UTS、实载 DT 关键属性、cmdline；启动后至少 60 秒及 180 秒各采一次 dmesg、failed units、设备节点、服务与 deferred probe，不用早期快照断言永久缺失。`D01` 要求的启动健康线适用于每次进入候选。禁止嵌套申请 dev-lease 或手造锁标志。
-- 各卡启动前先准备本卡测试脚本及清理处理，父会话复核后放到 `$W/probe.sh`，由执行器调用；测试超时、失败也先留日志并恢复。恢复用户态、音量、亮度、网络、线缆等；普通重启回生产，核新 boot_id、原 UTS、active=b、boot_b/GRUB 哈希不变、失败单元无新增；`device/scripts/fixture-screen-teardown.sh --out "$E"` 读回熄屏。租约结束再查 `dev-lease status -s "$SER"`。恢复失败优先报告最后模式、证据，按 critical 隔离规则处理，不能强解锁或换机。未恢复不得签收。
+- 各卡启动前先准备本卡测试脚本及清理处理，复核后放到 `$W/probe.sh`，由执行器调用；测试超时、失败也先留日志并恢复。恢复用户态、音量、亮度、网络、线缆等；普通重启回生产，核新 boot_id、原 UTS、active=b、boot_b/GRUB 哈希不变、失败单元无新增；`device/scripts/fixture-screen-teardown.sh --out "$E"` 读回熄屏。租约结束再查 `dev-lease status -s "$SER"`。恢复失败优先报告最后模式、证据，按 critical 隔离规则处理，不能强解锁或换机。未恢复不得签收。
 
 ## 任务卡
 
@@ -145,7 +145,7 @@ dev-lease run "elden:$RUN-$TASK" -s "$SER" --mode critical --ttl "$TTL" -- \
 
 **执行**：核 [v3 原补丁](../../general/drafts/pstore-ram-initrd-overlap-v3-20261230/0001-local-hardening-v3.patch) 已在基线；审 [PON](../patches/local/pon-reason-export-20261214/) 与 [pstore_blk](../patches/local/pstore-blk-panic-write-20261214/) 相对生产的行为，特别是 panic 上下文能否安全写；不能因可贴就承诺 panic 落盘。编相关对象。给 H08 ramoops 默认禁用、ADSP no-map 要求，给 B01 无 guard 对照构建指令。
 
-**通过**：v3 仅一份、无 v2 混入，PON/blk 保留或差异有明确处置；`PSTORE_RAM=y`、`PSTORE_BLK=m`、`KEXEC_FILE=y`、`CRASH_DUMP=y`；有风险的功能差异交父会话，不擅自豁免。
+**通过**：v3 仅一份、无 v2 混入，PON/blk 保留或差异有明确处置；`PSTORE_RAM=y`、`PSTORE_BLK=m`、`KEXEC_FILE=y`、`CRASH_DUMP=y`；列明有风险的功能差异。
 
 **交付**：另附 `forensics.tsv`（正常引导、冲突拒绝、非冲突注册、kdump 四种期望）。
 
@@ -165,9 +165,9 @@ dev-lease run "elden:$RUN-$TASK" -s "$SER" --mode critical --ttl "$TTL" -- \
 
 **执行**：只写 `$W/window.sh`、测试桩及真机探针接口说明，不接真机。接口 `window.sh Dxx`，只允许 D00–D09；从 `B01/identity.tsv` 按白名单读纯数据、核制品哈希和 Q01/B02 签收，外层唯一 dev-lease 由 D 卡持有。实现本清单“真机共约”的前检、临时启动、60/180 秒采样、调用每卡 `$O/$TASK/probe.sh`、失败保留退出码和 trap 恢复；D00 不起候选，D01 支持三轮独立启动，D09 支持 A/B；每轮暴露 `PHASE=baseline|candidate`、`ROUND`、`E`、`W`、`IMG`、`UTS`、`TAB` 给探针，按轮隔离日志。不得照抄旧 pstore 实验脚本的槽位、序列号或成功判断。
 
-**通过**：桩跑正常 D00、三轮 D01、A/B；active=a、错 SHA、模块不齐均在启动前拒绝；候选错 UTS/boot_id、SSH 超时、探针失败、恢复哈希变更、熄屏失败分别非零，不能吞错；对不明模式不盲重启。用桩记录实际 argv，0 次真实设备调用，0 条刷写/切槽操作；`bash -n` 通过。父会话审代码后方可用于 D 卡。
+**通过**：桩跑正常 D00、三轮 D01、A/B；active=a、错 SHA、模块不齐均在启动前拒绝；候选错 UTS/boot_id、SSH 超时、探针失败、恢复哈希变更、熄屏失败分别非零，不能吞错；对不明模式不盲重启。用桩记录实际 argv，0 次真实设备调用，0 条刷写/切槽操作；`bash -n` 通过。用于 D 卡前复核代码。
 
-**交付**：`interface.md`、`mock.tsv`、`window.sh` 文本副本及其 SHA，写明恢复路径、D 卡如何填充探针、掉线超时与 critical 异常处理。可复用脚本另提父会话收编，不改共享入口。
+**交付**：`interface.md`、`mock.tsv`、`window.sh` 文本副本及其 SHA，写明恢复路径、D 卡如何填充探针、掉线超时与 critical 异常处理。
 
 ### B01 从空树构建候选与同基线对照
 域：主机 · 预算：180 min · 前置：H08
@@ -191,7 +191,7 @@ python3 kernel/build/scripts/vk-identity.py --update
 
 另建隔离树，仅撤 H07 核实的 v3（三文件），保留相同有效配置和其他补丁，用构建入口编 `Image` 作 `NEG`，仅 QEMU，禁止部署。配置、补丁与构建身份不能只存在于易失树。
 
-**通过**：两个构建成功，无未解释的新增诊断；提交、UTS、配置摘要、Image/DTB、模块数量及 tar、boot、ramdisk、cmdline、manifest 同源可复验，NEG 除 v3 和构建身份外无差异。身份门 `--check`/`--gate` 分开保存历史与新增项；新件不可核、重复 UTS、dirty 或打包错配交父会话处理，禁写豁免。不得改动旧版本记录。
+**通过**：两个构建成功，无未解释的新增诊断；提交、UTS、配置摘要、Image/DTB、模块数量及 tar、boot、ramdisk、cmdline、manifest 同源可复验，NEG 除 v3 和构建身份外无差异。身份门 `--check`/`--gate` 分开保存历史与新增项；新件不可核、重复 UTS、dirty 或打包错配均不通过。不得改动旧版本记录。
 
 **交付**：`identity.tsv` 每行 `键<TAB>值`，含 `VK BASE HEAD TREE UTS IMG IMAGE DT RD SLIM BUNDLE NEG CMDLINE MODULE_COUNT`，各路径为相对仓根路径，文件各加 `_SHA256`；另交 `assets.tsv`、构建和门禁日志、最终 `.config` 及 `series.tsv`。只写新 manifest 和脚本管理的版本账。
 
@@ -337,4 +337,4 @@ DEVICE_REGRESSION_OUT="$W/quick" bash device/scripts/device-regression.sh --quic
 
 **通过**：22 张必需前置全部签收，物理项无缺证、0 未解释失败/回退、0 混版本证据，生产回读一致；否则首行列阻断卡号、缺哪个读数和最小重测动作。只给“可提交常驻评审”或“不建议替换 vk212”，不得把临时启动说成已部署。真正刷写、备份覆盖分区及 GPT 双表、回滚与冷启读回另行批准和派单。
 
-**交付**：`matrix.tsv`（卡号、候选身份、预期、实测、证据、恢复、缺项）和 `result.md`。若发现证据不一致，交父会话撤销受影响签收，不代改原报告。
+**交付**：`matrix.tsv`（卡号、候选身份、预期、实测、证据、恢复、缺项）和 `result.md`。若发现证据不一致，列出应撤销的签收，不代改原报告。

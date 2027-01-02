@@ -4,7 +4,9 @@
 
 ## 直接验收入口
 
-[1 月 2 日真机待测卡与依赖](../../../device/reports/experiments-review-20261224.md#日用核先审新执行器再测同一批10-张)：原批 15/22 不变。[H09 离线重建](../../build/reports/daily-h09-review-20270102.md)核对 12/12 个历史摘要，4 个新启动/恢复入口均不可直接使用。[D00 外层与独立撤销](../../build/reports/daily-d00-window-20270102.md)隔离回归 41/41，[写操作回执](../../build/pitfalls/sessions/986-d00-guard-receipt.md)另核有效 1、拒收 8；[超时持锁反例及后继](../../build/pitfalls/sessions/983-d00-transport-lock.md)另测原版控制器 5/5，只证本机进程和双锁退场。[独立写者对照](../../build/reports/daily-d00-window-20270102.md#双锁可取时写者仍在)中控制端退出时仅落位 1/3，随后写到 3/3，无回执仍保留隔离。[对端互斥候选](../../build/reports/daily-d00-window-20270102.md#同一标记上的写者互斥)只验合成写者，未起、写完均能取锁；远端恢复未证实，新基线 0/4，不派。本次[D00 与 D02 原型对同一窗口的摘要、清单要求不兼容](../../build/reports/daily-h09-review-20270102.md#同一批的窗口不能同时满足两个原型)，新 RUN 先审同批入口、制品与恢复，再重验 D00、D01。旧批 D02–07 的依赖满足不代表新批可上机。
+[验收编排](../../build/drafts/vk214-daily-acceptance.md#验收编排) · [交接限制复核](../../../device/reports/experiments-review-20261224.md#交接限制复核2027-01-02)
+
+[1 月 2 日真机待测卡与依赖](../../../device/reports/experiments-review-20261224.md#日用核先审新执行器再测同一批10-张)：原批 15/22 不变。[H09 离线重建](../../build/reports/daily-h09-review-20270102.md)核对 12/12 个历史摘要，4 个新启动/恢复入口均不可直接使用。[D00 外层与独立撤销](../../build/reports/daily-d00-window-20270102.md)隔离回归 41/41，[写操作回执](../../build/pitfalls/sessions/986-d00-guard-receipt.md)另核有效 1、拒收 8；[超时持锁反例及后继](../../build/pitfalls/sessions/983-d00-transport-lock.md)另测原版控制器 5/5，只证本机进程和双锁退场。[独立写者对照](../../build/reports/daily-d00-window-20270102.md#双锁可取时写者仍在)中控制端退出时仅落位 1/3，随后写到 3/3，无回执仍保留隔离。[对端互斥候选](../../build/reports/daily-d00-window-20270102.md#同一标记上的写者互斥)只验合成写者，未起、写完均能取锁；远端恢复未证实，新基线 0/4。本次[D00 与 D02 原型对同一窗口的摘要、清单要求不兼容](../../build/reports/daily-h09-review-20270102.md#同一批的窗口不能同时满足两个原型)，新 RUN 先审同批入口、制品与恢复，再重验 D00、D01。旧批 D02–07 的依赖满足不代表新批可上机。
 
 - [D00 生产基线与恢复预演](../../build/drafts/vk214-daily-acceptance.md#d00-生产基线与恢复预演)
 - [D01 预部署、三轮独立 RAM 启动与恢复](../../build/drafts/vk214-daily-acceptance.md#d01-预部署三轮独立-ram-启动与恢复)

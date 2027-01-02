@@ -296,11 +296,6 @@ def fixture(case, originals=()):
             put(name, (P('/in') / name).read_text())
     for path in (START, UNIT):
         put(P('/') / path, (P('/in') / PKG / 'files' / path).read_text())
-    for ref in re.findall(r'\]\(([^)#]+)(?:#[^)]*)?\)', PLAN.read_text()):
-        dest = (PLAN.parent / ref).resolve()
-        check(dest.is_relative_to(P.cwd()), 'nonlocal plan reference')
-        if not dest.exists():
-            put(dest, 'link target')
     doubles(originals)
     E.mkdir(parents=True)
     window = put(O / 'H09/window.sh', (S / 'd00-window.sh').read_text())

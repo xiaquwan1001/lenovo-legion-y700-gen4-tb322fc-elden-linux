@@ -8,8 +8,8 @@ bionic_translation（pin `6253dec`）与 art_standalone（`381138f5`）本轮**�
 
 | 目录 | 件 | 判定 | 状态 |
 |---|---|---|---|
-| `01-libandroid-input-accessors/` | 2 提交（`AKeyEvent_getAction`、`AInputEvent_getDeviceId`） | **该提** | 备好待发（同仓第 1 顺位） |
-| `02-libandroid-vk-null-handles/` | 1 提交（空句柄校验） | **该提** | 备好待发（同仓第 2 顺位，分轮） |
+| `01-libandroid-input-accessors/` | 2 提交（`AKeyEvent_getAction`、`AInputEvent_getDeviceId`） | **该提** | 当时已备料 |
+| `02-libandroid-vk-null-handles/` | 1 提交（空句柄校验） | **该提** | 当时已备料 |
 | `03-opensles-doc-note/` | 3 行留言（不新开件） | **备而不投**（撞 `!246`） | 挂起 |
 
 ## 门禁（本轮每条都实跑，命令与读数在各子目录 README）
@@ -52,8 +52,3 @@ bionic_translation（pin `6253dec`）与 art_standalone（`381138f5`）本轮**�
 
 > 取不到的：`search=` 定向查询在第 ~30 次调用后触发未认证限流（`Rate limit exceeded`，HTTP 429）；
 > 上述读数取自**先落盘的全量列表**（issues 与 MR 两处均为 `state=all` 全页）本地 grep（title + description），等效且更全。
-
-## 发送口径（2026-12-06 新授权）
-
-ATL 上游 = **默认允许、发完报备**（`.pi/AGENT-OPS.md` §7）；**本轮仍不发**（等父代理复核草案）。
-下一轮发放计划见 `reports/atl-upstream-r36-20261206.md` §4「批准后怎么发」：同仓每轮 ≤1 条 ⇒ 第 1 条 = 01，第 2 条 = 02。

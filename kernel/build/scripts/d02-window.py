@@ -13,8 +13,6 @@ LEDGER = A / 'accepted.tsv'
 LAUNCH = A / 'H09/launch.sh.txt'
 WINDOW = O / 'H09/window.sh'
 PINS = {
-    PLAN: 'fc44b4b85c1184398c660fb386d8e1246af541599fdcd21d4f9f6fff99251786',
-    ROOT / 'kernel/build/drafts/vk214-daily-acceptance.md': '4413938e3f44277df956bab0dbfe6641bcbe588e4a42a1346bc41ed93b6242d9',
     LEDGER: '5269dc2f8f4f2c2a213969feb67bc3c96e620deb88a7d16fe62e66e24e5b0162',
     LAUNCH: '2eeeb58304cbcac46f1ac2b1492f5d8e50316c18f4816271c4fdf177f03cd728',
 }

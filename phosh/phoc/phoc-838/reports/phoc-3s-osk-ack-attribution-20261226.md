@@ -9,7 +9,7 @@
 > 未改仓库源码/补丁、未 git commit/push、未外发；未写分区/GPT/boot 槽/固件、未 fastboot/kexec/EDL；未在设备编译。
 > **人工门：无**（本轮全程不需要交互终端/密码；`lock-state` 报 `state=no`，会话已解锁）。
 
-## §0 一页数字结论（状态词只用 已上机/未上机/未证实/未解）
+## §0 一页数字结论
 
 1. **归属（已上机，单变量闭环）：3 s 超时在 stevia（客户端）侧 —— 客户端 `ack_configure` 了第二个 configure 之后
    不再发 `wl_surface.commit`；phoc 的 3 s 计时等的是「带 ack 的 commit」，因此挂住。与 phoc !838 / 0002b 无关。**

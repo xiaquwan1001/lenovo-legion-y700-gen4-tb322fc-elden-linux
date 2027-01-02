@@ -41,8 +41,7 @@
    `asafonov.org` 对话框窗口并可点击消失。**当前旧脚本的 `real-fixed` 判据不足以自动证明「对话框显示」，
    应新增/扩展判据**。reload 在当前 r132 上预计仍然不会发生（见上条）。
 5. **上游形态**：`Builder.setOnDismissListener` **适合独立成一枚 MR**（与 !379 的 6 个 WebView 文件
-   无交集，API 面是 `android.app.AlertDialog`，独立可测）；但按 **同仓每轮 ≤1 条**（`PITFALLS #847`）
-   与 **!379 在 2026-12-22 已投 opened**，本轮不能同仓再投第二枚，默认排到下一轮/日期；按 **r133 §5**
+   无交集，API 面是 `android.app.AlertDialog`，独立可测）；按 **r133 §5**
    必须补本缺口自己的真实 APK 前后判据（当前只有 before：NoSuchMethodError/rc=134，after 尚未跑）。
    不建议并入 !379（除非维护者要求）；!379 描述已把它如实记为独立缺口。
 6. **其他缺口优先级**（详见 §6）：  
@@ -377,7 +376,7 @@ done
 
 ## 5. 上游形态判定：独立 MR 还是并入 !379？
 
-**判定：独立成一枚 MR 更合适；但不能同轮投，需排到下一轮；r133 §5 的 before/after 还缺 after 实测。**
+**判定：独立成一枚 MR 更合适；r133 §5 的 before/after 还缺 after 实测。**
 
 依据：
 
@@ -389,10 +388,7 @@ done
    `atl/webview/patches/atl-webview-dialogs-20261221/README.md:82` 已把它写作「不在本 MR 面、独立缺口、需另立项」；
    `atl/TRAJECTORY.md:35` 也写「另立项」。!379 描述（`upstream/MR-DESCRIPTION.md:9`）已如实披露
    「After the callback the app calls AlertDialog.Builder.setOnDismissListener, missing in ATL (separate NoSuchMethodError).」。
-3. **同仓每轮 ≤1 条**：`atl/webview/patches/atl-webview-dialogs-20261221/upstream/SENT.md` 记录 !379 于
-   2026-12-22T02:41:37Z 投递、state `opened`；`PITFALLS #847` / 既有 `atl-upstream-*` README 明确
-   「同仓每轮 ≤1 条，不要同轮投两件」。因此本轮不能在同一仓再发第二枚 MR（也不建议把独立 API
-   面塞进在飞的 !379 增加其 scope/rebase 风险）。默认待 !379 有结论后下一轮再投；投前按 T109 三件重新查重
+3. **投前查重**：
    （关键词建议 `setOnDismissListener` / `AlertDialog.Builder` / `OnDismissListener`）并确认上游 master 是否漂移。
 4. **r133 §5 判据**（原文见 `atl/reports/atl-maintainer-reply-r133-20261219.md` §5）：
    > 2. 不再以「填能力矩阵」为理由提 MR：候选须有真实 APK 卡点 + 前后判据。
@@ -499,7 +495,7 @@ done
 2. **验证轮**：跑 A/B 单变量两臂，新增 `real-dismiss-fixed` 判据（§4.3 的 D1 标记）并留日志/窗口/截图证据；
    明确记录 D2（confirm/reload）在 r132 上不通过及其根因。
 3. **上游轮**：若 D1 通过，按 r133 §5 备料独立 MR（`AlertDialog.Builder.setOnDismissListener`）；
-   等 !379 结论/下一轮再投，投前重新查重与现查 master；**不要与 !379 同轮投**。
+   投前重新查重并核实 master。
 4. **同面后续**：若要完成 Accelerrace `confirm→location.reload()`，评估异步 `JsResult`（嵌套 `GMainLoop`）
    并处理 `OnClick` vs `OnDismiss` 的 `confirm/cancel` 竞争；另可排 P1 `shouldOverrideUrlLoading(WebResourceRequest)`
    （加初始 load/reload 保护）与 P2 `onPageStarted(WebView,String,Bitmap)` 3 参修正。

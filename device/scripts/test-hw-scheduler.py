@@ -308,26 +308,33 @@ class Scheduler(unittest.TestCase):
         row = self.q.inbox(1)[0]
         self.assertEqual((row['test'], row['reason'], row['restore']), ('not-run', 'revoked', 'verified'))
 
-    def test_atl_window_zero_semantic_ten_held_related_only(self):
+    def test_future_reservation_uses_its_own_expiry(self):
+        self.add(delay=90_000, ttl=90_060)
+        self.assertEqual(self.q.tick(1)['attempts'], 0)
+        self.clock.sleep(90_000)
+        self.assertEqual(self.q.tick(1)['measured'], 1)
+
+    def test_semantic_failure_is_local_to_the_window(self):
         self.add()
         self.add(2)
         self.add(3, 'input-v1')
 
         def mismatch(step, recipe):
             value = self.read(step, recipe)
-            if step == 'measure' and recipe == 'kernel-v1':
+            if step == 'measure':
                 return dict(reading='sim-mismatch', judge_rc=10)
             return value
-        self.q.device.read = mismatch
-        self.assertEqual(self.q.tick(8)['measured'], 2)
-        self.assertEqual([self.q.job(k)['test'] for k in (W1, W2, W3)], ['fail', 'not-run', 'pass'])
-        self.assertEqual(self.q.job(W2)['reason'], 'related-failure')
+        with patch.object(self.q.device, 'read', mismatch):
+            self.q.tick(1)
+        self.assertEqual(self.q.tick(8)['measured'], 3)
+        self.assertEqual([self.q.job(k)['test'] for k in (W1, W2, W3)], ['fail', 'pass', 'pass'])
         evidence = {e['step']: e['details']['observed'] for e in self.q.evidence(W1)['events']}
         self.assertEqual(evidence['restored'], {'window_rc': 0, 'cleanup_rc': 0})
         self.assertEqual(evidence['measure']['judge_rc'], 10)
         self.q.command('ack', [W1])
-        self.add(4)
-        self.assertEqual(self.connect().tick(8)['attempts'], 2)
+        later = self.add(4)
+        self.assertEqual(self.connect().tick(8)['attempts'], 4)
+        self.assertEqual(self.q.job(later)['test'], 'pass')
         self.assertEqual(self.q.job(W1)['state'], 'review')
 
     def test_incremental_review_atomic_ack_no_blind_watermark(self):

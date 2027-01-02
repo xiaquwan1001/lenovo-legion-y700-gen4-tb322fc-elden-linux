@@ -1,8 +1,6 @@
-# audio share 常驻服务 + 平板工作项目与环境同步 — 子代理准备清单
+# audio share 常驻服务 + 平板工作项目与环境同步 — 2026-12-19 准备清单
 
 > 性质：**只读 / 规划**（零设备写、零 SSOT 改动、零 commit、零外发）。
-> 本报告 = 供总管控产**下一批子代理派工单**的清单：每项给 目标 / 验收判据（可命令复核）/ 现状证据指针 /
-> 依赖与前置 / 边界（能改什么·不能碰什么·备份与回退）/ 建议角色卡与模型口径 / 分步任务拆解 / 风险与停手条件 / 待用户裁决。
 > 现查时间：**2026-12-19 21:4x–21:5x CST**，设备 `root@192.168.7.1`（USB-NCM）在线、只读探测；
 > 主机侧只跑 `ls/cat/systemctl --user is-active/ss/as-cmd -l`。
 > 口径：证据分【直接】（本轮实测原文）与【文档】（引已有报告/台账），不混用。
@@ -47,14 +45,8 @@
   `reports/tablet-agent-parity-20261211.md`、`reports/dual-push-audit-20261211.md` §4。
 - 现态/事故：`reports/device-state-check-restore-20261219.md`、`reports/device-capability-restore-20261219.md`、
   `reports/phosh-mobian-return-prep-20261219.md`、`reports/incident-20261219-mobian-rootfs-mistake.md`。
-- 派工口径：`.pi/ORCHESTRATION.md`（§2 角色卡 / §4 模型 / §5 派工单字段 / §9.5 边做边落盘）、
-  `~/.pi/agent/skills/software-development/subagent-dispatch/SKILL.md`、`~/.pi/agent/rules/subagents.md`、`.pi/AGENT-OPS.md` §1/§2/§3/§5。
 - 台账历史：`.pi/memory/MEMORY.md:115`（audio-share 收编条）、`archive/topics/INDEX-§0-沿革-20261118-25.md:244`（audio-share 建成原文）、
   `PITFALLS` #654（divert+hold）、#922（greetd 反复失败 → codec pm_runtime 坏）。
-
-**本轮没有改**：`DEVICE/` `TASKS/` `INDEX.md` `PITFALLS/` `scripts/` 任何文件；未 commit。
-⚠ 本报告因此**暂无角度层指针**（`scripts/doctor/33-reports-orphan.sh` 会判孤儿），且 `reports/README.md` 未重生
-（`scripts/doctor/31-reports-index.sh`）—— **收口由总管做**：挂一条指针 + `python3 scripts/reports-index.py`（或 `--fix` 入口）。
 
 ---
 
@@ -89,7 +81,6 @@
 - **依赖与前置**：访问 `github.com` 在平板不通、主机通（代理 127.0.0.1:7890）；若走 clone 需凭据（`gh` / `~/.config/pi-auto/tokens.env`）。
 - **边界**：可写 `rootfs/debian/audio-share/**`、`scripts/as-client-deploy.sh`（或新脚本，由总管定）；**不得**改 `TASKS/`/`DEVICE/`/`INDEX.md`。
   备份/回退：改 `as-client-deploy.sh` 前 `git diff` 留档；仓内不覆盖既有 `as-client.c` 前先 `cp` 到 `backup/`。
-- **建议角色卡 / 模型口径**：`impl-worker`（单路径有界实现）；模型**不写 `model:`**（继承 `subagents.defaultModel`），**不写 `maxThinking`**，工具面继承。
 - **分步拆解**：
   1. 先只读确认 fork 是否在别处有副本（`gh repo view xiaquwan1001/audio-share`、`find ~ -name linux-client`、云盘 `pan:backup/...`）。
   2. 有副本 → 直接取回；无副本 → 在仓内重建最小建件（见 D1 裁决：是否保留 GUI）。
@@ -127,7 +118,6 @@
   ```
 - **边界**：可写单元文件与 `as-client-deploy.sh` 的部署段；**不要**动 `wireplumber.service` 本体（只加 drop-in，见 A4）。
   备份/回退：旧 unit/旧二进制按 `as-client-deploy.sh` 既有做法搬到 `/root/*.pre-deb`；卸载 = `systemctl --user disable --now audio-share-client` + `rm -f ~/.config/systemd/user/...`。
-- **角色卡 / 模型**：`impl-worker`（写单元与脚本）+ `physical-exec`（真机落位/复核，持设备锁、串行）。模型不写 `model:`。
 - **风险与停手**：`systemctl --user` 必须以 `runuser -u xuqianhui1001 -- env XDG_RUNTIME_DIR=/run/user/1001` 走（root 裸跑打到 root 的 user manager ⇒ 无合成器/无 PipeWire，**历史踩过**：`TASKS/sessions/2026-11-29-§4.0a收口项下沉-b.md:25`）；命中即停并改调用形。
 - **待裁**：D2。
 
@@ -149,7 +139,6 @@
   bash scripts/device-regression.sh --quick                             # audio 项 PASS
   ```
 - **边界**：只装四件 + enable unit；**不动** `wireplumber.service` 本体、不动 UCM 文件（UCM 由 §10 管）。
-- **角色卡 / 模型**：`physical-exec`（上机幂等入口）。模型不写 `model:`。
 - **风险与停手**：`wireplumber-alsa-selfheal.service` 只能 `After=pipewire.service`（三条实测坑写在脚本头注 ③④⑤）；
   若上机后 `wpctl status` 超过 8 s 不返回，按脚本口径 `SELFHEAL_WPCTL_TIMEOUT` 处理，不要无线重试。
 - **待裁**：无（属「装回既有件」）。但需总管确认是否把 `deploy-wireplumber-alsa-wait.sh` 接进 §10 收敛段（见 A6）。
@@ -169,14 +158,13 @@
 - **风险与停手**：`audio-path-verdict.sh` 有一条安全门（sink monitor 地板 > −55 dBFS 判 SKIP）——**有人正在听歌时会 SKIP，不要绕过**；
   当前 21:5x `device-regression --quick` 的 `screenshot` 项 **FAIL（grab rc=1 bytes=0）**、`windows` **SKIP** ⇒ 属屏/会话现态（可能熄屏），
   **不得据此判音频或桌面坏**，先按 `device-ctl unlock`/唤醒口径复核。
-- **角色卡 / 模型**：`verify-worker`（只读独立复核，不同 session 重跑同一 gate）。模型不写 `model:`、不写 `maxThinking`。
 
 ### A5 主机侧对齐（只读确认，一般不用改）
 
 - **目标**：保证服务端一直在且能连。
 - **验收判据**：`systemctl --user is-active audio-share-server` → active；`~/bin/as-cmd -l` → 至少 1 个 `id:`；
   `ss -ltn | grep 65530`；设备侧 `timeout 5 bash -c "cat </dev/null >/dev/tcp/192.168.7.9/65530"` → 通。
-- **现状**：【直接】全部满足（ufw 一条因无 NOPASSWD 未读，见 §6 清单；历史口径在 `as-client-deploy.sh` 头注 ②）。
+- **现状**：【直接】全部满足（ufw 一条因无 NOPASSWD 未读，历史口径在 `as-client-deploy.sh` 头注 ②）。
 - **边界**：不动主机 user unit（现成 active）；改 ufw 需 sudo（**属人工门**，`.pi/AGENT-OPS.md` §1）。
 - **待裁**：无。
 
@@ -186,7 +174,6 @@
 - **验收判据（命令）**：`bash scripts/deploy-desktop-shell.sh --check | grep -i audio-share`（新增段命中）；
   阴性对照：卸载客户端后 `--check` MISS ≥ 1。
 - **边界**：只加**一段 `--check` + 一段幂等装回**（调 `as-client-deploy.sh`，不复制其逻辑）；**不写死** `~/forks` 路径（用 `AS_DEB=`/`FORK_DIR=` 覆盖）。
-- **角色卡 / 模型**：`impl-worker`（改脚本）+ `verify-worker`（阴性对照）。
 - **风险与停手**：`deploy-desktop-shell.sh` 已被 `device-capability-restore-20261219.md` 用过两轮（MISS 56→3），
   改它要**只增段**、不要动 §10/§11；改前 `git diff` 留档 + 跑 `bash -n`。
 
@@ -240,7 +227,6 @@
 - **依赖与前置**：主机 `~/.ssh/id_rsa`（无口令）；设备 `authorized_keys` 已在（不用动）。
 - **边界**：**只写**设备 `/root/.ssh` 与 `/home/xuqianhui1001/.ssh`（`device-ctl put` + `chmod 600/700`）；
   **禁止**把私钥写进仓库/报告（全局规则 2/27）；**不动** `authorized_keys`（入站授权）。回退：`rm` 新增的 4 个文件即可。
-- **角色卡 / 模型**：`physical-exec`（上机落件）。模型不写 `model:`。
 - **风险与停手**：私钥经 ssh 传输是允许的（同机主人口径，12-08 已做过）；若出现 `Permission denied` 且不是 key 问题 ⇒ 停（可能 `IdentitiesOnly` / 别名覆盖 User）。
 
 ### B2 出网与代理（决定后面能装什么）
@@ -258,7 +244,6 @@
 - **依赖与前置**：主机 `192.168.7.9:7890`（现查 LISTEN）；主机侧 `10.0.0.0/8`-类代理是否仍开（Bettbox/mihomo 在主机）。
 - **边界**：装 `mihomo` + service 属**设备写**（`apt`/`systemctl`），默认授权已开（`.pi/AGENT-OPS.md` §1「设备写授权默认开」）；
   **不要**改主机代理配置；**不要**把订阅/profile 内容写进报告（凭据面）。
-- **角色卡 / 模型**：`physical-exec`；只读复核 `verify-worker`。
 - **风险与停手**：`github.com` / `dl.google.com` 在平板上历史不可达（`reports/tablet-dev-workstation-20261212.md` §1）；
   若用户要求装需要这两个源的东西 ⇒ 停，报「需主机预置或改走 USTC 镜像」。
 - **待裁**：D4。
@@ -280,7 +265,6 @@
   `reports/tablet-dev-workstation-20261212.md` §2 表（版本都是命令回读值）、`reports/tablet-agent-parity-20261211.md` §2。
 - **边界**：设备装包允许；**禁止**在平板上编内核（AGENTS.md 硬规则：过热 → 断电重启到 BL）；
   **不要**装 apt `nodejs`/`npm`（375 包 + 与 fnm PATH 打架，`DEVICE/dev-terminal.md` §1 备注）。
-- **角色卡 / 模型**：`physical-exec`（装/验收）+ `verify-worker`（只读复核版本与判据）。
 - **风险与停手**：版本要么从主机拷（同 arch 的 aarch64 件）、要么从 USTC/pypi/npm 镜像装；`flutter` 直接 rsync 会带 x86_64 `dart-sdk`（12-12 已踩）；
   USTC key 预算是**外部硬约束**（12-12 实测 6 把 key 全 422 `budget_exceeded`）⇒ 装完跑 agent 前先看 budget，别把失败归因到配置。
 - **待裁**：D3。
@@ -307,9 +291,8 @@
   git -C ~/Median log --oneline -1; git -C ~/Median ls-remote ustc HEAD   # 两值相等
   # 本仓（y700-elden）也适用：commit 后同轮推送（AGENTS.md 硬规则）
   ```
-- **边界**：可写设备 `~/repos/*`（或 `~xuqianhui1001/repos`，**需 D5 定统一落点**）；**不得**把设备侧改动直接推上游（上游发信/开 MR 仍按 §7 逐批放行）；
+- **边界**：可写设备 `~/repos/*`（或 `~xuqianhui1001/repos`，**需 D5 定统一落点**）；**不得**把设备侧改动直接推上游；
   回退 = `git reset --hard ustc/<branch>`（12-11 已用过，属丢掉本地改动的操作 ⇒ 先 `git stash` 或打分支）。
-- **角色卡 / 模型**：`impl-worker`（写同步脚本/文档段）+ `verify-worker`（对账 sha/HEAD）。
 - **风险与停手**：设备 RTC 失效（`RTC time: 1970-01-25`，`tablet-agent-parity` §9）⇒ 任何夜间 timer 必须 `OnCalendar` + 非 `Persistent` + `After=network-online.target`；
   设备改完 push 失败时不要连试（可能是 7890 代理/出网断了）⇒ 停并落盘。
 - **待裁**：D5（通道 + 落点 + 允许的仓库清单）。
@@ -336,7 +319,6 @@
   ```
 - **边界**：可写设备 `~xuqianhui1001/.pi/**`、`.config/pi-auto/tokens.env`、keyring；
   **禁止**把任何 token 写进仓库/报告/派工单（全局规则 2/27）；回退 = 删对应目录/条目（keyring 用 `secret-tool clear`）。
-- **角色卡 / 模型**：`physical-exec`；复核 `verify-worker`。模型不写 `model:`。
 - **风险与停手**：`mcp.json` 的绝对路径坑（12-11 实测 `spawn …node ENOENT`）是本块最容易复发的；若 `pi -p` 仍报 MCP 警告 ⇒ 停，先修路径；
   keyring 在 SSH 会话可用前提 = `DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus`（现查设备 user env 已带，见 §0 表）。
 - **待裁**：D3（要不要做对等档）。
@@ -351,7 +333,6 @@
 - **现状证据指针**：【直接】`ls /etc/profile.d/` 只有 `70-systemd-shell-extra.sh` 等 6 个 Debian 自带件；
   【文档】`reports/tablet-dev-workstation-20261212.md` §2 末行（提到该文件与内容）、`DEVICE/dev-terminal.md` §2（`zz-proxy.sh` 语义：**仅当 7890 真能连上才 export**）。
 - **边界**：新增真源建议落 `packaging/elden-userland/extra/etc/profile.d/`（或由总管指定；**不写死** USTC key，key 只从 `/etc/pi-ustc.key` 读，0600）。
-- **角色卡 / 模型**：`impl-worker`（落真源 + 部署段）+ `physical-exec`（上机）。
 - **风险与停手**：`zz-proxy.sh` 的「连不上就不 export」是硬判据（12-08 踩过：无条件 export 会把整机网络搞死）——不满足就别加；
   凭据一律**不落仓库**（`USTC_KEY_1` 只能指向 0600 文件）。
 
@@ -371,7 +352,6 @@
 - **验收判据（命令）**：`python3 -c` 或 `tar -t` 抽查 `backup/device-root-pre-converge-20261219/pre-deploy-state.tar.zst`；
   任一新建件（如 `elden-dev.sh`）在仓内 `git ls-files | grep -c` ≥1；`bash scripts/pack-cloud-backup.sh --list | head` 正常。
 - **边界**：`/mnt/Samsung`、云盘写入属主机侧；**不得**在设备上跑 `fsck.f2fs -l` 之类原地改写（AGENTS.md 硬规则）；**不得**改 `backup/` 既有归档。
-- **角色卡 / 模型**：`impl-worker`（口径落文档/脚本）；复核 `verify-worker`。
 - **待裁**：D6（是否把「设备 home 可再生」写成正式口径）。
 
 ### B8 一键收敛入口（B 块的真正交付物）
@@ -387,36 +367,12 @@
   ```
 - **边界**：新脚本只能**调用既有入口**（`device-ctl put`、`apt-get`、`as-client-deploy.sh`、`deploy-wireplumber-alsa-wait.sh`），
   不复制它们的逻辑；**不写死**主机路径（用 `~`/环境变量）；**不碰** `TASKS/`/`DEVICE/`/`INDEX.md`。
-- **角色卡 / 模型**：`impl-worker` 起草 + `physical-exec` 上机跑 + `verify-worker` 独立重跑 `--check`。
 - **风险与停手**：设备现在 apt 依赖宿主代理（captive portal 环境）⇒ 任何 `apt-get` 步失败先看代理，不要当脚本 bug；
   任何要重启会话/服务的步要提示「可能掉 SSH」（`PITFALLS #922`：greetd 反复失败会坏 codec pm_runtime，只能整机重启）。
 
 ---
 
-## 4. 建议的角色卡与模型口径（汇总）
-
-> 口径真源：`.pi/ORCHESTRATION.md` §2/§4/§5/§9.5 + `~/.pi/agent/rules/subagents.md` + 技能 `subagent-dispatch`。
-> 本项目例外（2026-12-12 用户窗内裁定）：`.pi/agents/*.md` 角色卡是**活跃派工面**（`researcher`/`reviewer`/`worker` 语义 + 本仓角色正文）。
-
-| 用途 | 角色卡（`.pi/agents/` 现有） | 能否再派 | 模型口径 |
-|---|---|---|---|
-| 设备落位 / 装包 / 重启服务 / 只读复核设备 | `physical-exec` | 可（≤3 二级，设备动作串行） | **不写 `model:`**（继承全局 `subagents.defaultModel`），不写 `maxThinking`，`tools: inherit` |
-| 写脚本 / 单元 / 建件 / 文档段（单路径互斥） | `impl-worker` | 叶（不可派） | 同上 |
-| 独立只读复核（不同 session 重跑同 gate） | `verify-worker`（或 `reviewer`） | 叶 | 同上 |
-| 只读调研（找 fork / 查现态） | `researcher` | 叶 | 同上 |
-| 批次方案（若要求先出候选批次） | `task-planner` | 可 | 同上 |
-
-硬口径（照抄，别忘）：
-1. **设备动作永远串行**（`scripts/device-lock.sh` / `device-job.sh`），不得并行派上机。
-2. **回执四段式**：结论 / 产物（真实存在，总管要 `ls` 验）/ 关键数字 / 复现命令。
-3. **边做边落盘**（`.pi/ORCHESTRATION.md` §9.5）：每判定一个子项立刻追加进报告 + 落台账；长任务 `2>&1 | tee reports/artifacts/<topic>-<date>/<gate>.log`。
-4. **worker 自报成功不可信**：产出方之外 `verify-worker` 独立重跑同一 gate，回「退出码 + 日志 20 行 + 产物哈希」。
-5. 长跑设 `timeout -k <秒>`；停手条件写进派工单（哪些异常必须回总管）。
-6. 子代理无 `auto_switch`（不加载 ambient 扩展）⇒ 只能做本轮，续轮由父会话保持。
-
----
-
-## 5. 需要用户裁决的点
+## 4. 当时的备选方案
 
 | ID | 裁决项 | 选项 | 影响面 | 建议 |
 |---|---|---|---|---|
@@ -430,27 +386,13 @@
 
 ---
 
-## 6. 建议的派工/编排骨架（供总管改用）
-
-> 文件域互斥、设备动作串行、每条 lane 有 `gate` 命令。`run-all` 之前先过 D1–D3（它们决定 lane 内容）。
-
-| lane | 角色卡 | 文件边界（互斥） | gate 命令 | 依赖 | 设备？ |
-|---|---|---|---|---|---|
-| **A-1** 客户端建件回收（D1 裁决后） | `impl-worker` | `rootfs/debian/audio-share/**`、`scripts/as-client-deploy.sh` | 建件产出存在 + `dpkg-deb -I` 非空 + `git diff --stat` | D1 | 否 |
-| **A-2** 单元与自愈件设计落盘 | `impl-worker` | `scripts/systemd/**`、`scripts/deploy-wireplumber-alsa-wait.sh`（是否改由总管定） | `bash -n` + `systemd-analyze verify`（主机有则跑） | A-1 | 否 |
-| **A-3** 上机落位 + 端到端验收 | `physical-exec` | 设备侧文件；报告新增 `reports/audio-share-land-<date>.md` | `as-client-deploy.sh --check` 0 MISS；`systemctl --user is-active audio-share-client`；`wpctl status \| grep -c pw-cat` ≥1；`device-regression --quick` | A-1、A-2 | **是（持锁）** |
-| **B-1** 环境真源入仓（env/代理/清单） | `impl-worker` | `packaging/elden-userland/extra/etc/profile.d/**`（或总管指定）、`scripts/deploy-tablet-devenv.sh`（新） | `sh -n` + `--check` 在空设备上 MISS 计数 >0（阴性对照） | D3、D4 | 否 |
-| **B-2** SSH/凭据/代理落位 | `physical-exec` | 设备 `~/.ssh`、`/etc/apt/apt.conf.d/99host-proxy`、`/etc/profile.d/*` | §B1 / §B2 判据 | B-1 | **是（持锁）** |
-| **B-3** 工作项目预置 + git 对账 | `physical-exec`（或 `impl-worker`+设备） | 设备 `~xuqianhui1001/repos/*` | `git -C … status --porcelain \| wc -l`=0；`git ls-remote git@git.ustc.edu.cn:xqh/…` 与本地 HEAD 相等 | B-2、D5 | **是（持锁）** |
-| **复核** | `verify-worker`（或 `reviewer`） | 只读 | 独立重跑 A-3 与 B-1..B-3 的 gate，出 PASS/FAIL 矩阵 | 上述全绿后 | 只读设备 |
-
-**已在本报告做过、不要再派的只读项**：现状盘点（§0/§A0/§B0）已直接取到证据；`as-client-deploy.sh --check` 已跑；
+**本次只读项**：现状盘点（§0/§A0/§B0）已直接取到证据；`as-client-deploy.sh --check` 已跑；
 `wpctl status`、`ls /etc/profile.d`、`command -v` 那一组、`device-regression --quick`（21:5x 截断：PASS ssh/session/failed-units、
 SKIP windows、FAIL screenshot）。
 
 ---
 
-## 7. 风险与停手条件（汇总）
+## 5. 风险与停手条件（汇总）
 
 1. **屏/会话现态≠功能坏了**：21:5x `device-regression --quick` 的 `screenshot` FAIL（grab rc=1 bytes=0）与 `windows` SKIP
    可能是熄屏/DPMS（对照 `reports/device-capability-restore-20261219.md` 21:14 的 7P/1F/2S）。先唤醒再看，**不要**据此判音频或桌面红。
@@ -459,18 +401,13 @@ SKIP windows、FAIL screenshot）。
 4. **`PITFALLS #654`**：自编件替发行版同名包必须 `dpkg-divert` + `apt-mark hold`（本次 B 块大量 apt 装件，别覆盖 `git-credential-glab` 之类自建件）。
 5. **设备出网 = 宿主代理**：`apt-get` 失败先看 `192.168.7.9:7890`/captive portal，不要当脚本 bug 重修。
 6. **凭据红线**：私钥/token 不进仓库、不进报告、不进派工单；keyring 无口令明文（已写死的风险口径）。
-7. **`sudo`/交互终端缺口 = 人工门**：本轮读 `ufw status` 时命中 `sudo: interactive authentication is required`（无 `sudo_exec`）⇒
-   涉及主机侧 sudo 的判据一律写成「需用户主终端跑」并停，不得绕道。
+7. 本轮读 `ufw status` 时命中 `sudo: interactive authentication is required`，主机防火墙未证实。
 8. **不许在平板上编内核**（过热 → 断电重启到 BL）；也**不要**在设备上跑 `fsck.f2fs -l` 之类原地改写工具。
-9. **设备动作串行**：`scripts/device-lock.sh` / `device-job.sh`；同一工单 45 min 内 RUNNING 只能 `resume/steer`。
-10. **子代理连续空转**（网关 429/502）先分因（同刻多工单 / `ustc-pool status`）；不重试同模型、不加轮次；同工单连续 2 次空转 ⇒ 换 `reviewer` 接手。
 
 ---
 
-## 8. 本报告未做 / 待总管收口
+## 6. 本报告未做
 
 - 未改任何 SSOT（`DEVICE/` `TASKS/` `INDEX.md` `PITFALLS/` 均未动）、未改 `scripts/`、未 commit、未外发。
-- 未做**设备写**（无 `apt`、无 `put`、无 `systemctl restart`）—— 上机动作属 A-3/B-2/B-3 lane。
-- 本报告暂无角度层指针 ⇒ `scripts/doctor/33-reports-orphan.sh` 会判孤儿；`reports/README.md`（§31 索引）也未重生。
-  **收口请总管**：在 `TASKS/README.md`（或 `DEVICE/README.md` §1.1b 行）补一条指针 + 重生 `reports/README.md`；
-- 未查：主机 `ufw status`（需 sudo，人工门）、设备 WiFi 认证长期方案、`VPN/cloud` 侧的 audio-share deb 是否在 `pan:backup/`（本机 `rclone` 在，但查询要走网络，本轮未做）。
+- 未做**设备写**（无 `apt`、无 `put`、无 `systemctl restart`）。
+- 未查：主机 `ufw status`（需 sudo）、设备 WiFi 认证长期方案、`VPN/cloud` 侧的 audio-share deb 是否在 `pan:backup/`（本机 `rclone` 在，但查询要走网络，本轮未做）。

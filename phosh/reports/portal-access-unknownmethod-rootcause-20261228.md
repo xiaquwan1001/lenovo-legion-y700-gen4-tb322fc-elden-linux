@@ -3,7 +3,7 @@
 > 任务单 = `t-20261228-3008ab`（`[phosh][host] 门户缺口根因 …`）。
 > 来源证据 = `droidloom/reports/droidloom-74-userland-review-20261228.md` §0/§1.2 与
 > `droidloom/reports/artifacts/droidloom-74-userland-20261228/logs/{13,14,15,16}-*.txt`。
-> **零设备（未连平板）、零外网、零外发、零子代理、零 git commit/push**。状态词只用「已实证 / 未证实 / 未上机 / 未解」。
+> **零设备（未连平板）、零外网、零外发、零子代理、零 git commit/push**。
 > 证据快照 = `phosh/reports/artifacts/portal-access-20261228/`。
 > host 自检脚本 = `phosh/shell/scripts/portal-access-unknownmethod-selftest.sh`。
 > 修复草案 = `phosh/shell/drafts/portal-access-guard-20261228/`（候选 conf + 补丁）。

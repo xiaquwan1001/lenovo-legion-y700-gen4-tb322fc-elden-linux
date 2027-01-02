@@ -3,7 +3,6 @@
 基线：!350 现 head `0079e0375fa38e5cdf8f2ae330293088093a61d9`（本地 `/tmp/stevia-rework-2626`
 `mr350-rework`；其中 `src/pos-osk-widget.c` 与上机件 `1e2295d` blob 相同 `f4dd8ad3…`）。
 本目录只有 host 侧补丁与单测；**未 push、未评论 MR、未发 issue、未上机、未部署任何件**。
-状态词仅用：**未解 / 未证实 / 未上机 / 未部署**。
 
 ## 1 目录内容
 

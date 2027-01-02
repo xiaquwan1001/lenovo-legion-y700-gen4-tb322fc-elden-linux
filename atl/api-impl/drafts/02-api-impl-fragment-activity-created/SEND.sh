@@ -64,7 +64,6 @@ echo "[plan] 2) git push $FORK_PUSH_URL HEAD:refs/heads/$BRANCH"
 echo "[plan] 3) glab api --hostname gitlab.com -X POST projects/$PROJECT_FORK/merge_requests"
 echo "          -f source_branch=$BRANCH -f target_branch=master -f target_project_id=$PROJECT_UPSTREAM"
 echo "          -f title=\"$TITLE\" -F description=@<提取出的正文>"
-echo "[plan] 投前提醒：同仓每轮 ≤1 条（!368/!369/!373/!374 在飞）；先看有没有维护者新回复"
 
 if [ "$YES" != 1 ]; then
   echo "[dry-run] 未推分支、未建 MR。真投递：bash $0 --yes"

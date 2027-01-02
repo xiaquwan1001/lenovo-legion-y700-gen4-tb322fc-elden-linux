@@ -3,7 +3,6 @@
 - 性质：**host-only 落地 + 单测**。设备窗口验证非必需，**未上机**；未部署；未外发（无 push/评论/issue/MR 改动）。
 - 基线：!350 现 head `0079e0375fa38e5cdf8f2ae330293088093a61d9`；源码工作树 `/tmp/stevia-followup-b`。
 - 补丁/日志：`phosh/stevia/stevia-350/drafts/stevia-350-followup-20261227/`。
-- 状态词仅用：**未解 / 未证实 / 未上机 / 未部署**。
 
 ## 0. 裁决与结论（数字先行）
 

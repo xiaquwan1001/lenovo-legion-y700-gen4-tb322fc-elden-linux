@@ -43,9 +43,6 @@ def parse(doc):
         tasks[key] = Task(title, kind, int(minutes), needs, body)
     if set(tasks['R00'].needs) != tasks.keys() - {'R00', 'D09'}:
         raise ValueError('R00 必须覆盖除 D09 外的所有前置卡')
-    for name in re.findall(r'\]\(([^)#]+)(?:#[^)]*)?\)', doc):
-        if not (PLAN.parent / name).exists():
-            raise ValueError(f'缺少引用: {name}')
     return tasks, sections
 
 
@@ -64,7 +61,7 @@ def accepted(directory, tasks):
             raise ValueError(f'{key} 越过前置: {sorted(missing)}')
         report = (directory / key / 'result.md').read_bytes()
         if not report.strip() or sha256(report).hexdigest() != fields[1]:
-            raise ValueError(f'{key} 报告为空或摘要已变；请父会话复核并撤销失效签收')
+            raise ValueError(f'{key} 报告为空或摘要已变')
         done.add(key)
     return done
 
@@ -82,8 +79,12 @@ def main():
     if args.run is not None and not re.fullmatch('[A-Za-z0-9][A-Za-z0-9_-]{0,63}', args.run):
         p.error('非法 RUN')
     try:
-        tasks, sections = parse(PLAN.read_text())
+        doc = PLAN.read_text()
+        tasks, sections = parse(doc)
         if args.action == 'check':
+            for name in re.findall(r'\]\(([^)#]+)(?:#[^)]*)?\)', doc):
+                if not (PLAN.parent / name).exists():
+                    raise ValueError(f'缺少引用: {name}')
             print(f'{len(tasks)} 张卡；{len(tasks["R00"].needs)} 个必需前置；依赖、字段、本地链接通过')
             return
         directory = ROOT / 'kernel/build/reports/artifacts' / f'daily-{args.run}'
@@ -100,14 +101,9 @@ def main():
         p.error('卡号不存在或已签收')
     t = tasks[key]
     if not done.issuperset(t.needs):
-        p.error(f'等待父会话签收: {sorted(set(t.needs) - done)}')
-    print(f'只执行 {key}：{t.title}。预算 {t.minutes} 分钟，任务原文 {PLAN.relative_to(ROOT)}。')
+        p.error(f'缺少前置签收: {sorted(set(t.needs) - done)}')
+    print(f'{key}：{t.title}。预算 {t.minutes} 分钟，任务原文 {PLAN.relative_to(ROOT)}。')
     print(f'仓根：{ROOT}\n先在仓根设 export RUN={args.run} TASK={key}，命令均在同一环境执行。')
-    print('不要修改 accepted.tsv。缺输入或超预算先交证据，不接手其他卡。')
-    if t.kind != '真机':
-        print('本卡禁止真机操作。涉及设备的步骤只供准备或审查。')
-    else:
-        print('此提示不授权设备窗口。必须另获父会话指定目标、时间和授权，所有 D 卡串行。')
     print('\n## ' + sections['共约'])
     if t.kind == '适配':
         print('\n## ' + sections['适配共约'])

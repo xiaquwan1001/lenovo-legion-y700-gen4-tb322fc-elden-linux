@@ -5,7 +5,7 @@
 > 证据：`atl/webview/reports/atl-webview-dialogs-real-apk-20261222.md`（宿主）与 `atl/runtime/reports/atl-arm64-accelerace-real-apk-20261222.md`（arm64 平板：弹窗/无 abort/30s 超时；x86 同源点击 OK 实测 confirm→reload）。
 > 投递时补了 clang-format 门：原补丁 3 行未格式化，amend 后 0001 为 +124/−1；r136 后 0002 为 +192/−10（净额 +306/−1 因 0002 删掉 0001 新加 8 行并替换 2 行），合计 **6 文件 +306/−1**。
 >
-> **下一步**：等评审；闭环前保持 Draft（`!359` 合并后需 rebase）；`AlertDialog.Builder.setOnDismissListener` 与 `WebViewClient` API 对齐另轮投递。
+> **下一步**：等评审；闭环前保持 Draft（`!359` 合并后需 rebase）。
 > **已知 note（不阻断，MR 冻结 Draft 中保留）**：`git` 跟踪的 `generated_headers/android_webkit_WebView.h` 未随补丁更新（构建会重生成，树会变脏）；reviewer 首轮三条 P2 nit 已于 r136 修完（`volatile`、嵌套注释、单嵌套 loop + deadline + JsResult quit）。
 
 ## 文件

@@ -43,17 +43,7 @@
 与若干埋点）以及已在上游 `3f05cce` 删掉的 `onStart`/`onResume` 删除行（对 master 打会冲突）。
 本草案 = 该补丁的**语义部分**（2 文件，无探针），已在 `2db81583` 上重新生成并过 lint。
 
-## 投递（本 lane **未执行**）
-
-```bash
-# 1) 先看会做什么（默认 dry-run，不碰任何远端）
-bash patches-userland/atl-upstream-draft-20261215/02-api-impl-fragment-activity-created/SEND.sh
-# 2) 父会话复核后一键投递（clone 固定基线 → am → push fork 分支 → fork 侧 POST MR）
-bash patches-userland/atl-upstream-draft-20261215/02-api-impl-fragment-activity-created/SEND.sh --yes
-# 3) 立刻把 iid/URL/时间/CI 读数写进本目录 SENT.md，并回报 T109 台账（TASKS/** 归父会话写）
-```
-
-同仓每轮 ≤1 条（`PITFALLS #847`）；01 与 02 **不要同轮投**（两个 MR 分两轮/两天，避免被判 slop）。
+[投递记录：!376](SENT.md)
 
 ## 回退 / 退役
 
