@@ -101,6 +101,36 @@ class Scheduler(unittest.TestCase):
         self.assertFalse((self.folder / 'new').exists())
         self.assertEqual(self.q.status()['counts'], {})
 
+    def test_failed_init_leaves_no_partial_schema(self):
+        folder = self.folder.parent / 'failed-init'
+        # Force a DDL error after the successful CREATEs, before commit.
+        with patch.object(hw, 'SCHEMA', hw.SCHEMA + 'CREATE TABLE control(x);'):
+            with self.assertRaises(sqlite3.OperationalError):
+                hw.connect(folder, init=True)
+        db = sqlite3.connect((folder / 'simulation.sqlite').as_uri() + '?mode=ro', uri=True)
+        self.addCleanup(db.close)
+        self.assertEqual(db.execute("SELECT name FROM sqlite_schema WHERE type='table'").fetchall(), [])
+        with self.assertRaises(hw.IncompleteQueue):
+            hw.connect(folder, readonly=True)
+
+    def test_legacy_partial_init_never_reports_an_empty_inbox(self):
+        # Previous init could commit control and jobs before creating events.
+        self.q.db.execute('DROP TABLE events')
+        for args in (['status'], ['inbox'], ['inbox', '--if-pending'], ['tick']):
+            with self.subTest(command=args):
+                result = subprocess.run([*PYTHON, SCRIPT, '--sim-dir', self.folder, *args],
+                                        capture_output=True, env=self.env, timeout=10)
+                self.assertEqual((result.returncode, result.stdout), (1, b''))
+                self.assertIn(b'incomplete simulation database', result.stderr)
+        self.assertFalse(self.q.db.execute("SELECT 1 FROM sqlite_schema WHERE name='events'").fetchone())
+
+    def test_requires_exactly_one_control_row(self):
+        for count in (0, 2):
+            self.q.db.execute('DELETE FROM control')
+            self.q.db.executemany("INSERT INTO control VALUES(0,0,NULL,'')", [()] * count)
+            with self.subTest(count=count), self.assertRaises(hw.IncompleteQueue):
+                hw.connect(self.folder)
+
     def test_refuse_untrusted_plan_even_with_matching_hash(self):
         now = self.q.now()
         sample = hw.sample(1, 'kernel-v1', 1, now, now + 90_000)

@@ -93,6 +93,10 @@ CREATE TABLE events(at INTEGER, window TEXT, step TEXT, details TEXT);
 '''
 
 
+class IncompleteQueue(ValueError):
+    """An interrupted simulation init is not an empty queue."""
+
+
 def connect(folder, init=False, readonly=False):
     roots = (Path('/tmp'), Path('/dev/shm'), Path(__file__).resolve().parents[1] / 'out/hw-scheduler')
     if not any(root in folder.resolve().parents for root in roots):
@@ -110,10 +114,19 @@ def connect(folder, init=False, readonly=False):
         raise ValueError('invalid simulation database')
     mode = 'rwc' if init else 'ro' if readonly else 'rw'
     db = sqlite3.connect(path.as_uri() + '?mode=' + mode, uri=True, isolation_level=None)
-    db.row_factory = sqlite3.Row
-    if init:
-        db.executescript(SCHEMA)
-    return db
+    try:
+        db.row_factory = sqlite3.Row
+        if init:
+            # executescript alone commits each DDL separately in autocommit mode.
+            db.executescript('BEGIN IMMEDIATE;\n' + SCHEMA + '\nCOMMIT;')
+        tables = {row[0] for row in db.execute("SELECT name FROM sqlite_schema WHERE type='table'")}
+        if (not {'control', 'jobs', 'events'} <= tables
+                or db.execute('SELECT count(*) FROM control').fetchone()[0] != 1):
+            raise IncompleteQueue
+        return db
+    except BaseException:
+        db.close()  # Also roll back any uncommitted schema changes.
+        raise
 
 
 @contextmanager
@@ -546,5 +559,7 @@ if __name__ == '__main__':
         result = main()
         if result is not None:
             print(json.dumps({'mode': 'simulation-only', 'result': result}, sort_keys=True))
+    except IncompleteQueue:
+        sys.exit('incomplete simulation database; preserve this directory and inspect initialization')
     except (KeyError, ValueError, TypeError, OSError, sqlite3.Error, Unsafe) as exc:
         sys.exit(f'scheduler refused ({type(exc).__name__}); inspect status and inbox')
